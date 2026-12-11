@@ -12,19 +12,19 @@
 ## 마크업
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <span class="ui-tag">디자인</span>
-  <span class="ui-tag">개발</span>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <span class="cherrie-tag">디자인</span>
+  <span class="cherrie-tag">개발</span>
 </div>
 
-<div class="ui-cluster ui-cluster--12 ui-cluster--between">
+<div class="cherrie-cluster cherrie-cluster--12 cherrie-cluster--between">
   <h2>최근 작업</h2>
-  <div class="ui-cluster ui-cluster--8">…단추…</div>
+  <div class="cherrie-cluster cherrie-cluster--8">…단추…</div>
 </div>
 ```
 
-- 간격(역할): `ui-cluster--tight` · `--item` · `--group` · `--block` · `--section`. 뜻과 값은 `Stack`의 역할 변형과 같고 밀도(`data-density`)를 따른다. 없으면 `--item`과 같다(`regular` 8).
-- 간격(숫자): `ui-cluster--2|4|8|12|16|24|32`. 밀도가 바뀌어도 그대로다.
+- 간격(역할): `cherrie-cluster--tight` · `--item` · `--group` · `--block` · `--section`. 뜻과 값은 `Stack`의 역할 변형과 같고 밀도(`data-density`)를 따른다. 없으면 `--item`과 같다(`regular` 8).
+- 간격(숫자): `cherrie-cluster--2|4|8|12|16|24|32`. 밀도가 바뀌어도 그대로다.
 - 가로 정렬: `--start` · `--center` · `--end` · `--between`.
 - 세로 정렬: 기본은 가운데, `--top` · `--bottom` · `--baseline`.
 - `--nowrap`은 줄바꿈을 끈다. 넘치는 것을 자식이 스스로 줄일 때만 쓴다.
@@ -46,11 +46,11 @@
 - 양끝 정렬 줄은 좁아져 줄이 바뀔 때 두 덩어리가 위아래로 쌓여도 읽히는지 본다.
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <span class="ui-tag">디자인</span>
-  <span class="ui-tag">개발</span>
-  <span class="ui-tag">기획</span>
-  <span class="ui-tag">운영</span>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <span class="cherrie-tag">디자인</span>
+  <span class="cherrie-tag">개발</span>
+  <span class="cherrie-tag">기획</span>
+  <span class="cherrie-tag">운영</span>
 </div>
 ```
 
@@ -60,10 +60,10 @@
 - 열이 맞아야 하는 표 모양에 쓰지 않는다.
 
 ```html
-<div class="ui-cluster">
-  <span class="ui-tag" style="margin: 0 var(--space-8) var(--space-4) 0">디자인</span>
-  <span class="ui-tag" style="margin: 0 var(--space-8) var(--space-4) 0">개발</span>
-  <span class="ui-tag" style="margin: 0 var(--space-8) var(--space-4) 0">기획</span>
+<div class="cherrie-cluster">
+  <span class="cherrie-tag" style="margin: 0 var(--cherrie-space-8) var(--cherrie-space-4) 0">디자인</span>
+  <span class="cherrie-tag" style="margin: 0 var(--cherrie-space-8) var(--cherrie-space-4) 0">개발</span>
+  <span class="cherrie-tag" style="margin: 0 var(--cherrie-space-8) var(--cherrie-space-4) 0">기획</span>
 </div>
 ```
 

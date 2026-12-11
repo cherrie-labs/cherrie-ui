@@ -1,117 +1,117 @@
 /* Chart — 막대·선·스파크라인. 색은 data-N 토큰이라 테마가 바뀌어도 다시 그리지 않는다. */
 /* --_surface 는 차트가 놓인 바탕색이다. 이름표 글자 둘레선·점 둘레선·집계 중 막대 섞임색이 이 값을 쓴다.
    기본은 본문 바탕(bg)이다. 한 단계 밝은 면은 떠 있는 층에만 있으므로 카드·통계 칸·앱 틀 상세(surface), 대화상자·서랍·시트·팝오버(surface-raised) 안에서만 그 값을 쓴다 */
-.ui-chart { --_surface: var(--bg); display: grid; gap: var(--space-12); min-width: 0; margin: 0; color: var(--text-2); font: 400 13px/20px var(--font-sans); }
+.cherrie-chart { --_surface: var(--cherrie-bg); display: grid; gap: var(--cherrie-space-12); min-width: 0; margin: 0; color: var(--cherrie-text-2); font: 400 13px/20px var(--cherrie-font-sans); }
 
 /* 떠 있는 면은 자기 바탕을 내려 준다. 대화상자 안 카드처럼 겹치면 뒤에 적은 카드가 이긴다(같은 우선순위) */
-:is(.ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-popover, .ui-hover-card) .ui-chart { --_surface: var(--surface-raised); }
-.ui-app-shell__detail .ui-chart { --_surface: var(--surface); }
-.ui-card .ui-chart { --_surface: var(--surface); }
-.ui-card--sunken .ui-chart { --_surface: var(--surface-sunken); }
-.ui-card--product .ui-chart { --_surface: var(--bg); }
-/* 통계 칸(ui-stat)도 자기 바탕을 칠한 면이다. 600px 미만 이어 붙인 통계 띠에서는 칸 바탕(--_cell-bg)이 bg 다 */
-.ui-stat .ui-chart { --_surface: var(--_cell-bg, var(--surface)); }
+:is(.cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet__panel, .cherrie-popover, .cherrie-hover-card) .cherrie-chart { --_surface: var(--cherrie-surface-raised); }
+.cherrie-app-shell__detail .cherrie-chart { --_surface: var(--cherrie-surface); }
+.cherrie-card .cherrie-chart { --_surface: var(--cherrie-surface); }
+.cherrie-card--sunken .cherrie-chart { --_surface: var(--cherrie-surface-sunken); }
+.cherrie-card--product .cherrie-chart { --_surface: var(--cherrie-bg); }
+/* 통계 칸(cherrie-stat)도 자기 바탕을 칠한 면이다. 640px 미만 이어 붙인 통계 띠에서는 칸 바탕(--_cell-bg)이 bg 다 */
+.cherrie-stat .cherrie-chart { --_surface: var(--_cell-bg, var(--cherrie-surface)); }
 
 /* 계열 색 — 색은 개체를 따른다(필터로 계열이 줄어도 번호가 안 바뀐다) */
-.ui-chart [data-c="1"] { --_c: var(--data-1); }
-.ui-chart [data-c="2"] { --_c: var(--data-2); }
-.ui-chart [data-c="3"] { --_c: var(--data-3); }
-.ui-chart [data-c="4"] { --_c: var(--data-4); }
-.ui-chart [data-c="5"] { --_c: var(--data-5); }
-.ui-chart [data-c="6"] { --_c: var(--data-6); }
-.ui-chart [data-c="7"] { --_c: var(--data-7); }
-.ui-chart [data-c="8"] { --_c: var(--data-8); }
-.ui-chart [data-c="other"] { --_c: var(--data-other); }
+.cherrie-chart [data-c="1"] { --_c: var(--cherrie-data-1); }
+.cherrie-chart [data-c="2"] { --_c: var(--cherrie-data-2); }
+.cherrie-chart [data-c="3"] { --_c: var(--cherrie-data-3); }
+.cherrie-chart [data-c="4"] { --_c: var(--cherrie-data-4); }
+.cherrie-chart [data-c="5"] { --_c: var(--cherrie-data-5); }
+.cherrie-chart [data-c="6"] { --_c: var(--cherrie-data-6); }
+.cherrie-chart [data-c="7"] { --_c: var(--cherrie-data-7); }
+.cherrie-chart [data-c="8"] { --_c: var(--cherrie-data-8); }
+.cherrie-chart [data-c="other"] { --_c: var(--cherrie-data-other); }
 /* 지금 계열(role: "current")은 key 색이다. 비교 계열은 위의 other(회색)를 쓴다 */
-.ui-chart [data-c="key"] { --_c: var(--key); }
+.cherrie-chart [data-c="key"] { --_c: var(--cherrie-key); }
 
 /* 머리 */
-.ui-chart__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-8) var(--space-12); }
-.ui-chart__titles { display: grid; gap: var(--space-2); min-width: 0; flex: 1 1 160px; }
-.ui-chart__title { font: var(--type-section-title); color: var(--text); }
-.ui-chart__subtitle { font: 400 12px/16px var(--font-sans); color: var(--text-3); }
-.ui-chart__switch { flex: none; }
+.cherrie-chart__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--cherrie-space-8) var(--cherrie-space-12); }
+.cherrie-chart__titles { display: grid; gap: var(--cherrie-space-2); min-width: 0; flex: 1 1 160px; }
+.cherrie-chart__title { font: var(--cherrie-type-section-title); color: var(--cherrie-text); }
+.cherrie-chart__subtitle { font: 400 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.cherrie-chart__switch { flex: none; }
 
 /* 범례 — 글자는 글자 토큰, 색은 옆의 작은 표지 */
-.ui-chart__legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); }
-.ui-chart__legend-item {
-  display: inline-flex; align-items: center; gap: var(--space-8); min-height: 24px; padding: var(--space-2) 0;
-  border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text-2);
-  font: 500 12px/16px var(--font-sans); cursor: pointer;
-  transition: color var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-chart__legend { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-2) var(--cherrie-space-8); }
+.cherrie-chart__legend-item {
+  display: inline-flex; align-items: center; gap: var(--cherrie-space-8); min-height: 24px; padding: var(--cherrie-space-2) 0;
+  border: 0; border-radius: var(--cherrie-radius-xs); background: transparent; color: var(--cherrie-text-2);
+  font: 500 12px/16px var(--cherrie-font-sans); cursor: pointer;
+  transition: color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-@media (hover: hover) { .ui-chart__legend-item:hover { color: var(--text); } }
-.ui-chart__legend-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
-.ui-chart__legend-item[aria-pressed="false"] { color: var(--text-3); }
-.ui-chart__legend-item[aria-disabled="true"] { cursor: default; }
-.ui-chart__key { flex: none; display: inline-block; box-sizing: border-box; }
-.ui-chart__key--rect { width: 10px; height: 10px; border-radius: 2px; background: var(--_c); }
-.ui-chart__key--line { width: 14px; height: 2px; border-radius: 1px; background: var(--_c); }
-.ui-chart__legend-item[aria-pressed="false"] .ui-chart__key { background: transparent; box-shadow: inset 0 0 0 1.5px var(--text-3); }
-.ui-chart__legend-item[aria-pressed="false"] .ui-chart__key--line { box-shadow: none; background: var(--text-3); opacity: 0.5; }
-.ui-chart--texture .ui-chart__key--rect {
+@media (hover: hover) { .cherrie-chart__legend-item:hover { color: var(--cherrie-text); } }
+.cherrie-chart__legend-item:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 1px; }
+.cherrie-chart__legend-item[aria-pressed="false"] { color: var(--cherrie-text-3); }
+.cherrie-chart__legend-item[aria-disabled="true"] { cursor: default; }
+.cherrie-chart__key { flex: none; display: inline-block; box-sizing: border-box; }
+.cherrie-chart__key--rect { width: 10px; height: 10px; border-radius: 2px; background: var(--_c); }
+.cherrie-chart__key--line { width: 14px; height: 2px; border-radius: 1px; background: var(--_c); }
+.cherrie-chart__legend-item[aria-pressed="false"] .cherrie-chart__key { background: transparent; box-shadow: inset 0 0 0 1.5px var(--cherrie-text-3); }
+.cherrie-chart__legend-item[aria-pressed="false"] .cherrie-chart__key--line { box-shadow: none; background: var(--cherrie-text-3); opacity: 0.5; }
+.cherrie-chart--texture .cherrie-chart__key--rect {
   background-color: var(--_c);
   background-image: repeating-linear-gradient(45deg, transparent 0 2px, color-mix(in srgb, var(--_c) 55%, black) 2px 3px);
 }
-.ui-chart--texture .ui-chart__legend-item[aria-pressed="false"] .ui-chart__key--rect { background: transparent; }
+.cherrie-chart--texture .cherrie-chart__legend-item[aria-pressed="false"] .cherrie-chart__key--rect { background: transparent; }
 
 /* 판 */
-.ui-chart__plot { position: relative; width: 100%; min-width: 0; border-radius: var(--radius-xs); touch-action: pan-y; }
-.ui-chart__plot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-chart__plot svg { display: block; max-width: 100%; overflow: visible; }
-.ui-chart--spark { display: block; }
-.ui-chart--spark .ui-chart__plot { border-radius: 0; }
+.cherrie-chart__plot { position: relative; width: 100%; min-width: 0; border-radius: var(--cherrie-radius-xs); touch-action: pan-y; }
+.cherrie-chart__plot:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-chart__plot svg { display: block; max-width: 100%; overflow: visible; }
+.cherrie-chart--spark { display: block; }
+.cherrie-chart--spark .cherrie-chart__plot { border-radius: 0; }
 
 /* 격자·축 — 격자선은 판 안의 선이라 옅은 border-subtle, 기준선(0)만 border-strong 이다 */
-.ui-chart__gridline { stroke: var(--border-subtle); stroke-width: 1; shape-rendering: crispEdges; }
-.ui-chart__gridline--base { stroke: var(--border-strong); }
-.ui-chart__tick { fill: var(--text-3); font: 500 11px/12px var(--font-sans); font-variant-numeric: tabular-nums; }
-.ui-chart__tick--cat { font-size: 12px; }
+.cherrie-chart__gridline { stroke: var(--cherrie-border-subtle); stroke-width: 1; shape-rendering: crispEdges; }
+.cherrie-chart__gridline--base { stroke: var(--cherrie-border-strong); }
+.cherrie-chart__tick { fill: var(--cherrie-text-3); font: 500 11px/12px var(--cherrie-font-sans); font-variant-numeric: tabular-nums; }
+.cherrie-chart__tick--cat { font-size: 12px; }
 /* 값 글자가 눈금선 위에 놓여도 읽히게, 바탕색 테두리로 선을 끊는다 */
-.ui-chart__label { fill: var(--text-2); font: 500 12px/16px var(--font-sans); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--_surface); stroke-width: 4px; stroke-linejoin: round; }
-.ui-chart__empty { fill: var(--text-3); font: 400 13px/20px var(--font-sans); }
+.cherrie-chart__label { fill: var(--cherrie-text-2); font: 500 12px/16px var(--cherrie-font-sans); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--_surface); stroke-width: 4px; stroke-linejoin: round; }
+.cherrie-chart__empty { fill: var(--cherrie-text-3); font: 400 13px/20px var(--cherrie-font-sans); }
 /* 값 라벨 뒤 상태 글자(행의 note·tone): 「 · 예산 넘음」. 막대 색은 그대로 두고 글자로 알린다 */
-.ui-chart__note { font-weight: 600; }
-.ui-chart__note--danger { fill: var(--danger-text); }
-.ui-chart__note--warning { fill: var(--warning-text); }
-.ui-chart__note--success { fill: var(--success-text); }
-.ui-chart__note--info { fill: var(--info-text); }
+.cherrie-chart__note { font-weight: 600; }
+.cherrie-chart__note--danger { fill: var(--cherrie-danger-text); }
+.cherrie-chart__note--warning { fill: var(--cherrie-warning-text); }
+.cherrie-chart__note--success { fill: var(--cherrie-success-text); }
+.cherrie-chart__note--info { fill: var(--cherrie-info-text); }
 
 /* 표시 */
-.ui-chart__bar { fill: var(--_c); transition: filter var(--duration-quick) var(--ease-smooth-out); }
-.ui-chart__bar[data-active] { filter: brightness(1.14) saturate(1.05); }
-.ui-chart__line { fill: none; stroke: var(--_c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ui-chart__area { fill: var(--_c); fill-opacity: 0.1; stroke: none; }
-.ui-chart__dot { fill: var(--_c); stroke: var(--_surface); stroke-width: 2; }
-.ui-chart__cross { stroke: var(--border-strong); stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
-.ui-chart__hit { cursor: default; }
-.ui-chart__pattern-bg { fill: var(--_c); }
+.cherrie-chart__bar { fill: var(--_c); transition: filter var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
+.cherrie-chart__bar[data-highlighted] { filter: brightness(1.14) saturate(1.05); }
+.cherrie-chart__line { fill: none; stroke: var(--_c); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cherrie-chart__area { fill: var(--_c); fill-opacity: 0.1; stroke: none; }
+.cherrie-chart__dot { fill: var(--_c); stroke: var(--_surface); stroke-width: 2; }
+.cherrie-chart__cross { stroke: var(--cherrie-border-strong); stroke-width: 1; shape-rendering: crispEdges; pointer-events: none; }
+.cherrie-chart__hit { cursor: default; }
+.cherrie-chart__pattern-bg { fill: var(--_c); }
 /* 끝나지 않은 구간(집계 중): 막대는 계열색 30% 채움 + 계열색 1.5px 테두리, 선은 점선, 점은 속이 빈 고리. 좁은 폭에서도 같은 모양이다.
    막대 폭이 8px 미만(is-thin)이면 테두리가 막대를 다 덮으므로 테두리 없이 55% 채움이다.
    key(체리)는 그 막대가 highlight 일 때만 계열색이 되어 나온다.
    섞는 공간은 oklab 이다. oklch 로 섞으면 색상각이 돌아 파랑이 분홍으로, 체리가 보라로 바뀌어 다른 계열처럼 읽힌다 */
-.ui-chart__bar.ui-chart__mark--partial { fill: color-mix(in oklab, var(--_c) 30%, var(--_surface)); stroke: var(--_c); stroke-width: 1.5px; }
-.ui-chart__bar.ui-chart__mark--partial.is-thin { fill: color-mix(in oklab, var(--_c) 55%, var(--_surface)); stroke: none; }
-.ui-chart__line.ui-chart__mark--partial { stroke-dasharray: 4 3; }
-.ui-chart__dot.ui-chart__mark--partial { fill: var(--_surface); stroke: var(--_c); }
-.ui-chart__pattern-ink { stroke: color-mix(in srgb, var(--_c) 55%, black); stroke-width: 2; }
+.cherrie-chart__bar.cherrie-chart__mark--partial { fill: color-mix(in oklab, var(--_c) 30%, var(--_surface)); stroke: var(--_c); stroke-width: 1.5px; }
+.cherrie-chart__bar.cherrie-chart__mark--partial.is-thin { fill: color-mix(in oklab, var(--_c) 55%, var(--_surface)); stroke: none; }
+.cherrie-chart__line.cherrie-chart__mark--partial { stroke-dasharray: 4 3; }
+.cherrie-chart__dot.cherrie-chart__mark--partial { fill: var(--_surface); stroke: var(--_c); }
+.cherrie-chart__pattern-ink { stroke: color-mix(in srgb, var(--_c) 55%, black); stroke-width: 2; }
 
 /* 툴팁 — Tooltip 과 같은 면·글자 */
-.ui-chart__tip {
-  position: absolute; z-index: var(--z-tooltip); min-width: 120px; max-width: 260px; padding: 6px var(--space-8);
-  background: var(--tooltip-bg); color: var(--tooltip-text); border-radius: var(--radius-xs); box-shadow: var(--shadow-md);
-  font: 500 12px/16px var(--font-sans); pointer-events: none;
+.cherrie-chart__tip {
+  position: absolute; z-index: var(--cherrie-z-tooltip); min-width: 120px; max-width: 260px; padding: 6px var(--cherrie-space-8);
+  background: var(--cherrie-tooltip-bg); color: var(--cherrie-tooltip-text); border-radius: var(--cherrie-radius-xs); box-shadow: var(--cherrie-shadow-md);
+  font: 500 12px/16px var(--cherrie-font-sans); pointer-events: none;
 }
-.ui-chart__tip[hidden] { display: none; }
-.ui-chart__tip-title { padding-bottom: var(--space-4); opacity: 0.72; }
-.ui-chart__tip-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-8); padding: 1px 0; }
-.ui-chart__tip-key { width: 10px; height: 3px; border-radius: 2px; background: var(--_c, transparent); }
-.ui-chart__tip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.72; }
-.ui-chart__tip-value { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: var(--space-4); font-weight: 600; font-variant-numeric: tabular-nums; }
-.ui-chart__tip-exact { font-weight: 400; opacity: 0.72; }
-.ui-chart__tip-row--on { margin-top: var(--space-2); padding-top: var(--space-4); border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+.cherrie-chart__tip[hidden] { display: none; }
+.cherrie-chart__tip-title { padding-bottom: var(--cherrie-space-4); opacity: 0.72; }
+.cherrie-chart__tip-row { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; column-gap: var(--cherrie-space-8); padding: 1px 0; }
+.cherrie-chart__tip-key { width: 10px; height: 3px; border-radius: 2px; background: var(--_c, transparent); }
+.cherrie-chart__tip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.72; }
+.cherrie-chart__tip-value { display: inline-flex; align-items: baseline; justify-content: flex-end; gap: var(--cherrie-space-4); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cherrie-chart__tip-exact { font-weight: 400; opacity: 0.72; }
+.cherrie-chart__tip-row--on { margin-top: var(--cherrie-space-2); padding-top: var(--cherrie-space-4); border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 
 /* 표 보기 */
-.ui-chart__table[hidden], .ui-chart__plot[hidden], .ui-chart__legend[hidden] { display: none; }
-.ui-chart__table { min-width: 0; }
-.ui-chart__table .ui-table-wrap { border-radius: var(--radius-md); }
+.cherrie-chart__table[hidden], .cherrie-chart__plot[hidden], .cherrie-chart__legend[hidden] { display: none; }
+.cherrie-chart__table { min-width: 0; }
+.cherrie-chart__table .cherrie-table-wrap { border-radius: var(--cherrie-radius-md); }

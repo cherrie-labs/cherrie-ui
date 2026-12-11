@@ -16,7 +16,7 @@
 - 테마: themes/themes.json · themes/README.md.
 
 원천 마크다운의 상대 링크는 공개 주소로 바꾼다. 짝 문서가 있는 원천(컴포넌트 README, 기초 글, 문서 사이트 쪽)은 짝 문서 주소로 바꾼다.
-짝 문서끼리는 절대 주소(https://yjun1806.github.io/armatura/…)로 잇는다 — 파일 하나만 받아 읽어도 링크가 산다.
+짝 문서끼리는 절대 주소(https://cherrie-labs.github.io/cherrie-ui/…)로 잇는다 — 파일 하나만 받아 읽어도 링크가 산다.
 쪽 HTML 의 <head> 에 둘 <link rel="alternate" type="text/markdown"> 목록(head_links)도 여기서 정한다. shell.py 가 쓴다.
 """
 import json
@@ -32,33 +32,38 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from versioning import DEV_LINE, RELEASES, REPO, read_version  # noqa: E402
+from tokens_lib import prefix_vars  # noqa: E402  tokens.json 의 var(--이름)을 CSS 에 나가는 var(--cherrie-이름)으로 적는다
+import react_doc  # noqa: E402  부품마다 「React로 쓰기」 절
 import parts  # noqa: E402  묶음 주소 규칙(scripts/parts.py). 문서 사이트의 assets/parts-url.js 와 같은 규칙이다
 
 MINOR = read_version(ROOT)  # VERSION 파일의 주·부 판(0.1)
 SYS = "examples/sample-site/system"
-PUBLIC = "https://yjun1806.github.io/armatura/"
+# 저장소 이름이 바뀌면 scripts/versioning.py 의 REPO 한 줄만 고친다. 공개 주소(Pages) · 저장소 주소 · jsDelivr 주소가 모두 여기서 나온다
+OWNER, REPO_NAME = REPO.split("/")
+PUBLIC = f"https://{OWNER}.github.io/{REPO_NAME}/"
+REPO_URL = f"https://github.com/{REPO}"
 AGENTS = "agents"
 SITE = PUBLIC + SYS + "/"
 TEMPLATE_PREFIX = "Template"
 # 폴더 주소는 GitHub Pages 가 목록을 보여 주지 않아(index.html 이 없으면 404) 저장소 폴더 보기로 잇는다
-REPO_TREE = "https://github.com/yjun1806/armatura/tree/main/"
+REPO_TREE = f"{REPO_URL}/tree/main/"
 
-# 문서 사이트 주소 → 짝 문서 주소 규칙. llms.txt · 루트 AGENTS.md · skills/armatura/SKILL.md 의 표가 이 목록에서 만들어진다
+# 문서 사이트 주소 → 짝 문서 주소 규칙. llms.txt · 루트 AGENTS.md · skills/cherrie/SKILL.md 의 표가 이 목록에서 만들어진다
 ADDRESS_RULES = [
     ("`…/system/component.html?name=<이름>` (컴포넌트)", "`…/system/agents/components/<이름>.md`"),
     ("`…/system/component.html?name=Template<이름>` (템플릿)", "`…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다)"),
     ("`…/system/templates.html#preview=Template<이름>` (템플릿 보기 창)", "`…/system/agents/templates/<이름>.md` (앞의 `Template`을 뗀다)"),
-    ("`https://yjun1806.github.io/armatura/components/<이름>/preview.html` (미리보기만 연 창)",
+    (f"`{PUBLIC}components/<이름>/preview.html` (미리보기만 연 창)",
      "`…/system/agents/components/<이름>.md`. 이름이 `Template`으로 시작하면 그 말을 뗀 `…/system/agents/templates/<이름>.md`"),
     ("`…/system/foundations-<쪽>.html` (기초)", "`…/system/agents/foundations/<쪽>.md`"),
     ("`…/system/samples.html?site=<폴더>` (샘플 사이트 설명)", "`…/system/agents/samples/<폴더>.md`"),
-    ("`https://yjun1806.github.io/armatura/examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽)", "`…/system/agents/samples/<폴더>.md`"),
+    (f"`{PUBLIC}examples/sample-site/<폴더>/<쪽>.html` (샘플 사이트의 쪽)", "`…/system/agents/samples/<폴더>.md`"),
     ("`…/system/component.html` (이름 없음)", "`…/system/agents/components.md`"),
     ("`…/system/theme-preview.html` (테마 쪽 안의 견본 화면)", "`…/system/agents/themes.md`"),
     ("`…/system/<쪽>.html` (위에 없는 쪽)", "`…/system/agents/<쪽>.md`"),
-    ("`https://yjun1806.github.io/armatura/` · `https://yjun1806.github.io/armatura/examples/sample-site/` · `…/system/` (첫 화면)", "`…/system/agents/index.md`"),
+    (f"`{PUBLIC}` · `{PUBLIC}examples/sample-site/` · `…/system/` (첫 화면)", "`…/system/agents/index.md`"),
 ]
-ADDRESS_NOTE = ("`…/system/`은 `https://yjun1806.github.io/armatura/examples/sample-site/system/`이다. "
+ADDRESS_NOTE = (f"`…/system/`은 `{SITE}`이다. "
                 "`file://`로 받은 저장소 안 주소도 같은 규칙으로 바꾸고, 그 저장소의 `examples/sample-site/system/agents/` 파일을 연다. "
                 "`#preview=`는 그 값(템플릿 이름)만 쓰고 뒤의 `&width=`·`&theme=`는 뗀다. "
                 "그 밖의 `#…` 절 주소와 `scenario`·`theme`·`example` 같은 다른 쿼리는 떼고 연다.")
@@ -102,15 +107,19 @@ LOAD_NOTE = [
     "",
     f"판은 `v{MINOR}.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <{RELEASES}>에 있다. "
     "판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. "
-    f"내려받으려면 `curl -fsSLO {RELEASES}/download/v{MINOR}.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. "
-    f"릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v{MINOR}.<N> …`)가 찍혀 있다.",
+    f"내려받으려면 `curl -fsSLO {RELEASES}/download/v{MINOR}.<N>/cherrie.min.css`(스크립트는 `cherrie.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. "
+    f"릴리스 파일은 첫 줄에 판 머리(`/* Cherrie @v{MINOR}.<N> …`)가 찍혀 있다.",
 ]
-# 설치 명령(저장소 루트 install.sh, Pages 에서 받는다). 받은 판·부품은 armatura/armatura.json 에 남는다
-INSTALL = "curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s --"
-INSTALL_NOTE = ("설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, "
-                "받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. "
+# CLI(npm 패키지 cherrie 의 bin). 받은 판·부품은 cherrie/cherrie.json 에 남는다
+INSTALL = "npx @cherrie-labs/ui"
+INSTALL_NOTE = ("CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `cherrie.css`·`cherrie.js`, 규칙 요약 `AGENTS.cherrie.md`, "
+                "받은 판과 부품을 적은 `cherrie.json`을 넣는다. Node 18 이상이 있어야 한다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. "
                 "두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. "
-                "화면은 `<link rel=\"stylesheet\" href=\"armatura/armatura.css\">`와 `<script src=\"armatura/armatura.js\" defer></script>`로 부른다(경로는 제품에 맞춘다).")
+                "화면은 `<link rel=\"stylesheet\" href=\"cherrie/cherrie.css\">`와 `<script src=\"cherrie/cherrie.js\" defer></script>`로 부른다(경로는 제품에 맞춘다). "
+                "부품 짝 문서는 `npx @cherrie-labs/ui docs <부품>`으로도 읽는다.")
+# React 앱이 받는 길. 부품마다의 부위와 prop 은 짝 문서 「React로 쓰기」가 적는다(react_doc.py)
+REACT_NOTE = ("React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import \"@cherrie-labs/ui/css\";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). "
+              "이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.")
 # 부품 여럿을 한 묶음으로 합치는 규칙. scripts/parts.py 머리 설명 1~4를 에이전트가 손으로 따라 할 수 있게 줄인 글이다
 PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, "
                "CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, "
@@ -119,8 +128,8 @@ PARTS_MERGE = ("부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고
                "CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).")
 # 묶음에 드는 아이콘의 한계와 더하는 길. 부품의 아이콘은 그 부품 미리보기에 나온 것뿐이다
 PARTS_ICONS = ("묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon=\"<이름>\"`)을 쓰면 "
-               "설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
-               "더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. "
+               "CLI에는 `npx @cherrie-labs/ui add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). "
+               "더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Cherrie: 없는 아이콘 <이름>`)만 찍힌다. "
                "저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, "
                "문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.")
 
@@ -195,7 +204,8 @@ class Index:
             elif p["key"].startswith("foundations-"):
                 self.by_file[f"docs/foundations/{p['key'][len('foundations-'):]}.md"] = p
         for file, key in (("USING.md", "getting-started"), ("docs/principles.md", "principles"), ("patterns.md", "patterns"),
-                          ("copy.md", "content"), ("docs/extending.md", "getting-started"), ("themes/README.md", "themes")):
+                          ("copy.md", "content"), ("docs/extending.md", "getting-started"), ("themes/README.md", "themes"),
+                          ("docs/headless.md", "headless"), ("docs/tailwind.md", "tailwind")):
             if f"{key}.html" in self.by_html:
                 self.by_file[file] = self.by_html[f"{key}.html"]
 
@@ -305,6 +315,8 @@ class Common:
     def __init__(self, data, index):
         self.data, self.index = data, index
         self.fonts = font_links()
+        # 컴포넌트 폴더마다 「React로 쓰기」 자료(src/react/index.d.ts + src/partmap). 이어진 React 부품이 없는 폴더는 그 절을 싣지 않는다
+        self.react = react_doc.build()
         self.levels = [l["id"] for l in (data.get("density") or {}).get("levels", [])]
         self.themes = [t for t in data.get("sampleThemes", []) if t.get("file")]
         self.groups = {g["id"]: g["label"] for g in data["componentGroups"]}
@@ -319,12 +331,12 @@ class Common:
     def load(self, name=None, density=None, template=False):
         pre, mono = self.fonts
         rows = [
-            "| 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 복사 경로(Armatura 저장소 안) |",
+            "| 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 원본 저장소 안 경로 |",
             "| --- | --- | --- | --- |",
-            f"| CSS(토큰 포함) | {pub('dist/armatura.css')} | {pinned('dist/armatura.css')} | `dist/armatura.css` |",
-            f"| 스크립트 | {pub('dist/armatura.js')} | {pinned('dist/armatura.js')} | `dist/armatura.js` |",
-            f"| CSS 압축판(토큰 포함, 주석·빈칸 없음) | {pub('dist/armatura.min.css')} | {pinned('dist/armatura.min.css')} | `dist/armatura.min.css` |",
-            f"| 스크립트 압축판 | {pub('dist/armatura.min.js')} | {pinned('dist/armatura.min.js')} | `dist/armatura.min.js` |",
+            f"| CSS(토큰 포함) | {pub('dist/cherrie.css')} | {pinned('dist/cherrie.css')} | `dist/cherrie.css` |",
+            f"| 스크립트 | {pub('dist/cherrie.js')} | {pinned('dist/cherrie.js')} | `dist/cherrie.js` |",
+            f"| CSS 압축판(토큰 포함, 주석·빈칸 없음) | {pub('dist/cherrie.min.css')} | {pinned('dist/cherrie.min.css')} | `dist/cherrie.min.css` |",
+            f"| 스크립트 압축판 | {pub('dist/cherrie.min.js')} | {pinned('dist/cherrie.min.js')} | `dist/cherrie.min.js` |",
             f"| 본문 글꼴 Pretendard | {pre} | 왼쪽과 같다 | 없음(CDN) |",
             f"| 코드 글꼴 IBM Plex Mono | {mono} | 왼쪽과 같다 | 없음(CDN) |",
         ]
@@ -334,14 +346,14 @@ class Common:
             out += ["```html", "<!doctype html>", f'<html lang="ko" data-theme="light" data-density="{density or "regular"}">', "<head>",
                     '<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1">',
                     f'<link rel="stylesheet" href="{pre}">', f'<link rel="stylesheet" href="{mono}">',
-                    '<link rel="stylesheet" href="armatura.css">', "</head>", '<body class="ui-root">',
-                    '  <main class="ui-page">', '    <header class="ui-page-header">',
-                    '      <div class="ui-page-header__row">', '        <h1 class="ui-page-header__title">쪽 제목</h1>',
-                    '        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>', "      </div>",
-                    '      <p class="ui-page-header__desc">쪽 설명 한 줄</p>', "    </header>",
+                    '<link rel="stylesheet" href="cherrie/cherrie.css">', "</head>", '<body class="cherrie-root">',
+                    '  <main class="cherrie-page">', '    <header class="cherrie-page-header">',
+                    '      <div class="cherrie-page-header__row">', '        <h1 class="cherrie-page-header__title">쪽 제목</h1>',
+                    '        <div class="cherrie-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>', "      </div>",
+                    '      <p class="cherrie-page-header__desc">쪽 설명 한 줄</p>', "    </header>",
                     "    <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->",
-                    "  </main>", '  <script src="armatura.js"></script>', "</body>", "</html>", "```", "",
-                    f"한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 {self.index.link('Page')}·{self.index.link('Section')} README 「마크업」 첫 코드 그대로다:", ""]
+                    "  </main>", '  <script src="cherrie/cherrie.js" defer></script>', "</body>", "</html>", "```", "",
+                    f"한 쪽 화면은 쪽 틀 `cherrie-page`(쪽 머리 `cherrie-page-header`)에 담는다. 쪽 틀과 절의 마크업은 {self.index.link('Page')}·{self.index.link('Section')} README 「마크업」 첫 코드 그대로다:", ""]
             for part in ("Page", "Section"):
                 code = readme_first_code(part)
                 if code:
@@ -349,18 +361,18 @@ class Common:
         theme_names = " · ".join(f"`{t['id']}`({t['name']})" for t in self.themes)
         roles = (self.data.get("density") or {}).get("roles", [])
         layout = [c["name"] for c in self.data["components"] if c["group"] == "Layout"]
-        out += [f"- `class=\"ui-root\"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.",
+        out += [f"- `class=\"cherrie-root\"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.",
                 f"- `data-density`는 {' · '.join(f'`{l}`' for l in self.levels)}다. 사이트 하나에 밀도 하나다({self.foundation('foundations-space')}).",
-                f"- 견본 테마({theme_names})를 쓰려면 `armatura.css` 뒤에 `{pub('themes/<id>.css')}`를 더 불러온다({self.index.link_page('themes')})."]
+                f"- 견본 테마({theme_names})를 쓰려면 Cherrie CSS 뒤에 `{pub('themes/<id>.css')}`를 더 불러온다({self.index.link_page('themes')})."]
         if name and name in self.dist:
             d = self.dist[name]
             out.append(f"- 묶음 주소에 든 원천 파일. CSS 조각: {', '.join(f'`{x}`' for x in d.get('css', [])) or '없음'}. "
                        f"전용 스크립트: {', '.join(f'`{x}`' for x in d.get('js', [])) or '없음'}. "
                        f"아이콘: {', '.join(f'`{x}`' for x in d.get('icons', [])) or '없음'}.")
-        out += [f"- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 {self.index.link_page('tokens')}에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.",
+        out += [f"- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 {self.index.link_page('tokens')}에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.",
                 f"- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 {len(roles)}개다: {' · '.join(f'`{r['name']}`' for r in roles)}. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다({self.foundation('foundations-space')}).",
-                f"- 배치 분류 부품: {', '.join(self.index.link(c) for c in layout)}. 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.",
-                f"- 아이콘(`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
+                f"- 배치 분류 부품: {', '.join(self.index.link(c) for c in layout)}. 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.",
+                f"- 아이콘(`<i class=\"cherrie-icon\" data-icon=\"<이름>\"></i>`)은 Cherrie 스크립트(`cherrie.js`)가 svg 로 바꾼다. `@cherrie-labs/ui/react`의 부품은 svg 를 직접 그린다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 {len(self.icons)}개: {' · '.join(f'`{n}`' for n in self.icons)}."]
         return out
 
     def parts_lines(self, name, template):
@@ -368,8 +380,8 @@ class Common:
         full = PARTS_DATA["size"]
         whole = f"전체 압축판은 CSS {kb(full[PARTS_DATA['full']['css']])} · JS {kb(full[PARTS_DATA['full']['js']])}"
         if not (name and name in PARTS_DATA["components"]):
-            return [f"쓰는 부품만 받는다. 제품 저장소에서는 설치 명령으로 제품 폴더에 넣는다.", "",
-                    "```bash", f"{INSTALL} add <부품 이름…>", "```", "", INSTALL_NOTE, "",
+            return [f"쓰는 부품만 받는다. 제품 저장소에서는 CLI로 제품 폴더에 넣는다.", "",
+                    "```bash", f"{INSTALL} add <부품 이름…>", "```", "", INSTALL_NOTE, "", REACT_NOTE, "",
                     f"파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 부품 짝 문서마다 「불러올 파일」에 그 부품만 담은 `<link>`·`<script>` 두 줄이 있다. {PARTS_MERGE} "
                     f"문서 사이트 {self.index.link_page('getting-started')}의 「쓰는 부품만 불러오기」 칸이 같은 규칙으로 주소를 만든다. "
                     f"부품마다 쓰는 파일 목록은 <{pub('dist/parts.json')}>의 `components`다. {whole}(brotli)이다.", "",
@@ -378,8 +390,8 @@ class Common:
         r = parts.resolve([name], PARTS_DATA)
         what = "템플릿" if template else "부품"
         icons = sum(1 for p in r["js"] if p.startswith("icons/"))
-        return [f"쓰는 부품만 받는다. 제품 저장소에서는 설치 명령으로 제품 폴더에 넣는다.", "",
-                "```bash", f"{INSTALL} add {name}", "```", "", INSTALL_NOTE, "",
+        return [f"쓰는 부품만 받는다. 제품 저장소에서는 CLI로 제품 폴더에 넣는다.", "",
+                "```bash", f"{INSTALL} add {name}", "```", "", INSTALL_NOTE, "", REACT_NOTE, "",
                 f"파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 {what}이 쓰는 CSS 파일 {len(r['css'])}개(토큰 포함)와 스크립트 {len(r['js']) - icons}개 · 아이콘 {icons}개를 "
                 f"jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 {kb(u['br']['css'])} · JS 약 {kb(u['br']['js'])}다({whole}). "
                 f"`<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <{RELEASES}>에 있다.", "",
@@ -390,10 +402,10 @@ class Common:
     def check(self, extra=()):
         out = ["## 끝나면 확인할 것", "",
                "1. 콘솔 오류가 0개인지 본다.",
-               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. "
-               "0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.",
+               "2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 Cherrie 스크립트가 모두 svg 로 바꿨다. "
+               "0이 아니거나 콘솔에 경고 `Cherrie: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.",
                "3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.",
-               "4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. "
+               "4. 색을 Cherrie 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. "
                "제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.",
                "5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. "
                "이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.",
@@ -401,16 +413,16 @@ class Common:
                "7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:",
                "",
                "   ```sh",
-               "   mkdir -p .armatura-check/scripts",
-               f"   curl -fsSL -o .armatura-check/scripts/check_spacing.py {pub('scripts/check_spacing.py')}",
-               f"   curl -fsSL -o .armatura-check/tokens.json {pub('tokens.json')}",
-               "   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose",
+               "   mkdir -p .cherrie-check/scripts",
+               f"   curl -fsSL -o .cherrie-check/scripts/check_spacing.py {pub('scripts/check_spacing.py')}",
+               f"   curl -fsSL -o .cherrie-check/tokens.json {pub('tokens.json')}",
+               "   python3 .cherrie-check/scripts/check_spacing.py --root <화면 폴더> --verbose",
                "   ```",
                "",
                "   나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다."]
         for i, line in enumerate(extra, start=8):
             out.append(f"{i}. {line}")
-        out += ["", "브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, "
+        out += ["", "브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `cherrie-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, "
                 "`style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다."]
         return out
 
@@ -492,7 +504,7 @@ def do_dont(secs, take, common):
             for n, b in got:
                 out += section(n, b)
         else:
-            out += [f"## {names[0]}", "", f"README에 「{names[0]}」 절이 없다. 공통 규칙은 {common.index.link_page('principles')}와 규칙 요약 <{pub('dist/AGENTS.armatura.md')}>를 따른다.", ""]
+            out += [f"## {names[0]}", "", f"README에 「{names[0]}」 절이 없다. 공통 규칙은 {common.index.link_page('principles')}와 규칙 요약 <{pub('dist/AGENTS.cherrie.md')}>를 따른다.", ""]
     return out
 
 
@@ -509,7 +521,7 @@ def component_doc(p, c, common, docs):
         return got
 
     group = common.groups.get(c["group"], c["group"])
-    out = [f"# {name}", "", f"Armatura 컴포넌트(분류: {group}). {c.get('summary', '')}", ""]
+    out = [f"# {name}", "", f"Cherrie 컴포넌트(분류: {group}). {c.get('summary', '')}", ""]
     rest = intro_rest(intro)
     if rest:
         out += [rest, ""]
@@ -519,6 +531,9 @@ def component_doc(p, c, common, docs):
         out += section(n, b)
     for n, b in take(MARKUP):
         out += section(n, b)
+    react = common.react.get(name)
+    if react:
+        out += react_doc.markdown(name, react, common.index.link_page("headless"))
     ex = example_blocks(name, doc)
     if ex:
         out += ["## 예시 묶음", "",
@@ -588,7 +603,7 @@ def parts_dont(parts, common):
 
 
 def template_code(name):
-    """템플릿 preview.html → 그대로 저장해 열면 공개 주소의 Armatura 로 그려지는 HTML 문서"""
+    """템플릿 preview.html → 그대로 저장해 열면 공개 주소의 Cherrie 로 그려지는 HTML 문서"""
     text = strip_dev_attrs(strip_agent_head(CARD_LINE.sub("", (ROOT / "components" / name / "preview.html").read_text(), count=1)))
     if not STANDALONE.search(text):
         raise SystemExit(f"agents.py: components/{name}/preview.html 에 <script src=\"../standalone.js\"></script> 가 없다")
@@ -596,18 +611,18 @@ def template_code(name):
     head_end = text.find("</head>")
     style = text.find("<style", 0, head_end if head_end >= 0 else None)
     at = style if style >= 0 else head_end
-    arm = (f'<link rel="stylesheet" href="{pub("dist/armatura.css")}">\n'
-           f'<script src="{pub("dist/armatura.js")}"></script>\n')
+    arm = (f'<link rel="stylesheet" href="{pub("dist/cherrie.css")}">\n'
+           f'<script src="{pub("dist/cherrie.js")}"></script>\n')
     return text[:at] + arm + text[at:]
 
 
 def template_parts(name, common, search_classes, listed=()):
-    """README 「쓰는 부품」(상세 데이터의 related) 차례에 미리보기 마크업의 ui- 블록이 가리키는 부품을 더한다.
+    """README 「쓰는 부품」(상세 데이터의 related) 차례에 미리보기 마크업의 cherrie- 블록이 가리키는 부품을 더한다.
     배치 부품(분류 Layout)과 그 밖으로 가른다"""
     owner = {c["name"]: c["component"] for c in search_classes}
     groups = {c["name"]: c["group"] for c in common.data["components"]}
     seen = [c for c in listed if c in groups]
-    for cls in re.findall(r"\bui-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?", (ROOT / "components" / name / "preview.html").read_text()):
+    for cls in re.findall(r"\bcherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?", (ROOT / "components" / name / "preview.html").read_text()):
         comp = owner.get(cls) or owner.get(cls.split("--")[0]) or owner.get(cls.split("__")[0])
         if comp and comp not in seen:
             seen.append(comp)
@@ -630,18 +645,18 @@ def template_doc(p, t, common, docs, search_classes):
         return got
 
     cat = common.categories.get(t["category"], t["category"])
-    out = [f"# {label}", "", f"Armatura 템플릿(화면 견본, 분류: {cat}, 밀도: `{t['density']}`). {t.get('summary', '')}", ""]
+    out = [f"# {label}", "", f"Cherrie 템플릿(화면 견본, 분류: {cat}, 밀도: `{t['density']}`). {t.get('summary', '')}", ""]
     rest = intro_rest(intro)
     if rest:
         out += [rest, ""]
     out += meta_block(p, [f"{pub(f'components/{name}/README.md')}", f"{pub(f'components/{name}/preview.html')}"]) + [""]
     layout, other = template_parts(name, common, search_classes, doc.get("related") or [])
     out += ["## 이 템플릿 스타일로 만들기", "",
-            "1. 아래 「전체 마크업」을 새 HTML 파일로 저장한다. Armatura 두 줄(`armatura.css`·`armatura.js`)은 공개 주소로 넣어 두었다.",
+            "1. 아래 「전체 마크업」을 새 HTML 파일로 저장한다. Cherrie 두 줄(`cherrie.css`·`cherrie.js`)은 공개 주소로 넣어 두었다.",
             "2. 제품이면 두 줄을 「불러올 파일」의 이 템플릿 묶음 주소 두 줄(판 고정)로 바꾼다. 부품을 더 쓰면 그 부품까지 합친 묶음으로 바꾼다.",
             f"3. 바깥 틀은 그대로 둔다. 이 견본의 배치 부품은 {', '.join(common.index.link(c) for c in layout) or '없음'}이다.",
             "4. 「화면 순서」의 자리마다 글과 데이터를 제품 것으로 바꿔 끼운다. 본문 글, 표·목록 행, `<script>` 안 데이터 배열이 바꿀 자리다.",
-            "5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-ui=\"…\"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.",
+            "5. 클래스 이름, `data-*`·`aria-*` 속성 이름과 키워드 값(`data-cherrie=\"…\"`, `aria-expanded` 등), `<style>`의 배치 규칙은 바꾸지 않는다. 사람이 읽는 속성 값(`aria-label`, 오류 문구 `data-error-*`)은 제품 글로 바꾼다. 새 자리가 필요하면 아래 부품의 짝 문서에서 마크업을 옮긴다.",
             f"6. 쓰인 부품: {', '.join(common.index.link(c) for c in other) or '없음'}. 부품마다 짝 문서의 「하지 말 것」을 지킨다.",
             "7. 「바꿔 쓸 때 지킬 것」과 「하지 말 것」을 지킨다.",
             "8. 「끝나면 확인할 것」을 돈다.", ""]
@@ -669,7 +684,7 @@ def template_doc(p, t, common, docs, search_classes):
             out += section(n, b)
     out += parts_dont(layout + other, common)
     out += ["## 전체 마크업", "",
-            f"`components/{name}/preview.html` 그대로다. 미리보기용 `standalone.js` 한 줄만 Armatura 두 줄로 바꾸고, 상대 주소를 공개 주소로 바꿨다. "
+            f"`components/{name}/preview.html` 그대로다. 미리보기용 `standalone.js` 한 줄만 Cherrie 두 줄로 바꾸고, 상대 주소를 공개 주소로 바꿨다. "
             f"그려진 모양: <{pub(f'components/{name}/preview.html')}>", "",
             "```html", template_code(name).rstrip(), "```", ""]
     out += ["## 관련", "",
@@ -693,9 +708,9 @@ def token_values(data):
     for k in ("spacing", "radius", "shadow", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"):
         for t in (data.get(k) or {}).get("tokens", []):
             v = t["value"]
-            val = " · ".join(f"{th} `{x}`" for th, x in v.items()) if isinstance(v, dict) else f"`{v}`"
+            val = " · ".join(f"{th} `{x}`" for th, x in v.items()) if isinstance(v, dict) else f"`{prefix_vars(v)}`"
             if t.get("coarse"):
-                val += f" (손가락 화면 `{t['coarse']}`)"
+                val += f" (손가락 화면 `{prefix_vars(t['coarse'])}`)"
             out[t["name"]] = (val, t.get("usage", ""))
     for r in (data.get("density") or {}).get("roles", []):
         vals = r.get("values") or r.get("value") or {}
@@ -718,14 +733,14 @@ def foundation_doc(p, common, comps_readme):
     src = f"docs/foundations/{stem}.md"
     text = rebase_md((ROOT / src).read_text(), "docs/foundations", common.index)
     first, rest = strip_title(text)
-    out = [f"# {p['title']}", "", f"Armatura 기초 규칙. {first}", ""]
+    out = [f"# {p['title']}", "", f"Cherrie 기초 규칙. {first}", ""]
     out += meta_block(p, [pub(src), pub("tokens.json")]) + [""]
     out += common.load() + [""]
     out += ["## 규칙", "", f"`{src}` 그대로다.", "", rest, ""]
     vals = token_values(common.data)
     toks = [t for t in common.data["search"]["tokens"] if t["href"].split("#")[0] == p["html"]]
     if toks:
-        out += ["## 토큰", "", f"이 쪽 묶음의 토큰 {len(toks)}개다. CSS 에서는 `var(--<이름>)`으로 읽는다. 원천은 <{pub('tokens.json')}>.", "",
+        out += ["## 토큰", "", f"이 쪽 묶음의 토큰 {len(toks)}개다. CSS 에서는 `var(--cherrie-<이름>)`으로 읽는다. 원천은 <{pub('tokens.json')}>.", "",
                 "| 토큰 | 값 | 쓰임 |", "| --- | --- | --- |"]
         for t in toks:
             v, usage = vals.get(t["name"], ("", t.get("hint", "")))
@@ -733,7 +748,7 @@ def foundation_doc(p, common, comps_readme):
         out.append("")
     if stem == "icons":
         names = sorted(json.loads(re.search(r"const ICONS = (\{.*?\});\n", (ROOT / "src/js/01-icons.js").read_text(), re.S).group(1)))
-        out += ["## 아이콘 이름", "", f"`<i class=\"ui-icon\" data-icon=\"<이름>\"></i>`의 이름 {len(names)}개(`src/js/01-icons.js`):", "",
+        out += ["## 아이콘 이름", "", f"`<i class=\"cherrie-icon\" data-icon=\"<이름>\"></i>`의 이름 {len(names)}개(`src/js/01-icons.js`):", "",
                 " · ".join(f"`{n}`" for n in names), ""]
     users = [n for n, txt in comps_readme.items() if src in txt]
     others = [x for x in common.index.by_html.values() if x["kind"] == "page" and x["key"].startswith("foundations-") and x["key"] != p["key"]]
@@ -747,7 +762,7 @@ def foundation_doc(p, common, comps_readme):
 
 
 def tokens_doc(p, common):
-    out = [f"# {p['title']}", "", "Armatura 토큰 개요. 토큰 값과 규칙은 기초 쪽 아홉으로 나뉜다.", ""]
+    out = [f"# {p['title']}", "", "Cherrie 토큰 개요. 토큰 값과 규칙은 기초 쪽 아홉으로 나뉜다.", ""]
     out += meta_block(p, [pub("tokens.json"), pub("tokens.css")]) + [""]
     out += common.load() + [""]
     out += ["## 기초 쪽", "", "| 쪽 | 토큰 수 | 짝 문서 |", "| --- | --- | --- |"]
@@ -755,7 +770,7 @@ def tokens_doc(p, common):
         if x["kind"] == "page" and x["key"].startswith("foundations-"):
             n = sum(1 for t in common.data["search"]["tokens"] if t["href"].split("#")[0] == x["html"])
             out.append(f"| {x['title']} | {n} | {pair_url(x['md'])} |")
-    out += ["", "토큰 이름과 값의 원천은 `tokens.json`이고, `tokens.css`는 그 파일에서 만든 CSS 변수다. 제품 CSS 는 원시 값 대신 `var(--<이름>)`을 쓴다.", ""]
+    out += ["", "토큰 이름과 값의 원천은 `tokens.json`이고, `tokens.css`는 그 파일에서 만든 CSS 변수다. 제품 CSS 는 원시 값 대신 `var(--cherrie-<이름>)`을 쓴다.", ""]
     out += common.check()
     return out
 
@@ -766,7 +781,8 @@ def guide_doc(p, common, files, lead):
     out = [f"# {p['title']}", "", lead, ""]
     out += meta_block(p, [pub(f) for f in files]) + [""]
     for f in files:
-        text = rebase_md((ROOT / f).read_text(), os.path.dirname(f), common.index)
+        # 빌드가 채우는 자리의 표지 주석(<!-- states:begin --> 같은 줄)은 싣지 않는다
+        text = rebase_md(re.sub(r"^<!-- [\w:-]+ -->\n", "", (ROOT / f).read_text(), flags=re.M), os.path.dirname(f), common.index)
         body = re.sub(r"\A# [^\n]*\n+", "", text.strip())
         # 원천의 ## 절을 그대로 두되, 여러 파일을 이을 때는 파일마다 절을 하나 연다
         if len(files) > 1:
@@ -781,7 +797,7 @@ def index_doc(p, common, plist):
     intro, secs = split_sections(rebase_md(readme, "", common.index))
     what = next((l for l in intro.split("\n\n") if not l.startswith("<") and l.strip()), "")
     what = re.sub(r"<!-- count:\w+ -->(\d+)<!-- /count -->", r"\1", what)
-    out = [f"# Armatura", "", what.strip(), ""]
+    out = [f"# Cherrie UI", "", what.strip(), ""]
     out += meta_block(p, [pub("README.md")]) + [f"- {DEV_LINE}", ""]
     out += start_order(common)
     out += ["## 문서 사이트 주소 → 짝 문서", "", "문서 사이트 쪽마다 에이전트용 짝 문서가 하나씩 있다. 받은 쪽 주소를 아래 규칙으로 바꿔 연다.", ""] + address_table() + [""]
@@ -797,11 +813,12 @@ def start_order(common):
     ix = common.index
     return ["## 시작 순서", "",
             f"1. 받은 쪽의 짝 문서를 연다(「문서 사이트 주소 → 짝 문서」 표). 링크를 받지 않았으면 {ix.link_page('templates')}에서 가장 가까운 화면 견본을 고른다.",
-            f"2. 쓰는 부품만 받고 글꼴 두 줄을 넣는다. 제품 저장소에서는 설치 명령 `{INSTALL} add <부품 이름…>`으로 제품 폴더 `armatura/`에 두 파일을 넣는다(짝 문서 「불러올 파일」 첫 코드). "
+            f"2. 길을 고른다. React 앱이면 `npm i @cherrie-labs/ui` 뒤 `import \"@cherrie-labs/ui/css\";`와 `@cherrie-labs/ui/react`의 부품을 쓴다(짝 문서 「React로 쓰기」). "
+            f"프레임워크 없는 HTML이면 CLI `{INSTALL} add <부품 이름…>`으로 제품 폴더 `cherrie/`에 고른 부품만 담은 `cherrie.css`·`cherrie.js`를 넣는다(짝 문서 「불러올 파일」 첫 코드). "
             "파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 「불러올 파일」의 묶음 주소를 쓰고, 부품이 여럿이면 합치기 규칙대로 한 묶음으로 합친다. "
-            "전체 파일(`armatura.min.css`·`armatura.min.js`)은 시험하거나 여러 부품을 넓게 쓸 때 부른다.",
-            f"3. 규칙 요약 <{pub('dist/AGENTS.armatura.md')}>를 읽는다. 설치 명령은 이 파일을 `armatura/AGENTS.armatura.md`에 함께 넣는다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.",
-            f"4. 짝 문서의 마크업을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 {ix.link_page('principles')}, 문구는 {ix.link_page('content')}.",
+            f"모양을 직접 정하려면 헤드리스 층만 쓴다({ix.link_page('headless')}, Tailwind는 {ix.link_page('tailwind')}). 어느 길이든 글꼴 두 줄을 넣는다.",
+            f"3. 규칙 요약을 읽는다. CLI(`{INSTALL} init`·`add`)가 `cherrie/AGENTS.cherrie.md`로 함께 넣고, 공개 주소는 <{pub('dist/AGENTS.cherrie.md')}>다. 제품 `AGENTS.md`(없으면 `CLAUDE.md`)가 그 파일을 가리키게 한다.",
+            f"4. 짝 문서의 「마크업」(React면 「React로 쓰기」)을 옮긴다. 쓰는 부품마다 그 부품 짝 문서의 「하지 말 것」을 지킨다. 원칙은 {ix.link_page('principles')}, 문구는 {ix.link_page('content')}.",
             "5. 짝 문서의 「끝나면 확인할 것」을 돈다.", ""]
 
 
@@ -810,7 +827,7 @@ def address_table():
 
 
 def components_doc(p, common, plist):
-    out = [f"# {p['title']}", "", f"Armatura 컴포넌트 {sum(1 for x in plist if x['kind'] == 'component')}개의 목록. 분류마다 이름 · 한 줄 설명 · 짝 문서다.", ""]
+    out = [f"# {p['title']}", "", f"Cherrie 컴포넌트 {sum(1 for x in plist if x['kind'] == 'component')}개의 목록. 분류마다 이름 · 한 줄 설명 · 짝 문서다.", ""]
     out += meta_block(p, [pub("dist/components.json"), REPO_TREE + "components"]) + [""]
     for g in common.data["componentGroups"]:
         out += [f"## {g['label']}", "", "| 컴포넌트 | 무엇 |", "| --- | --- |"]
@@ -823,7 +840,7 @@ def components_doc(p, common, plist):
 
 
 def templates_doc(p, common, plist):
-    out = [f"# {p['title']}", "", f"Armatura 화면 견본(템플릿) {len(common.data['templates'])}개의 목록. 새 화면은 가장 가까운 견본의 짝 문서에서 시작한다.", ""]
+    out = [f"# {p['title']}", "", f"Cherrie 화면 견본(템플릿) {len(common.data['templates'])}개의 목록. 새 화면은 가장 가까운 견본의 짝 문서에서 시작한다.", ""]
     out += meta_block(p, [REPO_TREE + "components"]) + [""]
     for cat in common.data["templateCategories"]:
         out += [f"## {cat['label']}", "", "| 템플릿 | 밀도 | 무엇 |", "| --- | --- | --- |"]
@@ -835,10 +852,10 @@ def templates_doc(p, common, plist):
 
 
 def themes_doc(p, common):
-    out = [f"# {p['title']}", "", "Armatura 견본 테마. 브랜드 색 열 단계 · 글꼴 · 모서리 · 그림자만 바꾸는 덮어쓰기 CSS 다.", ""]
+    out = [f"# {p['title']}", "", "Cherrie 견본 테마. 브랜드 색 열 단계 · 글꼴 · 모서리 · 그림자만 바꾸는 덮어쓰기 CSS 다.", ""]
     out += meta_block(p, [pub("themes/themes.json"), pub("themes/README.md")]) + [""]
     out += common.load() + [""]
-    out += ["## 견본 테마", "", "| id | 이름 | 무엇 | CSS(`armatura.css` 뒤에 불러온다) |", "| --- | --- | --- | --- |"]
+    out += ["## 견본 테마", "", "| id | 이름 | 무엇 | CSS(`cherrie.css` 뒤에 불러온다) |", "| --- | --- | --- | --- |"]
     for t in common.themes:
         out.append(f"| `{t['id']}` | {t['name']} | {t.get('summary', '')} | {pub(f'themes/{t['id']}.css')} |")
     items = {i["id"]: i for i in json.loads((ROOT / "themes/themes.json").read_text()).get("items", [])}
@@ -862,7 +879,7 @@ def playground_doc(p, common):
 
 
 def samples_doc(p, common):
-    out = [f"# {p['title']}", "", f"Armatura 부품으로 만든 샘플 사이트 {len(common.data['samples'])}곳. 분야와 밀도가 다르다.", ""]
+    out = [f"# {p['title']}", "", f"Cherrie 부품으로 만든 샘플 사이트 {len(common.data['samples'])}곳. 분야와 밀도가 다르다.", ""]
     out += meta_block(p, [pub("examples/sample-site/README.md")]) + [""]
     out += ["| 사이트 | 분야 | 밀도 | 무엇 | 짝 문서 |", "| --- | --- | --- | --- | --- |"]
     for s in common.data["samples"]:
@@ -875,7 +892,7 @@ def sample_doc(p, s, common):
     d = s["dir"]
     src = f"examples/sample-site/{d}/README.md"
     text = rebase_md((ROOT / src).read_text(), f"examples/sample-site/{d}", common.index)
-    out = [f"# {s['name']}", "", f"Armatura 샘플 사이트(분야: {s.get('kind', '')}, 밀도: `{s.get('density', '')}`). {s.get('desc', '')}", ""]
+    out = [f"# {s['name']}", "", f"Cherrie 샘플 사이트(분야: {s.get('kind', '')}, 밀도: `{s.get('density', '')}`). {s.get('desc', '')}", ""]
     out += meta_block(p, [pub(src)]) + [""]
     out += ["## 쪽", "", "| 쪽 | 공개 주소 |", "| --- | --- |"]
     for pg in s.get("pages", []):
@@ -883,7 +900,7 @@ def sample_doc(p, s, common):
     out += ["", f"주로 쓰는 부품: {', '.join(common.index.link(c) for c in s.get('parts', []))}.", "",
             "## 이 사이트 스타일로 만들기", "",
             "1. 위 쪽 가운데 가장 가까운 쪽의 HTML 을 공개 주소에서 받아 마크업을 옮긴다.",
-            f"2. 쪽 HTML 의 `../../../tokens.css`·`../../../components/bundle.css`·`bundle.js` 줄은 `armatura.css`·`armatura.js` 두 줄로 바꾼다(「불러올 파일」).",
+            f"2. 쪽 HTML 의 `../../../tokens.css`·`../../../components/bundle.css`·`bundle.js` 줄은 `cherrie.css`·`cherrie.js` 두 줄로 바꾼다(「불러올 파일」).",
             "3. 사이트 스크립트(`assets/*.js`)는 화면 데모용 데이터와 그리기다. 제품 데이터로 바꾸고, 부품 마크업과 클래스는 주로 쓰는 부품의 짝 문서를 따른다.",
             f"4. `<html data-density=\"{s.get('density', 'regular')}\">`를 그대로 둔다.", ""]
     out += common.load(density=s.get("density")) + [""]
@@ -895,8 +912,10 @@ def sample_doc(p, s, common):
 # ── 쓰기 ──
 
 GUIDES = {
-    "getting-started": (["USING.md", "docs/extending.md"], "Armatura 를 다른 프로젝트에 붙이는 절차(`USING.md`)와 제품 층에서 변형·테마·부품을 더하는 법(`docs/extending.md`)이다."),
-    "principles": (["docs/principles.md"], "Armatura 원칙이다(`docs/principles.md` 그대로). 모든 화면이 따른다."),
+    "getting-started": (["USING.md", "docs/extending.md"], "Cherrie 를 제품에 넣는 네 길과 절차(`USING.md`), 제품 층에서 변형·테마·부품을 더하는 법(`docs/extending.md`)이다."),
+    "headless": (["docs/headless.md"], "Cherrie 헤드리스 층이다(`docs/headless.md` 그대로). 붙이는 속성, 상태 속성 사전, 사건, 제어 값, React 에서 쓰는 법을 적는다."),
+    "tailwind": (["docs/tailwind.md"], "Tailwind v4 와 함께 쓰는 법이다(`docs/tailwind.md` 그대로). 시작 CSS, 토큰과 유틸리티 이름의 대응, 상태 별칭 변형을 적는다."),
+    "principles": (["docs/principles.md"], "Cherrie 원칙이다(`docs/principles.md` 그대로). 모든 화면이 따른다."),
     "patterns": (["patterns.md"], "되풀이되는 문제의 해법이다(`patterns.md` 그대로)."),
     "content": (["copy.md"], "화면 문구 규칙과 표준 문구다(`copy.md` 그대로). 원칙의 「내용 원칙」은 원칙 짝 문서에 있다."),
 }
@@ -951,8 +970,8 @@ def llms_txt(plist, common, size):
     intro, _ = split_sections(readme)
     what = next((l for l in intro.split("\n\n") if not l.startswith("<") and l.strip()), "")
     what = re.sub(r"<!-- count:\w+ -->(\d+)<!-- /count -->", r"\1", what).strip()
-    out = ["# Armatura", "", f"> {what}", "",
-           "이 파일은 에이전트가 Armatura 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. "
+    out = ["# Cherrie", "", f"> {what}", "",
+           "이 파일은 에이전트가 Cherrie 로 화면을 만들 때 여는 목록이다. 문서 사이트 쪽마다 짝을 이루는 에이전트용 마크다운(짝 문서)이 있다. "
            f"짝 문서 하나에 불러올 파일 · 마크업 · 해야 할 것과 하지 말 것 · 좁은 폭 · 접근성 · 끝나면 확인할 것이 다 있다. "
            f"저장소 진입 안내는 <{pub('AGENTS.md')}>.", "",
            DEV_LINE, "",
@@ -972,7 +991,8 @@ def llms_txt(plist, common, size):
             out.append(f"- [{p['title']}]({pair_url(p['md'])}){': ' + desc if desc else ''}")
         out.append("")
     out += ["## Optional", "",
-            f"- [규칙 요약 dist/AGENTS.armatura.md]({pub('dist/AGENTS.armatura.md')}): 제품 루트에 복사해 두는 한 파일 규칙 요약",
+            f"- [규칙 요약 dist/AGENTS.cherrie.md]({pub('dist/AGENTS.cherrie.md')}): CLI가 제품의 `cherrie/AGENTS.cherrie.md`로 넣는 한 파일 규칙 요약",
+            f"- [Tailwind 연결 파일 dist/tailwind.css]({pub('dist/tailwind.css')}): `@cherrie-labs/ui/tailwind.css`의 내용. `@theme inline`과 별칭 변형",
             f"- [컴포넌트 의존 목록 dist/components.json]({pub('dist/components.json')}): 부품마다 CSS 조각 · 스크립트 · 아이콘",
             f"- [부품별 압축 파일 목록 dist/parts.json]({pub('dist/parts.json')}): 묶음 주소를 만드는 차례 · 파일마다 brotli 크기 · 부품마다 쓰는 파일",
             f"- [토큰 원천 tokens.json]({pub('tokens.json')})", ""]
@@ -980,7 +1000,7 @@ def llms_txt(plist, common, size):
 
 
 def mapping_block():
-    """루트 AGENTS.md · skills/armatura/SKILL.md 의 주소 규칙 표(표지 주석 사이를 이 글로 바꾼다)"""
+    """루트 AGENTS.md · skills/cherrie/SKILL.md 의 주소 규칙 표(표지 주석 사이를 이 글로 바꾼다)"""
     return "\n".join(address_table())
 
 

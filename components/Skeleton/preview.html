@@ -8,63 +8,63 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-body { margin: 0; padding: var(--space-16); background: var(--bg); }
-.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.pv-col { display: grid; gap: var(--space-16); }
-.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-.pv-set { display: grid; gap: var(--space-8); }
+body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+.pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.pv-col { display: grid; gap: var(--cherrie-space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
+.pv-set { display: grid; gap: var(--cherrie-space-8); }
 .pv-short { width: 60%; }
 .pv-card { min-height: 148px; }
-.pv-person { display: flex; align-items: center; gap: var(--space-12); }
-.pv-avatar { display: grid; place-items: center; width: var(--control-md); height: var(--control-md); border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-text); font: 600 14px/20px var(--font-sans); }
-.pv-name { font: 600 16px/24px var(--font-sans); color: var(--text); }
-.pv-body { margin: var(--space-12) 0 0; font: 400 15px/24px var(--font-sans); color: var(--text-2); }
+.pv-person { display: flex; align-items: center; gap: var(--cherrie-space-12); }
+.pv-avatar { display: grid; place-items: center; width: var(--cherrie-control-md); height: var(--cherrie-control-md); border-radius: var(--cherrie-radius-full); background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); font: 600 14px/20px var(--cherrie-font-sans); }
+.pv-name { font: 600 16px/24px var(--cherrie-font-sans); color: var(--cherrie-text); }
+.pv-body { margin: var(--cherrie-space-12) 0 0; font: 400 15px/24px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Skeleton.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-col">
   <div class="pv-row pv-control">
-    <button type="button" class="ui-btn ui-btn--secondary" id="pv-reload">다시 불러오기</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary" id="pv-reload">다시 불러오기</button>
     <div class="pv-cap">틀이 맥박처럼 깜빡이다가 1.5초 뒤 내용이 흐림에서 선명해지며 드러난다.</div>
   </div>
-  <div class="ui-card pv-card" id="pv-card" data-example="카드 불러오기" data-example-note="틀이 맥박처럼 깜빡이다가 1.5초 뒤 내용이 흐림에서 선명해지며 드러난다. 불러오는 동안 상자에 aria-busy=&quot;true&quot; 를 단다"><template data-example-code>
-<div class="ui-card" aria-busy="true">
-  <span class="ui-sr-only">불러오는 중</span>
+  <div class="cherrie-card pv-card" id="pv-card" data-example="카드 불러오기" data-example-note="틀이 맥박처럼 깜빡이다가 1.5초 뒤 내용이 흐림에서 선명해지며 드러난다. 불러오는 동안 상자에 aria-busy=&quot;true&quot; 를 단다"><template data-example-code>
+<div class="cherrie-card" aria-busy="true">
+  <span class="cherrie-sr-only">불러오는 중</span>
   <div aria-hidden="true">
-    <span class="ui-skeleton ui-skeleton--circle"></span>
-    <span class="ui-skeleton ui-skeleton--title"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--circle"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
   </div>
 </div>
-<!-- 다 불러오면 aria-busy 를 지우고 내용을 ui-reveal 로 감싸 넣는다 -->
-<div class="ui-card">
-  <div class="ui-reveal">…내용…</div>
+<!-- 다 불러오면 aria-busy 를 지우고 내용을 cherrie-reveal 로 감싸 넣는다 -->
+<div class="cherrie-card">
+  <div class="cherrie-reveal">…내용…</div>
 </div>
 </template></div>
   <div class="pv-set" data-example="큰 덩어리"><div class="pv-cap">큰 덩어리</div>
-  <div aria-busy="true"><span class="ui-sr-only">불러오는 중</span><span class="ui-skeleton ui-skeleton--block" aria-hidden="true"></span></div></div>
+  <div aria-busy="true"><span class="cherrie-sr-only">불러오는 중</span><span class="cherrie-skeleton cherrie-skeleton--block" aria-hidden="true"></span></div></div>
 </div>
 <template id="pv-loading">
-  <span class="ui-sr-only">불러오는 중</span>
+  <span class="cherrie-sr-only">불러오는 중</span>
   <div aria-hidden="true">
-    <div class="pv-person"><span class="ui-skeleton ui-skeleton--circle"></span><span class="ui-skeleton ui-skeleton--title"></span></div>
-    <div style="margin-top:var(--space-12)">
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--text"></span>
-      <span class="ui-skeleton ui-skeleton--text pv-short"></span>
+    <div class="pv-person"><span class="cherrie-skeleton cherrie-skeleton--circle"></span><span class="cherrie-skeleton cherrie-skeleton--title"></span></div>
+    <div style="margin-top:var(--cherrie-space-12)">
+      <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+      <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+      <span class="cherrie-skeleton cherrie-skeleton--text pv-short"></span>
     </div>
   </div>
 </template>
 <template id="pv-done">
-  <div class="ui-reveal">
+  <div class="cherrie-reveal">
     <div class="pv-person"><span class="pv-avatar" aria-hidden="true">김</span><span class="pv-name">김서연</span></div>
     <p class="pv-body">이번 주 작업 12개 중 9개를 끝냈습니다. 남은 3개는 금요일까지 검토를 마칠 예정입니다.</p>
   </div>

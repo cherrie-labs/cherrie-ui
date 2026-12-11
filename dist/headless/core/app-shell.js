@@ -1,0 +1,103 @@
+/* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/app-shell.js. 다시 만들기: node scripts/build_packages.mjs */
+import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
+import { createStack } from "./stack.js";
+let backSeq = 0;
+function backId(opener) {
+  if (typeof opener === "string") return opener || null;
+  if (!opener || typeof opener !== "object" || typeof opener.id !== "string") return null;
+  if (!opener.id) opener.id = `cherrie-back-${++backSeq}`;
+  return opener.id;
+}
+export const appShell = { name: "app-shell", parts: { root: { find: [{ self: true }], tag: "div" }, toggle: { find: [{ attr: "data-cherrie-toggle" }], many: true, tag: "button", read: { target: { attr: "data-cherrie-toggle" } } }, detail: { find: [{ idref: "data-cherrie-toggle", from: "toggle" }], many: true, tag: "aside", read: { id: { attr: "id" }, hidden: { attr: "hidden", present: true } } }, detailTitle: { find: [{ native: "h2, h3" }], within: "detail", many: true, tag: "h2" }, detailClose: { find: [{ attr: "data-cherrie-close" }], within: "detail", many: true, tag: "button" }, drawerLink: { find: [{ native: 'dialog [data-cherrie~="sidebar"][data-select] a[href]' }], many: true, tag: "a" } }, create: (init) => createAppShell(init) };
+function createAppShell(init) {
+  const stack = init.shared ? init.shared("cherrie:drawer-stack", () => createStack(3)) : null;
+  const toToggle = (it) => ({ key: it.key, target: it.target || "" });
+  const toDetail = (it, prev) => {
+    const old = prev && prev.find((d) => d.id === it.id);
+    return { key: it.key, id: it.id || "", open: !it.hidden, entering: old ? old.entering : false, opener: old ? old.opener : null, back: old ? old.back : null };
+  };
+  const initial = { toggles: (init.items.toggle || []).map(toToggle), details: (init.items.detail || []).map((it) => toDetail(it, null)), closing: 0 };
+  function setDetail(s, id, open, fx, opener, back) {
+    const d = s.details.find((x) => x.id === id);
+    if (!d || d.open === open) return s;
+    const memo = `app-shell:detail:${d.id}`;
+    if (open) {
+      fx.push({ type: "remember-focus", id: memo, target: ref("detail", d.key) });
+      const title = ref("detailTitle");
+      fx.push({ type: "focus-initial", strategies: [{ match: "ref", ref: title, within: ref("detail", d.key) }], fallback: ref("detail", d.key), preventScroll: true });
+      fx.push({ type: "exit", target: ref("detail", d.key), then: { type: "entered", id } });
+      fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-open" });
+    } else {
+      const prefer = d.opener ? ref("toggle", d.opener) : d.back ? { $part: "root", key: d.back } : void 0;
+      fx.push(prefer ? { type: "restore-focus", id: memo, prefer } : { type: "restore-focus", id: memo });
+      fx.push({ type: "emit", target: ref("detail", d.key), name: "cherrie-app-shell:detail-close" });
+    }
+    const next = open ? { ...d, open, entering: true, opener: opener !== void 0 ? opener : d.opener, back: back !== void 0 ? back : null } : { ...d, open, entering: false };
+    return { ...s, details: s.details.map((x) => x === d ? next : x) };
+  }
+  return createMachine({ initial, transition(s, e, fx) {
+    switch (e.type) {
+      case "toggle-click": {
+        const t = s.toggles.find((x) => x.key === e.key);
+        const d = t && s.details.find((x) => x.id === t.target);
+        return d ? setDetail(s, d.id, !d.open, fx, t.key, null) : s;
+      }
+      case "open":
+        return setDetail(s, e.id, true, fx, null, typeof e.opener === "string" && e.opener ? e.opener : null);
+      case "close":
+        return setDetail(s, e.id, false, fx);
+      case "toggle": {
+        const d = s.details.find((x) => x.id === e.id);
+        return d ? setDetail(s, d.id, !d.open, fx, null, null) : s;
+      }
+      case "entered": {
+        const d = s.details.find((x) => x.id === e.id);
+        return d && d.entering ? { ...s, details: s.details.map((x) => x === d ? { ...d, entering: false } : x) } : s;
+      }
+      case "drawer-link":
+        return { ...s, closing: s.closing + 1 };
+      case "$items": {
+        const list = e.items;
+        if (e.part === "toggle") return { ...s, toggles: list.map(toToggle) };
+        if (e.part === "detail") return { ...s, details: list.map((it) => toDetail(it, s.details)) };
+        return s;
+      }
+      default:
+        return s;
+    }
+  }, props(s, part, key, send) {
+    switch (part) {
+      case "toggle": {
+        const t = s.toggles.find((x) => x.key === key);
+        const d = t && s.details.find((x) => x.id === t.target);
+        if (!t) return bundle();
+        const open = !!(d && d.open);
+        return bundle({ "aria-expanded": ariaBool(open), "data-expanded": flag(open) }, { click: () => send({ type: "toggle-click", key: t.key }) });
+      }
+      case "detail": {
+        const d = s.details.find((x) => x.key === key);
+        if (!d) return bundle();
+        return bundle({ hidden: !d.open, "data-entering": flag(d.entering) }, { click: (ev, info) => {
+          if (info.targetParts.includes("detailClose")) send({ type: "close", id: d.id });
+        }, keydown: (ev) => {
+          if (ev.key !== "Escape" || ev.defaultPrevented) return;
+          ev.preventDefault();
+          send({ type: "close", id: d.id });
+        } });
+      }
+      case "detailTitle":
+        return bundle({ tabindex: "-1" });
+      case "drawerLink":
+        return bundle({}, { click: () => send({ type: "drawer-link" }) });
+      default:
+        return bundle();
+    }
+  }, after(prev, next) {
+    if (next.closing === prev.closing || !stack) return;
+    const top = stack.list()[stack.list().length - 1];
+    if (top) top.close();
+  }, api: (send) => ({ openDetail: (id, opener) => {
+    const back = backId(opener);
+    send(back ? { type: "open", id, opener: back } : { type: "open", id });
+  }, closeDetail: (id) => send({ type: "close", id }), toggleDetail: (id) => send({ type: "toggle", id }) }) });
+}

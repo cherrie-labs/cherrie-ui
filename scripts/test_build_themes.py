@@ -19,7 +19,7 @@ ALLOWED = {f"brand-{s}" for s in bt.STEPS} | {f"font-{f}" for f in bt.FONTS} | s
 
 
 def declared(text):
-    return set(re.findall(r"--([a-z0-9-]+):", text))
+    return set(re.findall(r"--cherrie-([a-z0-9-]+):", text))
 
 
 class SourceTest(unittest.TestCase):
@@ -128,7 +128,7 @@ class StaleFileTest(unittest.TestCase):
 
     def test_keeps_hand_made_and_removes_generated(self):
         mine = self.tmp / "my-brand.css"
-        mine.write_text(":root { --brand-400: #123456; }\n")
+        mine.write_text(":root { --cherrie-brand-400: #123456; }\n")
         old = self.tmp / "old.css"
         old.write_text(f'@import url("https://x");\n\n/* Armatura 견본 테마 「옛」(old) — {bt.MARK}. 손으로 고치지 않는다. */\n')
         out = io.StringIO()

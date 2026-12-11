@@ -1,26 +1,26 @@
-/* StatusDot — 독립 상태 점. 글자와 함께 쓰는 ui-status. */
-.ui-status-dot {
-  --_c: var(--text-3); --_s: 8px;
+/* StatusDot — 독립 상태 점. 글자와 함께 쓰는 cherrie-status. */
+.cherrie-status-dot {
+  --_c: var(--cherrie-text-3); --_s: 8px;
   position: relative; display: inline-block; flex: none; vertical-align: middle;
-  width: var(--_s); height: var(--_s); border-radius: var(--radius-full); background: var(--_c);
+  width: var(--_s); height: var(--_s); border-radius: var(--cherrie-radius-full); background: var(--_c);
 }
-.ui-status-dot--sm { --_s: 6px; }
-.ui-status-dot--lg { --_s: 10px; }
-.ui-status-dot--success { --_c: var(--success); }
-.ui-status-dot--warning { --_c: var(--warning); }
-.ui-status-dot--danger  { --_c: var(--danger); }
-.ui-status-dot--info    { --_c: var(--info); }
-.ui-status-dot--neutral { --_c: var(--text-3); }
-.ui-status-dot--key     { --_c: var(--key); } /* 새 소식·안 읽음 표시. 상태가 아니라 브랜드 점이다 */
+.cherrie-status-dot--sm { --_s: 6px; }
+.cherrie-status-dot--lg { --_s: 10px; }
+.cherrie-status-dot--success { --_c: var(--cherrie-success); }
+.cherrie-status-dot--warning { --_c: var(--cherrie-warning); }
+.cherrie-status-dot--danger  { --_c: var(--cherrie-danger); }
+.cherrie-status-dot--info    { --_c: var(--cherrie-info); }
+.cherrie-status-dot--neutral { --_c: var(--cherrie-text-3); }
+.cherrie-status-dot--key     { --_c: var(--cherrie-key); } /* 새 소식·안 읽음 표시. 상태가 아니라 브랜드 점이다 */
 /* 속 빈 점: 색을 못 가려도 구분되게 모양을 더한 변형(예: 이번 범위 밖) */
-.ui-status-dot--hollow { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_c); }
+.cherrie-status-dot--hollow { background: transparent; box-shadow: inset 0 0 0 1.5px var(--_c); }
 /* 살아 있음: 점이 깜빡이고 링이 퍼진다. 1000ms ease-linear (transitions.dev 맥박) */
-.ui-status-dot--live { animation: ui-status-pulse 1000ms var(--ease-linear) infinite alternate; }
-.ui-status-dot--live::after {
+.cherrie-status-dot--live { animation: cherrie-status-pulse 1000ms var(--cherrie-ease-linear) infinite alternate; }
+.cherrie-status-dot--live::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1.5px solid var(--_c); opacity: 0;
-  animation: ui-status-ring 1000ms var(--ease-linear) infinite;
+  animation: cherrie-status-ring 1000ms var(--cherrie-ease-linear) infinite;
 }
-@keyframes ui-status-pulse { from { opacity: 1; } to { opacity: 0.5; } }
-@keyframes ui-status-ring { from { opacity: 0.6; scale: 1; } to { opacity: 0; scale: 2.6; } }
-.ui-status { display: inline-flex; align-items: center; gap: var(--space-8); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); }
-.ui-status--sm { gap: var(--space-6); font-size: var(--type-body-sm-size); }
+@keyframes cherrie-status-pulse { from { opacity: 1; } to { opacity: 0.5; } }
+@keyframes cherrie-status-ring { from { opacity: 0.6; scale: 1; } to { opacity: 0; scale: 2.6; } }
+.cherrie-status { display: inline-flex; align-items: center; gap: var(--cherrie-space-8); font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text); }
+.cherrie-status--sm { gap: var(--cherrie-space-6); font-size: var(--cherrie-type-body-sm-size); }

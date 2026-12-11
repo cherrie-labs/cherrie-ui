@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,22 +15,22 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="products" data-title="상품">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div class="ui-page">
+<body class="cherrie-root">
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="products" data-title="상품">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div class="cherrie-page">
         <div id="banner" hidden></div>
-        <header class="ui-page-header">
-          <div class="ui-page-header__row"><h2 class="ui-page-header__title">상품과 재고</h2></div>
-          <p class="ui-page-header__desc">옵션마다 재고가 따로 있습니다. 상품 행을 펼치면 옵션별 재고와 판매 수량을 봅니다.</p>
+        <header class="cherrie-page-header">
+          <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title">상품과 재고</h2></div>
+          <p class="cherrie-page-header__desc">옵션마다 재고가 따로 있습니다. 상품 행을 펼치면 옵션별 재고와 판매 수량을 봅니다.</p>
         </header>
         <div id="view">
-          <div class="ui-stack ui-stack--group" aria-hidden="true"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
-          <span class="ui-sr-only">불러오는 중</span>
+          <div class="cherrie-stack cherrie-stack--group" aria-hidden="true"><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span></div>
+          <span class="cherrie-sr-only">불러오는 중</span>
         </div>
       </div>
     </main>
@@ -48,25 +48,25 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, esc = App.esc;
+  const F = Cherrie.format, esc = App.esc;
   /* 상품 상태 → 상태 색. 품절은 팔 수 없으니 막힘(danger), 부족·일부 품절은 곧 문제(warning) */
   const TONE = { "판매 중": "success", "재고 부족": "warning", "일부 품절": "warning", "품절": "danger", "주문 제작": "info", "판매 중지": "" };
-  function badge(s) { return `<span class="ui-badge${TONE[s] ? ` ui-badge--${TONE[s]}` : ""}"><span class="ui-badge__dot"></span>${s}</span>`; }
-  function stock(n) { return n === null ? '<span class="ui-table__muted">주문 제작</span>' : n === 0 ? '<span class="ui-table__danger">0</span>' : F.number(n); }
+  function badge(s) { return `<span class="cherrie-badge${TONE[s] ? ` cherrie-badge--${TONE[s]}` : ""}"><span class="cherrie-badge__dot"></span>${s}</span>`; }
+  function stock(n) { return n === null ? '<span class="cherrie-table__muted">주문 제작</span>' : n === 0 ? '<span class="cherrie-table__danger">0</span>' : F.number(n); }
   function price(p) { return p.minPrice === p.maxPrice ? App.won(p.minPrice) : `${App.won(p.minPrice)}~${App.won(p.maxPrice)}`; }
 
   const low = data.products.filter(p => p.state === "품절" || p.state === "일부 품절" || p.state === "재고 부족");
   const waiting = data.orders.filter(o => o.status === "재고 대기" || o.status === "부분 출고").length;
 
   function row(p) {
-    return `<tr data-key="${p.id}"><td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="opt-${p.id}" aria-label="${esc(p.name)} 옵션 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td><td class="ui-table__primary" data-col="name" data-value="${esc(p.name)}"><div class="app-product">${App.thumb(p)}<span class="app-product__text"><span>${esc(p.name)}</span><span class="ui-table__sub"><span class="ui-text--meta"><span>${p.id}</span><span>옵션 ${p.options.length}개</span></span></span></span></div></td><td data-col="state" data-value="${p.state}">${badge(p.state)}</td><td class="ui-table__num ui-table__nowrap" data-col="price" data-value="${p.minPrice}">${price(p)}</td><td class="ui-table__num" data-col="stock" data-value="${p.stock === null ? -1 : p.stock}">${stock(p.stock)}</td><td class="ui-table__num" data-col="sold" data-value="${p.sold30}">${F.number(p.sold30)}</td></tr><tr class="ui-table__detail" data-detail-for="${p.id}" id="opt-${p.id}"><td colspan="6"><table class="ui-table"><caption class="ui-sr-only">${esc(p.name)} 옵션</caption><thead><tr><th scope="col">옵션</th><th scope="col">SKU</th><th scope="col" class="ui-table__num">가격</th><th scope="col" class="ui-table__num">재고</th><th scope="col" class="ui-table__num">30일 판매</th></tr></thead><tbody>${p.options.map(op => `<tr><td>${esc(op.label)}</td><td><code class="ui-code">${op.sku}</code></td><td class="ui-table__num">${App.won(op.price)}</td><td class="ui-table__num">${stock(op.stock)}</td><td class="ui-table__num">${F.number(op.sold30)}</td></tr>`).join("")}</tbody></table></td></tr>`;
+    return `<tr data-key="${p.id}"><td><button type="button" class="cherrie-table__expand" aria-expanded="false" aria-controls="opt-${p.id}" aria-label="${esc(p.name)} 옵션 보기"><i class="cherrie-icon" data-icon="caret-right"></i></button></td><td class="cherrie-table__primary" data-col="name" data-value="${esc(p.name)}"><div class="app-product">${App.thumb(p)}<span class="app-product__text"><span>${esc(p.name)}</span><span class="cherrie-table__sub"><span class="cherrie-text--meta"><span>${p.id}</span><span>옵션 ${p.options.length}개</span></span></span></span></div></td><td data-col="state" data-value="${p.state}">${badge(p.state)}</td><td class="cherrie-table__num cherrie-table__nowrap" data-col="price" data-value="${p.minPrice}">${price(p)}</td><td class="cherrie-table__num" data-col="stock" data-value="${p.stock === null ? -1 : p.stock}">${stock(p.stock)}</td><td class="cherrie-table__num" data-col="sold" data-value="${p.sold30}">${F.number(p.sold30)}</td></tr><tr class="cherrie-table__detail" data-detail-for="${p.id}" id="opt-${p.id}"><td colspan="6"><table class="cherrie-table"><caption class="cherrie-sr-only">${esc(p.name)} 옵션</caption><thead><tr><th scope="col">옵션</th><th scope="col">SKU</th><th scope="col" class="cherrie-table__num">가격</th><th scope="col" class="cherrie-table__num">재고</th><th scope="col" class="cherrie-table__num">30일 판매</th></tr></thead><tbody>${p.options.map(op => `<tr><td>${esc(op.label)}</td><td><code class="cherrie-code">${op.sku}</code></td><td class="cherrie-table__num">${App.won(op.price)}</td><td class="cherrie-table__num">${stock(op.stock)}</td><td class="cherrie-table__num">${F.number(op.sold30)}</td></tr>`).join("")}</tbody></table></td></tr>`;
   }
 
-  view.innerHTML = `<div class="ui-stack ui-stack--group">${low.length ? `<div class="ui-alert ui-alert--warning" role="status"><i class="ui-icon" data-icon="warning"></i><div class="ui-alert__body"><div class="ui-alert__title">재고를 채울 상품이 ${low.length}개 있습니다</div><div class="ui-alert__text">${esc(low.map(p => p.name).join(", "))}. 이 상품을 기다리는 주문이 ${waiting}건입니다.</div><div class="ui-alert__actions"><a class="ui-btn ui-btn--secondary" href="orders.html?status=재고 대기">기다리는 주문 보기</a></div></div></div>` : ""}<div class="ui-datatable" id="products" data-ui="datatable" data-size="20"><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-input-wrap ui-datatable__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="상품 이름으로 찾기" aria-label="상품 검색"></div><div class="ui-datatable__filters" role="group" aria-label="상태로 거르기">${Object.keys(TONE).filter(s => data.products.some(p => p.state === s)).map(s => `<button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="state" data-value="${s}">${s}</button>`).join("")}</div></div></div><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">상품 목록</caption><thead><tr><th scope="col"><span class="ui-sr-only">펼치기</span></th><th scope="col" class="ui-table__primary" data-col="name" data-type="text" aria-sort="none">상품</th><th scope="col" data-col="state" data-type="text" aria-sort="none">상태</th><th scope="col" class="ui-table__num" data-col="price" data-type="number" aria-sort="none" data-narrow="end">가격</th><th scope="col" class="ui-table__num" data-col="stock" data-type="number" aria-sort="none">재고</th><th scope="col" class="ui-table__num" data-col="sold" data-type="number" aria-sort="descending">30일 판매</th></tr></thead><tbody>${data.products.map(row).join("")}</tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
+  view.innerHTML = `<div class="cherrie-stack cherrie-stack--group">${low.length ? `<div class="cherrie-alert cherrie-alert--warning" role="status"><i class="cherrie-icon" data-icon="warning"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">재고를 채울 상품이 ${low.length}개 있습니다</div><div class="cherrie-alert__text">${esc(low.map(p => p.name).join(", "))}. 이 상품을 기다리는 주문이 ${waiting}건입니다.</div><div class="cherrie-alert__actions"><a class="cherrie-btn cherrie-btn--secondary" href="orders.html?status=재고 대기">기다리는 주문 보기</a></div></div></div>` : ""}<div class="cherrie-datatable" id="products" data-cherrie="datatable" data-size="20"><div class="cherrie-datatable__head"><div class="cherrie-datatable__toolbar" data-cherrie-part="toolbar"><div class="cherrie-input-wrap cherrie-datatable__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="상품 이름으로 찾기" aria-label="상품 검색"></div><div class="cherrie-datatable__filters" role="group" aria-label="상태로 거르기">${Object.keys(TONE).filter(s => data.products.some(p => p.state === s)).map(s => `<button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="state" data-value="${s}">${s}</button>`).join("")}</div></div></div><div class="cherrie-table-wrap"><table class="cherrie-table"><caption class="cherrie-sr-only">상품 목록</caption><thead><tr><th scope="col"><span class="cherrie-sr-only">펼치기</span></th><th scope="col" class="cherrie-table__primary" data-col="name" data-type="text" aria-sort="none">상품</th><th scope="col" data-col="state" data-type="text" aria-sort="none">상태</th><th scope="col" class="cherrie-table__num" data-col="price" data-type="number" aria-sort="none" data-narrow="end">가격</th><th scope="col" class="cherrie-table__num" data-col="stock" data-type="number" aria-sort="none">재고</th><th scope="col" class="cherrie-table__num" data-col="sold" data-type="number" aria-sort="descending">30일 판매</th></tr></thead><tbody>${data.products.map(row).join("")}</tbody></table></div><div class="cherrie-datatable__foot"><span class="cherrie-datatable__range" data-dt="range"></span><div class="cherrie-datatable__foot-end"><nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
 
   const want = App.params.get("expand");
   if (want) requestAnimationFrame(() => {
-    const b = document.querySelector(`#products tr[data-key="${want}"] .ui-table__expand`);
+    const b = document.querySelector(`#products tr[data-key="${want}"] .cherrie-table__expand`);
     if (b) b.click();
   });
 });

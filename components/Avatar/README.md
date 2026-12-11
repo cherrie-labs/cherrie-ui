@@ -13,21 +13,21 @@
 ## 마크업
 
 ```html
-<span class="ui-avatar ui-avatar--lg" role="img" aria-label="김지원">
-  김<span class="ui-avatar__status ui-avatar__status--online" role="img" aria-label="접속 중"></span>
+<span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="김지원">
+  김<span class="cherrie-avatar__status cherrie-avatar__status--online" role="img" aria-label="접속 중"></span>
 </span>
 
-<div class="ui-avatar-stack" role="group" aria-label="참여자 6명">
-  <span class="ui-avatar" role="img" aria-label="김지원">김</span>
-  <span class="ui-avatar" role="img" aria-label="이서준">이</span>
-  <span class="ui-avatar ui-avatar--more" role="img" aria-label="외 4명">+4</span>
+<div class="cherrie-avatar-stack" role="group" aria-label="참여자 6명">
+  <span class="cherrie-avatar" role="img" aria-label="김지원">김</span>
+  <span class="cherrie-avatar" role="img" aria-label="이서준">이</span>
+  <span class="cherrie-avatar cherrie-avatar--more" role="img" aria-label="외 4명">+4</span>
 </div>
 ```
 
-- 크기: `ui-avatar--sm`(24px), 기본(32px), `--lg`(40px), `--xl`(64px). 머리글자 크기는 아바타 크기의 40%로 따라가되 11px 아래로 내려가지 않는다(`--sm`은 11px 600). 글자색 `accent-text`는 바탕 `accent-soft` 위에서 두 테마 모두 4.5:1 이상이다(`scripts/check_contrast.py`가 잰다).
-- 상태 점: `ui-avatar__status--online`·`--away`·`--busy`. 점이 없으면 중립 색이다.
+- 크기: `cherrie-avatar--sm`(24px), 기본(32px), `--lg`(40px), `--xl`(64px). 머리글자 크기는 아바타 크기의 40%로 따라가되 11px 아래로 내려가지 않는다(`--sm`은 11px 600). 글자색 `accent-text`는 바탕 `accent-soft` 위에서 두 테마 모두 4.5:1 이상이다(`scripts/check_contrast.py`가 잰다).
+- 상태 점: `cherrie-avatar__status--online`·`--away`·`--busy`. 점이 없으면 중립 색이다.
 - **기본은 머리글자다.** 사진은 본인이 직접 올린 경우에만 `img`로 넣는다. 예시·샘플 화면에 남의 얼굴 사진이나 무작위 인물 사진을 넣지 않는다. 사진을 못 불러오면 머리글자로 돌아간다.
-- 겹침(`ui-avatar-stack`)은 아바타 크기의 25%다(기본 8px, `--xl`이면 16px). 겹친 얼굴은 바깥 2px `surface` 고리와 안쪽 1px `border` 선을 둔다. 밝은 테마 얼굴(`accent-soft`)은 흰 고리와 1.12:1 뿐이라 고리만으로는 얼굴끼리 붙어 보인다. 안에 아이콘(익명·탈퇴)을 두면 아바타 크기의 60%로 줄어든다.
+- 겹침(`cherrie-avatar-stack`)은 아바타 크기의 25%다(기본 8px, `--xl`이면 16px). 겹친 얼굴은 바깥 2px `surface` 고리와 안쪽 1px `border` 선을 둔다. 밝은 테마 얼굴(`accent-soft`)은 흰 고리와 1.12:1 뿐이라 고리만으로는 얼굴끼리 붙어 보인다. 안에 아이콘(익명·탈퇴)을 두면 아바타 크기의 60%로 줄어든다.
 
 ## 소비자가 주는 것
 
@@ -39,13 +39,13 @@
 ## 해야 할 것
 
 - 한 화면에서 아바타 크기를 목록마다 통일한다.
-- 겹친 묶음은 보이는 수를 제한하고 나머지를 `ui-avatar--more`로 묶는다.
+- 겹친 묶음은 보이는 수를 제한하고 나머지를 `cherrie-avatar--more`로 묶는다.
 
 ```html
-<div class="ui-stack ui-stack--8">
-  <div class="ui-cluster ui-cluster--8"><span class="ui-avatar" role="img" aria-label="김지원">김</span><span>김지원</span></div>
-  <div class="ui-cluster ui-cluster--8"><span class="ui-avatar" role="img" aria-label="이서준">이</span><span>이서준</span></div>
-  <div class="ui-cluster ui-cluster--8"><span class="ui-avatar" role="img" aria-label="박하늘">박</span><span>박하늘</span></div>
+<div class="cherrie-stack cherrie-stack--8">
+  <div class="cherrie-cluster cherrie-cluster--8"><span class="cherrie-avatar" role="img" aria-label="김지원">김</span><span>김지원</span></div>
+  <div class="cherrie-cluster cherrie-cluster--8"><span class="cherrie-avatar" role="img" aria-label="이서준">이</span><span>이서준</span></div>
+  <div class="cherrie-cluster cherrie-cluster--8"><span class="cherrie-avatar" role="img" aria-label="박하늘">박</span><span>박하늘</span></div>
 </div>
 ```
 
@@ -56,8 +56,8 @@
 - 아바타를 눌러 동작하게 하려면 `button`으로 감싼다. `span`에 클릭을 달지 않는다.
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <span class="ui-avatar ui-avatar--lg" role="img" aria-label="김지원">김지원</span>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="김지원">김지원</span>
 </div>
 ```
 

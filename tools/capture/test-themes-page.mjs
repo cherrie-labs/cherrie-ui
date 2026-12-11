@@ -6,8 +6,8 @@
 // 목록에서 테마를 고르면 견본 화면 전체가 그 테마 값(brand-400·font-display·radius-lg·shadow-lg)으로 바뀌고 주소에 ?id= 가 붙는지,
 // 「이 테마 CSS 복사」가 themes/<id>.css 글 그대로를 클립보드에 넣고 「복사했습니다」를 보이는지, 기본 스타일에서는 단추가 꺼지는지,
 // 위 막대 테마를 바꾸면 견본 화면도 따라 바뀌는지, 왼쪽 탐색에 아이콘 달린 「견본 테마」 항목이 있는지 본다.
-// 배치: 600px 이상은 견본을 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄임)으로 열어 상품 카드가 네 칸 한 줄인지, 넓은 쪽(1440·1200)에서
-// 견본을 내려 봐도 목록 칸이 위 막대 아래에 붙어 있는지, 600px 미만은 목록 카드 대신 위에 붙는 Segmented 로 고르는지 본다.
+// 배치: 640px 이상은 견본을 「넓은 화면」(1,024px 배치를 칸 폭에 맞춰 줄임)으로 열어 상품 카드가 네 칸 한 줄인지, 넓은 쪽(1440·1200)에서
+// 견본을 내려 봐도 목록 칸이 위 막대 아래에 붙어 있는지, 640px 미만은 목록 카드 대신 위에 붙는 Segmented 로 고르는지 본다.
 // 복사 실패: 클립보드가 막히면 코드 상자를 펼쳐 화면에 보이고 글자를 선택하며, 오류 문장을 낭독 칸에 넣는지 본다.
 // 글꼴: 글꼴 주소(fonts.googleapis.com · fonts.gstatic.com)만 열어 두고 먹·숲의 @import 글꼴이 실제로 들어오는지,
 // 들어온 뒤 견본 틀 높이가 견본 쪽 높이와 맞는지 본다(글꼴 주소에 닿지 못하면 그 시험만 건너뛴다고 찍는다).
@@ -40,7 +40,7 @@ async function open(url, { width = 1440, theme = 'light', fonts = false, init } 
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${origin}/${url}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 });
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 10000 });
   page.frameEl = () => page.frames().find(f => f.url().includes('theme-preview.html'));
   await page.waitForFunction(() => document.querySelector('#theme-stage')?.style.blockSize, null, { timeout: 10000 });
   await page.frameEl().waitForFunction(() => document.querySelector('.tp-stock'), null, { timeout: 10000 });
@@ -53,7 +53,7 @@ const probe = () => {
   const cs = getComputedStyle(document.documentElement);
   const v = n => cs.getPropertyValue(n).trim();
   return {
-    brand: v('--brand-400'), display: v('--font-display'), radius: v('--radius-lg'), shadow: v('--shadow-lg'),
+    brand: v('--cherrie-brand-400'), display: v('--cherrie-font-display'), radius: v('--cherrie-radius-lg'), shadow: v('--cherrie-shadow-lg'),
     h1Font: getComputedStyle(document.querySelector('#tp-shop')).fontFamily,
     cardRadius: getComputedStyle(document.querySelector('.tp-checkout')).borderTopLeftRadius,
     panelShadow: getComputedStyle(document.querySelector('.tp-chat')).boxShadow,
@@ -80,12 +80,12 @@ try {
           stageH: box('#theme-stage').height, scale: Number(document.querySelector('#theme-stage').dataset.scale),
           mode: document.querySelector('input[name="preview-width"]:checked')?.value,
           list: visible('.app-theme-list'), pick: visible('.app-theme-pick'),
-          pickH: visible('.app-theme-pick') ? box('.app-theme-pick .ui-segmented').height : 0,
+          pickH: visible('.app-theme-pick') ? box('.app-theme-pick .cherrie-segmented').height : 0,
           cardH: Math.min(...[...document.querySelectorAll('.app-theme-card')].map(c => c.getBoundingClientRect().height)),
           copyH: box('#theme-copy').height,
           legend: document.querySelector('.app-theme-list legend').textContent,
-          bar: box('.ui-top-nav').bottom,
-          nav: document.querySelector('.ui-top-nav__links a[href^="themes.html"]')?.getAttribute('aria-current') === 'page' && !document.querySelector('.ui-page-shell__nav'),
+          bar: box('.cherrie-top-nav').bottom,
+          nav: document.querySelector('.cherrie-top-nav__links a[href^="themes.html"]')?.getAttribute('aria-current') === 'page' && !document.querySelector('.cherrie-page-shell__nav'),
         };
       });
       const f = await page.frameEl().evaluate(probe);
@@ -97,7 +97,7 @@ try {
       assert.equal(r.legend, `기본 스타일과 견본 테마 ${r.expected - 1}벌`, `${where}: 목록 이름`);
       assert.ok(Math.abs(r.stageH - 2 - f.height * r.scale) <= 2, `${where}: 견본 틀 높이 ${r.stageH} ≠ 견본 쪽 높이 ${f.height} × ${r.scale}`);
       assert.equal(f.theme, theme, `${where}: 견본 화면이 쪽 테마를 따른다`);
-      if (width >= 600) {
+      if (width >= 640) {
         // 넓은 화면 배치: 견본 안쪽 폭 1,024px 이상, 상품 카드 넷이 한 줄
         assert.equal(r.mode, 'wide', `${where}: 처음 견본 폭`);
         assert.ok(inner.vw >= 1024, `${where}: 견본 안쪽 폭 ${inner.vw}`);
@@ -105,7 +105,7 @@ try {
         assert.ok(r.list && !r.pick, `${where}: 목록 카드로 고른다`);
       } else {
         assert.equal(r.mode, 'narrow', `${where}: 처음 견본 폭`);
-        assert.ok(!r.list && r.pick, `${where}: 600px 미만은 Segmented 로 고른다`);
+        assert.ok(!r.list && r.pick, `${where}: 640px 미만은 Segmented 로 고른다`);
         assert.ok(r.pickH >= 44, `${where}: 테마 Segmented 높이 ${r.pickH}`);
         assert.ok(r.copyH >= 44, `${where}: 복사 단추 높이 ${r.copyH}`);
       }
@@ -141,7 +141,7 @@ try {
     const f = await page.frameEl().evaluate(probe);
     const css = files[id];
     assert.ok(css, `themes/${id}.css`);
-    assert.ok(css.includes(`--brand-400: ${f.brand};`), `${id}: 견본 화면 brand-400 ${f.brand}`);
+    assert.ok(css.includes(`--cherrie-brand-400: ${f.brand};`), `${id}: 견본 화면 brand-400 ${f.brand}`);
     assert.notEqual(f.brand, base.brand, `${id}: 브랜드 색이 기본과 같다`);
     assert.notEqual(f.radius, base.radius, `${id}: 모서리가 기본과 같다`);
     assert.equal(f.cardRadius, f.radius, `${id}: 카드 모서리가 radius-lg 를 따른다`);
@@ -171,7 +171,7 @@ try {
   // 주소로 고른 테마로 연다
   const direct = await open(`${PAGE}?id=${ids[2]}`, { width: 700, theme: 'dark' });
   assert.ok(await direct.evaluate(id => document.querySelector(`input[name="sample-theme"][value="${id}"]`).checked, ids[2]), '?id= 로 고른 카드');
-  assert.ok(files[ids[2]].includes(`--brand-400: ${(await direct.frameEl().evaluate(probe)).brand};`), '?id= 로 연 견본 화면 값');
+  assert.ok(files[ids[2]].includes(`--cherrie-brand-400: ${(await direct.frameEl().evaluate(probe)).brand};`), '?id= 로 연 견본 화면 값');
   checks += 2;
   await direct.done();
   // 「휴대폰」으로 바꾸면 견본이 390px 배치 그대로(줄이지 않음) 가운데에 놓인다
@@ -190,7 +190,7 @@ try {
   const small = await open(`${PAGE}?id=base`, { width: 390 });
   await small.click(`.app-theme-pick label:has(input[value="${ids[1]}"])`);
   await small.frameEl().waitForFunction(() => document.getElementById('sample-theme')?.sheet, null, { timeout: 5000 });
-  assert.ok(files[ids[1]].includes(`--brand-400: ${(await small.frameEl().evaluate(probe)).brand};`), '390px Segmented 로 고른 견본 화면 값');
+  assert.ok(files[ids[1]].includes(`--cherrie-brand-400: ${(await small.frameEl().evaluate(probe)).brand};`), '390px Segmented 로 고른 견본 화면 값');
   assert.ok(await small.evaluate(id => document.querySelector(`input[name="sample-theme"][value="${id}"]`).checked, ids[1]), '390px 목록 카드와 맞춘다');
   checks += 2;
   await small.done();

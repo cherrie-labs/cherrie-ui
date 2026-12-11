@@ -1,60 +1,62 @@
 /* TableOfContents — 쪽 안 목차. 넓은 폭에서는 본문 옆에 붙어 따라오는 목록이고, 지금 읽는 절의 링크에 키 색 막대가 선다.
    좁은 폭(data-folded)에서는 본문 위의 접힌 단추 한 줄이 되고, 누르면 목록이 아래로 펼쳐진다. 접힘은 스크립트가 data-fold 폭으로 건다 */
 /* 칸은 상자 폭에 묶는다(minmax(0, 1fr)) — 접힌 단추의 지금 절 이름이 길어도 말줄임으로 줄고 쪽 밖으로 밀지 않는다 */
-.ui-toc { --_top: calc(var(--bar) + var(--space-24)); display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-8); min-width: 0; color: var(--text-2); font: var(--type-body-sm); }
-/* 옆에 붙어 따라오기: 머리 막대(--bar) 아래 24px 에 멈추고, 목록이 화면보다 길면 목차 안에서 스크롤한다 */
-.ui-toc--sticky { position: sticky; top: var(--_top); max-height: calc(100dvh - var(--_top) - var(--space-24)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.ui-toc__title { margin: 0; padding-inline-start: var(--space-12); font: var(--type-overline); color: var(--text-3); }
-.ui-toc__list { display: grid; margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--border-subtle); }
-.ui-toc__list .ui-toc__list { border-inline-start: 0; }
-.ui-toc__link {
-  position: relative; display: block; padding: var(--space-4) var(--space-8) var(--space-4) var(--space-12);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; color: var(--text-2); text-decoration: none; overflow-wrap: anywhere;
-  transition: color var(--duration-quick) var(--ease-smooth-out);
+.cherrie-toc { --_top: calc(var(--cherrie-bar) + var(--cherrie-space-24)); display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--cherrie-space-8); min-width: 0; color: var(--cherrie-text-2); font: var(--cherrie-type-body-sm); }
+/* 옆에 붙어 따라오기: 머리 막대(--cherrie-bar) 아래 24px 에 멈추고, 목록이 화면보다 길면 목차 안에서 스크롤한다 */
+.cherrie-toc--sticky { position: sticky; top: var(--_top); max-height: calc(100dvh - var(--_top) - var(--cherrie-space-24)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.cherrie-toc__title { margin: 0; padding-inline-start: var(--cherrie-space-12); font: var(--cherrie-type-overline); color: var(--cherrie-text-3); }
+.cherrie-toc__list { display: grid; margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--cherrie-border-subtle); }
+.cherrie-toc__list .cherrie-toc__list { border-inline-start: 0; }
+.cherrie-toc__link {
+  position: relative; display: block; padding: var(--cherrie-space-4) var(--cherrie-space-8) var(--cherrie-space-4) var(--cherrie-space-12);
+  border-radius: 0 var(--cherrie-radius-sm) var(--cherrie-radius-sm) 0; color: var(--cherrie-text-2); text-decoration: none; overflow-wrap: anywhere;
+  transition: color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
 /* 하위 절은 한 단계 들여 쓴다. 두 단계(h2·h3)까지만 쓴다 */
-.ui-toc__list .ui-toc__list .ui-toc__link { padding-inline-start: var(--space-24); }
+.cherrie-toc__list .cherrie-toc__list .cherrie-toc__link { padding-inline-start: var(--cherrie-space-24); }
 @media (hover: hover) {
-  .ui-toc__link:hover { color: var(--text); }
+  .cherrie-toc__link:hover { color: var(--cherrie-text); }
 }
-.ui-toc__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.cherrie-toc__link:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
 /* 지금 읽는 절: 글자 text + 600, 왼쪽 선 위에 2px 키 색 막대 */
-.ui-toc__link[aria-current] { color: var(--text); font-weight: 600; }
-.ui-toc__link[aria-current]::before {
-  content: ""; position: absolute; inset-block: var(--space-4); inset-inline-start: -1px; width: 2px; border-radius: var(--radius-full); background: var(--key);
+.cherrie-toc__link[aria-current] { color: var(--cherrie-text); font-weight: 600; }
+.cherrie-toc__link[aria-current]::before {
+  content: ""; position: absolute; inset-block: var(--cherrie-space-4); inset-inline-start: -1px; width: 2px; border-radius: var(--cherrie-radius-full); background: var(--cherrie-key);
 }
 
 /* 접힌 목차: 단추 한 줄(이름 · 지금 절 · 갈매기). 단추와 목록이 한 상자 안에 있다 */
-.ui-toc__toggle { display: none; }
+.cherrie-toc__toggle { display: none; }
+/* 늘 접힌 목차. 헤드리스는 클래스를 읽지 않고 계산 값 --_folded 를 잰다(접힌 쪽 틀의 옆 칸도 같은 값을 준다) */
+.cherrie-toc--fold { --_folded: 1; }
 /* 접히면 따라오지 않는다(본문 위 제자리) */
-.ui-toc--sticky[data-folded] { position: static; max-height: none; overflow: visible; }
-.ui-toc[data-folded] { gap: 0; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
-.ui-toc[data-folded] > .ui-toc__title { display: none; }
-.ui-toc[data-folded] > .ui-toc__toggle {
-  display: flex; align-items: center; gap: var(--space-6); width: 100%; min-height: var(--control-md); padding: 0 var(--space-12) 0 var(--space-16);
-  border: 0; border-radius: inherit; background: none; color: var(--text); font: var(--type-label); text-align: start; cursor: pointer;
+.cherrie-toc--sticky[data-folded] { position: static; max-height: none; overflow: visible; }
+.cherrie-toc[data-folded] { gap: 0; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface); }
+.cherrie-toc[data-folded] > .cherrie-toc__title { display: none; }
+.cherrie-toc[data-folded] > .cherrie-toc__toggle {
+  display: flex; align-items: center; gap: var(--cherrie-space-6); width: 100%; min-height: var(--cherrie-control-md); padding: 0 var(--cherrie-space-12) 0 var(--cherrie-space-16);
+  border: 0; border-radius: inherit; background: none; color: var(--cherrie-text); font: var(--cherrie-type-label); text-align: start; cursor: pointer;
 }
-.ui-toc__toggle-label { flex: none; font-weight: 600; }
+.cherrie-toc__toggle-label { flex: none; font-weight: 600; }
 /* 지금 읽는 절 이름: 길면 말줄임 */
-.ui-toc__toggle-current { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
-.ui-toc__toggle-current:not(:empty)::before { content: "·"; margin-inline-end: var(--space-6); color: var(--text-3); }
-.ui-toc__toggle > svg { flex: none; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
-.ui-toc[data-open] > .ui-toc__toggle > svg { rotate: 180deg; }
-.ui-toc__toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-toc[data-folded] > .ui-toc__list { padding: var(--space-8) var(--space-8) var(--space-12); border-inline-start: 0; border-top: 1px solid var(--border-subtle); }
-.ui-toc[data-folded]:not([data-open]) > .ui-toc__list { display: none; }
-.ui-toc[data-folded] .ui-toc__link { border-radius: var(--radius-sm); }
-.ui-toc[data-folded] .ui-toc__link[aria-current] { background: var(--accent-soft); color: var(--accent-text); }
-.ui-toc[data-folded] .ui-toc__link[aria-current]::before { display: none; }
+.cherrie-toc__toggle-current { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cherrie-text-2); }
+.cherrie-toc__toggle-current:not(:empty)::before { content: "·"; margin-inline-end: var(--cherrie-space-6); color: var(--cherrie-text-3); }
+.cherrie-toc__toggle > svg { flex: none; width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); color: var(--cherrie-text-3); transition: rotate var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-toc[data-open] > .cherrie-toc__toggle > svg { rotate: 180deg; }
+.cherrie-toc__toggle:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-toc[data-folded] > .cherrie-toc__list { padding: var(--cherrie-space-8) var(--cherrie-space-8) var(--cherrie-space-12); border-inline-start: 0; border-top: 1px solid var(--cherrie-border-subtle); }
+.cherrie-toc[data-folded]:not([data-open]) > .cherrie-toc__list { display: none; }
+.cherrie-toc[data-folded] .cherrie-toc__link { border-radius: var(--cherrie-radius-sm); }
+.cherrie-toc[data-folded] .cherrie-toc__link[aria-current] { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); }
+.cherrie-toc[data-folded] .cherrie-toc__link[aria-current]::before { display: none; }
 @media (hover: hover) {
-  .ui-toc[data-folded] > .ui-toc__toggle:hover { background: var(--surface-hover); }
+  .cherrie-toc[data-folded] > .cherrie-toc__toggle:hover { background: var(--cherrie-surface-hover); }
 }
-/* 좁은 화면(600px 미만)과 손가락 화면: 접힌 단추가 누를 영역 44px 이다. 읽는 쪽 틀이 좁으면 늘 이 단추가 쪽 머리 아래에 온다 */
-@media (max-width: 599.98px) {
-  .ui-toc[data-folded] > .ui-toc__toggle { min-height: 44px; }
+/* 좁은 화면(640px 미만)과 손가락 화면: 접힌 단추가 누를 영역 44px 이다. 읽는 쪽 틀이 좁으면 늘 이 단추가 쪽 머리 아래에 온다 */
+@media (max-width: 639.98px) {
+  .cherrie-toc[data-folded] > .cherrie-toc__toggle { min-height: 44px; }
 }
 /* 손가락 화면: 링크 한 줄이 44px(14/20 글자 + 위아래 12px) */
 @media (pointer: coarse) {
-  .ui-toc[data-folded] .ui-toc__link { padding-block: var(--space-12); }
-  .ui-toc[data-folded] > .ui-toc__toggle { min-height: 44px; }
+  .cherrie-toc[data-folded] .cherrie-toc__link { padding-block: var(--cherrie-space-12); }
+  .cherrie-toc[data-folded] > .cherrie-toc__toggle { min-height: 44px; }
 }

@@ -1,0 +1,52 @@
+{
+  "component": "Alert",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-alert",
+      "props": {
+        "role": "status"
+      },
+      "variants": {
+        "tone": {
+          "success": "cherrie-alert--success",
+          "warning": "cherrie-alert--warning",
+          "danger": "cherrie-alert--danger"
+        },
+        "variant": {
+          "outline": "cherrie-alert--outline"
+        }
+      },
+      "states": [
+        "[role=alert]"
+      ],
+      "note": "실패·막힘은 role=\"alert\"로 바꾼다"
+    },
+    "body": {
+      "name": "Body",
+      "tag": "div",
+      "class": "cherrie-alert__body",
+      "in": "root"
+    },
+    "title": {
+      "name": "Title",
+      "tag": "div",
+      "class": "cherrie-alert__title",
+      "in": "body"
+    },
+    "text": {
+      "name": "Text",
+      "tag": "div",
+      "class": "cherrie-alert__text",
+      "in": "body"
+    },
+    "actions": {
+      "name": "Actions",
+      "tag": "div",
+      "class": "cherrie-alert__actions",
+      "in": "root"
+    }
+  }
+}

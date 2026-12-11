@@ -1,0 +1,9 @@
+/* 생성물 — 고치지 않는다. 원천: src/partmap/aspect-ratio.json + scripts/gen/react.mjs(React 틀). 다시 만들기: node scripts/gen/build.mjs */
+import type * as React from "react";
+import type { StaticPart } from "./types.js";
+
+export declare const AspectRatio: StaticPart<"div", { ratio?: "1:1" | "4:3" | "16:9" | "21:9" | undefined }> & {
+  Placeholder: StaticPart<"span", {  }>;
+};
+/** `<AspectRatio.Placeholder>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const AspectRatioPlaceholder: (typeof AspectRatio)["Placeholder"];

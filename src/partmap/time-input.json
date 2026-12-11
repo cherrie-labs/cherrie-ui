@@ -1,0 +1,20 @@
+{
+  "component": "TimeInput",
+  "headless": "time-input",
+  "parts": {
+    "root": { "name": "Root", "class": "cherrie-field cherrie-time-input" },
+    "label": { "name": "Label", "class": "cherrie-field__label", "in": "root" },
+    "box": { "name": "InputGroup", "class": "cherrie-input-wrap cherrie-time-input__box", "in": "root", "note": "칸 틀. 목록 단추와 목록 상자가 이 안에 붙고, 목록 상자의 기준(anchor)이다. 오류가 새로 보이면 흔들린다(data-shake)" },
+    "input": { "name": "Input", "class": "cherrie-input", "in": "box", "states": ["aria-expanded", "aria-invalid", ":disabled", "[readonly]"] },
+    "toggle": { "name": "Trigger", "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-time-input__open", "in": "box", "states": [":disabled"] },
+    "pop": { "name": "Popup", "class": "cherrie-popover cherrie-time-input__pop", "in": "box", "states": [":popover-open"] },
+    "list": { "vnode": true, "class": "cherrie-time-input__list", "in": "pop" },
+    "option": { "vnode": true, "class": "cherrie-time-input__option", "in": "list", "states": ["aria-selected", "data-highlighted"] },
+    "hidden": { "name": "HiddenInput", "in": "root", "note": "헤드리스가 만드는 폼 값 칸(HH:MM)" },
+    "error": { "name": "Error", "class": "cherrie-field__error", "in": "root", "states": ["[hidden]"], "note": "헤드리스가 처음 틀릴 때 만드는 오류 문장 칸" }
+  },
+  "iconSlots": [
+    { "part": "toggle", "icon": "clock" },
+    { "part": "error-icon", "icon": "warning-circle" }
+  ]
+}

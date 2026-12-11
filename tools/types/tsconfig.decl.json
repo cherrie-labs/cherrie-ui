@@ -1,0 +1,31 @@
+{
+  "//": "JSDoc 에서 선언(d.ts)을 뽑는 설정. 구현 옆의 손 d.ts 가 JS 를 가리지 않게 decl.mjs 가 src 를 .build/impl 로 옮긴 뒤 이 설정으로 .build/decl 에 낸다. 빌드 단계가 아니라 대조용이다",
+  "compilerOptions": {
+    "allowJs": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "./.build/impl",
+    "outDir": "./.build/decl",
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./node_modules/@types/react-dom"],
+      "vue": ["./node_modules/vue"]
+    }
+  },
+  "files": [
+    "./.build/impl/src/headless/index.js",
+    "./.build/impl/src/headless/core/index.js",
+    "./.build/impl/src/headless/react/index.js",
+    "./.build/impl/src/react/index.js",
+    "./.build/impl/src/headless/vanilla/index.js",
+    "./.build/impl/src/headless/vue/index.js",
+    "./.build/impl/src/vue/index.js"
+  ]
+}

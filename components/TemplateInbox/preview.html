@@ -1,47 +1,47 @@
 <!-- @dsCard group="Templates" height=800 page -->
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-07T10:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-07T10:00:00+09:00">
 <head>
 <script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateInbox — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 560px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
   /* 세 칸 셸: 앱 틀 사이드(폴더) | 목록 | 읽기 창. 본문 상자는 여백 없이 두 칸에 넘기고, 칸마다 따로 스크롤한다 */
   /* 세 칸이 본문 칸 끝까지 쓰므로 상단 막대도 본문 폭 제한을 푼다(쪽 틀의 data-width="full"과 같은 값). 풀지 않으면 넓은 화면에서 막대 제목·검색만 가운데로 모인다 */
-  .ui-app-shell:has(.pv-mail) { --_content: 100%; }
+  .cherrie-app-shell:has(.pv-mail) { --_content: 100%; }
   .pv-main { container: pv-mail / inline-size; padding: 0; overflow: hidden; }
   .pv-mail { display: grid; grid-template-columns: minmax(360px, 400px) minmax(0, 1fr); height: 100%; min-height: 0; }
   .pv-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-  .pv-list { border-right: 1px solid var(--border); }
+  .pv-list { border-right: 1px solid var(--cherrie-border); }
   .pv-scroll { flex: 1 1 0; min-height: 0; overflow-y: auto; }
   /* 칸 머리: 상단 막대와 같은 bar 높이에 아래 선. 두 칸 머리의 선이 한 줄로 이어진다 */
-  .pv-head { display: flex; align-items: center; gap: var(--gap-item); min-height: var(--bar); padding: 0 var(--pad-box-inline); border-bottom: 1px solid var(--border); box-sizing: border-box; }
+  .pv-head { display: flex; align-items: center; gap: var(--cherrie-gap-item); min-height: var(--cherrie-bar); padding: 0 var(--cherrie-pad-box-inline); border-bottom: 1px solid var(--cherrie-border); box-sizing: border-box; }
   .pv-head__end { margin-left: auto; }
   .pv-back { display: none; }
   /* 목록 행은 칸 끝에 붙은 구분선 목록이라 행 안쪽 여백을 칸 머리와 같은 선으로 되돌린다.
      상자 밖 구분선 목록은 기본으로 행 좌우·첫 행 위·끝 행 아래 여백이 0이라(글자를 절 제목에 맞춤), 그대로 두면 아바타와 시각이 칸 끝에 붙는다 */
-  #ib-list .ui-list__row { padding: var(--pad-row-block) var(--pad-box-inline); }
+  #ib-list .cherrie-list__row { padding: var(--cherrie-pad-row-block) var(--cherrie-pad-box-inline); }
   /* 좁은 폭의 찾기 줄: 돋보기 단추가 목록 칸 머리 아래에 연다. 넓은 폭은 상단 막대의 검색 칸을 쓰므로 숨는다 */
-  .pv-find { padding: var(--space-8) var(--page-gutter); border-bottom: 1px solid var(--border); }
+  .pv-find { padding: var(--cherrie-space-8) var(--cherrie-page-gutter); border-bottom: 1px solid var(--cherrie-border); }
   .pv-find[hidden] { display: none; }
   /* 「메일 쓰기」: 넓은 폭은 글자 단추, 상단 막대가 좁아지면(768px 미만) 검색처럼 아이콘 단추로 바꾼다.
      상단 막대의 글자 단추는 좁은 폭에서도 32px 라 누를 자리 44px 에 못 미치고, 아이콘 단추는 누를 영역이 44px 다 */
   .pv-compose-icon { display: none; }
-  @container ui-app-shell (max-width: 767px) {
+  @container cherrie-app-shell (max-width: 767px) {
     .pv-compose-text { display: none; }
     .pv-compose-icon { display: inline-flex; }
   }
-  @container ui-app-shell (min-width: 768px) { .pv-find { display: none; } }
+  @container cherrie-app-shell (min-width: 768px) { .pv-find { display: none; } }
   /* 읽는 글은 읽기 창 가운데의 measure 폭 한 열이다(창 안 좌우 여백이 같다) */
-  .pv-letter { display: grid; gap: var(--gap-section); max-width: var(--measure); margin-inline: auto; padding: var(--page-pad-top) var(--page-gutter) var(--page-pad-bottom); }
-  .pv-letter__head { display: grid; gap: var(--gap-block); }
-  .pv-from { display: flex; align-items: center; gap: var(--gap-item); min-width: 0; }
-  .pv-from__who { display: grid; gap: var(--space-2); min-width: 0; flex: 1; }
+  .pv-letter { display: grid; gap: var(--cherrie-gap-section); max-width: var(--cherrie-measure); margin-inline: auto; padding: var(--cherrie-page-pad-top) var(--cherrie-page-gutter) var(--cherrie-page-pad-bottom); }
+  .pv-letter__head { display: grid; gap: var(--cherrie-gap-block); }
+  .pv-from { display: flex; align-items: center; gap: var(--cherrie-gap-item); min-width: 0; }
+  .pv-from__who { display: grid; gap: var(--cherrie-space-2); min-width: 0; flex: 1; }
   /* 좁은 폭에서 칸을 바꿀 때 포커스를 옮기는 제목이다. 누르는 요소가 아니라 초점 링을 그리지 않는다 */
   .pv-letter h2:focus { outline: 0; }
-  .pv-empty { display: grid; place-items: center; height: 100%; padding: var(--page-gutter); box-sizing: border-box; }
+  .pv-empty { display: grid; place-items: center; height: 100%; padding: var(--cherrie-page-gutter); box-sizing: border-box; }
   /* 좁은 폭(목록과 읽기 창이 나란히 들어가지 않을 때): 한 칸씩 보인다. 읽기 창에는 「받은편지함」으로 돌아가는 단추가 생긴다 */
   @container pv-mail (max-width: 719.98px) {
     .pv-mail { grid-template-columns: minmax(0, 1fr); }
@@ -49,68 +49,68 @@
     .pv-mail[data-view="list"] .pv-read, .pv-mail[data-view="read"] .pv-list { display: none; }
     .pv-back { display: inline-flex; }
     /* 칸 머리·목록 행 글자가 상단 막대와 같은 쪽 여백선(16)에서 시작한다 */
-    .pv-head, #ib-list .ui-list__row { padding-inline: var(--page-gutter); }
+    .pv-head, #ib-list .cherrie-list__row { padding-inline: var(--cherrie-page-gutter); }
   }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Inbox.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#ib-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" aria-label="메일함">
-        <p class="ui-sidebar__brand">팀 메일</p>
-        <div class="ui-sidebar__group">
-          <ul class="ui-sidebar__list" data-folders></ul>
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#ib-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="메일함">
+        <p class="cherrie-sidebar__brand">팀 메일</p>
+        <div class="cherrie-sidebar__group">
+          <ul class="cherrie-sidebar__list" data-folders></ul>
         </div>
-        <div class="ui-sidebar__group">
-          <p class="ui-sidebar__group-title">라벨</p>
-          <ul class="ui-sidebar__list" data-labels></ul>
+        <div class="cherrie-sidebar__group">
+          <p class="cherrie-sidebar__group-title">라벨</p>
+          <ul class="cherrie-sidebar__list" data-labels></ul>
         </div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="ib-nav" aria-label="메일함 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">받은편지함</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-input-wrap ui-app-shell__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" id="ib-search" placeholder="보낸 사람·제목으로 찾기" aria-label="메일 검색"></div>
-      <div class="ui-app-shell__actions">
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__search-icon" aria-label="메일 찾기" aria-expanded="false" aria-controls="ib-find" id="ib-search-open"><i class="ui-icon" data-icon="magnifying-glass"></i></button>
-        <button type="button" class="ui-btn ui-btn--primary pv-compose-text" data-compose><i class="ui-icon" data-icon="pencil-simple"></i>메일 쓰기</button>
-        <button type="button" class="ui-btn ui-btn--primary ui-btn--icon pv-compose-icon" data-compose aria-label="메일 쓰기"><i class="ui-icon" data-icon="pencil-simple"></i></button>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="ib-nav" aria-label="메일함 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title">받은편지함</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-input-wrap cherrie-app-shell__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" id="ib-search" placeholder="보낸 사람·제목으로 찾기" aria-label="메일 검색"></div>
+      <div class="cherrie-app-shell__actions">
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__search-icon" aria-label="메일 찾기" aria-expanded="false" aria-controls="ib-find" id="ib-search-open"><i class="cherrie-icon" data-icon="magnifying-glass"></i></button>
+        <button type="button" class="cherrie-btn cherrie-btn--primary pv-compose-text" data-compose><i class="cherrie-icon" data-icon="pencil-simple"></i>메일 쓰기</button>
+        <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--icon pv-compose-icon" data-compose aria-label="메일 쓰기"><i class="cherrie-icon" data-icon="pencil-simple"></i></button>
       </div>
     </header>
-    <main class="ui-app-shell__main pv-main" id="ib-main" tabindex="-1">
+    <main class="cherrie-app-shell__main pv-main" id="ib-main" tabindex="-1">
       <div class="pv-mail" id="ib-mail" data-view="list">
         <section class="pv-pane pv-list" aria-label="받은 메일 목록">
           <div class="pv-head">
-            <div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="보기" id="ib-filter">
-              <span class="ui-segmented__thumb" aria-hidden="true"></span>
-              <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="ib-filter" value="all" checked><span>전체</span></label>
-              <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="ib-filter" value="unread"><span>안 읽음 <span id="ib-unread-n"></span></span></label>
+            <div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="보기" id="ib-filter">
+              <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
+              <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="ib-filter" value="all" checked><span>전체</span></label>
+              <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="ib-filter" value="unread"><span>안 읽음 <span id="ib-unread-n"></span></span></label>
             </div>
-            <span class="ui-text ui-text--sm ui-text--muted pv-head__end" id="ib-count" aria-live="polite"></span>
+            <span class="cherrie-text cherrie-text--sm cherrie-text--muted pv-head__end" id="ib-count" aria-live="polite"></span>
           </div>
           <div class="pv-find" id="ib-find" hidden>
-            <div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input" type="search" id="ib-search-narrow" placeholder="보낸 사람·제목으로 찾기" aria-label="메일 검색"></div>
+            <div class="cherrie-input-wrap"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input" type="search" id="ib-search-narrow" placeholder="보낸 사람·제목으로 찾기" aria-label="메일 검색"></div>
           </div>
           <div class="pv-scroll">
-            <div class="ui-list ui-list--divided" data-ui="list" role="listbox" aria-label="받은 메일" id="ib-list" data-audit-skip="절 안 시작선: 칸 끝까지 닿는 메일 목록 칸이다. 행 글자는 칸 머리와 같은 pad-box-inline 선에 맞춘다"></div>
+            <div class="cherrie-list cherrie-list--divided" data-cherrie="list" role="listbox" aria-label="받은 메일" id="ib-list" data-audit-skip="절 안 시작선: 칸 끝까지 닿는 메일 목록 칸이다. 행 글자는 칸 머리와 같은 pad-box-inline 선에 맞춘다"></div>
             <div class="pv-empty" id="ib-list-empty" hidden></div>
           </div>
         </section>
         <section class="pv-pane pv-read" aria-label="읽기 창" id="ib-read">
           <div class="pv-head">
-            <button type="button" class="ui-btn ui-btn--text pv-back" id="ib-back"><i class="ui-icon" data-icon="arrow-left"></i>받은편지함</button>
-            <div class="ui-cluster ui-cluster--4 pv-head__end" role="group" aria-label="메일 동작" id="ib-tools">
-              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="archive" aria-label="보관" aria-describedby="ib-tip-archive"><i class="ui-icon" data-icon="archive"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-archive" role="tooltip">보관</span></span>
-              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="trash" aria-label="삭제" aria-describedby="ib-tip-trash"><i class="ui-icon" data-icon="trash"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-trash" role="tooltip">삭제</span></span>
-              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="unread" aria-label="안 읽음으로 표시" aria-describedby="ib-tip-unread"><i class="ui-icon" data-icon="eye-slash"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-unread" role="tooltip">안 읽음으로 표시</span></span>
-              <span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-act="star" aria-label="별표" aria-pressed="false" aria-describedby="ib-tip-star"><i class="ui-icon" data-icon="star"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="ib-tip-star" role="tooltip">별표</span></span>
+            <button type="button" class="cherrie-btn cherrie-btn--text pv-back" id="ib-back"><i class="cherrie-icon" data-icon="arrow-left"></i>받은편지함</button>
+            <div class="cherrie-cluster cherrie-cluster--4 pv-head__end" role="group" aria-label="메일 동작" id="ib-tools">
+              <span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-act="archive" aria-label="보관" aria-describedby="ib-tip-archive"><i class="cherrie-icon" data-icon="archive"></i></button><span class="cherrie-tooltip" data-side="bottom" id="ib-tip-archive" role="tooltip">보관</span></span>
+              <span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-act="trash" aria-label="삭제" aria-describedby="ib-tip-trash"><i class="cherrie-icon" data-icon="trash"></i></button><span class="cherrie-tooltip" data-side="bottom" id="ib-tip-trash" role="tooltip">삭제</span></span>
+              <span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-act="unread" aria-label="안 읽음으로 표시" aria-describedby="ib-tip-unread"><i class="cherrie-icon" data-icon="eye-slash"></i></button><span class="cherrie-tooltip" data-side="bottom" id="ib-tip-unread" role="tooltip">안 읽음으로 표시</span></span>
+              <span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-act="star" aria-label="별표" aria-pressed="false" aria-describedby="ib-tip-star"><i class="cherrie-icon" data-icon="star"></i></button><span class="cherrie-tooltip" data-side="bottom" id="ib-tip-star" role="tooltip">별표</span></span>
             </div>
           </div>
           <div class="pv-scroll" id="ib-body"></div>
@@ -119,13 +119,13 @@
     </main>
   </div>
 
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="ib-nav" data-ui="drawer" aria-label="메일함">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">팀 메일</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메일함 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" aria-label="메일함">
-          <div class="ui-sidebar__group"><ul class="ui-sidebar__list" data-folders></ul></div>
-          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">라벨</p><ul class="ui-sidebar__list" data-labels></ul></div>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="ib-nav" data-cherrie="drawer" aria-label="메일함">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">팀 메일</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메일함 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="메일함">
+          <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list" data-folders></ul></div>
+          <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">라벨</p><ul class="cherrie-sidebar__list" data-labels></ul></div>
         </nav>
       </div>
     </section>
@@ -133,11 +133,12 @@
 </div>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
-    const F = Armatura.format;
-    const now = Armatura.now().getTime();
+    const F = Cherrie.format;
+    const now = Cherrie.now().getTime();
     const MIN = 60000, HOUR = 3600000, DAY = 86400000;
 
     /* 고정 데이터. 사람 이름과 회사는 지어낸 예시다(example.com 주소) */
@@ -202,22 +203,22 @@
     /* 사이드바 두 벌(넓은 화면·서랍)을 같은 데이터로 그린다. 안 읽은 수는 데이터에서 센다 */
     function drawFolders() {
       const n = unreadCount();
-      const items = FOLDERS.map(f => `<li><a class="ui-sidebar__item" href="#"${f[0] === "inbox" ? ' aria-current="page"' : ""}><i class="ui-icon" data-icon="${f[2]}"${f[0] === "inbox" ? ' data-weight="fill"' : ""}></i><span class="ui-sidebar__label">${f[1]}</span>${f[0] === "inbox" && n ? `<span class="ui-sidebar__count">${n}</span>` : ""}</a></li>`).join("");
-      const labels = LABELS.map(l => `<li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="folder"></i><span class="ui-sidebar__label">${l}</span><span class="ui-sidebar__count">${mail.filter(m => m.label === l).length}</span></a></li>`).join("");
+      const items = FOLDERS.map(f => `<li><a class="cherrie-sidebar__item" href="#"${f[0] === "inbox" ? ' aria-current="page"' : ""}><i class="cherrie-icon" data-icon="${f[2]}"${f[0] === "inbox" ? ' data-weight="fill"' : ""}></i><span class="cherrie-sidebar__label">${f[1]}</span>${f[0] === "inbox" && n ? `<span class="cherrie-sidebar__count">${n}</span>` : ""}</a></li>`).join("");
+      const labels = LABELS.map(l => `<li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="folder"></i><span class="cherrie-sidebar__label">${l}</span><span class="cherrie-sidebar__count">${mail.filter(m => m.label === l).length}</span></a></li>`).join("");
       document.querySelectorAll("[data-folders]").forEach(ul => { ul.innerHTML = items; });
       document.querySelectorAll("[data-labels]").forEach(ul => { ul.innerHTML = labels; });
       document.getElementById("ib-unread-n").textContent = F.number(n);
     }
 
     function meta(m) {
-      return `${m.files.length ? '<i class="ui-icon" data-icon="paperclip" aria-label="첨부 있음"></i>' : ""}${m.unread ? '<span class="ui-status-dot ui-status-dot--key ui-status-dot--sm" role="img" aria-label="안 읽음"></span>' : ""}${when(m.at)}`;
+      return `${m.files.length ? '<i class="cherrie-icon" data-icon="paperclip" aria-label="첨부 있음"></i>' : ""}${m.unread ? '<span class="cherrie-status-dot cherrie-status-dot--key cherrie-status-dot--sm" role="img" aria-label="안 읽음"></span>' : ""}${when(m.at)}`;
     }
     function row(m) {
-      return `<div class="ui-list__row" role="option" aria-selected="${current === m.id}" tabindex="-1" data-value="${m.id}">`
-        + `<span class="ui-list__leading"><span class="ui-avatar" aria-hidden="true">${esc(m.from.slice(0, 1))}</span></span>`
-        + `<span class="ui-list__body"><span class="ui-list__title ui-list__title--truncate">${esc(m.from)}</span>`
-        + `<span class="ui-list__description ui-list__description--truncate">${esc(m.subject)}</span></span>`
-        + `<span class="ui-list__meta">${meta(m)}</span></div>`;
+      return `<div class="cherrie-list__row" role="option" aria-selected="${current === m.id}" tabindex="-1" data-value="${m.id}">`
+        + `<span class="cherrie-list__leading"><span class="cherrie-avatar" aria-hidden="true">${esc(m.from.slice(0, 1))}</span></span>`
+        + `<span class="cherrie-list__body"><span class="cherrie-list__title cherrie-list__title--truncate">${esc(m.from)}</span>`
+        + `<span class="cherrie-list__description cherrie-list__description--truncate">${esc(m.subject)}</span></span>`
+        + `<span class="cherrie-list__meta">${meta(m)}</span></div>`;
     }
     /* 목록은 거르기·찾기·보관처럼 보이는 메일 묶음이 바뀔 때만 다시 그린다. 메일을 열 때는 그 행만 고친다(포커스가 행에 남는다).
        선택 목록의 Tab 정지점은 하나다: 고른 행, 없으면 첫 행 */
@@ -229,20 +230,20 @@
       const empty = document.getElementById("ib-list-empty");
       empty.hidden = shown.length > 0;
       list.hidden = !shown.length;
-      if (!shown.length) empty.innerHTML = `<section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div><h2 class="ui-empty__title">${query ? "찾는 메일이 없습니다" : filter === "unread" ? "안 읽은 메일이 없습니다" : "받은 메일이 없습니다"}</h2><p class="ui-empty__text">${query ? "보낸 사람 이름이나 제목의 다른 낱말로 찾아 보세요." : "새 메일이 오면 여기에 보입니다."}</p></section>`;
+      if (!shown.length) empty.innerHTML = `<section class="cherrie-empty cherrie-empty--compact"><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="tray"></i></div><h2 class="cherrie-empty__title">${query ? "찾는 메일이 없습니다" : filter === "unread" ? "안 읽은 메일이 없습니다" : "받은 메일이 없습니다"}</h2><p class="cherrie-empty__text">${query ? "보낸 사람 이름이나 제목의 다른 낱말로 찾아 보세요." : "새 메일이 오면 여기에 보입니다."}</p></section>`;
       document.getElementById("ib-count").textContent = `${F.number(shown.length)}통`;
     }
     function refreshRow(m) {
       const r = list.querySelector(`[data-value="${m.id}"]`);
       if (!r) return;
-      r.querySelector(".ui-list__meta").innerHTML = meta(m);
+      r.querySelector(".cherrie-list__meta").innerHTML = meta(m);
       list.querySelectorAll('[role="option"]').forEach(o => { o.setAttribute("aria-selected", String(o === r && current === m.id)); o.tabIndex = o === r ? 0 : -1; });
     }
 
     /* 별표는 눌림(aria-pressed)과 채운 별 아이콘으로 함께 보인다 */
     function setStar(b, on) {
       b.setAttribute("aria-pressed", String(on));
-      b.innerHTML = `<i class="ui-icon" data-icon="star"${on ? ' data-weight="fill"' : ""}></i>`;
+      b.innerHTML = `<i class="cherrie-icon" data-icon="star"${on ? ' data-weight="fill"' : ""}></i>`;
     }
     /* 읽기 창의 이름은 연 메일의 제목이다. 메일이 없으면 「읽기 창」이고, 빈 상태 제목은 h1 바로 아래 단계인 h2 다 */
     function drawRead() {
@@ -250,19 +251,19 @@
       tools.hidden = !m;
       if (!m) {
         read.removeAttribute("aria-labelledby");
-        body.innerHTML = `<div class="pv-empty"><section class="ui-empty ui-empty--compact"><div class="ui-empty__mark"><i class="ui-icon" data-icon="tray"></i></div><h2 class="ui-empty__title">고른 메일이 없습니다</h2><p class="ui-empty__text">왼쪽 목록에서 메일을 고르면 여기에 내용이 보입니다.</p></section></div>`;
+        body.innerHTML = `<div class="pv-empty"><section class="cherrie-empty cherrie-empty--compact"><div class="cherrie-empty__mark"><i class="cherrie-icon" data-icon="tray"></i></div><h2 class="cherrie-empty__title">고른 메일이 없습니다</h2><p class="cherrie-empty__text">왼쪽 목록에서 메일을 고르면 여기에 내용이 보입니다.</p></section></div>`;
         return;
       }
       read.setAttribute("aria-labelledby", "ib-subject");
       setStar(tools.querySelector('[data-act="star"]'), m.starred);
-      const files = m.files.length ? `<section class="ui-section" aria-labelledby="ib-files-t"><div class="ui-section__header"><h3 class="ui-section__title" id="ib-files-t">첨부 파일 <span class="ui-section__count">${m.files.length}</span></h3></div><ul class="ui-list ui-list--card ui-list--divided" data-bleed="off">${m.files.map(f => `<li><div class="ui-list__row"><span class="ui-list__leading"><i class="ui-icon" data-icon="file"></i></span><span class="ui-list__body"><span class="ui-list__title">${esc(f[0])}</span><span class="ui-list__description">${F.bytes(f[1])}</span></span><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="${esc(f[0])} 내려받기" data-download><i class="ui-icon" data-icon="download-simple"></i></button></div></li>`).join("")}</ul></section>` : "";
+      const files = m.files.length ? `<section class="cherrie-section" aria-labelledby="ib-files-t"><div class="cherrie-section__header"><h3 class="cherrie-section__title" id="ib-files-t">첨부 파일 <span class="cherrie-section__count">${m.files.length}</span></h3></div><ul class="cherrie-list cherrie-list--card cherrie-list--divided" data-bleed="off">${m.files.map(f => `<li><div class="cherrie-list__row"><span class="cherrie-list__leading"><i class="cherrie-icon" data-icon="file"></i></span><span class="cherrie-list__body"><span class="cherrie-list__title">${esc(f[0])}</span><span class="cherrie-list__description">${F.bytes(f[1])}</span></span><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="${esc(f[0])} 내려받기" data-download><i class="cherrie-icon" data-icon="download-simple"></i></button></div></li>`).join("")}</ul></section>` : "";
       body.innerHTML = `<article class="pv-letter" data-density="regular">`
-        + `<header class="pv-letter__head"><h2 class="ui-heading ui-heading--2" id="ib-subject" tabindex="-1">${esc(m.subject)}</h2>`
-        + `<div class="pv-from"><span class="ui-avatar ui-avatar--lg" aria-hidden="true">${esc(m.from.slice(0, 1))}</span><span class="pv-from__who"><span class="ui-text ui-text--strong">${esc(m.from)}</span><span class="ui-text ui-text--sm ui-text--muted">${esc(m.addr)}</span></span><span class="ui-text ui-text--sm ui-text--muted">${F.date(m.at)}</span></div>`
-        + `${m.label ? `<div><span class="ui-tag">${esc(m.label)}</span></div>` : ""}</header>`
-        + `<div class="ui-prose">${m.body.map(p => `<p>${esc(p)}</p>`).join("")}</div>`
+        + `<header class="pv-letter__head"><h2 class="cherrie-heading cherrie-heading--2" id="ib-subject" tabindex="-1">${esc(m.subject)}</h2>`
+        + `<div class="pv-from"><span class="cherrie-avatar cherrie-avatar--lg" aria-hidden="true">${esc(m.from.slice(0, 1))}</span><span class="pv-from__who"><span class="cherrie-text cherrie-text--strong">${esc(m.from)}</span><span class="cherrie-text cherrie-text--sm cherrie-text--muted">${esc(m.addr)}</span></span><span class="cherrie-text cherrie-text--sm cherrie-text--muted">${F.date(m.at)}</span></div>`
+        + `${m.label ? `<div><span class="cherrie-tag">${esc(m.label)}</span></div>` : ""}</header>`
+        + `<div class="cherrie-prose">${m.body.map(p => `<p>${esc(p)}</p>`).join("")}</div>`
         + files
-        + `<div class="ui-cluster ui-cluster--8"><button type="button" class="ui-btn ui-btn--secondary" data-reply="reply"><i class="ui-icon" data-icon="arrow-u-up-left"></i>답장</button><button type="button" class="ui-btn ui-btn--secondary" data-reply="forward"><i class="ui-icon" data-icon="arrow-u-up-right"></i>전달</button></div>`
+        + `<div class="cherrie-cluster cherrie-cluster--8"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-reply="reply"><i class="cherrie-icon" data-icon="arrow-u-up-left"></i>답장</button><button type="button" class="cherrie-btn cherrie-btn--secondary" data-reply="forward"><i class="cherrie-icon" data-icon="arrow-u-up-right"></i>전달</button></div>`
         + `</article>`;
       body.scrollTop = 0;
     }
@@ -307,7 +308,7 @@
         drawFolders(); drawList();
         if (next) open(next.id, false); else drawRead();
       }
-      Armatura.toast.show({ tone: "success", title: kind === "archive" ? "보관함으로 옮겼습니다" : "휴지통으로 옮겼습니다",
+      Cherrie.get("toast-region").show({ tone: "success", title: kind === "archive" ? "보관함으로 옮겼습니다" : "휴지통으로 옮겼습니다",
         action: { label: "되돌리기", onClick: () => restore(gone) } });
     }
     function restore(gone) {
@@ -316,7 +317,7 @@
       /* 되돌린 메일이 지금 거르기·찾기에 걸러지면(안 읽음 보기에서 읽은 메일을 되돌린 경우 등) 보이도록 「전체」로 돌리고 찾기를 비운다 */
       if (!visible().includes(gone)) {
         filter = "all";
-        Armatura.segmented.set(filterEl, "all");
+        Cherrie.get(filterEl)?.set("all");
         setQuery("");
       }
       if (narrow()) {
@@ -347,7 +348,7 @@
       }
     }
 
-    list.addEventListener("ui-list:select", e => { open(e.detail.value, true); });
+    list.addEventListener("cherrie-list:select", e => { open(e.detail.value, true); });
     document.getElementById("ib-back").addEventListener("click", back);
     tools.addEventListener("click", e => {
       const b = e.target.closest("[data-act]");
@@ -355,27 +356,27 @@
       if (!b || !m) return;
       const act = b.getAttribute("data-act");
       if (act === "archive" || act === "trash") remove(act);
-      if (act === "unread") { m.unread = true; drawFolders(); refreshRow(m); Armatura.toast.show({ title: "안 읽음으로 표시했습니다" }); }
+      if (act === "unread") { m.unread = true; drawFolders(); refreshRow(m); Cherrie.get("toast-region").show({ title: "안 읽음으로 표시했습니다" }); }
       if (act === "star") { m.starred = !m.starred; setStar(b, m.starred); }
     });
     body.addEventListener("click", e => {
       const r = e.target.closest("[data-reply]");
-      if (r) Armatura.toast.show({ title: r.getAttribute("data-reply") === "reply" ? "답장 쓰기 화면은 이 견본에 없습니다" : "전달 화면은 이 견본에 없습니다" });
-      if (e.target.closest("[data-download]")) Armatura.toast.show({ tone: "success", title: "내려받기를 시작했습니다" });
+      if (r) Cherrie.get("toast-region").show({ title: r.getAttribute("data-reply") === "reply" ? "답장 쓰기 화면은 이 견본에 없습니다" : "전달 화면은 이 견본에 없습니다" });
+      if (e.target.closest("[data-download]")) Cherrie.get("toast-region").show({ tone: "success", title: "내려받기를 시작했습니다" });
     });
-    filterEl.addEventListener("ui-segmented:change", e => { filter = e.detail.value; drawList(); });
+    filterEl.addEventListener("cherrie-segmented:change", e => { filter = e.detail.value; drawList(); });
     searchWide.addEventListener("input", e => { setQuery(e.target.value); });
     searchNarrow.addEventListener("input", e => { setQuery(e.target.value); });
     searchNarrow.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); setFind(false); } });
     findOpen.addEventListener("click", () => { setFind(find.hidden); });
-    document.querySelectorAll("[data-compose]").forEach(b => b.addEventListener("click", () => { Armatura.toast.show({ title: "메일 쓰기 화면은 이 견본에 없습니다" }); }));
+    document.querySelectorAll("[data-compose]").forEach(b => b.addEventListener("click", () => { Cherrie.get("toast-region").show({ title: "메일 쓰기 화면은 이 견본에 없습니다" }); }));
 
     /* 처음: 넓은 폭은 맨 위 메일을 연 채로 시작한다(읽기 창에 보이므로 읽음). 좁은 폭은 목록 칸만 보이므로 아무 메일도 열지 않는다 */
     drawFolders(); drawList();
     if (narrow()) drawRead();
     else { open(mail[0].id, false); box.setAttribute("data-view", "list"); }
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

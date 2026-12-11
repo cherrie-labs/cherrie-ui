@@ -14,8 +14,8 @@
 
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
-| `index.html` | 상품 목록. 분류는 상단 메뉴(767px 이하는 막대 아래 분류 줄)가 맡는다. 도구 줄 한 줄(왼쪽 「상품 12개」, 오른쪽 「가격」 팝오버·「품절 빼기」·정렬, 모두 32px), 상품 카드 격자(1200px 이상 4열, 768px 이상 3열, 그 아래 2열, 열 사이 16px·줄 사이 32px, 600px 미만 12·24px), 사진 위 배지 하나(품절·일부 품절만 상태색 점), 결과 없음 | TopNav, Container, Heading, FilterBar, Popover, Slider(가격 상한), Checkbox, Select, Card(`ui-card--product`), AspectRatio, Badge, EmptyState, Skeleton |
-| `product.html?id=P02` | 상품 상세. 사진 세 장과 작은 사진 고르기(고른 사진은 2px 잉크 테두리. 600px 미만에서는 첫 사진이 모서리 없이 화면 끝까지 차고, 작은 사진 줄 대신 사진 아래 점 단추 셋이 놓인다. 점은 8px, 누를 영역은 44×44), 이름(heading-1)과 「32,000원부터」 대표 가격, 옵션 요약 줄(「크기 18·24·30cm · 30cm 품절」, 767px 이하에서 누르면 옵션 시트가 열린다), 옵션(세로 한 열 56px 행 목록 「18cm · 32,000원 · 바로 출고」, 품절 행은 흐린 글자로 꺼짐), 각인 글자(P09, 12자, 글자 수와 오류), 포장(긴 이름), 수량, 합계, 장바구니 담기와 바로 주문(ActionBar. 768px 미만에서는 화면 바닥에 붙고, 두 단추가 옵션·수량을 고르는 아래 시트를 연다), 배송 안내·상품 정보·쓰는 법과 관리·교환과 반품을 네 항목으로 둔 아코디언 하나 | Breadcrumb, AspectRatio, ActionBar, BottomSheet(휴대폰 폭에서 옵션·수량), SelectableCard, TextField(글자 수·오류·흔들림), Radio, NumberInput, Button, Alert, MetadataList, Accordion, Toast(동작 단추) |
+| `index.html` | 상품 목록. 분류는 상단 메뉴(767px 이하는 막대 아래 분류 줄)가 맡는다. 도구 줄 한 줄(왼쪽 「상품 12개」, 오른쪽 「가격」 팝오버·「품절 빼기」·정렬, 모두 32px), 상품 카드 격자(1200px 이상 4열, 768px 이상 3열, 그 아래 2열, 열 사이 16px·줄 사이 32px, 640px 미만 12·24px), 사진 위 배지 하나(품절·일부 품절만 상태색 점), 결과 없음 | TopNav, Container, Heading, FilterBar, Popover, Slider(가격 상한), Checkbox, Select, Card(`cherrie-card--product`), AspectRatio, Badge, EmptyState, Skeleton |
+| `product.html?id=P02` | 상품 상세. 사진 세 장과 작은 사진 고르기(고른 사진은 2px 잉크 테두리. 640px 미만에서는 첫 사진이 모서리 없이 화면 끝까지 차고, 작은 사진 줄 대신 사진 아래 점 단추 셋이 놓인다. 점은 8px, 누를 영역은 44×44), 이름(heading-1)과 「32,000원부터」 대표 가격, 옵션 요약 줄(「크기 18·24·30cm · 30cm 품절」, 767px 이하에서 누르면 옵션 시트가 열린다), 옵션(세로 한 열 56px 행 목록 「18cm · 32,000원 · 바로 출고」, 품절 행은 흐린 글자로 꺼짐), 각인 글자(P09, 12자, 글자 수와 오류), 포장(긴 이름), 수량, 합계, 장바구니 담기와 바로 주문(ActionBar. 768px 미만에서는 화면 바닥에 붙고, 두 단추가 옵션·수량을 고르는 아래 시트를 연다), 배송 안내·상품 정보·쓰는 법과 관리·교환과 반품을 네 항목으로 둔 아코디언 하나 | Breadcrumb, AspectRatio, ActionBar, BottomSheet(휴대폰 폭에서 옵션·수량), SelectableCard, TextField(글자 수·오류·흔들림), Radio, NumberInput, Button, Alert, MetadataList, Accordion, Toast(동작 단추) |
 | `cart.html` | 장바구니. 수량 바꾸기, 빼기와 되돌리기, 품절된 줄 경고와 한 번에 빼기, 무료 배송까지 남은 금액, 빈 장바구니 | Heading, Badge, Alert, NumberInput(작게), Button, Progress(필드), Toast(되돌리기), EmptyState |
 | `checkout.html` | 단계형 주문. 배송지 폼 검사(오류 요약), 결제 수단과 무통장입금 기한, 쿠폰(없는 번호·끝난 쿠폰·최소 금액), 확인과 동의, 결제 거절, 주문 완료 | Stepper, FormLayout(오류 요약), TextField, Select, SelectableCard, Alert, Badge, Checkbox, MetadataList(복사 단추), List, Spinner |
 
@@ -79,7 +79,7 @@
    - 장바구니: 수량 더하기로 무료 배송 막대가 바뀌는지, 빼기 뒤 「되돌리기」로 같은 자리에 돌아오는지
    - 주문: 1단계 빈 제출 → 오류 요약 링크, 2단계 무통장입금 고르기와 쿠폰 셋, 3단계 동의 없이 제출, `payfail=1`로 거절 알림
 
-`assets/app.css`에는 이 샘플에만 있는 배치만 둔다. Armatura의 결함을 여기서 덮어 가리지 않는다. 결함은 `src/`에서 고친다.
+`assets/app.css`에는 이 샘플에만 있는 배치만 둔다. Cherrie의 결함을 여기서 덮어 가리지 않는다. 결함은 `src/`에서 고친다.
 
 ## 지금 보이는 결함
 
@@ -87,21 +87,21 @@
 
 | 어디서 보이나 | 무엇 | 원인 |
 | --- | --- | --- |
-| 위쪽 내비게이션의 장바구니 개수(`ui-badge--count`) | 0개일 때 `hidden`을 달아도 「0」 배지가 보인다. 이 샘플은 0개면 배지를 그리지 않는 것으로 피했다(`app.js` `updateCount`) | `bundle.css`에 전역 `[hidden] { display: none }`이 없고 컴포넌트마다 따로 둔다. `.ui-badge { display: inline-flex }`가 브라우저 기본 `[hidden]`을 이긴다. Badge 말고도 `[hidden]` 규칙이 없는 부품은 같을 것으로 추정 |
-| `cart.html?cart=demo` 주문 금액의 무료 배송 막대 값(`ui-progress-field__value`) | 「329,400원 / 50,000원」의 「원」이 고정폭 글꼴 대체 글자로 그려져 글자 사이가 벌어진다 | 값 자리가 `font-mono`다. `docs/foundations/type.md` 「글자」는 한글 문장에 고정폭 글꼴을 쓰지 말라고 하는데, 값에 단위가 붙으면 한글이 들어간다 |
-| `checkout.html?…&done=1` 주문 번호 줄(`ui-metadata--horizontal` + `ui-metadata__copy`) | 키 「주문 번호」가 값 글자보다 약 7px 위에 놓인다 | 값 칸 안의 32px 복사 단추가 줄 높이를 키우는데 키는 위쪽에 맞춘다(추정) |
+| 위쪽 내비게이션의 장바구니 개수(`cherrie-badge--count`) | 0개일 때 `hidden`을 달아도 「0」 배지가 보인다. 이 샘플은 0개면 배지를 그리지 않는 것으로 피했다(`app.js` `updateCount`) | `bundle.css`에 전역 `[hidden] { display: none }`이 없고 컴포넌트마다 따로 둔다. `.cherrie-badge { display: inline-flex }`가 브라우저 기본 `[hidden]`을 이긴다. Badge 말고도 `[hidden]` 규칙이 없는 부품은 같을 것으로 추정 |
+| `cart.html?cart=demo` 주문 금액의 무료 배송 막대 값(`cherrie-progress-field__value`) | 「329,400원 / 50,000원」의 「원」이 고정폭 글꼴 대체 글자로 그려져 글자 사이가 벌어진다 | 값 자리가 `font-mono`다. `docs/foundations/type.md` 「글자」는 한글 문장에 고정폭 글꼴을 쓰지 말라고 하는데, 값에 단위가 붙으면 한글이 들어간다 |
+| `checkout.html?…&done=1` 주문 번호 줄(`cherrie-metadata--horizontal` + `cherrie-metadata__copy`) | 키 「주문 번호」가 값 글자보다 약 7px 위에 놓인다 | 값 칸 안의 32px 복사 단추가 줄 높이를 키우는데 키는 위쪽에 맞춘다(추정) |
 
 결함은 아니지만 알아 둘 것: Phosphor 묶음(`vendor/phosphor/`)에 장바구니·가방·트럭 아이콘이 없어 장바구니 단추는 글자로만 둔다.
 
-고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시하고 본문을 쪽 틀(`<main class="ui-page">`)로 바꿨다. `app-main`이 선언하던 옛 쪽 아래 여백(`--page-bottom`)과 위아래 여백을 지우고, 바깥 감싸개 `<div class="app-page">`와 `app-main` 클래스도 지웠다. 바닥 안내 줄을 화면 아래에 붙이는 일은 `body`의 세로 flex 줄과 쪽 틀의 `flex: 1 1 auto`가 맡는다. 쪽 이름(`data-page`)은 `body`에 단다. 휴대폰 바닥 구매 단추 줄은 쪽 틀의 아래 여백만큼 내려가 바닥에 붙는다. 숫자 변형과 `--space-16` 이상 직접 값을 역할(`gap-*`·`pad-box-*`)로 바꿨다. 주소 단계 제목을 폼 밖으로 꺼내 제목 아래가 위보다 좁다. 연락처는 `ui-field--medium`, 우편번호는 `ui-field--short` 폭이다.
+고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시하고 본문을 쪽 틀(`<main class="cherrie-page">`)로 바꿨다. `app-main`이 선언하던 옛 쪽 아래 여백(`--cherrie-page-bottom`)과 위아래 여백을 지우고, 바깥 감싸개 `<div class="app-page">`와 `app-main` 클래스도 지웠다. 바닥 안내 줄을 화면 아래에 붙이는 일은 `body`의 세로 flex 줄과 쪽 틀의 `flex: 1 1 auto`가 맡는다. 쪽 이름(`data-page`)은 `body`에 단다. 휴대폰 바닥 구매 단추 줄은 쪽 틀의 아래 여백만큼 내려가 바닥에 붙는다. 숫자 변형과 `--cherrie-space-16` 이상 직접 값을 역할(`gap-*`·`pad-box-*`)로 바꿨다. 주소 단계 제목을 폼 밖으로 꺼내 제목 아래가 위보다 좁다. 연락처는 `cherrie-field--medium`, 우편번호는 `cherrie-field--short` 폭이다.
 
 고친 기록(2026-12-06, 샘플 화면 검토): 상품 카드의 할인·품절 배지를 사진 위에 얹고 설명을 두 줄로 줄였다. 상품 쪽 옵션 카드를 한 칸으로 쌓고, 390px에서 「장바구니에 담기·바로 주문하기」를 화면 아래 고정 줄로 두었다. 알림은 `data-sticky-bottom`으로 그 줄 위에 뜬다. 상품 쪽에서도 TopNav의 해당 분류가 지금 자리로 보이게 `aria-current="page"`를 붙였다(DS가 `page` 값만 꾸미므로 `location`이 아니라 `page`를 썼다). 장바구니의 무료 배송 줄은 「무료 배송 조건을 채웠습니다 · 50,000원 이상 · 무료 배송」으로 바꿨다. 머리에 「샘플 모음」 링크를 두고 메뉴 바닥 단추는 뺐다.
 
-남은 것: 조건에 맞는 상품이 없을 때 빈 상태의 깔때기 아이콘이 24px로 다른 아이콘(20px)보다 크다. EmptyState(`ui-empty__mark`)의 정해진 크기라 `src/` 몫으로 남긴다.
+남은 것: 조건에 맞는 상품이 없을 때 빈 상태의 깔때기 아이콘이 24px로 다른 아이콘(20px)보다 크다. EmptyState(`cherrie-empty__mark`)의 정해진 크기라 `src/` 몫으로 남긴다.
 
 고친 기록(2026-12-06, 모바일 CSS 작업):
 
-- 네 쪽의 `<html>`에 `data-preset="consumer"`를 단다. 소비자 화면 프리셋이라 주 단추(`ui-btn--primary`)가 검정 대신 체리(`key-solid`)가 된다. 다른 아홉 샘플은 기본값(검정 주 단추)이다.
-- 위 막대의 「장바구니」 글자 링크를 장바구니 아이콘과 개수 배지(`ui-badge--count`)로 바꿨다. 이름은 `aria-label`(「장바구니, 상품 N개」)이 말한다.
-- 상품 목록 카드를 `ui-card--product`(테두리 없는 1:1 사진, 이름·설명·가격 한 줄씩)로 바꾸고, 격자를 4·3·2열로 고정했다. 390px에서 사진은 약 170px 정사각이다. 사진은 그대로다.
+- 네 쪽의 `<html>`에 `data-preset="consumer"`를 단다. 소비자 화면 프리셋이라 주 단추(`cherrie-btn--primary`)가 검정 대신 체리(`key-solid`)가 된다. 다른 아홉 샘플은 기본값(검정 주 단추)이다.
+- 위 막대의 「장바구니」 글자 링크를 장바구니 아이콘과 개수 배지(`cherrie-badge--count`)로 바꿨다. 이름은 `aria-label`(「장바구니, 상품 N개」)이 말한다.
+- 상품 목록 카드를 `cherrie-card--product`(테두리 없는 1:1 사진, 이름·설명·가격 한 줄씩)로 바꾸고, 격자를 4·3·2열로 고정했다. 390px에서 사진은 약 170px 정사각이다. 사진은 그대로다.
 - 상품 쪽의 샘플 전용 하단 고정 줄(`app.css`의 `.app-buy__actions` 규칙)을 지우고 ActionBar로 바꿨다. 767px 이하에서는 `product.js`가 줄을 본문(`.app-main`) 끝으로 옮겨 sticky로 화면 바닥에 붙인다. 넓은 화면에서는 폼 끝에 오른쪽 정렬로 놓인다. 주 단추(장바구니에 담기)를 줄의 끝에 둔다.

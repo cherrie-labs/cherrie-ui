@@ -1,0 +1,68 @@
+{
+  "component": "Card",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "article",
+      "class": "cherrie-card",
+      "variants": {
+        "interactive": {
+          "true": "cherrie-card--interactive"
+        },
+        "density": {
+          "compact": "cherrie-card--compact"
+        },
+        "variant": {
+          "sunken": "cherrie-card--sunken"
+        },
+        "product": {
+          "true": "cherrie-card--product"
+        }
+      },
+      "note": "눌리는 카드는 as=\"a\" + interactive"
+    },
+    "head": {
+      "name": "Header",
+      "tag": "div",
+      "class": "cherrie-card__head",
+      "in": "root"
+    },
+    "title": {
+      "name": "Title",
+      "tag": "h3",
+      "class": "cherrie-card__title",
+      "in": "head"
+    },
+    "meta": {
+      "name": "Meta",
+      "tag": "div",
+      "class": "cherrie-card__meta",
+      "in": "head"
+    },
+    "end": {
+      "name": "End",
+      "tag": "div",
+      "class": "cherrie-card__end",
+      "in": "head"
+    },
+    "body": {
+      "name": "Body",
+      "tag": "div",
+      "class": "cherrie-card__body",
+      "in": "root"
+    },
+    "price": {
+      "name": "Price",
+      "tag": "span",
+      "class": "cherrie-card__price",
+      "in": "root"
+    },
+    "foot": {
+      "name": "Footer",
+      "tag": "div",
+      "class": "cherrie-card__foot",
+      "in": "root"
+    }
+  }
+}

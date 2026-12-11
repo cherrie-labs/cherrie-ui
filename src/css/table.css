@@ -1,355 +1,356 @@
 /* Table */
 /* 선은 두 단계다. 바깥 틀·열 머리 아래는 border, 행 사이(행 머리 칸·td·쌓인 행)는 한 단계 옅은 border-subtle.
    칸 바탕은 --_cell-bg(기본 surface)다. 휴대폰에서 화면 끝까지 붙을 때는 페이지 바탕(bg)으로 바뀐다 */
-.ui-table-wrap {
-  --_cell-bg: var(--surface); --_row-px: var(--pad-box-inline);
-  overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--_cell-bg);
+.cherrie-table-wrap {
+  --_cell-bg: var(--cherrie-surface); --_row-px: var(--cherrie-pad-box-inline);
+  overflow-x: auto; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); background: var(--_cell-bg);
   /* 표와 넘침 그림자를 한 칸에 겹친다. 칸 폭은 「감싸개 폭과 표의 최소 폭 중 큰 값」이라 블록 안의 표와 같게 잡힌다 */
   display: grid; grid-template-columns: minmax(min-content, 1fr);
-  /* 칸 안의 화면 낭독기용 글자(ui-sr-only, position: absolute)가 감싸개 스크롤 안에 머문다. 없으면 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘친다 */
+  /* 칸 안의 화면 낭독기용 글자(cherrie-sr-only, position: absolute)가 감싸개 스크롤 안에 머문다. 없으면 표를 옆으로 미는 폭에서 쪽 전체가 가로로 넘친다 */
   position: relative;
 }
-.ui-table-wrap > .ui-table { grid-area: 1 / 1; }
+.cherrie-table-wrap > .cherrie-table { grid-area: 1 / 1; }
 /* 가로로 넘치면 더 있는 쪽 끝에 안쪽 그림자를 그린다. 그림자는 칸 끝에 붙어(sticky) 스크롤해도 보이는 끝에 머문다.
    넘침 표시([data-overflow-start]·[data-overflow-end])는 스크립트가 잰다 */
-.ui-table-wrap::before, .ui-table-wrap::after {
-  content: ""; grid-area: 1 / 1; align-self: stretch; position: sticky; z-index: 4; width: var(--space-24); pointer-events: none;
-  opacity: 0; transition: opacity var(--duration-quick) var(--ease-smooth-out);
+.cherrie-table-wrap::before, .cherrie-table-wrap::after {
+  content: ""; grid-area: 1 / 1; align-self: stretch; position: sticky; z-index: 4; width: var(--cherrie-space-24); pointer-events: none;
+  opacity: 0; transition: opacity var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-.ui-table-wrap::before { justify-self: start; left: 0; background: linear-gradient(to right, var(--overlay), transparent); }
-.ui-table-wrap::after { justify-self: end; right: 0; background: linear-gradient(to left, var(--overlay), transparent); }
-.ui-table-wrap[data-overflow-end]::after { opacity: 1; }
+.cherrie-table-wrap::before { justify-self: start; left: 0; background: linear-gradient(to right, var(--cherrie-overlay), transparent); }
+.cherrie-table-wrap::after { justify-self: end; right: 0; background: linear-gradient(to left, var(--cherrie-overlay), transparent); }
+.cherrie-table-wrap[data-overflow-end]::after { opacity: 1; }
 /* 첫 열이 고정된 표는 고정 칸의 구분선이 시작 쪽 넘침을 알린다 */
-.ui-table-wrap[data-overflow-start]:not(:has(.ui-table__sticky))::before { opacity: 1; }
+.cherrie-table-wrap[data-overflow-start]:not(:has(.cherrie-table__sticky))::before { opacity: 1; }
 /* 세로로도 스크롤: 머리(th)가 위에 붙어 따라온다. 높이는 --_max (기본 480px) */
-.ui-table-wrap--scroll { max-height: var(--_max, 480px); overflow: auto; }
+.cherrie-table-wrap--scroll { max-height: var(--_max, 480px); overflow: auto; }
 /* 아래에 행이 더 있으면 상자 아래 space-32 의 행을 흐리게 지운다. 상자 밑변에 반쯤 걸린 행이 잘린 것이 아니라 이어진다는 표시다.
    칸 바탕이 불투명해 그림자를 깔 수 없으므로 mask 로 지운다. 틀(1px 테두리·밑변·둥근 모서리)은 지우지 않도록 그 자리만 덧칠한다 */
-.ui-table-wrap--scroll[data-overflow-bottom] {
+.cherrie-table-wrap--scroll[data-overflow-bottom] {
   mask-image:
-    linear-gradient(to bottom, #000 calc(100% - var(--space-32)), transparent),
+    linear-gradient(to bottom, #000 calc(100% - var(--cherrie-space-32)), transparent),
     linear-gradient(to right, #000 1px, transparent 1px calc(100% - 1px), #000 calc(100% - 1px)),
     linear-gradient(#000, #000),
-    linear-gradient(to right, #000 var(--radius-lg), transparent var(--radius-lg) calc(100% - var(--radius-lg)), #000 calc(100% - var(--radius-lg)));
-  mask-size: 100% 100%, 100% 100%, 100% 1px, 100% var(--radius-lg);
+    linear-gradient(to right, #000 var(--cherrie-radius-lg), transparent var(--cherrie-radius-lg) calc(100% - var(--cherrie-radius-lg)), #000 calc(100% - var(--cherrie-radius-lg)));
+  mask-size: 100% 100%, 100% 100%, 100% 1px, 100% var(--cherrie-radius-lg);
   mask-position: 0 0, 0 0, 0 100%, 0 100%;
   mask-repeat: no-repeat;
 }
 /* 칸 선이 칸과 함께 움직이도록 separate 로 둔다(머리 고정·첫 열 고정에 필요) */
-.ui-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--copy-cell); color: var(--text); }
+.cherrie-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--cherrie-copy-cell); color: var(--cherrie-text); }
 /* 열 머리(thead th·scope="col"): 옅은 바탕에 위에 붙는다. 긴 머리는 낱말 단위로 줄을 바꿔 열이 넓어지지 않게 한다(숫자 열 머리만 한 줄) */
-.ui-table th {
-  text-align: left; padding: var(--space-8) var(--space-16);
-  font: 600 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); word-break: keep-all; overflow-wrap: break-word;
+.cherrie-table th {
+  text-align: left; padding: var(--cherrie-space-8) var(--cherrie-space-16);
+  font: 600 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); word-break: keep-all; overflow-wrap: break-word;
 }
-.ui-table thead th, .ui-table th[scope="col"] {
-  position: sticky; top: 0; z-index: 2; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
+.cherrie-table thead th, .cherrie-table th[scope="col"] {
+  position: sticky; top: 0; z-index: 2; background: var(--cherrie-bg-subtle); border-bottom: 1px solid var(--cherrie-border);
 }
 /* 행 머리(tbody th·scope="row"): 그 행의 이름이다. 열 머리 모양을 따르지 않고 칸처럼 읽히며 본문 글자색을 쓴다 */
-.ui-table tbody th, .ui-table tfoot th, .ui-table th[scope="row"], .ui-table th[scope="colgroup"] {
-  height: var(--row-h); padding: var(--_pb) var(--space-16); background: var(--_cell-bg, var(--surface)); border-bottom: 1px solid var(--border-subtle);
-  font: 500 var(--copy-cell-size)/var(--copy-cell-line) var(--font-sans); color: var(--text); vertical-align: middle;
+.cherrie-table tbody th, .cherrie-table tfoot th, .cherrie-table th[scope="row"], .cherrie-table th[scope="colgroup"] {
+  height: var(--cherrie-row-h); padding: var(--_pb) var(--cherrie-space-16); background: var(--_cell-bg, var(--cherrie-surface)); border-bottom: 1px solid var(--cherrie-border-subtle);
+  font: 500 var(--cherrie-copy-cell-size)/var(--cherrie-copy-cell-line) var(--cherrie-font-sans); color: var(--cherrie-text); vertical-align: middle;
 }
-.ui-table > :last-child > tr:last-child th { border-bottom: 0; } /* 표 전체의 마지막 행만. 묶음(tbody)이 여럿이면 묶음 사이 선은 남긴다 */
+.cherrie-table > :last-child > tr:last-child th { border-bottom: 0; } /* 표 전체의 마지막 행만. 묶음(tbody)이 여럿이면 묶음 사이 선은 남긴다 */
 /* 좁아져도 한글을 글자 단위로 꺾지 않고 낱말 단위로 꺾는다. 그래도 모자라면 표가 가로로 밀린다 */
-/* 칸 높이(row-h)는 아래 선을 포함해 잰다. ui-root 밖에 놓여도 같도록 칸만 border-box 로 못 박는다 */
-.ui-table :is(td, th) { box-sizing: border-box; }
-.ui-table :is(td, tbody th) { --control-h: var(--control-h-row); --control-icon: var(--control-h-row); }
+/* 칸 높이(row-h)는 아래 선을 포함해 잰다. cherrie-root 밖에 놓여도 같도록 칸만 border-box 로 못 박는다 */
+.cherrie-table :is(td, th) { box-sizing: border-box; }
+.cherrie-table :is(td, tbody th) { --cherrie-control-h: var(--cherrie-control-h-row); --cherrie-control-icon: var(--cherrie-control-h-row); }
 /* 행 높이: 칸 높이는 row-h(아래 선 1px 포함 33 · 45 · 55. 표 칸의 height 는 선을 포함해 잰다)이고, 내용이 더 높으면 칸이 늘어난다.
-   글자 칸의 위아래 여백은 (row-h − 1 − 칸 줄 높이) ÷ 2 로, 세 밀도에서 pad-row-block(6 · 12 · 16, 손가락 화면·600px 미만 12 · 12 · 16)과 같다.
+   글자 칸의 위아래 여백은 (row-h − 1 − 칸 줄 높이) ÷ 2 로, 세 밀도에서 pad-row-block(6 · 12 · 16, 손가락 화면·640px 미만 12 · 12 · 16)과 같다.
    한 줄 글자는 행 높이에 꼭 맞고, 여러 줄로 감겨도 여백이 그대로 남아 글자가 행 선에 닿지 않는다. 행 높이 변형(--compact 등)이 글자 크기가 다른 밀도에 걸려도 한 줄 행은 row-h 다.
-   보조 줄(ui-table__sub)이 있는 칸도 같은 여백이라 두 줄 행은 compact 49 · regular 61 · spacious 71 이다 */
-.ui-table :is(td, tbody th) { --_pb: max(0px, (var(--row-h) - 1px - var(--copy-cell-line)) / 2); }
-.ui-table td { height: var(--row-h); padding: var(--_pb) var(--space-16); border-bottom: 1px solid var(--border-subtle); background: var(--_cell-bg, var(--surface)); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
-.ui-table > :last-child > tr:last-child td { border-bottom: 0; }
+   보조 줄(cherrie-table__sub)이 있는 칸도 같은 여백이라 두 줄 행은 compact 49 · regular 61 · spacious 71 이다 */
+.cherrie-table :is(td, tbody th) { --_pb: max(0px, (var(--cherrie-row-h) - 1px - var(--cherrie-copy-cell-line)) / 2); }
+.cherrie-table td { height: var(--cherrie-row-h); padding: var(--_pb) var(--cherrie-space-16); border-bottom: 1px solid var(--cherrie-border-subtle); background: var(--_cell-bg, var(--cherrie-surface)); vertical-align: middle; word-break: keep-all; overflow-wrap: break-word; }
+.cherrie-table > :last-child > tr:last-child td { border-bottom: 0; }
 /* 조작 요소 칸: 글자 줄보다 높은 요소(행 안 단추·입력 칸·선택 상자·체크 상자·스위치·배지·태그·아바타·펼침 단추와 그 묶음)를 바로 아래 자식으로 둔 칸은
-   위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·600px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
+   위아래 여백을 (row-h − 1 − control-h-row) ÷ 2(2 · 6 · 11, 손가락 화면·640px 미만 0 · 0 · 5)로 줄여, 높이가 control-h-row 이하인 요소가 든 행도 row-h 가 된다.
    요소가 제목·설명 아래 줄처럼 다른 상자 안에 든 칸은 여러 줄 칸으로 보고 줄이지 않는다.
    보조 줄이 함께 든 칸은 두 줄 행이라 줄이지 않는다(「한 줄」에서는 보조 줄이 숨으므로 줄인다).
-   복사 단추가 붙은 이름(CopyButton 의 ui-copy-text)도 조작 요소다. 이름 칸 글자(ui-table__primary·ui-table__nowrap)에 한 겹 싸여 있거나,
-   조작 요소만 든 묶음(ui-cluster)에 모여 있어도 같다 */
-.ui-table :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand, .ui-copy-text)):not(:has(.ui-table__sub)),
-.ui-table :is(td, tbody th):has(> :is(.ui-table__primary, .ui-table__nowrap) > .ui-copy-text):not(:has(.ui-table__sub)),
-.ui-table :is(td, tbody th):has(> .ui-cluster > .ui-copy-text):not(:has(> .ui-cluster > :not(.ui-copy-text, .ui-btn, .ui-badge, .ui-tag), .ui-table__sub)),
-.ui-table--single :is(td, tbody th):has(> :is(.ui-btn, .ui-input, .ui-input-wrap, .ui-select, .ui-check, .ui-radio, .ui-switch, .ui-badge, .ui-tag, .ui-tag-group, .ui-avatar, .ui-avatar-stack, .ui-toggle-button, .ui-button-group, .ui-segmented, .ui-menu-anchor, .ui-table__expand, .ui-copy-text), > :is(.ui-table__primary, .ui-table__nowrap) > .ui-copy-text) {
-  --_pb: calc((var(--row-h) - 1px - var(--control-h-row)) / 2);
+   복사 단추가 붙은 이름(CopyButton 의 cherrie-copy-text)도 조작 요소다. 이름 칸 글자(cherrie-table__primary·cherrie-table__nowrap)에 한 겹 싸여 있거나,
+   조작 요소만 든 묶음(cherrie-cluster)에 모여 있어도 같다 */
+.cherrie-table :is(td, tbody th):has(> :is(.cherrie-btn, .cherrie-input, .cherrie-input-wrap, .cherrie-select, .cherrie-check, .cherrie-radio, .cherrie-switch, .cherrie-badge, .cherrie-tag, .cherrie-tag-group, .cherrie-avatar, .cherrie-avatar-stack, .cherrie-toggle-button, .cherrie-button-group, .cherrie-segmented, .cherrie-menu-anchor, .cherrie-table__expand, .cherrie-copy-text)):not(:has(.cherrie-table__sub)),
+.cherrie-table :is(td, tbody th):has(> :is(.cherrie-table__primary, .cherrie-table__nowrap) > .cherrie-copy-text):not(:has(.cherrie-table__sub)),
+.cherrie-table :is(td, tbody th):has(> .cherrie-cluster > .cherrie-copy-text):not(:has(> .cherrie-cluster > :not(.cherrie-copy-text, .cherrie-btn, .cherrie-badge, .cherrie-tag), .cherrie-table__sub)),
+.cherrie-table--single :is(td, tbody th):has(> :is(.cherrie-btn, .cherrie-input, .cherrie-input-wrap, .cherrie-select, .cherrie-check, .cherrie-radio, .cherrie-switch, .cherrie-badge, .cherrie-tag, .cherrie-tag-group, .cherrie-avatar, .cherrie-avatar-stack, .cherrie-toggle-button, .cherrie-button-group, .cherrie-segmented, .cherrie-menu-anchor, .cherrie-table__expand, .cherrie-copy-text), > :is(.cherrie-table__primary, .cherrie-table__nowrap) > .cherrie-copy-text) {
+  --_pb: calc((var(--cherrie-row-h) - 1px - var(--cherrie-control-h-row)) / 2);
 }
 /* 행 안의 작은 단추·입력 칸(--sm)도 행 안 조작 높이를 따른다. 크기 변형을 적어도 compact 행(control-h-row 28)이 33px 를 넘지 않는다.
    빈 상태·상세 행은 행이 아니라 상자라 제 크기 그대로다 */
-.ui-table tr:not(.ui-table__empty, .ui-table__detail) > :is(td, th) .ui-btn--sm { --_h: var(--control-h-row); }
-.ui-table tr:not(.ui-table__empty, .ui-table__detail) > :is(td, th) :is(.ui-input--sm, .ui-select--sm) { height: var(--control-h-row); }
+.cherrie-table tr:not(.cherrie-table__empty, .cherrie-table__detail) > :is(td, th) .cherrie-btn--sm { --_h: var(--cherrie-control-h-row); }
+.cherrie-table tr:not(.cherrie-table__empty, .cherrie-table__detail) > :is(td, th) :is(.cherrie-input--sm, .cherrie-select--sm) { height: var(--cherrie-control-h-row); }
 /* 줄 전체를 쓰는 행(상세·묶음 머리·빈 행)과 열 묶음 머리는 행 높이를 따르지 않는다 */
-.ui-table tr:is(.ui-table__detail, .ui-table__group, .ui-table__empty) > td, .ui-table th[scope="colgroup"] { height: auto; }
+.cherrie-table tr:is(.cherrie-table__detail, .cherrie-table__group, .cherrie-table__empty) > td, .cherrie-table th[scope="colgroup"] { height: auto; }
 
 /* 행 높이 변형: 이 표 하나만 세로 값을 바꾼다. 좌우 시작선·글자는 사이트 밀도를 따른다 */
-.ui-table--compact { --row-h: 33px; --pad-row-block: var(--space-6); }
-.ui-table--comfortable { --row-h: 55px; --pad-row-block: var(--space-16); }
-/* 손가락 화면·600px 미만: 촘촘한 표도 행 안 조작 요소(44px)가 들어가는 45px 행이다 */
-@media (pointer: coarse), (max-width: 599.98px) {
-  .ui-table--compact { --row-h: 45px; --pad-row-block: var(--space-12); }
+.cherrie-table--compact { --cherrie-row-h: 33px; --cherrie-pad-row-block: var(--cherrie-space-6); }
+.cherrie-table--comfortable { --cherrie-row-h: 55px; --cherrie-pad-row-block: var(--cherrie-space-16); }
+/* 손가락 화면·640px 미만: 촘촘한 표도 행 안 조작 요소(44px)가 들어가는 45px 행이다 */
+@media (pointer: coarse), (max-width: 639.98px) {
+  .cherrie-table--compact { --cherrie-row-h: 45px; --cherrie-pad-row-block: var(--cherrie-space-12); }
 }
 /* 한 줄(DataTable 「한 줄」 탭이 단다): 보조 줄을 화면에서만 숨겨 모든 행을 한 줄 행 높이로 둔다. 화면 낭독기는 그대로 읽는다.
-   숨긴 글은 스크립트가 칸의 title 로도 옮긴다. 600px 미만 쌓기에서는 숨기지 않는다(아래 쌓기 블록) */
-.ui-table--single .ui-table__sub { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+   숨긴 글은 스크립트가 칸의 title 로도 옮긴다. 640px 미만 쌓기에서는 숨기지 않는다(아래 쌓기 블록) */
+.cherrie-table--single .cherrie-table__sub { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 행의 바깥 가장자리: 첫 칸 왼쪽·끝 칸 오른쪽은 상자 안쪽 여백(pad-box-inline)이다. 한 열에 카드와 표를 쌓으면 글자가 같은 x 에서 시작한다.
    칸과 칸 사이 좌우 여백은 밀도와 무관하게 16 이다. 선택 칸은 40px 칸 가운데에 체크 상자를 둔다.
-   600px 미만 쌓기(ui-table--stack)에서는 쌓기 블록이 이 여백을 0 으로 되돌린다 */
-.ui-table :is(th, td):first-child:not(.ui-table__select) { padding-left: var(--pad-box-inline); }
-.ui-table :is(th, td):last-child:not(.ui-table__select) { padding-right: var(--pad-box-inline); }
+   640px 미만 쌓기(cherrie-table--stack)에서는 쌓기 블록이 이 여백을 0 으로 되돌린다 */
+.cherrie-table :is(th, td):first-child:not(.cherrie-table__select) { padding-left: var(--cherrie-pad-box-inline); }
+.cherrie-table :is(th, td):last-child:not(.cherrie-table__select) { padding-right: var(--cherrie-pad-box-inline); }
 
 /* 고정 배치: 열 너비는 colgroup 의 col 로 준다 */
-.ui-table--fixed { table-layout: fixed; }
+.cherrie-table--fixed { table-layout: fixed; }
 
 /* 첫 열 고정: 가로로 밀면 왼쪽에 붙고 오른쪽에 선이 생긴다 */
 /* 구분선은 border 대신 같은 칸의 안쪽 그림자로 그린다. 아래 선(border-bottom)과 같은 요소에 있어 이웃 칸의 선과 끊기지 않는다 */
-.ui-table th.ui-table__sticky, .ui-table td.ui-table__sticky { position: sticky; left: 0; box-shadow: inset -1px 0 0 var(--border); }
-.ui-table td.ui-table__sticky { z-index: 1; }
-.ui-table th.ui-table__sticky { z-index: 3; }
-.ui-table tbody th.ui-table__sticky, .ui-table th[scope="row"].ui-table__sticky { z-index: 1; }
+.cherrie-table th.cherrie-table__sticky, .cherrie-table td.cherrie-table__sticky { position: sticky; left: 0; box-shadow: inset -1px 0 0 var(--cherrie-border); }
+.cherrie-table td.cherrie-table__sticky { z-index: 1; }
+.cherrie-table th.cherrie-table__sticky { z-index: 3; }
+.cherrie-table tbody th.cherrie-table__sticky, .cherrie-table th[scope="row"].cherrie-table__sticky { z-index: 1; }
 
-.ui-table__primary { color: var(--text); font-weight: 500; }
-/* 남는 폭을 가질 열: 열 머리(thead th·th[scope="col"]) 또는 col 에 ui-table__primary 를 단다. 표 하나에 한 열이다.
+.cherrie-table__primary { color: var(--cherrie-text); font-weight: 500; }
+/* 남는 폭을 가질 열: 열 머리(thead th·th[scope="col"]) 또는 col 에 cherrie-table__primary 를 단다. 표 하나에 한 열이다.
    이 열이 표의 남는 폭을 모두 갖고(width: 100%), 다른 열은 내용 폭으로 준다. 다른 열의 머리는 줄을 바꾸지 않는다.
-   다른 열의 칸에 띄어쓰기가 있는 짧은 값(날짜·「담당자 없음」·「주문 제작」)이 있으면 ui-table__nowrap 을 단다. 달지 않으면 그 열은 낱말 폭까지 줄어 줄이 감긴다.
-   그 열의 칸(td.ui-table__primary) 안 말줄임 글(ui-table__truncate)은 240px 에서 멈추지 않고 열 폭을 다 쓰며, 최소 폭을 표에 보태지 않는다.
-   그래서 좁은 화면에서는 이 열이 먼저 줄고(--_min, 기본 160px 까지) 그다음에 표가 가로로 밀린다 */
-.ui-table :is(thead th, th[scope="col"], col).ui-table__primary { width: 100%; min-width: var(--_min, 160px); }
-.ui-table:has(> thead > tr > th.ui-table__primary, > colgroup > col.ui-table__primary) :is(thead th, th[scope="col"]):not(.ui-table__primary) { white-space: nowrap; }
-.ui-table td.ui-table__primary .ui-table__truncate { width: 0; min-width: 100%; max-width: none; }
-/* 식별자 표(API 참조): 꺾지 않는 식별자 칸(ui-table__nowrap)과 같은 행에서 칸 자체에 ui-table__primary 를 단 설명 열이 남는 폭을 모두 갖는다.
-   식별자 열은 내용 폭에 맞는다. 식별자 칸이 없는 행(이름 열에 ui-table__primary 를 단 업무 표)과 글자에만 단 span 은 폭을 바꾸지 않는다 */
-.ui-table tr:has(> .ui-table__nowrap) > :is(td, th).ui-table__primary { width: 100%; }
+   다른 열의 칸에 띄어쓰기가 있는 짧은 값(날짜·「담당자 없음」·「주문 제작」)이 있으면 cherrie-table__nowrap 을 단다. 달지 않으면 그 열은 낱말 폭까지 줄어 줄이 감긴다.
+   그 열의 칸(td.cherrie-table__primary) 안 말줄임 글(cherrie-table__truncate)은 240px 에서 멈추지 않고 열 폭을 다 쓰며, 최소 폭을 표에 보태지 않는다.
+   그래서 좁은 화면에서는 이 열이 먼저 줄고(--_min, 기본 160px 까지) 그다음에 표가 가로로 밀린다.
+   --_fill: 1 은 헤드리스 DataTable 이 재어 읽는 표시다(남는 폭을 갖는 열은 폭을 잠그지 않고, 이 열이 없는 표는 잠그지 않는다) */
+.cherrie-table :is(thead th, th[scope="col"], col).cherrie-table__primary { width: 100%; min-width: var(--_min, 160px); --_fill: 1; }
+.cherrie-table:has(> thead > tr > th.cherrie-table__primary, > colgroup > col.cherrie-table__primary) :is(thead th, th[scope="col"]):not(.cherrie-table__primary) { white-space: nowrap; }
+.cherrie-table td.cherrie-table__primary .cherrie-table__truncate { width: 0; min-width: 100%; max-width: none; }
+/* 식별자 표(API 참조): 꺾지 않는 식별자 칸(cherrie-table__nowrap)과 같은 행에서 칸 자체에 cherrie-table__primary 를 단 설명 열이 남는 폭을 모두 갖는다.
+   식별자 열은 내용 폭에 맞는다. 식별자 칸이 없는 행(이름 열에 cherrie-table__primary 를 단 업무 표)과 글자에만 단 span 은 폭을 바꾸지 않는다 */
+.cherrie-table tr:has(> .cherrie-table__nowrap) > :is(td, th).cherrie-table__primary { width: 100%; }
 /* 꺾지 않는 칸 글자: 주문 번호·코드처럼 붙임표에서 꺾이면 안 되는 값 */
-.ui-table__nowrap { white-space: nowrap; }
+.cherrie-table__nowrap { white-space: nowrap; }
 /* 칸 안의 인라인 코드·날짜(time)·숫자 칸은 늘 한 줄이다. 「radius- / md」, 「10-17 / 09:12」, 「12 / 24」로 꺾이지 않는다.
    열이 그 폭보다 좁아지지 않고, 모자라면 표가 가로로 밀린다 */
-.ui-table :is(td, th) code, .ui-table :is(td, th) time, .ui-table td.ui-table__num { white-space: nowrap; overflow-wrap: normal; }
-/* 짧은 열은 내용 폭이다(남는 폭을 가질 열은 하나다). 숫자 칸(ui-table__num)·꺾지 않는 칸(td.ui-table__nowrap)·배지 하나만 든 상태 칸,
+.cherrie-table :is(td, th) code, .cherrie-table :is(td, th) time, .cherrie-table td.cherrie-table__num { white-space: nowrap; overflow-wrap: normal; }
+/* 짧은 열은 내용 폭이다(남는 폭을 가질 열은 하나다). 숫자 칸(cherrie-table__num)·꺾지 않는 칸(td.cherrie-table__nowrap)·배지 하나만 든 상태 칸,
    그리고 DataTable 의 숫자·날짜 열 머리(data-type)는 width: 1% 로 줄을 바꾸지 않고 제 글 폭만 쓴다.
-   그래서 남는 폭은 짧은 열이 아닌 글 열(이름·제목·설명)로 간다. 글 열이 둘 이상이면 하나에 ui-table__primary 머리를 단다.
-   펼침 단추만 든 칸도 단추 폭이다. 고정 배치(ui-table--fixed)는 col 로 폭을 주므로 건드리지 않는다. 600px 미만 쌓기는 칸 폭을 auto 로 되돌린다 */
-.ui-table:not(.ui-table--fixed) :is(th, td):is(.ui-table__num, [data-type="number"], [data-type="date"]),
-.ui-table:not(.ui-table--fixed) td.ui-table__nowrap,
-.ui-table:not(.ui-table--fixed) td:has(> :is(.ui-badge, .ui-table__expand):only-child) { width: 1%; white-space: nowrap; }
+   그래서 남는 폭은 짧은 열이 아닌 글 열(이름·제목·설명)로 간다. 글 열이 둘 이상이면 하나에 cherrie-table__primary 머리를 단다.
+   펼침 단추만 든 칸도 단추 폭이다. 고정 배치(cherrie-table--fixed)는 col 로 폭을 주므로 건드리지 않는다. 640px 미만 쌓기는 칸 폭을 auto 로 되돌린다 */
+.cherrie-table:not(.cherrie-table--fixed) :is(th, td):is(.cherrie-table__num, [data-type="number"], [data-type="date"]),
+.cherrie-table:not(.cherrie-table--fixed) td.cherrie-table__nowrap,
+.cherrie-table:not(.cherrie-table--fixed) td:has(> :is(.cherrie-badge, .cherrie-table__expand):only-child) { width: 1%; white-space: nowrap; }
 /* 본문 폭(content-max 1200)보다 넓은 쪽(data-width="full", 2560 화면에서 1680)에서는 남는 폭을 한 열에 몰지 않는다.
    몰면 이름 열이 이름 뒤로 1,000px 가까이 비고 짧은 열은 오른쪽 끝에 뭉친다(TemplateTable 2560). 이 폭에서는 짧은 열도 줄을 바꿀 일이 없으므로
    모든 열을 자동 폭으로 돌려 남는 폭을 열마다 내용 폭에 비례해 나눈다. 고정 배치와 쌓인 표는 건드리지 않는다 */
-@container ui-page (min-width: 1201px) {
-  .ui-table:not(.ui-table--fixed) :is(thead th, th[scope="col"], col).ui-table__primary,
-  .ui-table:not(.ui-table--fixed) tr:has(> .ui-table__nowrap) > :is(td, th).ui-table__primary,
-  .ui-table:not(.ui-table--fixed) :is(th, td):is(.ui-table__num, [data-type="number"], [data-type="date"]),
-  .ui-table:not(.ui-table--fixed) td.ui-table__nowrap,
-  .ui-table:not(.ui-table--fixed) td:has(> :is(.ui-badge, .ui-table__expand):only-child) { width: auto; }
+@container cherrie-page (min-width: 1201px) {
+  .cherrie-table:not(.cherrie-table--fixed) :is(thead th, th[scope="col"], col).cherrie-table__primary,
+  .cherrie-table:not(.cherrie-table--fixed) tr:has(> .cherrie-table__nowrap) > :is(td, th).cherrie-table__primary,
+  .cherrie-table:not(.cherrie-table--fixed) :is(th, td):is(.cherrie-table__num, [data-type="number"], [data-type="date"]),
+  .cherrie-table:not(.cherrie-table--fixed) td.cherrie-table__nowrap,
+  .cherrie-table:not(.cherrie-table--fixed) td:has(> :is(.cherrie-badge, .cherrie-table__expand):only-child) { width: auto; }
 }
 /* 꺾지 않는 칸 안의 태그 묶음도 한 줄로 둔다. 남는 폭을 가질 열이 있는 표에서 이 열은 내용 폭으로 줄어, 줄바꿈을 허용하면 태그가 세로로 쌓인다 */
-.ui-table__nowrap .ui-tag-group, .ui-table__nowrap.ui-tag-group { flex-wrap: nowrap; }
-/* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). ui-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
+.cherrie-table__nowrap .cherrie-tag-group, .cherrie-table__nowrap.cherrie-tag-group { flex-wrap: nowrap; }
+/* 칸 안 글자 색: 상태를 글자색으로만 알리는 짧은 값(「주문 제작」·재고 0). cherrie-text--muted·--danger 는 본문 글자(copy-body)를 다시 정해
    칸 글자(copy-cell)와 크기가 갈리므로, 칸 안에서는 글자 크기를 두고 색만 바꾼다. 위험 값은 색만으로 알리지 않도록 600 으로 굵게 둔다 */
-.ui-table__muted { color: var(--text-2); }
-.ui-table__danger { color: var(--danger-text); font-weight: 600; }
+.cherrie-table__muted { color: var(--cherrie-text-2); }
+.cherrie-table__danger { color: var(--cherrie-danger-text); font-weight: 600; }
 /* 숫자 칸: 같은 화면의 다른 금액과 같은 본문 글꼴에 자릿수 폭만 고르게(tabular-nums) 맞춘다 */
-.ui-table__num, .ui-table th.ui-table__num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
-.ui-table th.ui-table__num { color: var(--text-3); white-space: nowrap; }
-.ui-table tbody th.ui-table__num { color: var(--text); }
-.ui-table th.ui-table__num[aria-sort="ascending"], .ui-table th.ui-table__num[aria-sort="descending"] { color: var(--text); }
+.cherrie-table__num, .cherrie-table th.cherrie-table__num { text-align: right; font-variant-numeric: tabular-nums; color: var(--cherrie-text); }
+.cherrie-table th.cherrie-table__num { color: var(--cherrie-text-3); white-space: nowrap; }
+.cherrie-table tbody th.cherrie-table__num { color: var(--cherrie-text); }
+.cherrie-table th.cherrie-table__num[aria-sort="ascending"], .cherrie-table th.cherrie-table__num[aria-sort="descending"] { color: var(--cherrie-text); }
 
 /* 긴 글자: 안쪽 요소에 달아 한 줄로 줄인다. 폭은 --_w (기본 240px).
    전체 글은 펼친 행·상세처럼 화면에 보이는 자리에 둔다. title 말풍선에만 두지 않는다 */
-.ui-table__truncate { display: block; max-width: var(--_w, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cherrie-table__truncate { display: block; max-width: var(--_w, 240px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* 보조 줄: 칸 안의 두 번째 줄 */
-.ui-table__sub { display: block; font: 400 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
+.cherrie-table__sub { display: block; font: 400 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); }
 
 /* 선택 열 */
-.ui-table th.ui-table__select, .ui-table td.ui-table__select { width: 40px; min-width: 40px; max-width: 40px; padding-left: 0; padding-right: 0; text-align: center; }
-.ui-table__select .ui-check { align-items: center; vertical-align: middle; }
-.ui-table__select .ui-check__box { margin-top: 0; }
+.cherrie-table th.cherrie-table__select, .cherrie-table td.cherrie-table__select { width: 40px; min-width: 40px; max-width: 40px; padding-left: 0; padding-right: 0; text-align: center; }
+.cherrie-table__select .cherrie-check { align-items: center; vertical-align: middle; }
+.cherrie-table__select .cherrie-check__box { margin-top: 0; }
 
 /* 행 동작 열: 평소엔 옅게, 행에 올리거나 안으로 들어오면 진하게. 터치에서는 늘 보인다 */
-.ui-table th.ui-table__actions, .ui-table td.ui-table__actions { width: 1%; text-align: right; white-space: nowrap; }
-.ui-table__actions .ui-btn { color: var(--text-3); }
-.ui-table tr:focus-within .ui-table__actions .ui-btn,
-.ui-table__actions .ui-btn[aria-expanded="true"] { color: var(--text); }
+.cherrie-table th.cherrie-table__actions, .cherrie-table td.cherrie-table__actions { width: 1%; text-align: right; white-space: nowrap; }
+.cherrie-table__actions .cherrie-btn { color: var(--cherrie-text-3); }
+.cherrie-table tr:focus-within .cherrie-table__actions .cherrie-btn,
+.cherrie-table__actions .cherrie-btn[aria-expanded="true"] { color: var(--cherrie-text); }
 @media (hover: hover) {
-  .ui-table tr:hover .ui-table__actions .ui-btn { color: var(--text); }
+  .cherrie-table tr:hover .cherrie-table__actions .cherrie-btn { color: var(--cherrie-text); }
 }
 @media (hover: none) {
-  .ui-table__actions .ui-btn { color: var(--text-2); }
+  .cherrie-table__actions .cherrie-btn { color: var(--cherrie-text-2); }
 }
 
 /* 펼침 단추와 상세 행 */
-.ui-table__expand {
-  display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--radius-sm);
-  background: transparent; color: var(--text-3); cursor: pointer; vertical-align: middle;
+.cherrie-table__expand {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--cherrie-radius-sm);
+  background: transparent; color: var(--cherrie-text-3); cursor: pointer; vertical-align: middle;
 }
 @media (hover: hover) {
-  .ui-table__expand:hover { background: var(--surface-hover); color: var(--text); }
+  .cherrie-table__expand:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); }
 }
-/* 손가락 화면·600px 미만: 보이는 크기(24px)는 그대로 두고 누름 범위만 44×44px 로 넓힌다(아이콘 단추의 ::after 누름 면과 같다) */
-@media (pointer: coarse), (max-width: 599.98px) {
-  .ui-table__expand { position: relative; }
-  .ui-table__expand::after { content: ""; position: absolute; inset: calc((24px - 44px) / 2); }
+/* 손가락 화면·640px 미만: 보이는 크기(24px)는 그대로 두고 누름 범위만 44×44px 로 넓힌다(아이콘 단추의 ::after 누름 면과 같다) */
+@media (pointer: coarse), (max-width: 639.98px) {
+  .cherrie-table__expand { position: relative; }
+  .cherrie-table__expand::after { content: ""; position: absolute; inset: calc((24px - 44px) / 2); }
 }
-.ui-table__expand svg { width: var(--icon-sm); height: var(--icon-sm); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
-.ui-table__expand[aria-expanded="true"] svg { rotate: 90deg; }
-.ui-table tr.ui-table__detail > td { background: var(--surface-sunken); padding: var(--space-16); color: var(--text-2); }
+.cherrie-table__expand svg { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); transition: rotate var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-table__expand[aria-expanded="true"] svg { rotate: 90deg; }
+.cherrie-table tr.cherrie-table__detail > td { background: var(--cherrie-surface-sunken); padding: var(--cherrie-space-16); color: var(--cherrie-text-2); }
 /* 상세 행 안의 하위 표(DataTable 이 부모 열 폭을 복사한다): 안쪽 여백 없이 부모 열 격자에 붙고, 첫 칸은 부모 이름 열 시작선만큼 들여 쓴다 */
-.ui-table tr.ui-table__detail > td:has(> .ui-table) { padding: 0; }
-.ui-table__detail .ui-table :is(th, td):first-child { padding-left: calc(var(--pad-box-inline) + var(--_indent, 0px)); }
-.ui-table__detail .ui-table thead th { position: static; }
-.ui-table__detail .ui-table td, .ui-table__detail .ui-table tbody th { background: var(--surface-sunken); }
+.cherrie-table tr.cherrie-table__detail > td:has(> .cherrie-table) { padding: 0; }
+.cherrie-table__detail .cherrie-table :is(th, td):first-child { padding-left: calc(var(--cherrie-pad-box-inline) + var(--_indent, 0px)); }
+.cherrie-table__detail .cherrie-table thead th { position: static; }
+.cherrie-table__detail .cherrie-table td, .cherrie-table__detail .cherrie-table tbody th { background: var(--cherrie-surface-sunken); }
 
 /* 눌리는 행 · 선택된 행(아래 규칙이 위의 칸 바탕을 이긴다) */
-.ui-table__row--interactive { cursor: pointer; }
+.cherrie-table__row--interactive { cursor: pointer; }
 @media (hover: hover) {
-  .ui-table__row--interactive:hover :is(td, th) { background: var(--surface-hover); }
+  .cherrie-table__row--interactive:hover :is(td, th) { background: var(--cherrie-surface-hover); }
 }
-.ui-table__row--interactive:active :is(td, th) { background: var(--surface-pressed); }
-.ui-table tr[aria-selected="true"] :is(td, th) { background: var(--accent-soft); }
-/* 상세가 열린 행(aria-current="true", Armatura.datatable.setCurrent 가 단다): 고른 행과 같은 옅은 바탕에 첫 칸 왼쪽 2px 막대를 더한다.
+.cherrie-table__row--interactive:active :is(td, th) { background: var(--cherrie-surface-pressed); }
+.cherrie-table tr[aria-selected="true"] :is(td, th) { background: var(--cherrie-accent-soft); }
+/* 상세가 열린 행(aria-current="true", Cherrie.datatable.setCurrent 가 단다): 고른 행과 같은 옅은 바탕에 첫 칸 왼쪽 2px 막대를 더한다.
    막대가 있어 고른 행과 구분되고, 고른 행이 상세도 열려 있으면 둘 다 보인다 */
-.ui-table tr[aria-current="true"] > :is(td, th) { background: var(--accent-soft); }
-.ui-table tr[aria-current="true"] > :first-child { box-shadow: inset 2px 0 0 var(--accent); }
-.ui-table tr[aria-current="true"] > .ui-table__sticky:first-child { box-shadow: inset 2px 0 0 var(--accent), inset -1px 0 0 var(--border); }
+.cherrie-table tr[aria-current="true"] > :is(td, th) { background: var(--cherrie-accent-soft); }
+.cherrie-table tr[aria-current="true"] > :first-child { box-shadow: inset 2px 0 0 var(--cherrie-accent); }
+.cherrie-table tr[aria-current="true"] > .cherrie-table__sticky:first-child { box-shadow: inset 2px 0 0 var(--cherrie-accent), inset -1px 0 0 var(--cherrie-border); }
 @media (forced-colors: active) {
-  .ui-table tr[aria-current="true"] { outline: 2px solid SelectedItem; outline-offset: -2px; }
+  .cherrie-table tr[aria-current="true"] { outline: 2px solid SelectedItem; outline-offset: -2px; }
 }
 
 /* 열 묶음 머리(th[scope="colgroup"]): 아래 행들을 묶는 이름 칸이다. 13px 600 글자에 옅은 바탕을 깔아 항목 행과 갈린다.
    여러 칸을 덮는(colspan) 칸에는 첫 열 고정의 세로선을 긋지 않는다. 선은 첫 열에만 남는다 */
-.ui-table th[scope="colgroup"] { background: var(--bg-subtle); font: 600 13px/20px var(--font-sans); padding-block: var(--space-8); }
-.ui-table th[colspan].ui-table__sticky, .ui-table td[colspan].ui-table__sticky { box-shadow: none; }
+.cherrie-table th[scope="colgroup"] { background: var(--cherrie-bg-subtle); font: 600 13px/20px var(--cherrie-font-sans); padding-block: var(--cherrie-space-8); }
+.cherrie-table th[colspan].cherrie-table__sticky, .cherrie-table td[colspan].cherrie-table__sticky { box-shadow: none; }
 
 /* 묶음 머리 행: 아래 행들을 묶는 이름 줄. 바탕 한 단계, 이름은 굵게, 오른쪽은 묶음 합계 */
-.ui-table tr.ui-table__group td { background: var(--surface-sunken); color: var(--text-2); padding-top: var(--space-8); padding-bottom: var(--space-8); }
-.ui-table__group-name { display: block; font: 600 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); }
+.cherrie-table tr.cherrie-table__group td { background: var(--cherrie-surface-sunken); color: var(--cherrie-text-2); padding-top: var(--cherrie-space-8); padding-bottom: var(--cherrie-space-8); }
+.cherrie-table__group-name { display: block; font: 600 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text); }
 
 /* 정렬 머리: 모양이 aria-sort 를 따른다(위아래 둘 → 위 → 아래) */
-.ui-table__sort { display: inline-flex; align-items: center; gap: var(--space-4); padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-.ui-table__sort svg { width: 12px; height: 12px; }
-/* 숫자 열(ui-table__num, 오른쪽 정렬) 머리는 화살표를 글자 왼쪽에 둔다. 머리 글자의 오른쪽 끝이 값의 오른쪽 끝과 한 선에 선다.
+.cherrie-table__sort { display: inline-flex; align-items: center; gap: var(--cherrie-space-4); padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.cherrie-table__sort svg { width: 12px; height: 12px; }
+/* 숫자 열(cherrie-table__num, 오른쪽 정렬) 머리는 화살표를 글자 왼쪽에 둔다. 머리 글자의 오른쪽 끝이 값의 오른쪽 끝과 한 선에 선다.
    data-type="number" 만 단 왼쪽 정렬 열(번호·마감일)은 뒤집지 않는다. 뒤집으면 화살표 12px 과 간격 4px 만큼 머리 글자가 값보다 오른쪽에 선다 */
-.ui-table th.ui-table__num .ui-table__sort { flex-direction: row-reverse; }
+.cherrie-table th.cherrie-table__num .cherrie-table__sort { flex-direction: row-reverse; }
 @media (hover: hover) {
-  .ui-table__sort:hover { color: var(--text); }
+  .cherrie-table__sort:hover { color: var(--cherrie-text); }
 }
-.ui-table__sort:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-xs); }
-.ui-table th[aria-sort="ascending"], .ui-table th[aria-sort="descending"] { color: var(--text); }
+.cherrie-table__sort:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; border-radius: var(--cherrie-radius-xs); }
+.cherrie-table th[aria-sort="ascending"], .cherrie-table th[aria-sort="descending"] { color: var(--cherrie-text); }
 /* 화살표는 정렬된 열(aria-sort)에만 늘 보인다. 나머지 열은 머리에 올렸을 때·키보드 초점이 왔을 때만 보인다 */
-.ui-table__sort svg { transition: opacity var(--duration-quick) var(--ease-smooth-out); }
-.ui-table th:not([aria-sort="ascending"], [aria-sort="descending"]) .ui-table__sort svg { opacity: 0; }
-.ui-table th .ui-table__sort:focus-visible svg { opacity: 1; }
+.cherrie-table__sort svg { transition: opacity var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
+.cherrie-table th:not([aria-sort="ascending"], [aria-sort="descending"]) .cherrie-table__sort svg { opacity: 0; }
+.cherrie-table th .cherrie-table__sort:focus-visible svg { opacity: 1; }
 @media (hover: hover) {
-  .ui-table th:hover .ui-table__sort svg { opacity: 1; }
+  .cherrie-table th:hover .cherrie-table__sort svg { opacity: 1; }
 }
-.ui-table__sort-up, .ui-table__sort-down { opacity: 0.45; }
-.ui-table th[aria-sort="ascending"] .ui-table__sort-up, .ui-table th[aria-sort="descending"] .ui-table__sort-down { opacity: 1; }
-.ui-table th[aria-sort="ascending"] .ui-table__sort-down, .ui-table th[aria-sort="descending"] .ui-table__sort-up { opacity: 0; }
+.cherrie-table__sort-up, .cherrie-table__sort-down { opacity: 0.45; }
+.cherrie-table th[aria-sort="ascending"] .cherrie-table__sort-up, .cherrie-table th[aria-sort="descending"] .cherrie-table__sort-down { opacity: 1; }
+.cherrie-table th[aria-sort="ascending"] .cherrie-table__sort-down, .cherrie-table th[aria-sort="descending"] .cherrie-table__sort-up { opacity: 0; }
 
 /* 불러오는 중 */
-.ui-table tbody[aria-busy="true"] { cursor: progress; }
-.ui-table tr.ui-table__loading td .ui-skeleton { width: 70%; }
-.ui-table tr.ui-table__loading td:nth-child(2n) .ui-skeleton { width: 55%; }
-.ui-table tr.ui-table__loading td:nth-child(3n) .ui-skeleton { width: 85%; }
-.ui-table tr.ui-table__loading td.ui-table__num .ui-skeleton { margin-left: auto; width: 40%; }
+.cherrie-table tbody[aria-busy="true"] { cursor: progress; }
+.cherrie-table tr.cherrie-table__loading td .cherrie-skeleton { width: 70%; }
+.cherrie-table tr.cherrie-table__loading td:nth-child(2n) .cherrie-skeleton { width: 55%; }
+.cherrie-table tr.cherrie-table__loading td:nth-child(3n) .cherrie-skeleton { width: 85%; }
+.cherrie-table tr.cherrie-table__loading td.cherrie-table__num .cherrie-skeleton { margin-left: auto; width: 40%; }
 
 /* 빈 행 */
-.ui-table tr.ui-table__empty td { padding: 0; text-align: center; background: var(--_cell-bg, var(--surface)); }
-.ui-table__empty .ui-empty { width: max-content; max-width: 100%; margin-inline: auto; padding: var(--space-32) var(--space-16); }
-.ui-table__empty .ui-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--space-4); }
+.cherrie-table tr.cherrie-table__empty td { padding: 0; text-align: center; background: var(--_cell-bg, var(--cherrie-surface)); }
+.cherrie-table__empty .cherrie-empty { width: max-content; max-width: 100%; margin-inline: auto; padding: var(--cherrie-space-32) var(--cherrie-space-16); }
+.cherrie-table__empty .cherrie-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--cherrie-space-4); }
 
-/* 쌓기(ui-table--stack): 감싸개(ui-table-wrap--stack)가 600px 미만이면 행 하나를 2~3줄 목록 칸으로 바꾼다.
+/* 쌓기(cherrie-table--stack): 감싸개(cherrie-table-wrap--stack)가 640px 미만이면 행 하나를 2~3줄 목록 칸으로 바꾼다.
    칸 자리는 data-narrow 로 고른다 — title(1행 왼쪽) · end(1행 오른쪽, 금액·상태·동작) · meta(2행에 「 · 」로 이음) · hide(숨김).
    값이 없는 td 는 meta, 값이 없는 tbody 행 머리(th)는 title 이다. [data-collapse] 칸과 선택 칸도 숨긴다.
-   수식어가 없는 ui-table 은 이 폭에서도 표 모양을 지키고 가로로 스크롤한다 */
-.ui-table-wrap--stack { container: ui-table-stack / inline-size; }
-@container ui-table-stack (max-width: 599.98px) {
-  .ui-table--stack, .ui-table--stack > tbody { display: block; width: 100%; }
+   수식어가 없는 cherrie-table 은 이 폭에서도 표 모양을 지키고 가로로 스크롤한다 */
+.cherrie-table-wrap--stack { container: cherrie-table-stack / inline-size; }
+@container cherrie-table-stack (max-width: 639.98px) {
+  .cherrie-table--stack, .cherrie-table--stack > tbody { display: block; width: 100%; }
   /* 감싸개 칸 폭(minmax(min-content, 1fr))이 표의 최소 폭을 따르므로, 쌓은 표는 내용 폭을 내놓지 않는다.
-     그래야 한 줄로 두는 제목(ui-table__truncate)이 표를 넓히지 않고 칸 안에서 말줄임된다 */
-  .ui-table--stack { contain: inline-size; }
+     그래야 한 줄로 두는 제목(cherrie-table__truncate)이 표를 넓히지 않고 칸 안에서 말줄임된다 */
+  .cherrie-table--stack { contain: inline-size; }
   /* 열 머리는 화면에서만 숨기고 화면 낭독기에는 남긴다 */
-  .ui-table--stack > thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cherrie-table--stack > thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* 행이 줄 바꿈 flex 가 되고, 칸은 flex 항목이 된다(표 칸 모양이 풀린다) */
-  .ui-table--stack > tbody > tr {
-    display: flex; flex-wrap: wrap; align-items: flex-start; min-height: 44px; padding: var(--space-12) var(--_row-px, var(--space-16));
-    background-color: var(--_cell-bg, var(--surface)); box-sizing: border-box;
+  .cherrie-table--stack > tbody > tr {
+    display: flex; flex-wrap: wrap; align-items: flex-start; min-height: 44px; padding: var(--cherrie-space-12) var(--_row-px, var(--cherrie-space-16));
+    background-color: var(--_cell-bg, var(--cherrie-surface)); box-sizing: border-box;
     /* 행 사이 선(border-subtle)은 글자 시작선(--_row-px)에서 오른쪽 끝까지 긋는다. 행 바탕(고름·눌림)이 바뀌어도 선은 남는다 */
-    background-image: linear-gradient(var(--border-subtle), var(--border-subtle));
-    background-repeat: no-repeat; background-size: calc(100% - var(--_row-px, var(--space-16))) 1px; background-position: right bottom;
+    background-image: linear-gradient(var(--cherrie-border-subtle), var(--cherrie-border-subtle));
+    background-repeat: no-repeat; background-size: calc(100% - var(--_row-px, var(--cherrie-space-16))) 1px; background-position: right bottom;
   }
-  .ui-table--stack > tbody:last-child > tr:last-child { background-image: none; }
+  .cherrie-table--stack > tbody:last-child > tr:last-child { background-image: none; }
   /* 칸은 여백·선·바탕·고정 없이 행 안에 흐른다. 바탕(눌림·고름·묶음)은 행이 칠한다 */
-  .ui-table.ui-table--stack > tbody > tr > :is(td, th) { height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; position: static; width: auto; min-width: 0; max-width: none; }
+  .cherrie-table.cherrie-table--stack > tbody > tr > :is(td, th) { height: auto; padding: 0; border: 0; background: transparent; box-shadow: none; position: static; width: auto; min-width: 0; max-width: none; }
   /* 짧은 열의 내용 폭 규칙(width: 1%)은 쌓인 행에 열이 없어 풀린다 */
-  .ui-table.ui-table--stack:not(.ui-table--fixed) > tbody > tr > :is(td, th):nth-child(n) { width: auto; }
+  .cherrie-table.cherrie-table--stack:not(.cherrie-table--fixed) > tbody > tr > :is(td, th):nth-child(n) { width: auto; }
   /* 첫 칸·끝 칸의 바깥 여백(pad-box-inline) 규칙은 위 리셋보다 명시도가 높아 따로 되돌린다. 쌓인 행의 시작선은 행 여백(--_row-px)이다 */
-  .ui-table.ui-table--stack > tbody > tr > :is(td, th):is(:first-child, :last-child) { padding: 0; }
+  .cherrie-table.cherrie-table--stack > tbody > tr > :is(td, th):is(:first-child, :last-child) { padding: 0; }
   /* 「한 줄」도 쌓인 행에서는 보조 줄을 보인다. 손가락 화면에는 title 을 볼 방법이 없다 */
-  .ui-table--stack.ui-table--single .ui-table__sub { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
+  .cherrie-table--stack.cherrie-table--single .cherrie-table__sub { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
   /* 1행 끝 뒤에 줄을 끊는 빈 항목. 메타가 없으면 높이가 0 이라 자리를 차지하지 않는다 */
-  .ui-table--stack > tbody > tr::before { content: ""; order: 3; flex: 1 1 100%; height: 0; }
-  .ui-table--stack > tbody > tr > :is([data-narrow="title"], th:not([data-narrow])) { order: 1; flex: 1 1 0; color: var(--text); }
-  .ui-table--stack > tbody > tr > [data-narrow="end"] { order: 2; flex: none; margin-left: var(--space-12); text-align: right; white-space: nowrap; }
-  .ui-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)) { order: 4; flex: none; max-width: 100%; margin-top: var(--space-2); font: var(--type-body-sm); color: var(--text-2); }
+  .cherrie-table--stack > tbody > tr::before { content: ""; order: 3; flex: 1 1 100%; height: 0; }
+  .cherrie-table--stack > tbody > tr > :is([data-narrow="title"], th:not([data-narrow])) { order: 1; flex: 1 1 0; color: var(--cherrie-text); }
+  .cherrie-table--stack > tbody > tr > [data-narrow="end"] { order: 2; flex: none; margin-left: var(--cherrie-space-12); text-align: right; white-space: nowrap; }
+  .cherrie-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)) { order: 4; flex: none; max-width: 100%; margin-top: var(--cherrie-space-2); font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
   /* 앞에 보이는 메타 칸이 있는 메타 칸만 「·」를 앞에 붙인다(숨긴 칸·선택 칸은 세지 않는다) */
-  .ui-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])
-    ~ :is([data-narrow="meta"], td:not([data-narrow], .ui-table__select)):not([hidden], [data-collapse])::before { content: "·"; margin-inline: var(--space-6); color: var(--text-3); }
+  .cherrie-table--stack > tbody > tr > :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])
+    ~ :is([data-narrow="meta"], td:not([data-narrow], .cherrie-table__select)):not([hidden], [data-collapse])::before { content: "·"; margin-inline: var(--cherrie-space-6); color: var(--cherrie-text-3); }
   /* 1행 끝 칸이 없는 행에서도 줄 끊는 빈 항목이 제목과 한 줄에 서지 않게 제목에 최소 폭을 둔다(폭 0 + 100% 는 한 줄에 들어가 제목이 0 폭이 된다) */
-  .ui-table.ui-table--stack > tbody > tr > :is([data-narrow="title"], th:not([data-narrow])) { min-width: 1px; }
+  .cherrie-table.cherrie-table--stack > tbody > tr > :is([data-narrow="title"], th:not([data-narrow])) { min-width: 1px; }
   /* block: 한 줄을 다 쓰는 칸. 설명 문장·견본처럼 「·」로 잇기에 긴 칸이 1행 아래에 한 줄씩 놓인다 */
-  .ui-table--stack > tbody > tr > [data-narrow="block"] { order: 5; flex: 1 1 100%; min-width: 0; margin-top: var(--space-8); font: var(--type-body-sm); color: var(--text-2); }
-  .ui-table--stack > tbody > tr > :is([data-narrow="block"], [data-narrow="title"])[data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--space-2); font: var(--type-caption); color: var(--text-3); }
+  .cherrie-table--stack > tbody > tr > [data-narrow="block"] { order: 5; flex: 1 1 100%; min-width: 0; margin-top: var(--cherrie-space-8); font: var(--cherrie-type-body-sm); color: var(--cherrie-text-2); }
+  .cherrie-table--stack > tbody > tr > :is([data-narrow="block"], [data-narrow="title"])[data-label]::before { content: attr(data-label); display: block; margin-bottom: var(--cherrie-space-2); font: var(--cherrie-type-caption); color: var(--cherrie-text-3); }
   /* 값이 없는 block 칸은 이름표만 홀로 남지 않게 숨긴다 */
-  .ui-table--stack > tbody > tr > [data-narrow="block"]:empty { display: none; }
-  .ui-table--stack > tbody > tr > :is([data-narrow="hide"], [data-collapse], .ui-table__select) { display: none; }
+  .cherrie-table--stack > tbody > tr > [data-narrow="block"]:empty { display: none; }
+  .cherrie-table--stack > tbody > tr > :is([data-narrow="hide"], [data-collapse], .cherrie-table__select) { display: none; }
   /* 고르기를 켠 표(data-narrow-select)는 선택 칸을 1행 맨 앞에 둔다 */
-  .ui-table--stack[data-narrow-select] > tbody > tr > .ui-table__select { display: block; order: 0; flex: none; margin-right: var(--space-12); }
+  .cherrie-table--stack[data-narrow-select] > tbody > tr > .cherrie-table__select { display: block; order: 0; flex: none; margin-right: var(--cherrie-space-12); }
   /* 32px 동작 단추가 행 높이를 밀어 올리지 않게 위아래로 6씩 겹친다 */
-  .ui-table--stack .ui-table__actions .ui-btn { margin-block: calc(var(--space-6) * -1); }
-  .ui-table--stack .ui-table__truncate { max-width: 100%; }
+  .cherrie-table--stack .cherrie-table__actions .cherrie-btn { margin-block: calc(var(--cherrie-space-6) * -1); }
+  .cherrie-table--stack .cherrie-table__truncate { max-width: 100%; }
   /* 쌓인 행에는 열이 없다. 남는 폭을 가질 열의 말줄임 글도 다른 칸처럼 제 글 폭이다 */
-  .ui-table--stack td.ui-table__primary .ui-table__truncate { width: auto; min-width: 0; }
+  .cherrie-table--stack td.cherrie-table__primary .cherrie-table__truncate { width: auto; min-width: 0; }
   /* 한 칸이 줄을 다 쓰는 행: 상세 · 묶음 머리 · 빈 행 */
-  .ui-table--stack > tbody > tr:is(.ui-table__detail, .ui-table__group, .ui-table__empty) > td { flex: 1 1 100%; }
-  .ui-table--stack > tbody > tr.ui-table__detail { padding: var(--space-16) var(--_row-px, var(--space-16)); background-color: var(--surface-sunken); color: var(--text-2); }
-  .ui-table--stack > tbody > tr.ui-table__detail:has(> td > .ui-table) { padding: 0; }
-  .ui-table--stack > tbody > tr.ui-table__detail > td { overflow-x: auto; }
-  .ui-table--stack > tbody > tr.ui-table__group { min-height: 0; padding-block: var(--space-8); background-color: var(--surface-sunken); }
-  .ui-table--stack > tbody > tr.ui-table__empty { padding: 0; }
-  .ui-table--stack > tbody > tr.ui-table__loading > :not([data-narrow="title"]) .ui-skeleton { width: 64px; }
+  .cherrie-table--stack > tbody > tr:is(.cherrie-table__detail, .cherrie-table__group, .cherrie-table__empty) > td { flex: 1 1 100%; }
+  .cherrie-table--stack > tbody > tr.cherrie-table__detail { padding: var(--cherrie-space-16) var(--_row-px, var(--cherrie-space-16)); background-color: var(--cherrie-surface-sunken); color: var(--cherrie-text-2); }
+  .cherrie-table--stack > tbody > tr.cherrie-table__detail:has(> td > .cherrie-table) { padding: 0; }
+  .cherrie-table--stack > tbody > tr.cherrie-table__detail > td { overflow-x: auto; }
+  .cherrie-table--stack > tbody > tr.cherrie-table__group { min-height: 0; padding-block: var(--cherrie-space-8); background-color: var(--cherrie-surface-sunken); }
+  .cherrie-table--stack > tbody > tr.cherrie-table__empty { padding: 0; }
+  .cherrie-table--stack > tbody > tr.cherrie-table__loading > :not([data-narrow="title"]) .cherrie-skeleton { width: 64px; }
   /* 눌리는 행 · 고른 행 */
-  .ui-table--stack > tbody > tr[aria-selected="true"] { background-color: var(--accent-soft); }
-  .ui-table--stack > tbody > tr[aria-current="true"] { background-color: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
-  .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background-color: var(--surface-pressed); }
+  .cherrie-table--stack > tbody > tr[aria-selected="true"] { background-color: var(--cherrie-accent-soft); }
+  .cherrie-table--stack > tbody > tr[aria-current="true"] { background-color: var(--cherrie-accent-soft); box-shadow: inset 2px 0 0 var(--cherrie-accent); }
+  .cherrie-table--stack > tbody > tr.cherrie-table__row--interactive:active { background-color: var(--cherrie-surface-pressed); }
   @media (hover: hover) {
-    .ui-table--stack > tbody > tr.ui-table__row--interactive:hover { background-color: var(--surface-hover); }
-    .ui-table--stack > tbody > tr.ui-table__row--interactive:active { background-color: var(--surface-pressed); }
+    .cherrie-table--stack > tbody > tr.cherrie-table__row--interactive:hover { background-color: var(--cherrie-surface-hover); }
+    .cherrie-table--stack > tbody > tr.cherrie-table__row--interactive:active { background-color: var(--cherrie-surface-pressed); }
   }
   /* 강제 색상 모드는 배경 그림(그라디언트)을 지운다. 행 사이 선이 사라지지 않게 그때만 아래 테두리로 긋는다 */
   @media (forced-colors: active) {
-    .ui-table--stack > tbody > tr { border-bottom: 1px solid CanvasText; }
-    .ui-table--stack > tbody:last-child > tr:last-child { border-bottom: 0; }
+    .cherrie-table--stack > tbody > tr { border-bottom: 1px solid CanvasText; }
+    .cherrie-table--stack > tbody:last-child > tr:last-child { border-bottom: 0; }
   }
 }
 
-/* 휴대폰 끝까지 쓰기: 화면 폭 600px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
+/* 휴대폰 끝까지 쓰기: 화면 폭 640px 미만에서 감싸개는 바깥 상자를 버리고 쪽 여백(--cherrie-page-gutter)만큼 밖으로 나가 화면 끝까지 붙는다.
    좌우 테두리·모서리를 없애고 위·아래 선만 border-subtle 로 남긴다. 칸·쌓인 행의 바탕은 페이지 바탕(bg)이라 어두운 테마에서도 띠가 생기지 않는다.
    첫 칸·끝 칸(쌓인 행은 행 좌우)의 안쪽 여백이 쪽 여백과 같아져 행 글자가 쪽 제목과 같은 선에서 시작한다.
    카드·대화상자·서랍·시트·팝오버·앱 틀 상세 안, 그리고 data-bleed="off" 안에서는 상자 그대로다 */
-@media (max-width: 599.98px) {
-  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
-    --_cell-bg: var(--bg); --_row-px: var(--page-gutter);
-    margin-inline: calc(-1 * var(--page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--border-subtle);
+@media (max-width: 639.98px) {
+  .cherrie-table-wrap:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"]) {
+    --_cell-bg: var(--cherrie-bg); --_row-px: var(--cherrie-page-gutter);
+    margin-inline: calc(-1 * var(--cherrie-page-gutter)); border-inline: 0; border-radius: 0; border-block-color: var(--cherrie-border-subtle);
   }
-  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .ui-table-wrap--stack)
-    > .ui-table > * > tr > :is(th, td):first-child:not(.ui-table__select) { padding-left: var(--page-gutter); }
-  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .ui-table-wrap--stack)
-    > .ui-table > * > tr > :is(th, td):last-child:not(.ui-table__select) { padding-right: var(--page-gutter); }
+  .cherrie-table-wrap:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .cherrie-table-wrap--stack)
+    > .cherrie-table > * > tr > :is(th, td):first-child:not(.cherrie-table__select) { padding-left: var(--cherrie-page-gutter); }
+  .cherrie-table-wrap:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .cherrie-table-wrap--stack)
+    > .cherrie-table > * > tr > :is(th, td):last-child:not(.cherrie-table__select) { padding-right: var(--cherrie-page-gutter); }
   /* 첫 칸이 선택 칸이면 40px 칸 가운데의 체크 상자(18px, 왼쪽 11px)가 쪽 여백선에 오도록 칸을 (쪽 여백 − 11px)만큼 넓힌다 */
-  .ui-table-wrap:not(:is(.ui-card, .ui-dialog, .ui-drawer, .ui-bottom-sheet, .ui-popover, .ui-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .ui-table-wrap--stack)
-    > .ui-table > * > tr > .ui-table__select:first-child {
-    --_select-shift: calc(var(--page-gutter) - 11px);
+  .cherrie-table-wrap:not(:is(.cherrie-card, .cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet, .cherrie-popover, .cherrie-app-shell__detail, [data-bleed="off"]) *, [data-bleed="off"], .cherrie-table-wrap--stack)
+    > .cherrie-table > * > tr > .cherrie-table__select:first-child {
+    --_select-shift: calc(var(--cherrie-page-gutter) - 11px);
     width: calc(40px + var(--_select-shift)); min-width: calc(40px + var(--_select-shift)); max-width: calc(40px + var(--_select-shift)); padding-left: var(--_select-shift);
   }
 }

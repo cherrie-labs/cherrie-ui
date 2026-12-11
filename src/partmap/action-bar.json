@@ -1,0 +1,12 @@
+{
+  "component": "ActionBar",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-action-bar",
+      "note": "화면 아래에 붙이려면 data-sticky-bottom"
+    }
+  }
+}

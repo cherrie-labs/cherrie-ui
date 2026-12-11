@@ -9,85 +9,85 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
   /* 견본 틀은 가장 넓은 견본 폭에 맞춰 가운데 둔다. 카드는 내용 폭이라 카드 안 한쪽이 비지 않는다 */
-  .pv-stack { display: grid; gap: var(--gap-section); justify-items: start; inline-size: fit-content; max-inline-size: 100%; margin-inline: auto; }
-  .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-16); align-items: flex-start; }
-  .pv-stack > section > .ui-card { inline-size: fit-content; max-inline-size: 100%; }
+  .pv-stack { display: grid; gap: var(--cherrie-gap-section); justify-items: start; inline-size: fit-content; max-inline-size: 100%; margin-inline: auto; }
+  .pv-cap { margin: 0 0 var(--cherrie-space-8); font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-row { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-16); align-items: flex-start; }
+  .pv-stack > section > .cherrie-card { inline-size: fit-content; max-inline-size: 100%; }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Timer.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="카운트다운">
     <div class="pv-cap">카운트다운 — 1분 남으면 주의색, 끝나면 위험색 (70초짜리, 눌러 보기)</div>
-    <div class="ui-card ui-card--compact">
-      <div class="ui-timer" id="pv-cd" data-ui="timer" data-mode="countdown" data-duration="70">
-        <output class="ui-timer__display" role="timer" data-timer-display></output>
-        <div class="ui-timer__actions">
-          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" data-timer-action="toggle">
-            <span data-timer-when="idle paused ended"><i class="ui-icon" data-icon="play" data-weight="fill"></i></span>
-            <span data-timer-when="running" hidden><i class="ui-icon" data-icon="pause" data-weight="fill"></i></span>
+    <div class="cherrie-card cherrie-card--compact">
+      <div class="cherrie-timer" id="pv-cd" data-cherrie="timer" data-mode="countdown" data-duration="70">
+        <output class="cherrie-timer__display" role="timer" data-timer-display></output>
+        <div class="cherrie-timer__actions">
+          <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm" data-timer-action="toggle">
+            <span data-timer-when="idle paused ended"><i class="cherrie-icon" data-icon="play" data-weight="fill"></i></span>
+            <span data-timer-when="running" hidden><i class="cherrie-icon" data-icon="pause" data-weight="fill"></i></span>
             <span data-timer-when="idle ended">시작</span>
             <span data-timer-when="running" hidden>멈춤</span>
             <span data-timer-when="paused" hidden>계속</span>
           </button>
-          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-timer-action="reset">
-            <i class="ui-icon" data-icon="arrow-counter-clockwise"></i>재설정
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="reset">
+            <i class="cherrie-icon" data-icon="arrow-counter-clockwise"></i>재설정
           </button>
         </div>
       </div>
-      <span class="ui-text ui-text--sm ui-text--muted" id="pv-log">이벤트가 오면 여기에 적힙니다</span>
+      <span class="cherrie-text cherrie-text--sm cherrie-text--muted" id="pv-log">이벤트가 오면 여기에 적힙니다</span>
     </div>
   </section>
   <section data-example="스톱워치 · 긴 카운트다운 · 작은 크기">
     <div class="pv-cap">스톱워치 · 한 시간 넘는 카운트다운(hh:mm:ss) · 작은 크기</div>
     <div class="pv-row">
-      <div class="ui-card ui-card--compact">
-        <div class="ui-timer" data-ui="timer" data-mode="stopwatch">
-          <output class="ui-timer__display" role="timer" data-timer-display></output>
-          <div class="ui-timer__actions">
-            <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" data-timer-action="toggle">
-              <span data-timer-when="idle paused ended"><i class="ui-icon" data-icon="play" data-weight="fill"></i></span>
-              <span data-timer-when="running" hidden><i class="ui-icon" data-icon="pause" data-weight="fill"></i></span>
+      <div class="cherrie-card cherrie-card--compact">
+        <div class="cherrie-timer" data-cherrie="timer" data-mode="stopwatch">
+          <output class="cherrie-timer__display" role="timer" data-timer-display></output>
+          <div class="cherrie-timer__actions">
+            <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm" data-timer-action="toggle">
+              <span data-timer-when="idle paused ended"><i class="cherrie-icon" data-icon="play" data-weight="fill"></i></span>
+              <span data-timer-when="running" hidden><i class="cherrie-icon" data-icon="pause" data-weight="fill"></i></span>
               <span data-timer-when="idle ended">시작</span>
               <span data-timer-when="running" hidden>멈춤</span>
               <span data-timer-when="paused" hidden>계속</span>
             </button>
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-timer-action="reset"><i class="ui-icon" data-icon="arrow-counter-clockwise"></i>재설정</button>
+            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="reset"><i class="cherrie-icon" data-icon="arrow-counter-clockwise"></i>재설정</button>
           </div>
         </div>
       </div>
-      <div class="ui-card ui-card--compact">
-        <div class="ui-timer ui-timer--sm" data-ui="timer" data-mode="countdown" data-duration="5400" data-timer-autostart>
-          <output class="ui-timer__display" role="timer" data-timer-display></output>
-          <span class="ui-text ui-text--sm ui-text--muted">남은 시간</span>
+      <div class="cherrie-card cherrie-card--compact">
+        <div class="cherrie-timer cherrie-timer--sm" data-cherrie="timer" data-mode="countdown" data-duration="5400" data-timer-autostart>
+          <output class="cherrie-timer__display" role="timer" data-timer-display></output>
+          <span class="cherrie-text cherrie-text--sm cherrie-text--muted">남은 시간</span>
         </div>
       </div>
     </div>
   </section>
   <section data-example="N초 뒤 다시">
     <div class="pv-cap">N초 뒤 다시 — 인증번호 다시 보내기 (10초짜리)</div>
-    <div class="ui-card ui-card--compact">
-      <div class="ui-timer-resend" data-ui="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-resend" data-timer-action="restart" disabled>
+    <div class="cherrie-card cherrie-card--compact">
+      <div class="cherrie-timer cherrie-timer-resend" data-cherrie="timer" data-mode="countdown" data-duration="10" data-timer-autostart>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-resend" data-timer-action="restart" disabled>
           인증번호 다시 보내기
         </button>
-        <span class="ui-timer-resend__count" data-timer-when="running"><span data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
-        <span class="ui-timer-resend__count" data-timer-when="idle ended" hidden>다시 보낼 수 있습니다</span>
+        <span class="cherrie-timer-resend__count" data-timer-when="running"><span class="cherrie-timer__display" data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
+        <span class="cherrie-timer-resend__count" data-timer-when="idle ended" hidden>다시 보낼 수 있습니다</span>
       </div>
-      <span class="ui-text ui-text--sm ui-text--muted" id="pv-sent">보낸 횟수 1</span>
+      <span class="cherrie-text cherrie-text--sm cherrie-text--muted" id="pv-sent">보낸 횟수 1</span>
     </div>
   </section>
 </div>
 <script>
   const log = document.getElementById("pv-log");
   ["start", "pause", "reset", "end"].forEach(n => {
-    document.getElementById("pv-cd").addEventListener(`ui-timer:${n}`, () => { log.textContent = `ui-timer:${n}`; });
+    document.getElementById("pv-cd").addEventListener(`cherrie-timer:${n}`, () => { log.textContent = `cherrie-timer:${n}`; });
   });
   let sent = 1;
   document.getElementById("pv-resend").addEventListener("click", () => {

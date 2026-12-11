@@ -1,24 +1,24 @@
 /* Breadcrumb */
 /* 경로는 한 줄이다. 줄을 바꾸면 꺾쇠만 첫 줄 끝에 남으므로, 대신 마지막 항목(현재 화면)이 말줄임표로 줄어든다.
    감싸개(nav)도 flex 줄 안에서 내용 폭 아래로 줄어야 말줄임이 걸린다 */
-.ui-breadcrumb { min-width: 0; }
-.ui-breadcrumb__list { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-4); min-width: 0; margin: 0; padding: 0; list-style: none; font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
-.ui-breadcrumb__item { display: inline-flex; flex: none; align-items: center; gap: var(--space-4); min-width: 0; white-space: nowrap; }
-.ui-breadcrumb__item:last-child { flex: 0 1 auto; }
-.ui-breadcrumb__link { max-width: 16em; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); text-decoration: none; border-radius: var(--radius-xs); transition: color var(--duration-quick) var(--ease-smooth-out); }
-@media (hover: hover) { .ui-breadcrumb__link:hover { color: var(--text); } }
-.ui-breadcrumb__current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-weight: 500; }
-.ui-breadcrumb__sep { display: inline-flex; flex: none; color: var(--text-3); }
-.ui-breadcrumb__sep svg { width: var(--icon-sm); height: var(--icon-sm); }
-.ui-breadcrumb__more {
+.cherrie-breadcrumb { min-width: 0; }
+.cherrie-breadcrumb__list { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--cherrie-space-4); min-width: 0; margin: 0; padding: 0; list-style: none; font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); }
+.cherrie-breadcrumb__item { display: inline-flex; flex: none; align-items: center; gap: var(--cherrie-space-4); min-width: 0; white-space: nowrap; }
+.cherrie-breadcrumb__item:last-child { flex: 0 1 auto; }
+.cherrie-breadcrumb__link { max-width: 16em; overflow: hidden; text-overflow: ellipsis; color: var(--cherrie-text-2); text-decoration: none; border-radius: var(--cherrie-radius-xs); transition: color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
+@media (hover: hover) { .cherrie-breadcrumb__link:hover { color: var(--cherrie-text); } }
+.cherrie-breadcrumb__current { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--cherrie-text); font-weight: 500; }
+.cherrie-breadcrumb__sep { display: inline-flex; flex: none; color: var(--cherrie-text-3); }
+.cherrie-breadcrumb__sep svg { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); }
+.cherrie-breadcrumb__more {
   display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0;
-  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-2); cursor: pointer;
-  transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
+  border: 0; border-radius: var(--cherrie-radius-sm); background: transparent; color: var(--cherrie-text-2); cursor: pointer;
+  transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-@media (hover: hover) { .ui-breadcrumb__more:hover { background: var(--surface-hover); color: var(--text); } }
-.ui-breadcrumb__more:active { background: var(--surface-pressed); }
-.ui-breadcrumb__more svg { width: var(--icon-sm); height: var(--icon-sm); }
-.ui-breadcrumb__more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (hover: hover) { .cherrie-breadcrumb__more:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); } }
+.cherrie-breadcrumb__more:active { background: var(--cherrie-surface-pressed); }
+.cherrie-breadcrumb__more svg { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); }
+.cherrie-breadcrumb__more:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
 /* 링크는 말줄임 때문에 넘침을 자르므로 초점 링을 안쪽에 그린다 */
-.ui-breadcrumb__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.ui-breadcrumb__item[hidden] { display: none; }
+.cherrie-breadcrumb__link:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-breadcrumb__item[hidden] { display: none; }

@@ -1,26 +1,26 @@
 /* EmptyState */
-.ui-empty { display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-48) var(--space-24); text-align: center; }
-.ui-empty__mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--space-8); border-radius: var(--radius-full); background: var(--surface-sunken); color: var(--text-3); }
-.ui-empty__mark svg { width: var(--icon-lg); height: var(--icon-lg); }
+.cherrie-empty { display: grid; justify-items: center; gap: var(--cherrie-space-8); padding: var(--cherrie-space-48) var(--cherrie-space-24); text-align: center; }
+.cherrie-empty__mark { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: var(--cherrie-space-8); border-radius: var(--cherrie-radius-full); background: var(--cherrie-surface-sunken); color: var(--cherrie-text-3); }
+.cherrie-empty__mark svg { width: var(--cherrie-icon-lg); height: var(--cherrie-icon-lg); }
 /* 그림 자리: 제품의 캐릭터·일러스트를 아이콘 원 대신 넣는다. 원 바탕 없이 그림 크기 그대로 */
-.ui-empty__mark--art { width: auto; height: auto; border-radius: 0; background: none; }
-.ui-empty__mark--art img, .ui-empty__mark--art svg { display: block; width: 48px; height: 48px; }
-.ui-empty--compact .ui-empty__mark--art img, .ui-empty--compact .ui-empty__mark--art svg { width: 24px; height: 24px; }
+.cherrie-empty__mark--art { width: auto; height: auto; border-radius: 0; background: none; }
+.cherrie-empty__mark--art img, .cherrie-empty__mark--art svg { display: block; width: 48px; height: 48px; }
+.cherrie-empty--compact .cherrie-empty__mark--art img, .cherrie-empty--compact .cherrie-empty__mark--art svg { width: 24px; height: 24px; }
 /* 불러오는 중: 자리 모양을 모르는 곳에서만. 그림이 제자리에서 흔들린다 */
-.ui-empty__mark--wiggle img, .ui-empty__mark--wiggle svg { transform-origin: 50% 80%; animation: ui-empty-wiggle 1100ms var(--ease-in-out) infinite; }
-@keyframes ui-empty-wiggle { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; translate: 0 -1px; } }
-.ui-empty--danger .ui-empty__mark { background: var(--danger-soft); color: var(--danger); }
-.ui-empty__title { margin: 0; font: 600 var(--type-heading-3-size)/var(--type-heading-3-line) var(--font-sans); color: var(--text); text-wrap: balance; }
+.cherrie-empty__mark--wiggle img, .cherrie-empty__mark--wiggle svg { transform-origin: 50% 80%; animation: cherrie-empty-wiggle 1100ms var(--cherrie-ease-in-out) infinite; }
+@keyframes cherrie-empty-wiggle { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; translate: 0 -1px; } }
+.cherrie-empty--danger .cherrie-empty__mark { background: var(--cherrie-danger-soft); color: var(--cherrie-danger); }
+.cherrie-empty__title { margin: 0; font: 600 var(--cherrie-type-heading-3-size)/var(--cherrie-type-heading-3-line) var(--cherrie-font-sans); color: var(--cherrie-text); text-wrap: balance; }
 /* 설명 폭은 글자 단위로 잡는다. 가운데 정렬형은 두 줄 길이가 비슷하게(balance), 왼쪽 정렬 작은 형은 읽기 폭까지 넓게 */
-.ui-empty__text { margin: 0; max-width: 36em; font: var(--type-body); color: var(--text-2); text-wrap: balance; }
-.ui-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-8); margin-top: var(--space-8); }
+.cherrie-empty__text { margin: 0; max-width: 36em; font: var(--cherrie-type-body); color: var(--cherrie-text-2); text-wrap: balance; }
+.cherrie-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--cherrie-space-8); margin-top: var(--cherrie-space-8); }
 /* 작은 빈 상태는 상자가 아니라 놓인 자리의 글 덩어리다: 안쪽 여백 0 으로 아이콘이 절 제목·표 칸 글자와 같은 x 에서 시작하고,
    위아래 간격은 놓인 절의 간격 하나다. 목록 행 자리에서는 행과 같은 위아래 여백, 안쪽 여백 없는 테두리 상자(카드 목록·메뉴)에서는 행과 같은 좌우 여백을 둔다 */
-.ui-empty--compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: 0; gap: var(--space-4) var(--space-12); }
-.ui-list .ui-empty--compact { padding-block: var(--pad-row-block); }
-:is(.ui-list--card, .ui-menu) .ui-empty--compact { padding-inline: var(--pad-box-inline); }
-.ui-empty--compact .ui-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--space-4); }
-.ui-empty--compact .ui-empty__mark { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
-.ui-empty--compact .ui-empty__mark svg { width: var(--icon-sm); height: var(--icon-sm); }
-.ui-empty--compact .ui-empty__title { font-size: var(--type-label-size); line-height: var(--type-label-line); }
-.ui-empty--compact .ui-empty__text { max-width: var(--measure); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); text-wrap: pretty; }
+.cherrie-empty--compact { grid-template-columns: auto 1fr; justify-items: start; text-align: left; padding: 0; gap: var(--cherrie-space-4) var(--cherrie-space-12); }
+.cherrie-list .cherrie-empty--compact { padding-block: var(--cherrie-pad-row-block); }
+:is(.cherrie-list--card, .cherrie-menu) .cherrie-empty--compact { padding-inline: var(--cherrie-pad-box-inline); }
+.cherrie-empty--compact .cherrie-empty__actions { grid-column: 2; justify-content: flex-start; margin-top: var(--cherrie-space-4); }
+.cherrie-empty--compact .cherrie-empty__mark { grid-row: span 2; width: 32px; height: 32px; margin: 0; }
+.cherrie-empty--compact .cherrie-empty__mark svg { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); }
+.cherrie-empty--compact .cherrie-empty__title { font-size: var(--cherrie-type-label-size); line-height: var(--cherrie-type-label-line); }
+.cherrie-empty--compact .cherrie-empty__text { max-width: var(--cherrie-measure); font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line); text-wrap: pretty; }

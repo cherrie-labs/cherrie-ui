@@ -6,7 +6,7 @@
 //    모르는 아이콘 알림, 파이썬(scripts/parts.py)과 문서 사이트(assets/parts-url.js) 두 구현이 부품마다 같은 답.
 // 3. 더한 아이콘 그리기: Button 묶음만으로 미리보기에 없는 아이콘(arrow-right)은 빈 <i> 로 남고(이 결함을 막으려고 더하는 길이 있다),
 //    그 아이콘을 더한 묶음은 svg 로 그린다.
-// 2. 그림 비교: 대표 부품·템플릿 미리보기를 ① 원본(tokens.css + bundle.css + bundle.js) ② 전체 압축판(armatura.min.*)
+// 2. 그림 비교: 대표 부품·템플릿 미리보기를 ① 원본(tokens.css + bundle.css + bundle.js) ② 전체 압축판(cherrie.min.*)
 //    ③ 그 부품의 묶음만(resolve 결과 파일을 차례대로 이은 것 — jsDelivr combine 이 하는 일)으로 그려 ①과 화소를 견준다.
 //    ④ install.sh 로 그 부품만 원본(주석 있는 src 파일)으로 받은 두 파일. 압축판(--min) 설치는 ③과 같은 파일을 같은 차례로 잇는다(scripts/test_install.py).
 //    1200 밝음·1200 어두움·390 밝음. 다른 화소가 하나라도 있으면 실패다. 시연용 조작부(pv-demo)는 세 그림 모두에서 걷는다.
@@ -23,7 +23,7 @@ const data = JSON.parse(await fs.readFile(path.join(root, 'dist/parts.json'), 'u
 const comps = JSON.parse(await fs.readFile(path.join(root, 'dist/components.json'), 'utf8'));
 const sandbox = {};
 vm.runInNewContext(await fs.readFile(path.join(root, 'examples/sample-site/system/assets/parts-url.js'), 'utf8'), sandbox);
-const P = sandbox.ArmaturaParts;
+const P = sandbox.CherrieParts;
 const plain = x => JSON.parse(JSON.stringify(x)); // vm 안에서 만든 배열은 다른 영역의 Array 라 deepEqual 이 어긋난다
 const resolve = (names, icons) => plain(P.resolve(names, data, icons));
 const urls = (names, tag, icons) => plain(P.urls(names, data, tag, icons));
@@ -34,9 +34,11 @@ const ok = (cond, msg) => { assert.ok(cond, msg); rules++; };
 
 // 원천과 같은 차례·같은 수
 const srcCss = (await fs.readdir(path.join(root, 'src/css'))).filter(f => f.endsWith('.css')).sort();
-const srcJs = (await fs.readdir(path.join(root, 'src/js'))).filter(f => f.endsWith('.js')).sort();
+// JS 는 묶음에 싣는 차례(scripts/js_sources.py 의 js_names: src/js 의 디자인 층 스크립트, 이어서 헤드리스 조각)와 견준다
+const srcJs = JSON.parse(execFileSync('python3', ['-c', 'import json, sys; sys.path.insert(0, "scripts"); from js_sources import js_names; print(json.dumps(js_names()))'], { cwd: root, encoding: 'utf8' }));
+assert.ok(srcJs.length > 10, 'js_sources.js_names 목록이 비었다');
 assert.deepEqual(data.order.css, srcCss, 'order.css 가 src/css 파일 이름 차례가 아니다'); rules++;
-assert.deepEqual(data.order.js, srcJs, 'order.js 가 src/js 파일 이름 차례가 아니다'); rules++;
+assert.deepEqual(data.order.js, srcJs, 'order.js 가 묶음에 싣는 차례(js_sources.js_names)가 아니다'); rules++;
 assert.deepEqual(data.components, comps, 'parts.json 의 components 가 components.json 과 다르다'); rules++;
 
 // Button: 기대 목록 그대로
@@ -119,9 +121,9 @@ ok(one.br.css === btn.css.reduce((n, p) => n + data.size[data.dir + p], 0), 'But
 ok(one.br.css + one.br.js < (data.size[data.full.css] + data.size[data.full.js]) / 5, 'Button 묶음이 전체 압축판의 5분의 1 보다 크다');
 
 // 판이 없으면(개발 사본·file://) 전체 압축판 Pages 주소
-for (const t of [undefined, '', '__ARMATURA_VERSION__', 'main', 'v0.1']) {
+for (const t of [undefined, '', '__CHERRIE_VERSION__', 'main', 'v0.1']) {
   const u = urls(['Button'], t);
-  ok(!u.pinned && u.css[0] === `${data.pages}dist/armatura.min.css` && u.js[0] === `${data.pages}dist/armatura.min.js`, `판 ${t}: 대신 쓰는 주소가 아니다`);
+  ok(!u.pinned && u.css[0] === `${data.pages}dist/cherrie.min.css` && u.js[0] === `${data.pages}dist/cherrie.min.js`, `판 ${t}: 대신 쓰는 주소가 아니다`);
 }
 ok(P.html(one).length === 2 && P.html(one)[0].startsWith('<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/') && P.html(one)[1].startsWith('<script src="'), 'html 두 줄 꼴');
 
@@ -159,21 +161,21 @@ const read = rel => fs.readFile(path.join(root, rel), 'utf8');
 const virtual = new Map(); // 주소 → 글
 virtual.set('/v/full.css', (await read('tokens.css')) + '\n' + (await read('components/bundle.css')));
 virtual.set('/v/full.js', await read('components/bundle.js'));
-virtual.set('/v/min.css', await read('dist/armatura.min.css'));
-virtual.set('/v/min.js', await read('dist/armatura.min.js'));
+virtual.set('/v/min.css', await read('dist/cherrie.min.css'));
+virtual.set('/v/min.js', await read('dist/cherrie.min.js'));
 for (const n of PICK) {
   const r = resolve([n]);
   // jsDelivr combine 처럼 파일을 줄바꿈 하나로 잇는다
   virtual.set(`/v/parts-${n}.css`, (await Promise.all(r.css.map(p => read(data.dir + p)))).join('\n'));
   virtual.set(`/v/parts-${n}.js`, (await Promise.all(r.js.map(p => read(data.dir + p)))).join('\n'));
 }
-// ④ install.sh 원본 설치. 내려받는 대신 이 저장소에서 복사한다(ARMATURA_SOURCE)
+// ④ install.sh 원본 설치. 내려받는 대신 이 저장소에서 복사한다(CHERRIE_SOURCE)
 const os = await import('node:os');
 for (const n of PICK) {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-install-'));
-  execFileSync('sh', [path.join(root, 'install.sh'), 'add', n], { cwd: dir, env: { ...process.env, ARMATURA_SOURCE: root }, stdio: 'pipe' });
-  virtual.set(`/v/install-${n}.css`, await fs.readFile(path.join(dir, 'armatura/armatura.css'), 'utf8'));
-  virtual.set(`/v/install-${n}.js`, await fs.readFile(path.join(dir, 'armatura/armatura.js'), 'utf8'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'cherrie-install-'));
+  execFileSync('sh', [path.join(root, 'install.sh'), 'add', n], { cwd: dir, env: { ...process.env, CHERRIE_SOURCE: root }, stdio: 'pipe' });
+  virtual.set(`/v/install-${n}.css`, await fs.readFile(path.join(dir, 'cherrie/cherrie.css'), 'utf8'));
+  virtual.set(`/v/install-${n}.js`, await fs.readFile(path.join(dir, 'cherrie/cherrie.js'), 'utf8'));
   await fs.rm(dir, { recursive: true, force: true });
 }
 const harness = (name, variant, theme) => {
@@ -182,7 +184,7 @@ const harness = (name, variant, theme) => {
   const css = own ? `/v/${variant}-${name}.css` : `/v/${variant}.css`;
   const js = own ? `/v/${variant}-${name}.js` : `/v/${variant}.js`;
   let html = preview.replace(/<html\b([^>]*)>/i, (_, a) => `<html${a.replace(/\sdata-theme\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')} data-theme="${theme}">`);
-  return html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${name}/"><link rel="icon" href="data:,"><link rel="stylesheet" href="${css}"><style>html{background:var(--bg);color:var(--text)}</style><script src="${js}"></script>`);
+  return html.replace(/<head\b[^>]*>/i, m => `${m}\n<base href="/components/${name}/"><link rel="icon" href="data:,"><link rel="stylesheet" href="${css}"><style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}</style><script src="${js}"></script>`);
 };
 // 시연용 조작부(<!-- pv-demo --> … <!-- /pv-demo -->)는 다른 부품을 빌려 쓰는 시연이라 의존에 넣지 않는다(build_dist.py preview_text).
 // 그래서 세 그림 모두에서 걷어 내고, 부품 자기 마크업이 같게 그려지는지만 본다
@@ -223,7 +225,7 @@ try {
     await page.goto(`${origin}/h/${n}/${variant}/${c.theme}`, { waitUntil: 'load', timeout: 30000 });
     await page.evaluate(() => document.fonts.ready).catch(() => {});
     await settle(page, requests);
-    const icons = await page.evaluate(() => document.querySelectorAll('i.ui-icon[data-icon], span.ui-icon[data-icon]').length);
+    const icons = await page.evaluate(() => document.querySelectorAll('i.cherrie-icon[data-icon], span.cherrie-icon[data-icon]').length);
     const png = await page.screenshot({ fullPage: true, animations: 'disabled', timeout: 30000 });
     await ctx.close();
     return { png, errors, icons };
@@ -261,8 +263,8 @@ try {
     const warns = [];
     page.on('console', m => { if (m.type() === 'warning') warns.push(m.text()); });
     await page.setContent(`<!doctype html><html lang="ko"><head><style>${css}</style><script>${js}</script></head><body>` +
-      `<button class="ui-btn" type="button"><i class="ui-icon" data-icon="plus"></i>더하기</button>` +
-      `<button class="ui-btn" type="button">다음<i class="ui-icon" data-icon="arrow-right"></i></button></body></html>`);
+      `<button class="cherrie-btn" type="button"><i class="cherrie-icon" data-icon="plus"></i>더하기</button>` +
+      `<button class="cherrie-btn" type="button">다음<i class="cherrie-icon" data-icon="arrow-right"></i></button></body></html>`);
     await page.waitForFunction(() => !document.querySelector('i[data-icon="plus"]'), null, { timeout: 10000 });
     const drawn = await page.evaluate(() => ({ plus: !!document.querySelector('svg[data-icon="plus"]'), arrow: !!document.querySelector('svg[data-icon="arrow-right"]') }));
     await ctx.close();

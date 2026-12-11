@@ -38,7 +38,7 @@ const FORBIDDEN = [
 // 가져다 쓰는 사람이 자기 제품이나 원본을 받은 폴더에서 돌리는 명령. 금지 목록에 걸리면 안 된다
 const ALLOWED = ['python3 scripts/brand.py "#e8590c"', 'python3 <원본을 받은 폴더>/scripts/check_spacing.py --root ./src --strict',
   'python3 scripts/check_contrast.py', 'python3 scripts/build_dist.py --pick Button -o <폴더>', 'python3 scripts/build_tokens.py',
-  '390px 캡처에서 볼 것', 'https://yjun1806.github.io/armatura/examples/sample-site/docs/changelog.html'];
+  '390px 캡처에서 볼 것', 'https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/docs/changelog.html'];
 
 function hits(text) {
   const out = [];
@@ -56,7 +56,7 @@ function hits(text) {
 for (const cmd of ['python3 scripts/build_bundle.py', 'node tools/capture/capture.mjs --only Sample-*', 'python3 ~/Documents/projects/armatura/scripts/check_spacing.py',
   'python3 examples/sample-site/system/build.py', '## 점검 순서', '<a href="contributing.html">고치는 법</a>', 'python3 scripts/test_build_dist.py',
   '2026-12-07에 고친 곳이다. 판정을 처음 돌렸을 때 폭별로 168건이 걸렸고', '- 현재 상태: 샘플 사이트의 상품 사진은 아직 바꾸지 않았다.',
-  '`../shared/images.js`가 생기면 사진을 쓴다.', '<div class="ui-card" data-audit-skip="한쪽 빈 상자: 견본">'])
+  '`../shared/images.js`가 생기면 사진을 쓴다.', '<div class="cherrie-card" data-audit-skip="한쪽 빈 상자: 견본">'])
   assert.ok(hits(cmd).length > 0, `금지 목록이 「${cmd}」를 잡는다`);
 for (const ok of ALLOWED) assert.deepEqual(hits(ok), [], `허용: 「${ok}」`);
 checks += 18;
@@ -83,13 +83,13 @@ assert.ok(entry.length < agentsMd.length, 'AGENTS.md 에 「이 저장소를 고
 for (const h of hits(entry)) bad.push(`AGENTS.md(링크 진입 부분): ${h}`);
 checks += 2;
 assert.ok(!agentFiles.some(f => /agents\/(changelog|contributing)\.md$/.test(f)), '짝 문서에 변경 기록 · 고치는 법이 없다');
-// 시작하기: 가져다 쓰는 사람에게 두 이름 규칙을 나란히 두지 않는다(2026-12-09 검토 — extending.md 「새 컴포넌트 만들기: 이름은 ui-<이름>」이 USING.md 「제품 접두 app-」와 부딪쳤다)
+// 시작하기: 가져다 쓰는 사람에게 두 이름 규칙을 나란히 두지 않는다(2026-12-09 검토 — extending.md 「새 컴포넌트 만들기: 이름은 cherrie-<이름>」이 USING.md 「제품 접두 app-」와 부딪쳤다)
 {
   const gs = await fs.readFile(path.join(site, 'agents/getting-started.md'), 'utf8');
   const ext = gs.split('## 변형하고 확장하는 법')[1]?.split(/\n## /)[0] ?? '';
   assert.ok(ext.length > 0, '시작하기 짝 문서에 「변형하고 확장하는 법」 절이 있다');
   assert.ok(/새 컴포넌트 만들기[^\n]*`app-<이름>`/.test(ext), '「새 컴포넌트 만들기」가 제품 접두 app- 를 쓴다');
-  assert.ok(!/이름은 `ui-<이름>`/.test(ext), '「새 컴포넌트 만들기」가 ui- 이름을 시키지 않는다');
+  assert.ok(!/이름은 `cherrie-<이름>`/.test(ext), '「새 컴포넌트 만들기」가 cherrie- 이름을 시키지 않는다');
   assert.ok(gs.includes('`app-`'), 'USING.md 의 제품 접두(app-) 규칙이 같은 쪽에 있다');
   for (const ref of ['아래 「상태 표시」', '(「색 — 두 층」)']) assert.ok(!ext.includes(ref), `「변형하고 확장하는 법」이 시작하기 쪽에 없는 절 ${ref} 를 가리키지 않는다`);
   checks += 6;
@@ -134,10 +134,10 @@ try {
         .catch(e => { throw new Error(`${rel}: 본문을 그리지 못했다(${e.message.split('\n')[0]})`); });
       const got = await page.evaluate(() => {
         const view = document.getElementById('view');
-        const head = document.querySelector('.ui-page > .ui-page-header');
+        const head = document.querySelector('.cherrie-page > .cherrie-page-header');
         // 예시 코드(<template>)는 글과 함께 속성까지 본다. 복사해 가는 마크업에 검사기 속성(data-audit-skip)이 남으면 안 된다
         const tpl = [...document.querySelectorAll('#view template')].map(t => `${t.content.textContent}\n${t.innerHTML.match(/data-audit-[a-z-]+/g)?.join(' ') ?? ''}`).join('\n');
-        const nav = [...document.querySelectorAll('.ui-page-shell__nav a, .ui-top-nav a')].map(a => a.getAttribute('href') || '');
+        const nav = [...document.querySelectorAll('.cherrie-page-shell__nav a, .cherrie-top-nav a')].map(a => a.getAttribute('href') || '');
         return { text: `${head ? head.textContent : ''}\n${view.textContent}\n${tpl}`, nav, size: view.textContent.length };
       });
       assert.ok(got.size > 40, `${rel}: 본문을 그렸다`);

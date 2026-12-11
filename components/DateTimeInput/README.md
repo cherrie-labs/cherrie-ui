@@ -11,24 +11,34 @@
 ## 마크업
 
 ```html
-<div class="ui-field ui-datetime-input" data-ui="datetime-input" data-name="starts_at"
+<div class="cherrie-field cherrie-datetime-input" data-cherrie="datetime-input" data-name="starts_at"
      data-time-step="30" data-quick="today,tomorrow" data-required>
-  <span class="ui-field__label">회의 시작</span>
+  <span class="cherrie-field__label" data-cherrie-part="label">회의 시작</span>
+  <div class="cherrie-datetime-input__row" data-cherrie-part="row">
+    <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-quick="today,tomorrow">
+      <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" aria-label="날짜" placeholder="YYYY-MM-DD"></div>
+    </div>
+    <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-step="30">
+      <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" aria-label="시각" placeholder="14:30"></div>
+    </div>
+  </div>
+  <p class="cherrie-field__help cherrie-datetime-input__tz" data-cherrie-part="tz"></p>
+  <div class="cherrie-field__help" data-cherrie-part="help">참석자 모두에게 이 시간대 기준으로 안내합니다.</div>
 </div>
 ```
 
-- 날짜 칸·시각 칸·시간대 줄은 스크립트가 만든다. 속성: `data-value`(`YYYY-MM-DDTHH:MM`), `data-min`·`data-max`(날짜 또는 날짜+시각), `data-time-step`, `data-time-min`·`data-time-max`, `data-hour12`, `data-format`, `data-timezone`(IANA 이름, 표시용).
+- 날짜 칸(`DateInput`)·시각 칸(`TimeInput`)은 `row` 안에 직접 쓴다. 시간대 줄(`tz`)을 안 쓰면 도움말 앞에 만들어 준다. 속성: `data-value`(`YYYY-MM-DDTHH:MM`), `data-min`·`data-max`(날짜 또는 날짜+시각), `data-time-step`, `data-time-min`·`data-time-max`, `data-hour12`, `data-format`, `data-timezone`(IANA 이름, 표시용).
 - 꺼짐·읽기 전용은 호스트의 `data-disabled`·`data-readonly`다.
 
 ## 행동
 
 - 날짜와 시각이 모두 있어야 값이 생긴다. 하나만 있으면 숨은 입력은 빈 값이고, 필수일 때는 칸을 벗어나면 빈 쪽을 알린다.
-- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `ui-datetime-input:change`(`detail.value`)가 올라온다(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다).
-- 시간대 줄은 `Intl`로 읽은 이 기기의 시간대다(「시간대: 한국 표준시(KST)」).
-- 명령형: `Armatura.datetimeInput.get(el)`의 `setValue`·`getValue`·`setOptions`.
-- 날짜 칸과 시각 칸 모두 글자가 있으면 지우기(×)가 보인다(시각 칸의 ×는 `ui-datetime-input__clear`, 2026-12-06).
+- 숨은 입력이 `data-name`으로 `2026-10-17T14:30`을 보낸다. `cherrie-datetime-input:change`(`detail.value`)가 올라온다.
+- 시간대 줄은 `Intl`로 읽은 이 기기의 시간대다(「시간대: 한국 표준시(KST)」). 서버에서 그린 첫 화면에서는 비어 있고, 브라우저에 붙은 뒤 채운다. 서버의 시간대 이름이 사용자 기기와 다를 수 있어서다.
+- 명령형: `Cherrie.get(칸)`의 `setValue`·`getValue`·`setOptions`·`setDisabled`·`setReadOnly`·`validate`.
+- 날짜 칸과 시각 칸 모두 글자가 있으면 지우기(×)가 보인다(시각 칸의 ×는 `cherrie-datetime-input__clear`, 2026-12-06).
 - 오류 테두리는 문제가 있는 칸에만 걸린다. 범위 밖이면 날짜가 경계일과 같을 때 시각 칸, 다르면 날짜 칸이고, 필수인데 한쪽만 찼으면 빈 칸이다. 오류 문장은 묶음 아래 하나다.
-- 시간대(「시간대: 한국 표준시(KST)」)는 기본이 칸 아래 도움말 줄이다. 호스트 안(대개 라벨 안)에 `<span data-tz-slot></span>`을 두면 그 자리에 보조 글자(`ui-datetime-input__tz-inline`, `text-3`)로 들어간다.
+- 시간대(「시간대: 한국 표준시(KST)」)는 기본이 칸 아래 도움말 줄이다. 호스트 안(대개 라벨 안)에 `<span data-tz-slot></span>`을 두면 그 자리에 보조 글자(`cherrie-datetime-input__tz-inline`, `text-3`)로 들어간다.
 
 ## 움직임
 
@@ -44,14 +54,14 @@
 - 값에는 시간대 표시가 없다. 서버에서 사용자 시간대를 붙여 UTC로 저장하고, 화면에는 저장한 시간대로 다시 보인다.
 
 ```html
-<div class="ui-stack ui-stack--8">
-<div class="ui-field">
-  <label class="ui-field__label" for="dd-dt-a">회의 시작</label>
-  <input class="ui-input" id="dd-dt-a" type="text" value="2026-10-20 09:00">
+<div class="cherrie-stack cherrie-stack--8">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="dd-dt-a">회의 시작</label>
+  <input class="cherrie-input" id="dd-dt-a" type="text" value="2026-10-20 09:00">
 </div>
-  <div class="ui-field">
-    <label class="ui-field__label" for="dd-dt-b">시간대</label>
-    <select class="ui-select" id="dd-dt-b"><option>America/New_York</option><option>Asia/Seoul</option></select>
+  <div class="cherrie-field">
+    <label class="cherrie-field__label" for="dd-dt-b">시간대</label>
+    <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="dd-dt-b"><option>America/New_York</option><option>Asia/Seoul</option></select></div>
   </div>
 </div>
 ```
@@ -62,7 +72,7 @@
 - 시간대 줄을 지우고 「한국 시간」이라 가정하지 않는다.
 
 ```html
-<code class="ui-code">2026-10-20T09:00:00Z</code>
+<code class="cherrie-code">2026-10-20T09:00:00Z</code>
 ```
 
 ## 좁은 폭·손가락 화면

@@ -5,3 +5,14 @@ tools/capture/node_modules/
 
 # macOS sed -i -E 실수로 생기는 백업
 *-E
+tools/tailwind-check/node_modules/
+tools/tailwind-check/.build/
+
+# React·Vue 시범 빌드 도구(tools/react)
+tools/react/node_modules/
+tools/react/r18/node_modules/
+tools/react/.build/
+
+# 타입 게이트 도구(tools/types)
+tools/types/node_modules/
+tools/types/.build/

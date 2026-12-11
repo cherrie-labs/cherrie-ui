@@ -1,0 +1,6 @@
+/* 시범용 임시 다리 — 디자인 CSS(drawer.css)는 아래층 서랍을 data-under="true" 로 읽고, 헤드리스는 값 없는 data-under 를 낸다.
+   상태 정리(2단계)로 닫는 중·강조·바쁨은 src/css 가 새 이름을 읽게 돼 사본을 지웠다. 이 두 줄은 data-under 의 이름을 정하는 단계에서 지운다. */
+@layer cherrie {
+  .cherrie-overlay--drawer[data-under] > .cherrie-drawer { translate: calc(-24px * var(--_depth, 1)) 0; opacity: 0.55; pointer-events: none; transition: translate var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out), opacity var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out); }
+  .cherrie-overlay--drawer[data-under] .cherrie-drawer__close { visibility: hidden; }
+}

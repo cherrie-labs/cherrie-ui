@@ -1,42 +1,42 @@
 /* ToggleButton */
-.ui-toggle-button {
-  --_h: var(--control-h); --_px: var(--space-12);
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+.cherrie-toggle-button {
+  --_h: var(--cherrie-control-h); --_px: var(--cherrie-space-12);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--cherrie-space-8);
   height: var(--_h); min-width: var(--_h); padding: 0 var(--_px);
-  border: 1px solid transparent; border-radius: var(--radius-md);
-  background: transparent; color: var(--text-2);
-  font: var(--type-label); white-space: nowrap; cursor: pointer; user-select: none;
-  transition: background-color var(--duration-quick) var(--ease-smooth-out), border-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out);
+  border: 1px solid transparent; border-radius: var(--cherrie-radius-md);
+  background: transparent; color: var(--cherrie-text-2);
+  font: var(--cherrie-type-label); white-space: nowrap; cursor: pointer; user-select: none;
+  transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), scale var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-.ui-toggle-button svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; }
-.ui-toggle-button--sm { --_h: var(--control-sm); --_px: var(--space-8); font-size: var(--type-body-sm-size); }
-.ui-toggle-button--icon { --_px: 0px; }
-.ui-toggle-button--outline { border-color: var(--control-border); background: var(--surface); }
-/* 줄 맨 앞(ui-flush-start)의 테두리 없는 토글: 아이콘·글자의 왼쪽 끝을 줄의 시작선에 맞추는 음수 여백(button.css 의 --_flush 와 같은 뜻).
+.cherrie-toggle-button svg { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); flex: none; }
+.cherrie-toggle-button--sm { --_h: var(--cherrie-control-sm); --_px: var(--cherrie-space-8); font-size: var(--cherrie-type-body-sm-size); }
+.cherrie-toggle-button--icon { --_px: 0px; }
+.cherrie-toggle-button--outline { border-color: var(--cherrie-control-border); background: var(--cherrie-surface); }
+/* 줄 맨 앞(cherrie-flush-start)의 테두리 없는 토글: 아이콘·글자의 왼쪽 끝을 줄의 시작선에 맞추는 음수 여백(button.css 의 --_flush 와 같은 뜻).
    글자·아이콘 앞에는 안쪽 여백과 투명한 1px 테두리가 있다. 켜지면 바탕이 생기지만 여백은 그대로 둔다 — 누를 때마다 줄이 움직이지 않게 한다 */
-.ui-toggle-button { --_flush: calc(-1 * var(--_px) - 1px); }
-.ui-toggle-button--icon { --_flush: calc((var(--icon-sm) - var(--_h)) / 2); }
-.ui-toggle-button--outline { --_flush: 0px; }
+.cherrie-toggle-button { --_flush: calc(-1 * var(--_px) - 1px); }
+.cherrie-toggle-button--icon { --_flush: calc((var(--cherrie-icon-sm) - var(--_h)) / 2); }
+.cherrie-toggle-button--outline { --_flush: 0px; }
 @media (hover: hover) {
-  .ui-toggle-button:hover { background: var(--surface-hover); color: var(--text); }
-  .ui-toggle-button--outline:not([aria-pressed="true"], [aria-checked="true"], :disabled):hover { border-color: var(--border-hover); }
+  .cherrie-toggle-button:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); }
+  .cherrie-toggle-button--outline:not([aria-pressed="true"], [aria-checked="true"], :disabled):hover { border-color: var(--cherrie-border-hover); }
 }
-.ui-toggle-button:active { background: var(--surface-pressed); }
+.cherrie-toggle-button:active { background: var(--cherrie-surface-pressed); }
 /* 눌림: 단추와 같은 scale-medium(97%). 움직임 줄이기에서는 토큰이 1이 된다 */
-.ui-toggle-button:not(:disabled, [aria-disabled="true"]):active { scale: var(--scale-medium); }
-.ui-toggle-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-toggle-button[aria-pressed="true"], .ui-toggle-button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-text); }
-.ui-toggle-button--outline[aria-pressed="true"], .ui-toggle-button--outline[aria-checked="true"] { border-color: var(--accent); }
+.cherrie-toggle-button:not(:disabled, [aria-disabled="true"]):active { scale: var(--cherrie-scale-medium); }
+.cherrie-toggle-button:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-toggle-button[aria-pressed="true"], .cherrie-toggle-button[aria-checked="true"] { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); }
+.cherrie-toggle-button--outline[aria-pressed="true"], .cherrie-toggle-button--outline[aria-checked="true"] { border-color: var(--cherrie-accent); }
 @media (hover: hover) {
-  .ui-toggle-button[aria-pressed="true"]:hover, .ui-toggle-button[aria-checked="true"]:hover { background: var(--accent-soft-hover); }
+  .cherrie-toggle-button[aria-pressed="true"]:hover, .cherrie-toggle-button[aria-checked="true"]:hover { background: var(--cherrie-accent-soft-hover); }
 }
 /* 꺼짐은 바탕 없이 글자색(text-disabled)만 낮춘다. 회색 바탕을 두면 고른 칸(accent-soft)과 같은 회색이라 꺼진 칸이 고른 칸처럼 보였다.
    테두리 변형은 테두리를 옅은 border 로 낮춰 칸 모양은 남긴다 */
-.ui-toggle-button:disabled, .ui-toggle-button[aria-disabled="true"] {
-  background: transparent; color: var(--text-disabled); border-color: transparent; cursor: not-allowed;
+.cherrie-toggle-button:disabled, .cherrie-toggle-button[aria-disabled="true"] {
+  background: transparent; color: var(--cherrie-text-disabled); border-color: transparent; cursor: not-allowed;
 }
-.ui-toggle-button--outline:is(:disabled, [aria-disabled="true"]) { border-color: var(--border); }
+.cherrie-toggle-button--outline:is(:disabled, [aria-disabled="true"]) { border-color: var(--cherrie-border); }
 /* 켜진 채 꺼진 단추: 켜짐 바탕(accent-soft)은 남기고 글자만 text-disabled 로 낮춘다. 위의 꺼짐 규칙이 바탕을 지우면
    켜진 꺼진 단추와 꺼진 꺼진 단추가 똑같아 보여 지금 값이 무엇인지 알 수 없었다 */
-.ui-toggle-button:is([aria-pressed="true"], [aria-checked="true"]):is(:disabled, [aria-disabled="true"]) { background: var(--accent-soft); color: var(--text-disabled); }
-.ui-toggle-button--outline:is([aria-pressed="true"], [aria-checked="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--border-strong); }
+.cherrie-toggle-button:is([aria-pressed="true"], [aria-checked="true"]):is(:disabled, [aria-disabled="true"]) { background: var(--cherrie-accent-soft); color: var(--cherrie-text-disabled); }
+.cherrie-toggle-button--outline:is([aria-pressed="true"], [aria-checked="true"]):is(:disabled, [aria-disabled="true"]) { border-color: var(--cherrie-border-strong); }

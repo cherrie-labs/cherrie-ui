@@ -1,7 +1,8 @@
 """JS 는 ES2022 문법으로 쓴다(docs/platform.md 「행동(스크립트)」). 다시 var 가 들어오면 종료 코드 1.
-검사 대상: src/js/*.js, components/standalone.js, components/*/preview.html 의 인라인 <script>,
+검사 대상: src/js/*.js, src/headless·design·react·vue/**/*.js, components/standalone.js, components/*/preview.html 의 인라인 <script>,
 examples/sample-site 의 JS 와 HTML 인라인 <script>(외부 묶음 shared/lib 와 생성물 system/assets/data.js·component-docs.js 는 뺀다).
-src/ 아래 낯선 파일도 막는다: src/css 에는 .css, src/js 에는 .js 만 둔다(sed -i 백업 *-E 같은 파일이 묶음에 섞이지 않게)."""
+src/ 아래 낯선 파일도 막는다: src/css 에는 .css, src/js 에는 .js, src/headless 에는 .js·.d.ts·.md·package.json, src/partmap 에는 .json·.md, src/classic 에는 .js …(SRC_ALLOWED)만 둔다
+(sed -i 백업 *-E 같은 파일이 묶음에 섞이지 않게)."""
 import re
 import sys
 
@@ -15,13 +16,17 @@ INLINE_SCRIPT = re.compile(r"<script>(.*?)</script>", re.S)
 def sources():
     for f in sorted((ROOT / "src" / "js").glob("*.js")):
         yield f, f.read_text()
+    for d in ("headless", "design", "react", "vue"):
+        for f in sorted((ROOT / "src" / d).rglob("*.js")):
+            yield f, f.read_text()
     yield ROOT / "components" / "standalone.js", (ROOT / "components" / "standalone.js").read_text()
     for f in sorted((ROOT / "components").glob("*/preview.html")):
         for m in INLINE_SCRIPT.finditer(f.read_text()):
             yield f, m.group(1)
     samples = ROOT / "examples" / "sample-site"
     for f in sorted(samples.rglob("*.js")):
-        if "shared/lib" in f.as_posix() or f.name in ("data.js", "component-docs.js"):
+        # playground-assets.js 는 빌드가 묶음(components/bundle.js)을 글자로 품은 파일이다. 묶음의 헤드리스 조각은 esbuild 가 var 로 낸다
+        if "shared/lib" in f.as_posix() or f.name in ("data.js", "component-docs.js", "playground-assets.js"):
             continue
         yield f, f.read_text()
     for f in sorted(samples.rglob("*.html")):
@@ -30,7 +35,13 @@ def sources():
 
 
 # src/ 아래 폴더별로 둘 수 있는 확장자. 여기 없는 폴더나 확장자는 낯선 파일이다.
-SRC_ALLOWED = {"css": ".css", "js": ".js"}
+SRC_ALLOWED = {
+    "css": (".css",), "js": (".js",), "headless": (".js", ".d.ts", ".md", "package.json"),
+    # 부위 대응표 원천과 그 생성물(scripts/gen/build.mjs): 디자인 묶음, 스타일 입힌 React·Vue 부품
+    "partmap": (".json", ".md"), "design": (".js", ".d.ts"), "react": (".js", ".d.ts"), "vue": (".js",),
+    # 스크립트 태그 묶음의 시작 조각(scripts/build_classic.mjs 가 헤드리스 조각 앞뒤에 붙인다)
+    "classic": (".js",),
+}
 
 
 def stray_src_files():
@@ -40,8 +51,8 @@ def stray_src_files():
             continue
         rel = f.relative_to(ROOT / "src")
         allowed = SRC_ALLOWED.get(rel.parts[0]) if len(rel.parts) > 1 else None
-        if allowed is None or f.suffix != allowed:
-            out.append(f"{f.relative_to(ROOT)}: src/ 에 둘 수 없는 파일 — src/css 는 .css, src/js 는 .js 만 둔다")
+        if allowed is None or not f.name.endswith(allowed):
+            out.append(f"{f.relative_to(ROOT)}: src/ 에 둘 수 없는 파일 — 폴더별로 둘 수 있는 확장자는 scripts/check_js_syntax.py 의 SRC_ALLOWED")
     return out
 
 

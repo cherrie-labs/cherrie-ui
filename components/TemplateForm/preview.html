@@ -5,100 +5,101 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: auto; background: var(--bg); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 480px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: auto; background: var(--cherrie-bg); }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Form.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<main class="ui-page" data-width="narrow">
-  <header class="ui-page-header">
-  <nav class="ui-breadcrumb" aria-label="경로">
-    <ol class="ui-breadcrumb__list">
-      <li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">프로젝트</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li>
-      <li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">새 프로젝트</span></li>
+<main class="cherrie-page" data-width="narrow">
+  <header class="cherrie-page-header">
+  <nav class="cherrie-breadcrumb" aria-label="경로">
+    <ol class="cherrie-breadcrumb__list">
+      <li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">프로젝트</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li>
+      <li class="cherrie-breadcrumb__item"><span class="cherrie-breadcrumb__current" aria-current="page">새 프로젝트</span></li>
     </ol>
   </nav>
-  <div class="ui-page-header__row"><h1 class="ui-page-header__title">새 프로젝트 만들기</h1></div>
-  <p class="ui-page-header__desc">별표가 없는 칸은 나중에 채워도 됩니다.</p>
+  <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">새 프로젝트 만들기</h1></div>
+  <p class="cherrie-page-header__desc">별표가 없는 칸은 나중에 채워도 됩니다.</p>
   </header>
 
-  <form class="ui-form-layout" id="fm" data-ui="form-layout" novalidate>
-    <div class="ui-alert ui-alert--danger ui-form-layout__summary" role="alert" tabindex="-1" hidden>
-      <i class="ui-icon" data-icon="warning-circle"></i>
-      <div class="ui-alert__body">
-        <div class="ui-alert__title">입력을 확인해 주세요</div>
-        <ul class="ui-form-layout__errors"></ul>
+  <form class="cherrie-form-layout" id="fm" data-cherrie="form-layout" novalidate>
+    <div class="cherrie-alert cherrie-alert--danger cherrie-form-layout__summary" role="alert" tabindex="-1" hidden>
+      <i class="cherrie-icon" data-icon="warning-circle"></i>
+      <div class="cherrie-alert__body">
+        <div class="cherrie-alert__title">입력을 확인해 주세요</div>
+        <ul class="cherrie-form-layout__errors"></ul>
       </div>
     </div>
 
-    <fieldset class="ui-form-layout__group">
-      <legend class="ui-form-layout__legend">기본 정보</legend>
-      <p class="ui-form-layout__desc">팀원 모두에게 보입니다.</p>
-      <div class="ui-field">
-        <label class="ui-field__label" for="fm-name">프로젝트 이름</label>
-        <input class="ui-input" id="fm-name" name="name" autocomplete="off" placeholder="예: 가을 캠페인" required>
+    <fieldset class="cherrie-form-layout__group">
+      <legend class="cherrie-form-layout__legend">기본 정보</legend>
+      <p class="cherrie-form-layout__desc">팀원 모두에게 보입니다.</p>
+      <div class="cherrie-field">
+        <label class="cherrie-field__label" for="fm-name">프로젝트 이름</label>
+        <input class="cherrie-input" id="fm-name" name="name" autocomplete="off" placeholder="예: 가을 캠페인" required>
       </div>
-      <div class="ui-field">
-        <label class="ui-field__label" for="fm-desc">설명 <span class="ui-field__opt">(선택)</span></label>
-        <textarea class="ui-input" id="fm-desc" rows="3" maxlength="200" aria-describedby="fm-desc-count"></textarea>
-        <div class="ui-field__count" id="fm-desc-count">0 / 200</div>
+      <div class="cherrie-field">
+        <label class="cherrie-field__label" for="fm-desc">설명 <span class="cherrie-field__opt">(선택)</span></label>
+        <textarea class="cherrie-input" id="fm-desc" rows="3" maxlength="200" aria-describedby="fm-desc-count"></textarea>
+        <div class="cherrie-field__count" id="fm-desc-count">0 / 200</div>
       </div>
-      <div class="ui-form-layout__row">
-        <div class="ui-field">
-          <label class="ui-field__label" for="fm-scope">공개 범위</label>
-          <div class="ui-select-wrap"><select class="ui-select" id="fm-scope"><option>팀 전체</option><option>초대한 사람만</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+      <div class="cherrie-form-layout__row">
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="fm-scope">공개 범위</label>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="fm-scope"><option>팀 전체</option><option>초대한 사람만</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="fm-team">담당 팀</label>
-          <div class="ui-select-wrap"><select class="ui-select" id="fm-team"><option>디자인</option><option>개발</option><option>운영</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="fm-team">담당 팀</label>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="fm-team"><option>디자인</option><option>개발</option><option>운영</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
       </div>
     </fieldset>
 
-    <fieldset class="ui-form-layout__group">
-      <legend class="ui-form-layout__legend">담당자</legend>
-      <div class="ui-form-layout__row">
-        <div class="ui-field">
-          <label class="ui-field__label" for="fm-owner">이름</label>
-          <input class="ui-input" id="fm-owner" name="owner" autocomplete="name" required>
+    <fieldset class="cherrie-form-layout__group">
+      <legend class="cherrie-form-layout__legend">담당자</legend>
+      <div class="cherrie-form-layout__row">
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="fm-owner">이름</label>
+          <input class="cherrie-input" id="fm-owner" name="owner" autocomplete="name" required>
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="fm-mail">이메일</label>
-          <input class="ui-input" id="fm-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="fm-mail">이메일</label>
+          <input class="cherrie-input" id="fm-mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
         </div>
       </div>
-      <div class="ui-field ui-field--medium">
-        <label class="ui-field__label" for="fm-tel">연락처 <span class="ui-field__opt">(선택)</span></label>
-        <input class="ui-input" id="fm-tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="fm-tel-help">
-        <div class="ui-field__help" id="fm-tel-help">급한 일이 생겼을 때만 사용합니다.</div>
+      <div class="cherrie-field cherrie-field--medium">
+        <label class="cherrie-field__label" for="fm-tel">연락처 <span class="cherrie-field__opt">(선택)</span></label>
+        <input class="cherrie-input" id="fm-tel" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="fm-tel-help">
+        <div class="cherrie-field__help" id="fm-tel-help">급한 일이 생겼을 때만 사용합니다.</div>
       </div>
     </fieldset>
 
-    <fieldset class="ui-form-layout__group">
-      <legend class="ui-form-layout__legend">알림</legend>
-      <div class="ui-choice-group">
-        <label class="ui-check"><input type="checkbox" id="fm-n1" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>새 댓글</span></label>
-        <label class="ui-check"><input type="checkbox" id="fm-n2" checked><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>마감이 가까워질 때</span></label>
-        <label class="ui-check"><input type="checkbox" id="fm-n3"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>주간 요약 메일</span></label>
+    <fieldset class="cherrie-form-layout__group">
+      <legend class="cherrie-form-layout__legend">알림</legend>
+      <div class="cherrie-choice-group">
+        <label class="cherrie-check"><input type="checkbox" id="fm-n1" checked><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>새 댓글</span></label>
+        <label class="cherrie-check"><input type="checkbox" id="fm-n2" checked><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>마감이 가까워질 때</span></label>
+        <label class="cherrie-check"><input type="checkbox" id="fm-n3"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>주간 요약 메일</span></label>
       </div>
     </fieldset>
 
-    <div class="ui-field" id="fm-terms-field">
-      <label class="ui-check"><input type="checkbox" id="fm-terms"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>운영 정책에 동의합니다</span></label>
+    <div class="cherrie-field" id="fm-terms-field">
+      <label class="cherrie-check"><input type="checkbox" id="fm-terms"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>운영 정책에 동의합니다</span></label>
     </div>
 
-    <div class="ui-form-layout__actions ui-form-layout__actions--sticky">
-      <button type="reset" class="ui-btn ui-btn--text">취소</button>
-      <button type="submit" class="ui-btn ui-btn--primary" id="fm-submit">프로젝트 만들기</button>
+    <div class="cherrie-form-layout__actions cherrie-form-layout__actions--sticky">
+      <button type="reset" class="cherrie-btn cherrie-btn--text">취소</button>
+      <button type="submit" class="cherrie-btn cherrie-btn--primary" id="fm-submit">프로젝트 만들기</button>
     </div>
   </form>
 </main>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
@@ -117,11 +118,11 @@
       let box = document.getElementById(`${f.id}-err`);
       if (!box) {
         box = document.createElement("div");
-        box.className = "ui-field__error"; box.id = `${f.id}-err`;
-        box.innerHTML = '<i class="ui-icon" data-icon="warning-circle"></i><span></span>';
-        const anchor = f.checkbox ? el.closest(".ui-check") : el;
+        box.className = "cherrie-field__error"; box.id = `${f.id}-err`;
+        box.innerHTML = '<i class="cherrie-icon" data-icon="warning-circle"></i><span></span>';
+        const anchor = f.checkbox ? el.closest(".cherrie-check") : el;
         anchor.insertAdjacentElement("afterend", box);
-        Armatura.init(box);
+        Cherrie.sync(box);
         const ids = (el.getAttribute("aria-describedby") || "").split(" ").filter(Boolean); ids.push(box.id);
         el.setAttribute("aria-describedby", ids.join(" "));
       }
@@ -140,7 +141,7 @@
         id: f.id,
         message: f.msg
       }));
-      if (list.length) Armatura.formLayout.showSummary(form, list); else Armatura.formLayout.hideSummary(form);
+      if (list.length) Cherrie.get(form).showSummary(list); else Cherrie.get(form).hideSummary();
     }
     form.addEventListener("submit", e => {
       e.preventDefault();
@@ -149,15 +150,15 @@
       if (bad.length) {
         bad.forEach(f => {
           const el = document.getElementById(f.id);
-          Armatura.motion.replay(f.checkbox ? el.closest(".ui-check") : el, "ui-shake");
+          Cherrie.motion.replay(f.checkbox ? el.closest(".cherrie-check") : el, "cherrie-shake");
         });
         return;
       }
       submit.setAttribute("aria-busy", "true");
-      submit.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">만드는 중</span>';
+      submit.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">만드는 중</span>';
       setTimeout(() => {
         submit.removeAttribute("aria-busy"); submit.textContent = "프로젝트 만들기";
-        Armatura.toast.show({ tone: "success", title: "프로젝트를 만들었습니다" });
+        Cherrie.get("toast-region").show({ tone: "success", title: "프로젝트를 만들었습니다" });
       }, 800);
     });
     // 오류가 난 칸만 입력 중에 바로 다시 검사한다
@@ -170,12 +171,12 @@
     form.addEventListener("change", recheck);
     form.addEventListener("reset", () => {
       FIELDS.forEach(f => { flagged[f.id] = false; clear(f); });
-      Armatura.formLayout.hideSummary(form);
+      Cherrie.get(form).hideSummary();
     });
     const d = document.getElementById("fm-desc"), c = document.getElementById("fm-desc-count");
     d.addEventListener("input", () => { c.textContent = `${d.value.length} / 200`; });
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

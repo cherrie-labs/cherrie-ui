@@ -1,24 +1,40 @@
 /* TreeList */
-.ui-tree, .ui-tree [role="group"] { list-style: none; margin: 0; padding: 0; }
+.cherrie-tree, .cherrie-tree [role="group"] { list-style: none; margin: 0; padding: 0; }
 /* min-width: 0 — 한 줄 이름의 폭이 격자·flex 부모를 밀어 넓히지 않고 말줄임으로 줄게 한다 */
-.ui-tree { min-width: 0; color: var(--text); font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); }
+.cherrie-tree { min-width: 0; color: var(--cherrie-text); font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); }
 /* 들여쓰기 한 단계 = 갈매기 칸 폭(icon-sm, 16px) 하나 */
-.ui-tree [role="group"] { padding-inline-start: var(--icon-sm); }
-.ui-tree [role="group"][hidden] { display: none; }
-.ui-tree__row { display: flex; align-items: center; gap: var(--space-8); min-height: var(--control-sm); padding: var(--space-4) var(--space-8); border-radius: var(--radius-md); cursor: pointer; }
-@media (hover: hover) { .ui-tree__row:hover { background: var(--surface-hover); } }
-.ui-tree__row:active { background: var(--surface-pressed); }
-.ui-tree [aria-selected="true"] > .ui-tree__row, .ui-tree [aria-checked="true"] > .ui-tree__row { background: var(--accent-soft); }
-.ui-tree [role="treeitem"]:focus { outline: none; }
-.ui-tree [role="treeitem"]:focus-visible > .ui-tree__row { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-tree__caret, .ui-tree__caret.ui-icon { flex: none; width: var(--icon-sm); height: var(--icon-sm); margin-inline-end: calc(var(--space-4) - var(--space-8)); color: var(--text-3); transition: rotate var(--duration-fast) var(--ease-smooth-out); }
-.ui-tree [aria-expanded="true"] > .ui-tree__row > .ui-tree__caret { rotate: 90deg; }
+.cherrie-tree [role="group"] { padding-inline-start: var(--cherrie-icon-sm); }
+.cherrie-tree [role="group"][hidden] { display: none; }
+.cherrie-tree__row { display: flex; align-items: center; gap: var(--cherrie-space-8); min-height: var(--cherrie-control-sm); padding: var(--cherrie-space-4) var(--cherrie-space-8); border-radius: var(--cherrie-radius-md); cursor: pointer; }
+@media (hover: hover) { .cherrie-tree__row:hover { background: var(--cherrie-surface-hover); } }
+.cherrie-tree__row:active { background: var(--cherrie-surface-pressed); }
+.cherrie-tree [aria-selected="true"] > .cherrie-tree__row, .cherrie-tree [aria-checked="true"] > .cherrie-tree__row { background: var(--cherrie-accent-soft); }
+.cherrie-tree [role="treeitem"]:focus { outline: none; }
+.cherrie-tree [role="treeitem"]:focus-visible > .cherrie-tree__row { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-tree__caret, .cherrie-tree__caret.cherrie-icon { flex: none; width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); margin-inline-end: calc(var(--cherrie-space-4) - var(--cherrie-space-8)); color: var(--cherrie-text-3); transition: rotate var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-tree [aria-expanded="true"] > .cherrie-tree__row > .cherrie-tree__caret { rotate: 90deg; }
 /* 자식이 없는 항목은 갈매기 칸만큼(16px + 4px)만 비워 형제 폴더와 아이콘·이름의 시작선을 맞춘다 */
-.ui-tree [role="treeitem"]:not([aria-expanded]) > .ui-tree__row::before { content: ""; width: var(--icon-sm); flex: none; margin-inline-end: calc(var(--space-4) - var(--space-8)); }
-.ui-tree__folder, .ui-tree__file { flex: none; color: var(--text-3); }
+.cherrie-tree [role="treeitem"]:not([aria-expanded]) > .cherrie-tree__row::before { content: ""; width: var(--cherrie-icon-sm); flex: none; margin-inline-end: calc(var(--cherrie-space-4) - var(--cherrie-space-8)); }
+.cherrie-tree__folder, .cherrie-tree__file { flex: none; color: var(--cherrie-text-3); }
+/* 펼침에 따라 바뀌는 폴더 아이콘: 마크업에 닫힌 꼴(--closed)·열린 꼴(--open) 둘을 두고 aria-expanded 로 하나만 보인다.
+   표시 클래스가 없는 아이콘(편집기의 레이어 아이콘 등)은 늘 보인다 */
+.cherrie-tree [role="treeitem"][aria-expanded="true"] > .cherrie-tree__row > .cherrie-tree__folder--closed,
+.cherrie-tree [role="treeitem"]:not([aria-expanded="true"]) > .cherrie-tree__row > .cherrie-tree__folder--open { display: none; }
 /* 이름은 한 줄 말줄임이 기본이다. 잘린 이름을 title 말풍선으로 보이지 않는다(손가락 화면에는 마우스 올림이 없다).
-   고르면 본문 제목처럼 다른 자리에 전체 이름이 보이는 트리에만 이 기본을 쓰고, 그런 자리가 없으면 .ui-tree--wrap 으로 여러 줄로 보인다 */
-.ui-tree__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ui-tree--wrap .ui-tree__label { overflow: visible; white-space: normal; overflow-wrap: break-word; }
-.ui-tree__row .ui-check { pointer-events: none; }
-.ui-tree__row .ui-check__box { margin: 0; }
+   고르면 본문 제목처럼 다른 자리에 전체 이름이 보이는 트리에만 이 기본을 쓰고, 그런 자리가 없으면 .cherrie-tree--wrap 으로 여러 줄로 보인다 */
+.cherrie-tree__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cherrie-tree--wrap .cherrie-tree__label { overflow: visible; white-space: normal; overflow-wrap: break-word; }
+.cherrie-tree__row .cherrie-check { pointer-events: none; }
+.cherrie-tree__row .cherrie-check__box { margin: 0; }
+/* 고르는 트리의 체크 상자는 장식(aria-hidden)이다. 모양은 input 이 아니라 항목의 aria-checked 로 그린다(디자인 CSS 는 ARIA 를 읽는다).
+   헤드리스는 장식 input 의 checked·indeterminate 를 건드리지 않는다 */
+.cherrie-tree [role="treeitem"][aria-checked] > .cherrie-tree__row .cherrie-check__box { background: transparent; border-color: var(--cherrie-check-border); }
+.cherrie-tree [role="treeitem"][aria-checked] > .cherrie-tree__row .cherrie-check__tick > * { stroke-dashoffset: 25; transition-duration: var(--cherrie-duration-quick); }
+.cherrie-tree [role="treeitem"][aria-checked] > .cherrie-tree__row .cherrie-check__dash > * { stroke-dashoffset: 17; transition-duration: var(--cherrie-duration-quick); }
+.cherrie-tree [role="treeitem"]:is([aria-checked="true"], [aria-checked="mixed"]) > .cherrie-tree__row .cherrie-check__box { background: var(--cherrie-check-fill); border-color: var(--cherrie-check-fill); }
+.cherrie-tree [role="treeitem"][aria-checked="true"] > .cherrie-tree__row .cherrie-check__tick > *,
+.cherrie-tree [role="treeitem"][aria-checked="mixed"] > .cherrie-tree__row .cherrie-check__dash > * { stroke-dashoffset: 0; transition-duration: var(--cherrie-duration-medium); }
+@media (forced-colors: active) {
+  .cherrie-tree [role="treeitem"][aria-checked="false"] > .cherrie-tree__row .cherrie-check__box { forced-color-adjust: auto; background: transparent; border-color: CanvasText; }
+  .cherrie-tree [role="treeitem"]:is([aria-checked="true"], [aria-checked="mixed"]) > .cherrie-tree__row .cherrie-check__box { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+}

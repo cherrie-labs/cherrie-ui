@@ -11,23 +11,23 @@
 ## 마크업
 
 ```html
-<div class="ui-slider" data-ui="slider" data-unit="원" data-format="comma">
-  <div class="ui-slider__head">
-    <label class="ui-slider__label" for="price">최대 가격</label>
-    <output class="ui-slider__value" for="price">20,000원</output>
+<div class="cherrie-slider" data-cherrie="slider" data-unit="원" data-format="comma">
+  <div class="cherrie-slider__head">
+    <label class="cherrie-slider__label" for="price">최대 가격</label>
+    <output class="cherrie-slider__value" for="price">20,000원</output>
   </div>
-  <input class="ui-slider__input" id="price" type="range" min="1000" max="50000" step="1000" value="20000">
-  <div class="ui-slider__scale"><span>1,000원</span><span>50,000원</span></div>
+  <input class="cherrie-slider__input" id="price" type="range" min="1000" max="50000" step="1000" value="20000">
+  <div class="cherrie-slider__scale"><span>1,000원</span><span>50,000원</span></div>
 </div>
 ```
 
 ## 행동
 
-- `data-ui="slider"`는 `.ui-slider`에 단다. 끄는 동안 채운 부분(`--_p`, 0~1)과 `output` 글자를 갱신한다.
+- `data-cherrie="slider"`는 `.cherrie-slider`에 단다. 끄는 동안 채운 부분(`--_p`, 0~1)과 `output` 글자를 갱신한다.
 - `data-unit`은 값 뒤에 붙일 단위, `data-format="comma"`는 천 단위 쉼표다.
-- 명령형: `Armatura.slider.set(el, value)`.
+- 명령형: `Cherrie.get(뿌리).set(값)`(`setValue(값)`도 같다), 값은 `Cherrie.get(뿌리).getValue()`로 읽는다. 브라우저 범위 칸처럼 범위 안으로 당기고 `step`에 맞춘다(`step="1000"`에 21500 → 22,000).
 - 키보드는 네이티브 그대로다. 화살표 키·Home·End·PageUp·PageDown이 먹는다.
-- 채운 트랙은 `check-fill`(선택 표시와 같은 잉크), 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `check-border` 윤곽이다. 현재값(`ui-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).
+- 채운 트랙은 `check-fill`(선택 표시와 같은 잉크), 빈 트랙은 `control-track`, 손잡이는 `control-knob`(흰색) + `check-border` 윤곽이다. 현재값(`cherrie-slider__value`)은 아래 최소·최대와 같은 본문 글꼴 + `tabular-nums`다(2026-12-06).
 
 ## 움직임
 
@@ -46,13 +46,13 @@
 - 포커스 링(손잡이 바깥 2px)을 그대로 둔다.
 
 ```html
-<div class="ui-slider" style="inline-size: min(100%, 240px)">
-  <div class="ui-slider__head">
-    <label class="ui-slider__label" for="dd-sd-a">최대 가격</label>
-    <output class="ui-slider__value" for="dd-sd-a">20,000원</output>
+<div class="cherrie-slider" style="inline-size: min(100%, 240px)">
+  <div class="cherrie-slider__head">
+    <label class="cherrie-slider__label" for="dd-sd-a">최대 가격</label>
+    <output class="cherrie-slider__value" for="dd-sd-a">20,000원</output>
   </div>
-  <input class="ui-slider__input" id="dd-sd-a" type="range" min="1000" max="50000" step="1000" value="20000">
-  <div class="ui-slider__scale"><span>1,000원</span><span>50,000원</span></div>
+  <input class="cherrie-slider__input" id="dd-sd-a" type="range" min="1000" max="50000" step="1000" value="20000">
+  <div class="cherrie-slider__scale"><span>1,000원</span><span>50,000원</span></div>
 </div>
 ```
 
@@ -62,9 +62,9 @@
 - 트랙이나 손잡이를 `div`로 새로 그리지 않는다. 키보드와 낭독기 지원이 사라진다.
 
 ```html
-<div class="ui-slider" style="inline-size: min(100%, 240px)">
-  <div class="ui-slider__head"><label class="ui-slider__label" for="dd-sd-b">사업자 등록 번호 끝자리</label></div>
-  <input class="ui-slider__input" id="dd-sd-b" type="range" min="0" max="99999" value="41234">
+<div class="cherrie-slider" style="inline-size: min(100%, 240px)">
+  <div class="cherrie-slider__head"><label class="cherrie-slider__label" for="dd-sd-b">사업자 등록 번호 끝자리</label></div>
+  <input class="cherrie-slider__input" id="dd-sd-b" type="range" min="0" max="99999" value="41234">
 </div>
 ```
 

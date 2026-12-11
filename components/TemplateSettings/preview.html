@@ -5,103 +5,103 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
-  .pv-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-16); border: 1px solid var(--danger); border-radius: var(--radius-lg); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 480px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
+  .pv-danger { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--cherrie-space-16); padding: var(--cherrie-space-16); border: 1px solid var(--cherrie-danger); border-radius: var(--cherrie-radius-lg); }
   .pv-danger p { margin: 0; }
-  .pv-confirm { display: grid; gap: var(--space-12); }
+  .pv-confirm { display: grid; gap: var(--cherrie-space-12); }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Settings.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#st-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="설정 분류">
-        <p class="ui-sidebar__brand">설정</p>
-        <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">내 계정</p>
-          <ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" data-panel="profile" aria-current="page"><i class="ui-icon" data-icon="user"></i><span class="ui-sidebar__label">프로필</span></a></li><li><a class="ui-sidebar__item" href="#" data-panel="notify"><i class="ui-icon" data-icon="bell"></i><span class="ui-sidebar__label">알림</span></a></li><li><a class="ui-sidebar__item" href="#" data-panel="account"><i class="ui-icon" data-icon="shield-check"></i><span class="ui-sidebar__label">계정</span></a></li></ul>
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#st-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="설정 분류">
+        <p class="cherrie-sidebar__brand">설정</p>
+        <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">내 계정</p>
+          <ul class="cherrie-sidebar__list"><li><a class="cherrie-sidebar__item" href="#" data-panel="profile" aria-current="page"><i class="cherrie-icon" data-icon="user"></i><span class="cherrie-sidebar__label">프로필</span></a></li><li><a class="cherrie-sidebar__item" href="#" data-panel="notify"><i class="cherrie-icon" data-icon="bell"></i><span class="cherrie-sidebar__label">알림</span></a></li><li><a class="cherrie-sidebar__item" href="#" data-panel="account"><i class="cherrie-icon" data-icon="shield-check"></i><span class="cherrie-sidebar__label">계정</span></a></li></ul>
         </div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="st-nav" aria-label="설정 분류 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title" id="st-title">프로필</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="김하늘">김</span></div>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="st-nav" aria-label="설정 분류 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title" id="st-title">프로필</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="김하늘">김</span></div>
     </header>
-    <main class="ui-app-shell__main" id="st-main" tabindex="-1">
+    <main class="cherrie-app-shell__main" id="st-main" tabindex="-1">
 
-      <div class="ui-page pv-panel" data-panel-for="profile">
-        <form class="ui-form-layout" id="st-form" data-ui="field-validate" novalidate>
-          <fieldset class="ui-form-layout__group">
-            <legend class="ui-form-layout__legend">공개 정보</legend>
-            <p class="ui-form-layout__desc">팀원에게 보이는 정보입니다.</p>
-            <div class="ui-field">
-              <label class="ui-field__label" for="st-name">이름</label>
-              <input class="ui-input" id="st-name" name="name" value="김하늘" required autocomplete="name" data-error="이름을 입력해 주세요.">
+      <div class="cherrie-page pv-panel" data-panel-for="profile">
+        <form class="cherrie-form-layout" id="st-form" data-cherrie="field-validate" novalidate>
+          <fieldset class="cherrie-form-layout__group">
+            <legend class="cherrie-form-layout__legend">공개 정보</legend>
+            <p class="cherrie-form-layout__desc">팀원에게 보이는 정보입니다.</p>
+            <div class="cherrie-field" data-cherrie-part="field">
+              <label class="cherrie-field__label" for="st-name">이름</label>
+              <input class="cherrie-input" id="st-name" name="name" value="김하늘" required autocomplete="name" data-error="이름을 입력해 주세요.">
             </div>
-            <div class="ui-field">
-              <label class="ui-field__label" for="st-mail">이메일</label>
-              <input class="ui-input" id="st-mail" type="email" value="haneul@example.com" readonly aria-describedby="st-mail-help">
-              <div class="ui-field__help" id="st-mail-help">로그인에 쓰는 주소라 여기서 바꿀 수 없습니다.</div>
+            <div class="cherrie-field" data-cherrie-part="field">
+              <label class="cherrie-field__label" for="st-mail">이메일</label>
+              <input class="cherrie-input" id="st-mail" type="email" value="haneul@example.com" readonly aria-describedby="st-mail-help">
+              <div class="cherrie-field__help" id="st-mail-help">로그인에 쓰는 주소라 여기서 바꿀 수 없습니다.</div>
             </div>
-            <div class="ui-field">
-              <label class="ui-field__label" for="st-bio">소개 <span class="ui-field__opt">(선택)</span></label>
-              <textarea class="ui-input" id="st-bio" rows="3" maxlength="120" aria-describedby="st-bio-count">제품 디자이너입니다.</textarea>
-              <div class="ui-field__count" id="st-bio-count">9 / 120</div>
+            <div class="cherrie-field" data-cherrie-part="field">
+              <label class="cherrie-field__label" for="st-bio">소개 <span class="cherrie-field__opt">(선택)</span></label>
+              <textarea class="cherrie-input" id="st-bio" rows="3" maxlength="120" aria-describedby="st-bio-count">제품 디자이너입니다.</textarea>
+              <div class="cherrie-field__count" id="st-bio-count">9 / 120</div>
             </div>
-            <div class="ui-field">
-              <label class="ui-field__label" for="st-lang">언어</label>
-              <div class="ui-select-wrap"><select class="ui-select" id="st-lang"><option selected>한국어</option><option>English</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+            <div class="cherrie-field" data-cherrie-part="field">
+              <label class="cherrie-field__label" for="st-lang">언어</label>
+              <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="st-lang"><option selected>한국어</option><option>English</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
             </div>
           </fieldset>
-          <div class="ui-form-layout__actions">
-            <button type="reset" class="ui-btn ui-btn--text">되돌리기</button>
-            <button type="submit" class="ui-btn ui-btn--primary" id="st-save">저장</button>
+          <div class="cherrie-form-layout__actions">
+            <button type="reset" class="cherrie-btn cherrie-btn--text">되돌리기</button>
+            <button type="submit" class="cherrie-btn cherrie-btn--primary" id="st-save">저장</button>
           </div>
         </form>
       </div>
 
-      <div class="ui-page pv-panel" data-panel-for="notify" hidden>
-        <section class="ui-section" aria-labelledby="st-n-t">
-          <div class="ui-section__header"><div class="ui-section__heading">
-            <div class="ui-section__titleline"><h2 class="ui-section__title" id="st-n-t">알림 받을 일</h2></div>
-            <p class="ui-section__desc">켜고 끄면 바로 적용됩니다.</p>
+      <div class="cherrie-page pv-panel" data-panel-for="notify" hidden>
+        <section class="cherrie-section" aria-labelledby="st-n-t">
+          <div class="cherrie-section__header"><div class="cherrie-section__heading">
+            <div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="st-n-t">알림 받을 일</h2></div>
+            <p class="cherrie-section__desc">켜고 끄면 바로 적용됩니다.</p>
           </div></div>
-          <ul class="ui-list ui-list--divided ui-list--card">
-            <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="st-sw1">새 댓글</span><span class="ui-list__description">내 글에 댓글이 달리면 알립니다.</span></span><label class="ui-switch"><input type="checkbox" role="switch" aria-labelledby="st-sw1" checked><span class="ui-switch__track"></span></label></div></li>
-            <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="st-sw2">언급</span><span class="ui-list__description">다른 사람이 나를 언급하면 알립니다.</span></span><label class="ui-switch"><input type="checkbox" role="switch" aria-labelledby="st-sw2" checked><span class="ui-switch__track"></span></label></div></li>
-            <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title" id="st-sw3">주간 요약 메일</span><span class="ui-list__description">매주 월요일 아침에 한 번 보냅니다.</span></span><label class="ui-switch"><input type="checkbox" role="switch" aria-labelledby="st-sw3"><span class="ui-switch__track"></span></label></div></li>
+          <ul class="cherrie-list cherrie-list--divided cherrie-list--card">
+            <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title" id="st-sw1">새 댓글</span><span class="cherrie-list__description">내 글에 댓글이 달리면 알립니다.</span></span><label class="cherrie-switch"><input type="checkbox" role="switch" aria-labelledby="st-sw1" checked><span class="cherrie-switch__track"></span></label></div></li>
+            <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title" id="st-sw2">언급</span><span class="cherrie-list__description">다른 사람이 나를 언급하면 알립니다.</span></span><label class="cherrie-switch"><input type="checkbox" role="switch" aria-labelledby="st-sw2" checked><span class="cherrie-switch__track"></span></label></div></li>
+            <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title" id="st-sw3">주간 요약 메일</span><span class="cherrie-list__description">매주 월요일 아침에 한 번 보냅니다.</span></span><label class="cherrie-switch"><input type="checkbox" role="switch" aria-labelledby="st-sw3"><span class="cherrie-switch__track"></span></label></div></li>
           </ul>
         </section>
       </div>
 
-      <div class="ui-page pv-panel" data-panel-for="account" hidden>
-        <section class="ui-section" aria-labelledby="st-a-t">
-          <div class="ui-section__header"><div class="ui-section__heading">
-            <div class="ui-section__titleline"><h2 class="ui-section__title" id="st-a-t">위험 구역</h2></div>
-            <p class="ui-section__desc">아래 동작은 되돌릴 수 없습니다.</p>
+      <div class="cherrie-page pv-panel" data-panel-for="account" hidden>
+        <section class="cherrie-section" aria-labelledby="st-a-t">
+          <div class="cherrie-section__header"><div class="cherrie-section__heading">
+            <div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="st-a-t">위험 구역</h2></div>
+            <p class="cherrie-section__desc">아래 동작은 되돌릴 수 없습니다.</p>
           </div></div>
           <div class="pv-danger">
-            <p class="ui-text">계정을 삭제하면 프로젝트와 기록이 모두 사라집니다.</p>
-            <button type="button" class="ui-btn ui-btn--danger" data-ui-open="st-dlg">계정 삭제</button>
+            <p class="cherrie-text">계정을 삭제하면 프로젝트와 기록이 모두 사라집니다.</p>
+            <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-open="st-dlg">계정 삭제</button>
           </div>
         </section>
       </div>
 
     </main>
   </div>
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="st-nav" data-ui="drawer" aria-label="설정 분류">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">설정</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="설정 분류">
-          <div class="ui-sidebar__group"><ul class="ui-sidebar__list"><li><a class="ui-sidebar__item" href="#" data-panel="profile" aria-current="page"><i class="ui-icon" data-icon="user"></i><span class="ui-sidebar__label">프로필</span></a></li><li><a class="ui-sidebar__item" href="#" data-panel="notify"><i class="ui-icon" data-icon="bell"></i><span class="ui-sidebar__label">알림</span></a></li><li><a class="ui-sidebar__item" href="#" data-panel="account"><i class="ui-icon" data-icon="shield-check"></i><span class="ui-sidebar__label">계정</span></a></li></ul></div>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="st-nav" data-cherrie="drawer" aria-label="설정 분류">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">설정</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="설정 분류">
+          <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list"><li><a class="cherrie-sidebar__item" href="#" data-panel="profile" aria-current="page"><i class="cherrie-icon" data-icon="user"></i><span class="cherrie-sidebar__label">프로필</span></a></li><li><a class="cherrie-sidebar__item" href="#" data-panel="notify"><i class="cherrie-icon" data-icon="bell"></i><span class="cherrie-sidebar__label">알림</span></a></li><li><a class="cherrie-sidebar__item" href="#" data-panel="account"><i class="cherrie-icon" data-icon="shield-check"></i><span class="cherrie-sidebar__label">계정</span></a></li></ul></div>
         </nav>
       </div>
     </section>
@@ -109,39 +109,40 @@
 </div>
 </div>
 
-<dialog class="ui-overlay ui-overlay--sheet" id="st-dlg" data-ui="dialog" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
-  <div class="ui-dialog">
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="st-dlg-t">계정을 삭제할까요?</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="st-dlg" data-cherrie="dialog" data-sheet-form role="alertdialog" aria-labelledby="st-dlg-t" aria-describedby="st-dlg-d">
+  <div class="cherrie-dialog">
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="st-dlg-t">계정을 삭제할까요?</h2>
+      <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-dialog__body">
+    <div class="cherrie-dialog__body">
       <div class="pv-confirm">
-        <p class="ui-text" id="st-dlg-d">삭제하면 프로젝트 3개와 모든 기록이 사라지고, 되돌릴 수 없습니다.</p>
-        <div class="ui-field">
-          <label class="ui-field__label" for="st-confirm">확인하려면 <strong>김하늘</strong>을 입력하세요</label>
-          <input class="ui-input" id="st-confirm" autocomplete="off">
+        <p class="cherrie-text" id="st-dlg-d">삭제하면 프로젝트 3개와 모든 기록이 사라지고, 되돌릴 수 없습니다.</p>
+        <div class="cherrie-field">
+          <label class="cherrie-field__label" for="st-confirm">확인하려면 <strong>김하늘</strong>을 입력하세요</label>
+          <input class="cherrie-input" id="st-confirm" autocomplete="off">
         </div>
       </div>
     </div>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>취소</button>
-      <button type="button" class="ui-btn ui-btn--danger" id="st-delete" disabled>계정 삭제</button>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
+      <button type="button" class="cherrie-btn cherrie-btn--danger" id="st-delete" disabled>계정 삭제</button>
     </div>
   </div>
 </dialog>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function start() {
-    const shell = document.querySelector(".ui-app-shell");
+    const shell = document.querySelector(".cherrie-app-shell");
     const panels = document.querySelectorAll("[data-panel-for]");
     const title = document.getElementById("st-title");
-    shell.addEventListener("ui-sidebar:select", e => {
+    shell.addEventListener("cherrie-sidebar:select", e => {
       const key = e.detail.item.getAttribute("data-panel");
       if (!key) return;
       [].forEach.call(panels, p => { p.hidden = p.getAttribute("data-panel-for") !== key; });
-      title.textContent = e.detail.item.querySelector(".ui-sidebar__label").textContent;
+      title.textContent = e.detail.item.querySelector(".cherrie-sidebar__label").textContent;
     });
 
     const form = document.getElementById("st-form"), save = document.getElementById("st-save");
@@ -152,23 +153,23 @@
       if (e.defaultPrevented) return;
       e.preventDefault();
       save.setAttribute("aria-busy", "true");
-      save.innerHTML = '<span class="ui-spinner" aria-hidden="true"></span><span class="ui-btn__label">저장 중</span>';
+      save.innerHTML = '<span class="cherrie-spinner" aria-hidden="true"></span><span class="cherrie-btn__label">저장 중</span>';
       setTimeout(() => {
         save.removeAttribute("aria-busy");
         save.textContent = "저장";
-        Armatura.toast.show({ tone: "success", title: "저장했습니다" });
+        Cherrie.get("toast-region").show({ tone: "success", title: "저장했습니다" });
       }, 700);
     });
 
     const input = document.getElementById("st-confirm"), del = document.getElementById("st-delete");
     input.addEventListener("input", () => { del.disabled = input.value.trim() !== "김하늘"; });
     del.addEventListener("click", () => {
-      Armatura.dialog.close("st-dlg");
+      Cherrie.get("st-dlg").close();
       input.value = ""; del.disabled = true;
-      Armatura.toast.show({ tone: "success", title: "계정을 삭제했습니다" });
+      Cherrie.get("toast-region").show({ tone: "success", title: "계정을 삭제했습니다" });
     });
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

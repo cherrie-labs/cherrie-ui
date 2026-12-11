@@ -1,152 +1,155 @@
 /* Calendar */
 /* 달력은 날짜 칸이 정사각형에 가까운 크기(--_cell + space-16)를 넘지 않는다: 넓은 칸에 놓여도 최대 폭(--_max ≈ 400px)에서 멈추고
-   놓인 칸의 가운데에 선다(좌우 빈 폭이 같다. 한쪽만 비지 않게 — Page README 「한쪽 빈 상자」). 폼 안에서는 시작선에 붙는다. 일정 보기처럼 놓인 칸을 다 채우려면 .ui-calendar--fill 을 쓴다.
-   팝오버(DateInput·DateRangeInput) 안이나 .ui-calendar--fixed 는 옛 크기(7 × --_cell = 280px)를 지킨다 */
-.ui-calendar {
-  --_cell: var(--control-md);
-  --_day: calc(var(--_cell) + var(--space-16));
-  --_max: calc(var(--_day) * 7 + var(--space-4) * 2);
+   놓인 칸의 가운데에 선다(좌우 빈 폭이 같다. 한쪽만 비지 않게 — Page README 「한쪽 빈 상자」). 폼 안에서는 시작선에 붙는다. 일정 보기처럼 놓인 칸을 다 채우려면 .cherrie-calendar--fill 을 쓴다.
+   팝오버(DateInput·DateRangeInput) 안이나 .cherrie-calendar--fixed 는 옛 크기(7 × --_cell = 280px)를 지킨다 */
+.cherrie-calendar {
+  --_cell: var(--cherrie-control-md);
+  --_day: calc(var(--_cell) + var(--cherrie-space-16));
+  --_max: calc(var(--_day) * 7 + var(--cherrie-space-4) * 2);
   --_col: minmax(0, 1fr); --_gw: 100%; --_w2: minmax(0, 1fr);
-  display: grid; width: 100%; gap: var(--space-8); max-width: 100%; max-inline-size: var(--_max); margin-inline: auto;
-  padding-inline: var(--space-4);
-  font: 400 var(--type-label-size)/var(--type-label-line) var(--font-sans); color: var(--text); font-variant-numeric: tabular-nums;
+  display: grid; width: 100%; gap: var(--cherrie-space-8); max-width: 100%; max-inline-size: var(--_max); margin-inline: auto;
+  padding-inline: var(--cherrie-space-4);
+  font: 400 var(--cherrie-type-label-size)/var(--cherrie-type-label-line) var(--cherrie-font-sans); color: var(--cherrie-text); font-variant-numeric: tabular-nums;
   user-select: none;
 }
 /* 폼 안(필드 칸·FormLayout)의 달력은 라벨·도움말과 같은 시작선에 붙는다. 폼 칸은 시작선에 붙는 것이 폼 규칙이다 */
-.ui-field .ui-calendar, .ui-form-layout .ui-calendar { margin-inline: 0; }
-.ui-calendar[data-months="2"] { --_max: calc(var(--_day) * 14 + var(--space-24) + var(--space-4) * 2); }
-.ui-calendar--fill { max-inline-size: none; --_day: 100%; }
-.ui-popover .ui-calendar, .ui-calendar--fixed {
-  --_col: calc(var(--_cell) * 7); --_gw: calc(var(--_cell) * 7); --_w2: calc(var(--_cell) * 14 + var(--space-24));
+.cherrie-field .cherrie-calendar, .cherrie-form-layout .cherrie-calendar { margin-inline: 0; }
+.cherrie-calendar[data-months="2"] { --_max: calc(var(--_day) * 14 + var(--cherrie-space-24) + var(--cherrie-space-4) * 2); }
+.cherrie-calendar--fill { max-inline-size: none; --_day: 100%; }
+.cherrie-popover .cherrie-calendar, .cherrie-calendar--fixed {
+  --_col: calc(var(--_cell) * 7); --_gw: calc(var(--_cell) * 7); --_w2: calc(var(--_cell) * 14 + var(--cherrie-space-24));
   --_day: 100%;
   display: inline-grid; width: auto; max-inline-size: none; padding-inline: 0;
 }
-.ui-calendar__head {
+/* 오늘을 아직 모르는 첫 그림(오늘·값·시작 달을 주지 않은 달력의 서버 그림): 보는 달을 정할 수 없어 안을 감추고 자리만 지킨다.
+   붙으면 행동이 이 표시를 떼고 기기의 오늘이 든 달을 보인다 */
+.cherrie-calendar[data-today-pending] > * { visibility: hidden; }
+.cherrie-calendar__head {
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col);
-  column-gap: var(--space-24); align-items: center; justify-items: center; min-height: var(--control-md);
+  column-gap: var(--cherrie-space-24); align-items: center; justify-items: center; min-height: var(--cherrie-control-md);
   max-width: 100%;
 }
-.ui-calendar__title { font-weight: 600; font-size: var(--type-title-size); font-variant-numeric: tabular-nums; }
-.ui-calendar__title[hidden] { display: none; }
-.ui-calendar__nav { position: absolute; top: 50%; translate: 0 -50%; }
-.ui-calendar__nav--prev { left: 0; }
-.ui-calendar__nav--next { right: 0; }
-.ui-calendar[data-months="2"][data-view="months"] .ui-calendar__title,
-.ui-calendar[data-months="2"][data-view="years"] .ui-calendar__title { grid-column: 1 / span 2; }
+.cherrie-calendar__title { font-weight: 600; font-size: var(--cherrie-type-title-size); font-variant-numeric: tabular-nums; }
+.cherrie-calendar__title[hidden] { display: none; }
+.cherrie-calendar__nav { position: absolute; top: 50%; translate: 0 -50%; }
+.cherrie-calendar__nav--prev { left: 0; }
+.cherrie-calendar__nav--next { right: 0; }
+.cherrie-calendar[data-months="2"][data-view="months"] .cherrie-calendar__title,
+.cherrie-calendar[data-months="2"][data-view="years"] .cherrie-calendar__title { grid-column: 1 / span 2; }
 
-.ui-calendar__body { position: relative; min-height: calc(var(--control-sm) + var(--_cell) * 6); }
-.ui-calendar__panes { display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); }
-.ui-calendar[data-months="2"][data-view="months"] .ui-calendar__panes,
-.ui-calendar[data-months="2"][data-view="years"] .ui-calendar__panes { grid-auto-columns: var(--_w2); }
-.ui-calendar__ghost { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--space-24); pointer-events: none; }
+.cherrie-calendar__body { position: relative; min-height: calc(var(--cherrie-control-sm) + var(--_cell) * 6); }
+.cherrie-calendar__panes { display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--cherrie-space-24); }
+.cherrie-calendar[data-months="2"][data-view="months"] .cherrie-calendar__panes,
+.cherrie-calendar[data-months="2"][data-view="years"] .cherrie-calendar__panes { grid-auto-columns: var(--_w2); }
+.cherrie-calendar__ghost { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: var(--_col); column-gap: var(--cherrie-space-24); pointer-events: none; }
 
-.ui-calendar__grid { border-collapse: collapse; table-layout: fixed; width: var(--_gw); }
-.ui-calendar__grid th {
-  height: var(--control-sm); padding: 0; text-align: center;
-  font: var(--type-caption); color: var(--text-3);
+.cherrie-calendar__grid { border-collapse: collapse; table-layout: fixed; width: var(--_gw); }
+.cherrie-calendar__grid th {
+  height: var(--cherrie-control-sm); padding: 0; text-align: center;
+  font: var(--cherrie-type-caption); color: var(--cherrie-text-3);
 }
-.ui-calendar__grid td { height: var(--_cell); padding: 0; text-align: center; }
-.ui-calendar[data-months="2"] td[data-outside] { visibility: hidden; }
+.cherrie-calendar__grid td { height: var(--_cell); padding: 0; text-align: center; }
+.cherrie-calendar[data-months="2"] td[data-outside] { visibility: hidden; }
 
-.ui-calendar__day {
+.cherrie-calendar__day {
   position: relative; display: block; width: min(100%, var(--_day)); height: var(--_cell); margin-inline: auto; padding: 0;
-  background: transparent; color: var(--text);
-  border: 1px solid transparent; border-radius: var(--radius-md);
+  background: transparent; color: var(--cherrie-text);
+  border: 1px solid transparent; border-radius: var(--cherrie-radius-md);
   font: inherit; cursor: pointer;
-  transition: background-color var(--duration-quick) var(--ease-smooth-out), color var(--duration-quick) var(--ease-smooth-out);
+  transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-@media (hover: hover) { .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--surface-hover); } }
-.ui-calendar__day:active:not([aria-disabled="true"]) { background: var(--surface-pressed); }
+@media (hover: hover) { .cherrie-calendar__day:hover:not([aria-disabled="true"]) { background: var(--cherrie-surface-hover); } }
+.cherrie-calendar__day:active:not([aria-disabled="true"]) { background: var(--cherrie-surface-pressed); }
 /* 세 상태를 글자로 가른다: 이번 달 고를 수 있음 text · 다른 달 고를 수 있음 text-3 · 고를 수 없음 text-disabled + 옅은 가로줄 */
-td[data-outside] > .ui-calendar__day { color: var(--text-3); }
-.ui-calendar__day[aria-current="date"] { border-color: var(--accent); }
-td > .ui-calendar__day[aria-disabled="true"] {
-  color: var(--text-disabled); cursor: not-allowed;
-  text-decoration: line-through 1px var(--text-disabled);
+td[data-outside] > .cherrie-calendar__day { color: var(--cherrie-text-3); }
+.cherrie-calendar__day[aria-current="date"] { border-color: var(--cherrie-accent); }
+td > .cherrie-calendar__day[aria-disabled="true"] {
+  color: var(--cherrie-text-disabled); cursor: not-allowed;
+  text-decoration: line-through 1px var(--cherrie-text-disabled);
 }
-/* 날마다 표시(Armatura.calendar.mark): 개수만큼 점 1~3개. 정확한 수는 낭독 문구가 말한다 */
-td[data-mark] { --_mark: var(--accent); }
-td[data-mark][data-selected] { --_mark: var(--text-on-accent); }
-td[data-mark] > .ui-calendar__day::after {
+/* 날마다 표시(Cherrie.calendar.mark): 개수만큼 점 1~3개. 정확한 수는 낭독 문구가 말한다 */
+td[data-mark] { --_mark: var(--cherrie-accent); }
+td[data-mark][aria-selected="true"]:where(:not([data-range="middle"])) { --_mark: var(--cherrie-text-on-accent); }
+td[data-mark] > .cherrie-calendar__day::after {
   content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; border-radius: 50%;
   background: var(--_mark); translate: -50% 0;
 }
-td[data-mark="2"] > .ui-calendar__day::after { translate: calc(-50% - 3px) 0; box-shadow: 6px 0 0 var(--_mark); }
-td[data-mark="3"] > .ui-calendar__day::after { box-shadow: -6px 0 0 var(--_mark), 6px 0 0 var(--_mark); }
-.ui-calendar__day:focus-visible, .ui-calendar__pick:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; z-index: 1; }
+td[data-mark="2"] > .cherrie-calendar__day::after { translate: calc(-50% - 3px) 0; box-shadow: 6px 0 0 var(--_mark); }
+td[data-mark="3"] > .cherrie-calendar__day::after { box-shadow: -6px 0 0 var(--_mark), 6px 0 0 var(--_mark); }
+.cherrie-calendar__day:focus-visible, .cherrie-calendar__pick:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; z-index: 1; }
 
 /* 선택 */
-td[data-selected] > .ui-calendar__day { background: var(--accent); color: var(--text-on-accent); border-color: var(--accent); }
-@media (hover: hover) { td[data-selected] > .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--accent-hover); } }
-td[data-selected] > .ui-calendar__day:active:not([aria-disabled="true"]) { background: var(--accent-pressed); }
+td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day { background: var(--cherrie-accent); color: var(--cherrie-text-on-accent); border-color: var(--cherrie-accent); }
+@media (hover: hover) { td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day:hover:not([aria-disabled="true"]) { background: var(--cherrie-accent-hover); } }
+td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day:active:not([aria-disabled="true"]) { background: var(--cherrie-accent-pressed); }
 
 /* 범위: 칸 바탕이 띠가 되고, 시작·끝은 속이 찬 날로 띠 끝을 막는다 */
-td[data-range="middle"] { background: var(--accent-soft); }
-td[data-range="middle"]:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
-td[data-range="middle"]:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
-td[data-range="middle"] > .ui-calendar__day { border-radius: 0; color: var(--accent-text); }
-@media (hover: hover) { td[data-range="middle"] > .ui-calendar__day:hover:not([aria-disabled="true"]) { background: var(--accent-soft-hover); } }
-td[data-range="start"] { background: linear-gradient(to right, transparent 50%, var(--accent-soft) 50%); }
-td[data-range="end"] { background: linear-gradient(to left, transparent 50%, var(--accent-soft) 50%); }
-td[data-preview][data-range="start"], td[data-preview][data-range="end"] { background: linear-gradient(to right, transparent 50%, var(--accent-soft) 50%); }
-td[data-preview][data-range="end"] { background: linear-gradient(to left, transparent 50%, var(--accent-soft) 50%); }
-td[data-preview][data-range="start"] > .ui-calendar__day,
-td[data-preview][data-range="end"] > .ui-calendar__day { background: var(--accent-soft); color: var(--accent-text); border: 1px dashed var(--accent); }
+td[data-range="middle"] { background: var(--cherrie-accent-soft); }
+td[data-range="middle"]:first-child { border-radius: var(--cherrie-radius-md) 0 0 var(--cherrie-radius-md); }
+td[data-range="middle"]:last-child { border-radius: 0 var(--cherrie-radius-md) var(--cherrie-radius-md) 0; }
+td[data-range="middle"] > .cherrie-calendar__day { border-radius: 0; color: var(--cherrie-accent-text); }
+@media (hover: hover) { td[data-range="middle"] > .cherrie-calendar__day:hover:not([aria-disabled="true"]) { background: var(--cherrie-accent-soft-hover); } }
+td[data-range="start"] { background: linear-gradient(to right, transparent 50%, var(--cherrie-accent-soft) 50%); }
+td[data-range="end"] { background: linear-gradient(to left, transparent 50%, var(--cherrie-accent-soft) 50%); }
+td[data-preview][data-range="start"], td[data-preview][data-range="end"] { background: linear-gradient(to right, transparent 50%, var(--cherrie-accent-soft) 50%); }
+td[data-preview][data-range="end"] { background: linear-gradient(to left, transparent 50%, var(--cherrie-accent-soft) 50%); }
+td[data-preview][data-range="start"] > .cherrie-calendar__day,
+td[data-preview][data-range="end"] > .cherrie-calendar__day { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); border: 1px dashed var(--cherrie-accent); }
 
 /* 연·월 고르기 */
-.ui-calendar__picker {
-  display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: var(--space-8);
-  height: calc(var(--control-sm) + var(--_cell) * 6);
+.cherrie-calendar__picker {
+  display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: var(--cherrie-space-8);
+  height: calc(var(--cherrie-control-sm) + var(--_cell) * 6);
 }
-.ui-calendar[data-months="2"] .ui-calendar__picker { grid-template-columns: repeat(4, 1fr); }
-.ui-calendar__pick {
-  position: relative; background: transparent; color: var(--text); padding: 0;
-  border: 1px solid transparent; border-radius: var(--radius-md);
+.cherrie-calendar[data-months="2"] .cherrie-calendar__picker { grid-template-columns: repeat(4, 1fr); }
+.cherrie-calendar__pick {
+  position: relative; background: transparent; color: var(--cherrie-text); padding: 0;
+  border: 1px solid transparent; border-radius: var(--cherrie-radius-md);
   font: inherit; cursor: pointer;
-  transition: background-color var(--duration-quick) var(--ease-smooth-out);
+  transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-@media (hover: hover) { .ui-calendar__pick:hover:not([aria-disabled="true"]) { background: var(--surface-hover); } }
-.ui-calendar__pick:active:not([aria-disabled="true"]) { background: var(--surface-pressed); }
-.ui-calendar__pick[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
-.ui-calendar__pick[aria-current="date"] { border-color: var(--accent); }
-.ui-calendar__pick[aria-disabled="true"] { color: var(--text-disabled); cursor: not-allowed; }
+@media (hover: hover) { .cherrie-calendar__pick:hover:not([aria-disabled="true"]) { background: var(--cherrie-surface-hover); } }
+.cherrie-calendar__pick:active:not([aria-disabled="true"]) { background: var(--cherrie-surface-pressed); }
+.cherrie-calendar__pick[aria-pressed="true"] { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); font-weight: 600; }
+.cherrie-calendar__pick[aria-current="date"] { border-color: var(--cherrie-accent); }
+.cherrie-calendar__pick[aria-disabled="true"] { color: var(--cherrie-text-disabled); cursor: not-allowed; }
 
 /* 꺼짐 */
-.ui-calendar[aria-disabled="true"] { pointer-events: none; }
-.ui-calendar[aria-disabled="true"] .ui-calendar__day { color: var(--text-disabled); }
-.ui-calendar[aria-disabled="true"] td[data-selected] > .ui-calendar__day { background: var(--surface-sunken); border-color: var(--border); }
+.cherrie-calendar[aria-disabled="true"] { pointer-events: none; }
+.cherrie-calendar[aria-disabled="true"] .cherrie-calendar__day { color: var(--cherrie-text-disabled); }
+.cherrie-calendar[aria-disabled="true"] td[aria-selected="true"]:where(:not([data-range="middle"])) > .cherrie-calendar__day { background: var(--cherrie-surface-sunken); border-color: var(--cherrie-border); }
 
 /* 달 넘김: 페이지 슬라이드. 들어오는 쪽은 distance-base 옆에서 blur-medium 로 흐릿하게 시작하고, 나가는 쪽은 반대로 빠진다 */
-.ui-calendar__enter[data-dir="next"] { animation: ui-calendar-in-next var(--duration-fast) var(--ease-smooth-out); }
-.ui-calendar__enter[data-dir="prev"] { animation: ui-calendar-in-prev var(--duration-fast) var(--ease-smooth-out); }
-.ui-calendar__enter[data-dir="none"] { animation: ui-calendar-in-none var(--duration-fast) var(--ease-smooth-out); }
-.ui-calendar__ghost[data-dir="next"] { animation: ui-calendar-out-next var(--duration-fast) var(--ease-smooth-out) forwards; }
-.ui-calendar__ghost[data-dir="prev"] { animation: ui-calendar-out-prev var(--duration-fast) var(--ease-smooth-out) forwards; }
-@keyframes ui-calendar-in-next { from { opacity: 0; translate: var(--distance-base) 0; filter: blur(var(--blur-medium)); } }
-@keyframes ui-calendar-in-prev { from { opacity: 0; translate: calc(var(--distance-base) * -1) 0; filter: blur(var(--blur-medium)); } }
-@keyframes ui-calendar-in-none { from { opacity: 0; filter: blur(var(--blur-small)); } }
-@keyframes ui-calendar-out-next { to { opacity: 0; translate: calc(var(--distance-base) * -1) 0; filter: blur(var(--blur-medium)); } }
-@keyframes ui-calendar-out-prev { to { opacity: 0; translate: var(--distance-base) 0; filter: blur(var(--blur-medium)); } }
-.ui-calendar__nav:disabled { background: transparent; color: var(--text-disabled); }
-td[data-range="middle"] > .ui-calendar__day[aria-current="date"] { border-radius: var(--radius-md); }
-/* 손가락 화면(pointer: coarse)과 좁은 폭(600px 미만): 날 칸 높이를 44px 로 올려 누를 자리 44px 를 지킨다(밀도와 상관없이).
+.cherrie-calendar__enter[data-dir="next"], .cherrie-calendar__panes[data-enter][data-dir="next"] { animation: cherrie-calendar-in-next var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-calendar__enter[data-dir="prev"], .cherrie-calendar__panes[data-enter][data-dir="prev"] { animation: cherrie-calendar-in-prev var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-calendar__enter[data-dir="none"], .cherrie-calendar__panes[data-enter][data-dir="none"] { animation: cherrie-calendar-in-none var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out); }
+.cherrie-calendar__ghost[data-dir="next"] { animation: cherrie-calendar-out-next var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-calendar__ghost[data-dir="prev"] { animation: cherrie-calendar-out-prev var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out) forwards; }
+@keyframes cherrie-calendar-in-next { from { opacity: 0; translate: var(--cherrie-distance-base) 0; filter: blur(var(--cherrie-blur-medium)); } }
+@keyframes cherrie-calendar-in-prev { from { opacity: 0; translate: calc(var(--cherrie-distance-base) * -1) 0; filter: blur(var(--cherrie-blur-medium)); } }
+@keyframes cherrie-calendar-in-none { from { opacity: 0; filter: blur(var(--cherrie-blur-small)); } }
+@keyframes cherrie-calendar-out-next { to { opacity: 0; translate: calc(var(--cherrie-distance-base) * -1) 0; filter: blur(var(--cherrie-blur-medium)); } }
+@keyframes cherrie-calendar-out-prev { to { opacity: 0; translate: var(--cherrie-distance-base) 0; filter: blur(var(--cherrie-blur-medium)); } }
+.cherrie-calendar__nav:disabled { background: transparent; color: var(--cherrie-text-disabled); }
+td[data-range="middle"] > .cherrie-calendar__day[aria-current="date"] { border-radius: var(--cherrie-radius-md); }
+/* 손가락 화면(pointer: coarse)과 좁은 폭(640px 미만): 날 칸 높이를 44px 로 올려 누를 자리 44px 를 지킨다(밀도와 상관없이).
    팝오버 안 달력도 7 × 44 = 308px 이라 390px 화면에 들어간다 */
-@media (pointer: coarse), (max-width: 599.98px) {
-  .ui-calendar { --_cell: max(var(--control-md), 44px); }
+@media (pointer: coarse), (max-width: 639.98px) {
+  .cherrie-calendar { --_cell: max(var(--cherrie-control-md), 44px); }
 }
-/* 두 달 달력의 좁은 폭(600px 미만): 두 달을 세로로 쌓는다. 나란히 두면 390px 에서 날 칸이 20px 안팎으로 줄어 「10」이 「1/0」으로 꺾인다.
+/* 두 달 달력의 좁은 폭(640px 미만): 두 달을 세로로 쌓는다. 나란히 두면 390px 에서 날 칸이 20px 안팎으로 줄어 「10」이 「1/0」으로 꺾인다.
    머리·몸·판 묶음을 풀어(display: contents) 제목과 달 판이 달력 격자의 행이 되게 하고, 제목 → 그 달 → 다음 제목 → 다음 달 순으로 놓는다.
    이전·다음 단추는 첫 제목 줄 양끝에 남는다. 둘째 달 제목 위는 gap-block(space-16)을 더 띄워 두 달이 나뉘어 보이게 한다.
    한 달 판의 최대 폭(--_max)은 한 달 값으로 돌아간다. 쌓인 동안에는 달 넘김의 나가는 판(ghost)을 그리지 않는다 */
-@media (max-width: 599.98px) {
-  .ui-calendar[data-months="2"] { --_max: calc(var(--_day) * 7 + var(--space-4) * 2); position: relative; row-gap: var(--space-8); }
-  .ui-calendar[data-months="2"] :is(.ui-calendar__head, .ui-calendar__body, .ui-calendar__panes) { display: contents; }
-  .ui-calendar[data-months="2"] .ui-calendar__title { justify-self: center; grid-column: auto; height: var(--control-md); }
-  .ui-calendar[data-months="2"] .ui-calendar__title[data-i="0"] { order: 1; }
-  .ui-calendar[data-months="2"] .ui-calendar__pane:nth-child(1), .ui-calendar[data-months="2"] .ui-calendar__picker { order: 2; }
-  .ui-calendar[data-months="2"] .ui-calendar__title[data-i="1"] { order: 3; margin-top: var(--space-16); }
-  .ui-calendar[data-months="2"] .ui-calendar__pane:nth-child(2) { order: 4; }
-  .ui-calendar[data-months="2"] .ui-calendar__nav { top: calc(var(--control-md) / 2); }
-  .ui-calendar[data-months="2"] .ui-calendar__picker { grid-template-columns: repeat(3, 1fr); }
-  .ui-calendar[data-months="2"] .ui-calendar__ghost { display: none; }
+@media (max-width: 639.98px) {
+  .cherrie-calendar[data-months="2"] { --_max: calc(var(--_day) * 7 + var(--cherrie-space-4) * 2); position: relative; row-gap: var(--cherrie-space-8); }
+  .cherrie-calendar[data-months="2"] :is(.cherrie-calendar__head, .cherrie-calendar__body, .cherrie-calendar__panes) { display: contents; }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__title { justify-self: center; grid-column: auto; height: var(--cherrie-control-md); }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__title[data-i="0"] { order: 1; }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__pane:nth-child(1), .cherrie-calendar[data-months="2"] .cherrie-calendar__picker { order: 2; }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__title[data-i="1"] { order: 3; margin-top: var(--cherrie-space-16); }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__pane:nth-child(2) { order: 4; }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__nav { top: calc(var(--cherrie-control-md) / 2); }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__picker { grid-template-columns: repeat(3, 1fr); }
+  .cherrie-calendar[data-months="2"] .cherrie-calendar__ghost { display: none; }
 }

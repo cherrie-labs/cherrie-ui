@@ -10,86 +10,86 @@
 <link rel="stylesheet" href="assets/recipe.css">
 <script src="assets/recipe.js"></script>
 </head>
-<body class="ui-root">
-<a class="ui-skip" href="#main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 목록-상세: 앱형 + 옆 칸(aside). 옆 칸은 1024px 미만(틀 폭)에서 본문 칸 위에 겹쳐 서고(data-fold="over"), 768px 미만에서 본문 폭을 다 덮는다.
      머리의 data-track="main" 이 막대 안쪽을 본문 열에 맞춰, 옆 칸이 열려도 막대 제목 · 끝 단추가 본문 제목 · 표 끝과 같은 세로선에 선다 -->
-<div class="ui-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-track="main" data-surface="base" data-line="bottom">
-    <div class="ui-lines" data-pad="0">
-      <div class="ui-cluster ui-cluster--between ui-cluster--nowrap rc-bar">
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" data-frame-open popovertarget="panel-nav" aria-label="메뉴 열기"><i class="ui-icon" data-icon="list"></i></button>
+    <div class="cherrie-lines" data-pad="0">
+      <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" data-frame-open popovertarget="panel-nav" aria-label="메뉴 열기"><i class="cherrie-icon" data-icon="list"></i></button>
           <p class="rc-title">주문</p>
         </div>
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-when="wide">내보내기</button>
-          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">주문 추가</button>
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-when="wide">내보내기</button>
+          <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm">주문 추가</button>
         </div>
       </div>
     </div>
   </header>
   <nav data-region="nav" id="panel-nav" popover data-surface="side" aria-label="주 메뉴">
-    <div class="ui-sidebar">
-      <p class="ui-sidebar__brand">소담 공방</p>
-      <div class="ui-sidebar__group">
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">홈</span></a></li>
-          <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="receipt" data-weight="fill"></i><span class="ui-sidebar__label">주문</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="cube"></i><span class="ui-sidebar__label">상품</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="users"></i><span class="ui-sidebar__label">손님</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="chart-bar"></i><span class="ui-sidebar__label">매출</span></a></li>
+    <div class="cherrie-sidebar">
+      <p class="cherrie-sidebar__brand">소담 공방</p>
+      <div class="cherrie-sidebar__group">
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">홈</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="receipt" data-weight="fill"></i><span class="cherrie-sidebar__label">주문</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="cube"></i><span class="cherrie-sidebar__label">상품</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="users"></i><span class="cherrie-sidebar__label">손님</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="chart-bar"></i><span class="cherrie-sidebar__label">매출</span></a></li>
         </ul>
       </div>
     </div>
   </nav>
   <main data-region="main" id="main" tabindex="-1">
-    <div class="ui-lines">
-      <header class="ui-page-header">
-        <div class="ui-page-header__row"><h1 class="ui-page-header__title">주문</h1></div>
-        <p class="ui-page-header__desc">이번 달 주문 20건. 행을 누르면 오른쪽 칸에 주문 상세가 열립니다.</p>
+    <div class="cherrie-lines">
+      <header class="cherrie-page-header">
+        <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">주문</h1></div>
+        <p class="cherrie-page-header__desc">이번 달 주문 20건. 행을 누르면 오른쪽 칸에 주문 상세가 열립니다.</p>
       </header>
-      <div class="ui-table-wrap">
-        <table class="ui-table">
-          <thead><tr><th scope="col">주문 번호</th><th scope="col">주문자</th><th scope="col">상태</th><th scope="col" class="ui-table__num">금액</th></tr></thead>
+      <div class="cherrie-table-wrap">
+        <table class="cherrie-table">
+          <thead><tr><th scope="col">주문 번호</th><th scope="col">주문자</th><th scope="col">상태</th><th scope="col" class="cherrie-table__num">금액</th></tr></thead>
           <tbody>
-              <tr aria-current="true"><td><a class="ui-link" href="#" data-open-detail>ORD-20481</a></td><td>김서연</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>결제 완료</span></td><td class="ui-table__num">12,000원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20482</a></td><td>박지후</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>입금 대기</span></td><td class="ui-table__num">19,919원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20483</a></td><td>이하은</td><td><span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>배송 중</span></td><td class="ui-table__num">27,838원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20484</a></td><td>최도윤</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>배송 완료</span></td><td class="ui-table__num">35,757원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20485</a></td><td>정민준</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>결제 완료</span></td><td class="ui-table__num">43,676원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20486</a></td><td>한예린</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>입금 대기</span></td><td class="ui-table__num">51,595원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20487</a></td><td>오지안</td><td><span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>배송 중</span></td><td class="ui-table__num">59,514원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20488</a></td><td>서하준</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>배송 완료</span></td><td class="ui-table__num">67,433원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20489</a></td><td>윤채원</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>결제 완료</span></td><td class="ui-table__num">75,352원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20490</a></td><td>임시우</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>입금 대기</span></td><td class="ui-table__num">83,271원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20491</a></td><td>강다은</td><td><span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>배송 중</span></td><td class="ui-table__num">91,190원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20492</a></td><td>조은우</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>배송 완료</span></td><td class="ui-table__num">99,109원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20493</a></td><td>신서윤</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>결제 완료</span></td><td class="ui-table__num">17,028원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20494</a></td><td>권도현</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>입금 대기</span></td><td class="ui-table__num">24,947원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20495</a></td><td>황지유</td><td><span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>배송 중</span></td><td class="ui-table__num">32,866원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20496</a></td><td>안하린</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>배송 완료</span></td><td class="ui-table__num">40,785원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20497</a></td><td>송준서</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>결제 완료</span></td><td class="ui-table__num">48,704원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20498</a></td><td>류아린</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>입금 대기</span></td><td class="ui-table__num">56,623원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20499</a></td><td>홍시윤</td><td><span class="ui-badge ui-badge--info"><span class="ui-badge__dot"></span>배송 중</span></td><td class="ui-table__num">64,542원</td></tr>
-              <tr><td><a class="ui-link" href="#" data-open-detail>ORD-20500</a></td><td>전예준</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>배송 완료</span></td><td class="ui-table__num">72,461원</td></tr>
+              <tr aria-current="true"><td><a class="cherrie-link" href="#" data-open-detail>ORD-20481</a></td><td>김서연</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>결제 완료</span></td><td class="cherrie-table__num">12,000원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20482</a></td><td>박지후</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>입금 대기</span></td><td class="cherrie-table__num">19,919원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20483</a></td><td>이하은</td><td><span class="cherrie-badge cherrie-badge--info"><span class="cherrie-badge__dot"></span>배송 중</span></td><td class="cherrie-table__num">27,838원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20484</a></td><td>최도윤</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>배송 완료</span></td><td class="cherrie-table__num">35,757원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20485</a></td><td>정민준</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>결제 완료</span></td><td class="cherrie-table__num">43,676원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20486</a></td><td>한예린</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>입금 대기</span></td><td class="cherrie-table__num">51,595원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20487</a></td><td>오지안</td><td><span class="cherrie-badge cherrie-badge--info"><span class="cherrie-badge__dot"></span>배송 중</span></td><td class="cherrie-table__num">59,514원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20488</a></td><td>서하준</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>배송 완료</span></td><td class="cherrie-table__num">67,433원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20489</a></td><td>윤채원</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>결제 완료</span></td><td class="cherrie-table__num">75,352원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20490</a></td><td>임시우</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>입금 대기</span></td><td class="cherrie-table__num">83,271원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20491</a></td><td>강다은</td><td><span class="cherrie-badge cherrie-badge--info"><span class="cherrie-badge__dot"></span>배송 중</span></td><td class="cherrie-table__num">91,190원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20492</a></td><td>조은우</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>배송 완료</span></td><td class="cherrie-table__num">99,109원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20493</a></td><td>신서윤</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>결제 완료</span></td><td class="cherrie-table__num">17,028원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20494</a></td><td>권도현</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>입금 대기</span></td><td class="cherrie-table__num">24,947원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20495</a></td><td>황지유</td><td><span class="cherrie-badge cherrie-badge--info"><span class="cherrie-badge__dot"></span>배송 중</span></td><td class="cherrie-table__num">32,866원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20496</a></td><td>안하린</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>배송 완료</span></td><td class="cherrie-table__num">40,785원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20497</a></td><td>송준서</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>결제 완료</span></td><td class="cherrie-table__num">48,704원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20498</a></td><td>류아린</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>입금 대기</span></td><td class="cherrie-table__num">56,623원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20499</a></td><td>홍시윤</td><td><span class="cherrie-badge cherrie-badge--info"><span class="cherrie-badge__dot"></span>배송 중</span></td><td class="cherrie-table__num">64,542원</td></tr>
+              <tr><td><a class="cherrie-link" href="#" data-open-detail>ORD-20500</a></td><td>전예준</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>배송 완료</span></td><td class="cherrie-table__num">72,461원</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </main>
   <aside data-region="aside" id="panel-detail" data-fold="over" data-surface="card" data-line="start" aria-labelledby="panel-detail-title">
-    <div class="ui-lines" data-max="none" data-gap="block">
-      <div class="ui-cluster ui-cluster--between ui-cluster--nowrap">
-        <h2 class="ui-section__title" id="panel-detail-title" tabindex="-1">ORD-20481</h2>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-close-detail aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button>
+    <div class="cherrie-lines" data-max="none" data-gap="block">
+      <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap">
+        <h2 class="cherrie-section__title" id="panel-detail-title" tabindex="-1">ORD-20481</h2>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-close-detail aria-label="상세 닫기"><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
-      <dl class="ui-metadata">
-        <div class="ui-metadata__item"><dt>주문자</dt><dd>김서연</dd></div>
-        <div class="ui-metadata__item"><dt>결제 상태</dt><dd><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>결제 완료</span></dd></div>
-        <div class="ui-metadata__item"><dt>배송지</dt><dd>서울특별시 성동구 성수이로 100, 12층</dd></div>
-        <div class="ui-metadata__item"><dt>상품</dt><dd>분청 접시 2개, 백자 잔 1개</dd></div>
-        <div class="ui-metadata__item"><dt>금액</dt><dd>12,000원</dd></div>
+      <dl class="cherrie-metadata">
+        <div class="cherrie-metadata__item"><dt>주문자</dt><dd>김서연</dd></div>
+        <div class="cherrie-metadata__item"><dt>결제 상태</dt><dd><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>결제 완료</span></dd></div>
+        <div class="cherrie-metadata__item"><dt>배송지</dt><dd>서울특별시 성동구 성수이로 100, 12층</dd></div>
+        <div class="cherrie-metadata__item"><dt>상품</dt><dd>분청 접시 2개, 백자 잔 1개</dd></div>
+        <div class="cherrie-metadata__item"><dt>금액</dt><dd>12,000원</dd></div>
       </dl>
     </div>
   </aside>

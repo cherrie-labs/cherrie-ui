@@ -22,6 +22,8 @@ from usage import block, components_in, used_in, own_stems  # noqa: E402
 from build_dist import subject_classes  # noqa: E402
 import shell  # noqa: E402
 import agents  # noqa: E402
+import react_doc  # noqa: E402
+import state_table  # noqa: E402
 from public_scope import clean_md  # noqa: E402
 from component_doc import api_tables, component_doc, contrast_rows, css_rule_index, rule_tokens, section_name_issues, when_issues  # noqa: E402
 from guides import build as guides  # noqa: E402
@@ -181,6 +183,7 @@ def components():
     def contrast_pack(used):
         return used, contrast_rows(used, pair_list, lambda fg, bg: {t: round(contrast(fg, bg, t, base), 2) for t in themes(base)})
     docs = {}
+    react = react_doc.build()
     helpers = {
         "api": lambda n, stems, blocks, texts: api_tables(n, stems, blocks, texts, set(tokens), lambda v: tokens[v]["kind"],
                                                           subject_classes, block),
@@ -189,16 +192,18 @@ def components():
         "contrast": lambda stems, blocks: contrast_pack(rule_tokens(rule_index, stems, blocks, claimed, color_names)),
     }
     for e in out:
-        e["usedIn"] = usage[e["name"]]  # None 이면 셀 표지(자기 클래스·data-ui·API)가 없는 컴포넌트
+        e["usedIn"] = usage[e["name"]]  # None 이면 셀 표지(자기 클래스·data-cherrie·API)가 없는 컴포넌트
         docs[e["name"]] = component_doc(e["name"], e["readmeSource"], (COMP / e["name"] / "preview.html").read_text(),
                                  names, marks[e["name"]], own_stems(e["name"]), helpers)
         for t in docs[e["name"]]["api"]["tokens"]:
             t["href"] = tokens[t["name"]]["href"]
+        # 「React로 쓰기」 절: 이 폴더에 이어진 @cherrie-labs/ui/react 부품마다 부위 구조·부위 표·공급자 prop 을 싣는다(react_doc.py). 없으면 빈 목록
+        docs[e["name"]]["react"] = react_doc.blocks(e["name"], react[e["name"]]) if e["name"] in react else []
         del e["readmeSource"]
     # 템플릿 상세도 같은 표준 절(component.html)을 쓴다. 자기 클래스·스크립트가 없어 쓰임·API 는 빈다.
     # 미리보기는 묶음(data-example)으로 나누지 않은 한 화면이고, 「하지 말 것」은 그림 칸 없는 목록으로 보이므로(component-page.js)
     # 예시 묶음 표시 검사와 DoDont 그림 칸 검사는 템플릿에 걸지 않는다
-    # 템플릿의 「쓰는 부품」은 README 글이 아니라 미리보기에 실제로 나오는 부품 표지(블록 클래스·data-ui·API)에서 찾는다
+    # 템플릿의 「쓰는 부품」은 README 글이 아니라 미리보기에 실제로 나오는 부품 표지(블록 클래스·data-cherrie·API)에서 찾는다
     for e in templates:
         preview = (COMP / e["name"] / "preview.html").read_text()
         d = component_doc(e["name"], e["readmeSource"], preview, names, {}, set(), helpers)
@@ -223,7 +228,7 @@ def token_table(doc):
     for kind in ("spacing", "radius", "shadow", "size", "duration", "easing", "distance", "scale", "blur", "zIndex", "breakpoint"):
         for t in doc[kind]["tokens"]:
             out[t["name"]] = {"kind": TOKEN_KIND[kind], "href": token_href(kind, t["name"])}
-    # 밀도 역할(tokens.json density): 부품이 읽는 --page-gutter·--gap-block 등. 「간격과 밀도」 쪽의 역할 표로 간다
+    # 밀도 역할(tokens.json density): 부품이 읽는 --cherrie-page-gutter·--cherrie-gap-block 등. 「간격과 밀도」 쪽의 역할 표로 간다
     for kind, t in role_tokens(doc):
         out[t["name"]] = {"kind": "밀도 역할", "href": role_href(t["name"])}
     return out
@@ -268,6 +273,9 @@ NAV = [
     ("start", "시작하기", [
         ("index", "index.html", "개요"),
         ("getting-started", "getting-started.html", "시작하기"),
+        # 두 겹 가운데 헤드리스 층(docs/headless.md)과 Tailwind 와 함께 쓰는 법(docs/tailwind.md). 시작하기가 이 두 쪽을 가리킨다
+        ("headless", "headless.html", "헤드리스 층"),
+        ("tailwind", "tailwind.html", "Tailwind"),
         ("principles", "principles.html", "원칙"),
     ]),
     ("foundations", "기초", [
@@ -410,7 +418,7 @@ def search_index(doc, comps, marks, templates=()):
                            "href": token_href(kind, t["name"])})
     for kind, t in role_tokens(doc):
         tokens.append({"name": t["name"], "kind": "밀도 역할", "hint": first_sentence(t["usage"]), "href": role_href(t["name"])})
-    # 클래스: src/css 가 정의하는 ui- 클래스 가운데, 블록이 어느 컴포넌트의 자기 블록(usage.py 의 표지)인 것만
+    # 클래스: src/css 가 정의하는 cherrie- 클래스 가운데, 블록이 어느 컴포넌트의 자기 블록(usage.py 의 표지)인 것만
     owner = {}
     for name, m in marks.items():
         for b in m["blocks"]:
@@ -492,11 +500,16 @@ def sample_themes(doc):
 
 
 def build():
+    # docs/headless.md 의 상태 속성 표를 코어에서 다시 만든다(안내 쪽과 짝 문서가 이 파일을 읽기 전에)
+    if state_table.write():
+        print("썼다: docs/headless.md 상태 속성 표")
     doc = load()
     comps, templates, marks, docs = components()
     used = {c["group"] for c in comps}
     search = search_index(doc, comps, marks, templates)
     data = {
+        # 저장소·공개 사이트 주소. scripts/versioning.py 의 REPO 한 곳에서 나온다(쪽 스크립트가 주소를 따로 적지 않는다)
+        "repo": {"name": agents.REPO, "url": agents.REPO_URL, "pages": agents.PUBLIC},
         "source": "tokens.json, components/*/README.md(템플릿은 둘째 줄 분류 주석), components/*/preview.html 1행·<html data-density>, themes/themes.json·themes/*.css, examples/sample-site/<사이트>/(capture.json 의 site·pages), examples/sample-site/README.md 「사이트」 표",
         "themes": doc["color"]["themes"],
         "colorGroups": [{"id": g, "label": label} for g, label, _ in COLOR_GROUPS],

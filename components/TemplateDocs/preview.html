@@ -5,118 +5,118 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 480px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 480px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Docs.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#td-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="문서 탐색">
-        <p class="ui-sidebar__brand">Armatura</p>
-        <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">시작하기</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="house"></i><span class="ui-sidebar__label">개요</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="file-text"></i><span class="ui-sidebar__label">시작하기</span></a></li>
+<div class="cherrie-app-shell" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#td-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="문서 탐색">
+        <p class="cherrie-sidebar__brand">Cherrie</p>
+        <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">시작하기</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="house"></i><span class="cherrie-sidebar__label">개요</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="file-text"></i><span class="cherrie-sidebar__label">시작하기</span></a></li>
           </ul>
         </div>
-        <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">기초</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="palette"></i><span class="ui-sidebar__label">색</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="text-b"></i><span class="ui-sidebar__label">글자</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="columns"></i><span class="ui-sidebar__label">간격</span></a></li>
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="sidebar-simple" data-weight="fill"></i><span class="ui-sidebar__label">레이아웃</span></a></li>
+        <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">기초</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="palette"></i><span class="cherrie-sidebar__label">색</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="text-b"></i><span class="cherrie-sidebar__label">글자</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="columns"></i><span class="cherrie-sidebar__label">간격</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="sidebar-simple" data-weight="fill"></i><span class="cherrie-sidebar__label">레이아웃</span></a></li>
           </ul>
         </div>
-        <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">컴포넌트</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">전체 목록</span><span class="ui-sidebar__count">106</span></a></li>
+        <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">컴포넌트</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="squares-four"></i><span class="cherrie-sidebar__label">전체 목록</span><span class="cherrie-sidebar__count">106</span></a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="td-nav" aria-label="문서 탐색 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions"><button type="button" class="ui-btn ui-btn--secondary"><i class="ui-icon" data-icon="magnifying-glass"></i><span>검색</span></button></div>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="td-nav" aria-label="문서 탐색 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary"><i class="cherrie-icon" data-icon="magnifying-glass"></i><span>검색</span></button></div>
     </header>
-    <main class="ui-app-shell__main" id="td-main" tabindex="-1">
-      <div class="ui-page" data-frame="read" data-width="fill">
-        <header class="ui-page-header">
-          <nav class="ui-breadcrumb" aria-label="경로"><ol class="ui-breadcrumb__list"><li class="ui-breadcrumb__item"><a class="ui-breadcrumb__link" href="#">기초</a><span class="ui-breadcrumb__sep" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></li><li class="ui-breadcrumb__item"><span class="ui-breadcrumb__current" aria-current="page">레이아웃</span></li></ol></nav>
-          <div class="ui-page-header__row"><h1 class="ui-page-header__title">쪽 틀</h1></div>
-          <p class="ui-page-header__desc">쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(<code class="ui-code">ui-page</code>)이다. 같은 폴더에 쪽 머리·띠·왼쪽 탐색 틀이 있다.</p>
+    <main class="cherrie-app-shell__main" id="td-main" tabindex="-1">
+      <div class="cherrie-page" data-frame="read" data-width="fill">
+        <header class="cherrie-page-header">
+          <nav class="cherrie-breadcrumb" aria-label="경로"><ol class="cherrie-breadcrumb__list"><li class="cherrie-breadcrumb__item"><a class="cherrie-breadcrumb__link" href="#">기초</a><span class="cherrie-breadcrumb__sep" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></li><li class="cherrie-breadcrumb__item"><span class="cherrie-breadcrumb__current" aria-current="page">레이아웃</span></li></ol></nav>
+          <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">쪽 틀</h1></div>
+          <p class="cherrie-page-header__desc">쪽의 위·아래·좌우 여백과 큰 덩어리 사이 간격을 주는 쪽 틀(<code class="cherrie-code">cherrie-page</code>)이다. 같은 폴더에 쪽 머리·띠·왼쪽 탐색 틀이 있다.</p>
         </header>
-        <div class="ui-page__body">
-          <section class="ui-section" aria-labelledby="td-frame">
-            <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="td-frame">쪽 틀과 겉 틀</h2></div></div></div>
-            <p class="ui-text ui-text--prose"><code class="ui-code">data-frame</code>은 본문 배치만 뜻한다. 값은 셋이고, 없으면 <code class="ui-code">content</code>다.</p>
-            <div class="ui-table-wrap">
-              <table class="ui-table">
-                <caption class="ui-sr-only">data-frame 값</caption>
+        <div class="cherrie-page__body">
+          <section class="cherrie-section" aria-labelledby="td-frame">
+            <div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="td-frame">쪽 틀과 겉 틀</h2></div></div></div>
+            <p class="cherrie-text cherrie-text--prose"><code class="cherrie-code">data-frame</code>은 본문 배치만 뜻한다. 값은 셋이고, 없으면 <code class="cherrie-code">content</code>다.</p>
+            <div class="cherrie-table-wrap">
+              <table class="cherrie-table">
+                <caption class="cherrie-sr-only">data-frame 값</caption>
                 <thead><tr><th scope="col">값</th><th scope="col">배치</th></tr></thead>
                 <tbody>
-                  <tr><td class="ui-table__nowrap"><code class="ui-code">content</code></td><td class="ui-table__primary">한 열. 표·격자·카드 줄이 쪽 끝선까지 간다</td></tr>
-                  <tr><td class="ui-table__nowrap"><code class="ui-code">read</code></td><td class="ui-table__primary">글 본문(<code class="ui-code">measure</code> 680)과 옆 칸(<code class="ui-code">side-width</code> 240)을 한 묶음으로 시작선에 붙인다</td></tr>
-                  <tr><td class="ui-table__nowrap"><code class="ui-code">bands</code></td><td class="ui-table__primary">화면 폭 띠(<code class="ui-code">ui-band</code>)를 쌓는다</td></tr>
+                  <tr><td class="cherrie-table__nowrap"><code class="cherrie-code">content</code></td><td class="cherrie-table__primary">한 열. 표·격자·카드 줄이 쪽 끝선까지 간다</td></tr>
+                  <tr><td class="cherrie-table__nowrap"><code class="cherrie-code">read</code></td><td class="cherrie-table__primary">글 본문(<code class="cherrie-code">measure</code> 680)과 옆 칸(<code class="cherrie-code">side-width</code> 240)을 한 묶음으로 시작선에 붙인다</td></tr>
+                  <tr><td class="cherrie-table__nowrap"><code class="cherrie-code">bands</code></td><td class="cherrie-table__primary">화면 폭 띠(<code class="cherrie-code">cherrie-band</code>)를 쌓는다</td></tr>
                 </tbody>
               </table>
             </div>
           </section>
-          <section class="ui-section" aria-labelledby="td-read">
-            <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="td-read">읽는 쪽</h2></div></div></div>
-            <div class="ui-prose"><ul>
-              <li>쪽 안쪽 폭이 896px(본문 최소 608 + <code class="ui-code">gap-aside</code> 48 + 옆 칸 240) 이상이면 옆 칸을 둔다.</li>
+          <section class="cherrie-section" aria-labelledby="td-read">
+            <div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="td-read">읽는 쪽</h2></div></div></div>
+            <div class="cherrie-prose"><ul>
+              <li>쪽 안쪽 폭이 896px(본문 최소 608 + <code class="cherrie-code">gap-aside</code> 48 + 옆 칸 240) 이상이면 옆 칸을 둔다.</li>
               <li>896px보다 좁으면 옆 칸이 쪽 머리 바로 아래, 본문 위로 온다. 옆 칸 안의 목차는 접힌 한 줄이 된다.</li>
               <li>끝선은 하나다. 글·표·코드 상자·그림이 모두 본문 오른쪽 끝에서 멈춘다.</li>
             </ul></div>
           </section>
-          <section class="ui-section" aria-labelledby="td-markup">
-            <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="td-markup">마크업</h2></div></div></div>
-            <figure class="ui-code-block" data-ui="code-block" data-lang="html"><pre><code>&lt;main class="ui-app-shell__main"&gt;
-  &lt;div class="ui-page" data-frame="read" data-width="fill"&gt;
-    &lt;header class="ui-page-header"&gt;…&lt;/header&gt;
-    &lt;div class="ui-page__body"&gt;…절…&lt;/div&gt;
-    &lt;aside class="ui-page__aside"&gt;…목차…&lt;/aside&gt;
+          <section class="cherrie-section" aria-labelledby="td-markup">
+            <div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="td-markup">마크업</h2></div></div></div>
+            <figure class="cherrie-code-block" data-cherrie="code-block" data-lang="html"><pre><code>&lt;main class="cherrie-app-shell__main"&gt;
+  &lt;div class="cherrie-page" data-frame="read" data-width="fill"&gt;
+    &lt;header class="cherrie-page-header"&gt;…&lt;/header&gt;
+    &lt;div class="cherrie-page__body"&gt;…절…&lt;/div&gt;
+    &lt;aside class="cherrie-page__aside"&gt;…목차…&lt;/aside&gt;
   &lt;/div&gt;
 &lt;/main&gt;</code></pre></figure>
           </section>
-          <section class="ui-section" aria-labelledby="td-narrow">
-            <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="td-narrow">좁은 폭</h2></div></div></div>
-            <p class="ui-text ui-text--prose">768px 미만에서 쪽 좌우 여백은 세 밀도 모두 16이다. 앱 틀 안에서는 앱 틀 폭(767px 이하)으로 바꿔 끼운다.</p>
+          <section class="cherrie-section" aria-labelledby="td-narrow">
+            <div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="td-narrow">좁은 폭</h2></div></div></div>
+            <p class="cherrie-text cherrie-text--prose">768px 미만에서 쪽 좌우 여백은 세 밀도 모두 16이다. 앱 틀 안에서는 앱 틀 폭(767px 이하)으로 바꿔 끼운다.</p>
           </section>
         </div>
-        <aside class="ui-page__aside" aria-label="이 쪽 목차">
-          <nav class="ui-toc ui-toc--sticky" data-ui="toc" aria-label="이 쪽 목차">
-            <p class="ui-toc__title">이 쪽 목차</p>
-            <ol class="ui-toc__list">
-              <li><a class="ui-toc__link" href="#td-frame">쪽 틀과 겉 틀</a></li>
-              <li><a class="ui-toc__link" href="#td-read">읽는 쪽</a></li>
-              <li><a class="ui-toc__link" href="#td-markup">마크업</a></li>
-              <li><a class="ui-toc__link" href="#td-narrow">좁은 폭</a></li>
+        <aside class="cherrie-page__aside" aria-label="이 쪽 목차">
+          <nav class="cherrie-toc cherrie-toc--sticky" data-cherrie="toc" aria-label="이 쪽 목차">
+            <p class="cherrie-toc__title">이 쪽 목차</p>
+            <ol class="cherrie-toc__list">
+              <li><a class="cherrie-toc__link" href="#td-frame">쪽 틀과 겉 틀</a></li>
+              <li><a class="cherrie-toc__link" href="#td-read">읽는 쪽</a></li>
+              <li><a class="cherrie-toc__link" href="#td-markup">마크업</a></li>
+              <li><a class="cherrie-toc__link" href="#td-narrow">좁은 폭</a></li>
             </ol>
           </nav>
         </aside>
       </div>
     </main>
   </div>
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="td-nav" data-ui="drawer" aria-label="문서 탐색">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">Armatura</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="문서 탐색">
-          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">기초</p>
-            <ul class="ui-sidebar__list">
-              <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="palette"></i><span class="ui-sidebar__label">색</span></a></li>
-              <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="text-b"></i><span class="ui-sidebar__label">글자</span></a></li>
-              <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="columns"></i><span class="ui-sidebar__label">간격</span></a></li>
-              <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="sidebar-simple" data-weight="fill"></i><span class="ui-sidebar__label">레이아웃</span></a></li>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="td-nav" data-cherrie="drawer" aria-label="문서 탐색">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">Cherrie</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="문서 탐색">
+          <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">기초</p>
+            <ul class="cherrie-sidebar__list">
+              <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="palette"></i><span class="cherrie-sidebar__label">색</span></a></li>
+              <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="text-b"></i><span class="cherrie-sidebar__label">글자</span></a></li>
+              <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="columns"></i><span class="cherrie-sidebar__label">간격</span></a></li>
+              <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="sidebar-simple" data-weight="fill"></i><span class="cherrie-sidebar__label">레이아웃</span></a></li>
             </ul>
           </div>
         </nav>

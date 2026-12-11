@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="spacious" data-width="read" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-width="read" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,16 +14,16 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root" data-page="index">
+<body class="cherrie-root" data-page="index">
 <div data-shell="top"></div>
-<main class="ui-page" data-frame="read" id="main">
-  <div class="ui-stack ui-stack--block" aria-hidden="true">
-    <span class="ui-skeleton ui-skeleton--title"></span>
-    <span class="ui-skeleton ui-skeleton--block"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
-    <span class="ui-skeleton ui-skeleton--text"></span>
+<main class="cherrie-page" data-frame="read" id="main">
+  <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+    <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--block"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+    <span class="cherrie-skeleton cherrie-skeleton--text"></span>
   </div>
-  <span class="ui-sr-only">불러오는 중</span>
+  <span class="cherrie-sr-only">불러오는 중</span>
 </main>
 <footer class="app-footer" data-shell="foot"></footer>
 
@@ -38,7 +38,7 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, esc = App.esc, P = App.params;
+  const F = Cherrie.format, esc = App.esc, P = App.params;
   /* 낱말 끝 받침에 따라 조사를 고른다. 한글이 아니면 받침 없는 쪽(「를」·「로」) */
   const finalConsonant = (word) => {
     const code = word.charCodeAt(word.length - 1) - 0xac00;
@@ -51,8 +51,8 @@ App.boot((data, view) => {
 
   /* 글 0편 */
   if (!posts.length) {
-    view.innerHTML = `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(data.blog.desc)}</h1></div><p class="ui-page-header__desc">${esc(data.author.name)}의 블로그 「${esc(data.blog.name)}」입니다. 글쓴이와 글은 모두 예시 데이터입니다.</p></header><div class="ui-page__body">${App.emptyState({ icon: "file-text", title: "첫 글을 준비하고 있습니다", text: "한 달에 한 편씩 올립니다. 새 글이 올라오면 메일로 받아 볼 수 있습니다.",
-    action: '<a class="ui-btn ui-btn--primary" href="about.html#subscribe">새 글 메일로 받기</a>' })}</div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이와 태그"><div class="ui-stack ui-stack--section app-aside">${App.siteAside(data, { filter: false })}</div></aside>`;
+    view.innerHTML = `<header class="cherrie-page-header"><div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">${esc(data.blog.desc)}</h1></div><p class="cherrie-page-header__desc">${esc(data.author.name)}의 블로그 「${esc(data.blog.name)}」입니다. 글쓴이와 글은 모두 예시 데이터입니다.</p></header><div class="cherrie-page__body">${App.emptyState({ icon: "file-text", title: "첫 글을 준비하고 있습니다", text: "한 달에 한 편씩 올립니다. 새 글이 올라오면 메일로 받아 볼 수 있습니다.",
+    action: '<a class="cherrie-btn cherrie-btn--primary" href="about.html#subscribe">새 글 메일로 받기</a>' })}</div><aside class="cherrie-page__aside cherrie-page__aside--end" aria-label="글쓴이와 태그"><div class="cherrie-stack cherrie-stack--section app-aside">${App.siteAside(data, { filter: false })}</div></aside>`;
     return;
   }
 
@@ -62,7 +62,7 @@ App.boot((data, view) => {
   if (state.tag && !topTags.includes(state.tag)) topTags.push(state.tag);
 
   view.innerHTML =
-    `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">${esc(data.blog.desc)}</h1></div><p class="ui-page-header__desc">글 ${F.number(posts.length)}편 · 마지막 글 ${App.day(posts[0].ts)}. 글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></header><div class="ui-page__body"><div id="featured"></div><section class="ui-section" aria-labelledby="t-list"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h2 class="ui-section__title" id="t-list">최신 글</h2><span class="ui-section__count" id="count"></span></div><p class="ui-section__desc" id="list-desc"></p></div><div class="ui-section__actions" id="list-actions"></div></div><div class="ui-stack ui-stack--group"><form class="ui-field" role="search" id="search-form"><label class="ui-field__label" for="q">글 찾기</label><div class="ui-input-wrap"><i class="ui-icon" data-icon="magnifying-glass" aria-hidden="true"></i><input class="ui-input" id="q" type="search" placeholder="제목·요약·태그로 찾기" autocomplete="off" value="${esc(state.q)}"></div></form><div class="ui-tag-group" role="group" aria-labelledby="t-filter"><span class="ui-sr-only" id="t-filter">태그로 거르기(하나만 고릅니다)</span><button type="button" class="ui-tag ui-tag--filter" data-tag="" aria-pressed="false">전체</button>${topTags.map(t => `<button type="button" class="ui-tag ui-tag--filter" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div><div id="list" aria-live="polite"></div><div id="pager-box"><nav class="ui-pagination" id="pager" aria-label="글 목록 쪽 넘김"></nav></div></section></div><aside class="ui-page__aside ui-page__aside--end" aria-label="글쓴이와 태그"><div class="ui-stack ui-stack--section app-aside">${App.siteAside(data, { filter: true })}</div></aside>`;
+    `<header class="cherrie-page-header"><div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">${esc(data.blog.desc)}</h1></div><p class="cherrie-page-header__desc">글 ${F.number(posts.length)}편 · 마지막 글 ${App.day(posts[0].ts)}. 글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></header><div class="cherrie-page__body"><div id="featured"></div><section class="cherrie-section" aria-labelledby="t-list"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="t-list">최신 글</h2><span class="cherrie-section__count" id="count"></span></div><p class="cherrie-section__desc" id="list-desc"></p></div><div class="cherrie-section__actions" id="list-actions"></div></div><div class="cherrie-stack cherrie-stack--group"><form class="cherrie-field" role="search" id="search-form"><label class="cherrie-field__label" for="q">글 찾기</label><div class="cherrie-input-wrap"><i class="cherrie-icon" data-icon="magnifying-glass" aria-hidden="true"></i><input class="cherrie-input" id="q" type="search" placeholder="제목·요약·태그로 찾기" autocomplete="off" value="${esc(state.q)}"></div></form><div class="cherrie-tag-group" role="group" aria-labelledby="t-filter"><span class="cherrie-sr-only" id="t-filter">태그로 거르기(하나만 고릅니다)</span><button type="button" class="cherrie-tag cherrie-tag--filter" data-tag="" aria-pressed="false">전체</button>${topTags.map(t => `<button type="button" class="cherrie-tag cherrie-tag--filter" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div><div id="list" aria-live="polite"></div><div id="pager-box"><nav class="cherrie-pagination" id="pager" aria-label="글 목록 쪽 넘김"></nav></div></section></div><aside class="cherrie-page__aside cherrie-page__aside--end" aria-label="글쓴이와 태그"><div class="cherrie-stack cherrie-stack--section app-aside">${App.siteAside(data, { filter: true })}</div></aside>`;
 
   const listEl = document.getElementById("list");
 
@@ -71,7 +71,7 @@ App.boot((data, view) => {
     const safe = esc(text);
     if (!state.q.trim()) return safe;
     const q = esc(state.q.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return safe.replace(new RegExp(q, "gi"), m => `<mark class="ui-mark">${m}</mark>`);
+    return safe.replace(new RegExp(q, "gi"), m => `<mark class="cherrie-mark">${m}</mark>`);
   }
   function matches(p) {
     if (state.tag && !p.tags.includes(state.tag)) return false;
@@ -82,14 +82,14 @@ App.boot((data, view) => {
   function filtering() { return !!(state.q.trim() || state.tag); }
 
   function entry(p) {
-    return `<article class="app-entry" aria-labelledby="e-${p.id}"><h3 class="ui-heading ui-heading--2 app-entry__title" id="e-${p.id}"><a class="app-entry__link" href="post.html?id=${encodeURIComponent(p.id)}">${mark(p.title)}</a></h3><p class="ui-text ui-text--lg ui-text--muted ui-text--clamp-2">${mark(p.excerpt)}</p><div class="ui-cluster ui-cluster--item">${App.meta(p)}${App.tags(p.tags)}</div></article>`;
+    return `<article class="app-entry" aria-labelledby="e-${p.id}"><h3 class="cherrie-heading cherrie-heading--2 app-entry__title" id="e-${p.id}"><a class="app-entry__link" href="post.html?id=${encodeURIComponent(p.id)}">${mark(p.title)}</a></h3><p class="cherrie-text cherrie-text--lg cherrie-text--muted cherrie-text--clamp-2">${mark(p.excerpt)}</p><div class="cherrie-cluster cherrie-cluster--item">${App.meta(p)}${App.tags(p.tags)}</div></article>`;
   }
 
   function paintFeatured() {
     const box = document.getElementById("featured");
     if (filtering() || state.page > 1) { box.innerHTML = ""; box.hidden = true; return; }
     box.hidden = false;
-    box.innerHTML = `<a class="ui-card ui-card--interactive" href="post.html?id=${encodeURIComponent(featured.id)}">${App.picture("covers", featured.id, "21-9", "대표 글 표지 사진 자리", featured.cover)}<div class="ui-stack ui-stack--tight"><h2 class="ui-heading ui-heading--1">${esc(featured.title)}</h2>${featured.subtitle ? `<p class="ui-text ui-text--lg ui-text--muted">${esc(featured.subtitle)}</p>` : ""}<p class="ui-text ui-text--lg">${esc(featured.excerpt)}</p><div class="ui-cluster ui-cluster--item">${App.meta(featured)}${App.tags(featured.tags)}</div></div></a>`;
+    box.innerHTML = `<a class="cherrie-card cherrie-card--interactive" href="post.html?id=${encodeURIComponent(featured.id)}">${App.picture("covers", featured.id, "21-9", "대표 글 표지 사진 자리", featured.cover)}<div class="cherrie-stack cherrie-stack--tight"><h2 class="cherrie-heading cherrie-heading--1">${esc(featured.title)}</h2>${featured.subtitle ? `<p class="cherrie-text cherrie-text--lg cherrie-text--muted">${esc(featured.subtitle)}</p>` : ""}<p class="cherrie-text cherrie-text--lg">${esc(featured.excerpt)}</p><div class="cherrie-cluster cherrie-cluster--item">${App.meta(featured)}${App.tags(featured.tags)}</div></div></a>`;
   }
 
   function paint() {
@@ -108,7 +108,7 @@ App.boot((data, view) => {
     if (!filtering()) desc.push(`대표 글을 뺀 ${F.number(list.length)}편을 새 글부터 놓았습니다`);
     document.getElementById("list-desc").textContent = desc.join(", ") + (desc.length ? "." : "");
     /* 결과가 0편이면 되돌리는 단추는 빈 상태 안 하나만 둔다 */
-    document.getElementById("list-actions").innerHTML = filtering() && list.length ? '<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="clear">거르기 풀기</button>' : "";
+    document.getElementById("list-actions").innerHTML = filtering() && list.length ? '<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="clear">거르기 풀기</button>' : "";
     const clear = document.getElementById("clear");
     if (clear) clear.addEventListener("click", () => { state.q = ""; state.tag = ""; state.page = 1; document.getElementById("q").value = ""; sync(); });
 
@@ -117,16 +117,16 @@ App.boot((data, view) => {
       listEl.innerHTML = App.emptyState({ icon: "magnifying-glass", title: state.q.trim() ? "검색어에 맞는 글이 없습니다" : "이 태그의 글이 없습니다",
         /* 낫표로 시작하는 제목은 가운데 정렬에서 반 칸 밀려 보인다(글꼴에 halt 가 없다). 검색어는 본문에 둔다 */
         text: state.q.trim() ? `제목·요약·태그에서 「${state.q.trim()}」${objectParticle(state.q.trim())} 찾지 못했습니다. 다른 낱말로 찾거나 태그 거르기를 풀어 보세요.` : "다른 태그를 고르거나 태그 거르기를 풀어 보세요.",
-        action: `<button type="button" class="ui-btn ui-btn--secondary" id="clear2">${state.q.trim() ? "검색어 지우기" : "태그 거르기 풀기"}</button>` });
+        action: `<button type="button" class="cherrie-btn cherrie-btn--secondary" id="clear2">${state.q.trim() ? "검색어 지우기" : "태그 거르기 풀기"}</button>` });
       document.getElementById("clear2").addEventListener("click", () => { if (state.q.trim()) state.q = ""; else state.tag = ""; document.getElementById("q").value = state.q; state.page = 1; sync(); document.getElementById("q").focus(); });
     } else {
-      listEl.innerHTML = `<div class="ui-stack ui-stack--block">${slice.map(entry).join('<hr class="ui-divider">')}</div>`;
+      listEl.innerHTML = `<div class="cherrie-stack cherrie-stack--block">${slice.map(entry).join('<hr class="cherrie-divider">')}</div>`;
     }
     /* Pagination 은 처음 붙을 때만 data-total 을 읽는다. 쪽 수가 바뀌면 요소를 새로 만든다. */
     const nav = document.createElement("nav");
-    nav.className = "ui-pagination"; nav.id = "pager"; nav.setAttribute("aria-label", "글 목록 쪽 넘김");
-    nav.setAttribute("data-ui", "pagination"); nav.setAttribute("data-total", pages); nav.setAttribute("data-page", state.page);
-    /* ui-pagination 은 hidden 속성을 이기는 display 를 갖고 있어 감싸는 div 를 숨긴다 */
+    nav.className = "cherrie-pagination"; nav.id = "pager"; nav.setAttribute("aria-label", "글 목록 쪽 넘김");
+    nav.setAttribute("data-cherrie", "pagination"); nav.setAttribute("data-total", pages); nav.setAttribute("data-page", state.page);
+    /* cherrie-pagination 은 hidden 속성을 이기는 display 를 갖고 있어 감싸는 div 를 숨긴다 */
     document.getElementById("pager-box").hidden = pages < 2;
     document.getElementById("pager").replaceWith(nav);
     App.keepScenario(view);
@@ -158,14 +158,14 @@ App.boot((data, view) => {
   document.getElementById("search-form").addEventListener("submit", e => { e.preventDefault(); state.q = document.getElementById("q").value; state.page = 1; sync(); });
 
   paint();
-  view.addEventListener("ui-pagination:change", e => {
+  view.addEventListener("cherrie-pagination:change", e => {
     if (e.detail.page === state.page) return;
     state.page = e.detail.page; sync();
     document.getElementById("t-list").scrollIntoView({ block: "start" });
     /* 새로 만든 쪽 넘김에서 현재 쪽 단추로 포커스를 돌려준다 */
     setTimeout(() => { const c = document.querySelector('#pager [aria-current="page"]'); if (c) c.focus({ preventScroll: true }); }, 0);
   });
-}, { errorTitle: "글 목록을 불러오지 못했습니다", errorHeader: C => `<header class="ui-page-header"><div class="ui-page-header__row"><h1 class="ui-page-header__title">${App.esc(C.BLOG.desc)}</h1></div><p class="ui-page-header__desc">글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></header>` });
+}, { errorTitle: "글 목록을 불러오지 못했습니다", errorHeader: C => `<header class="cherrie-page-header"><div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">${App.esc(C.BLOG.desc)}</h1></div><p class="cherrie-page-header__desc">글쓴이와 글, 댓글은 모두 예시 데이터입니다.</p></header>` });
 </script>
 </body>
 </html>

@@ -1,18 +1,18 @@
 /* Example — 예시 틀.
-   마크업: <figure class="ui-example" data-ui="example">
-             <figcaption class="ui-example__bar"><p class="ui-example__title">주 단추</p></figcaption>
-             <div class="ui-example__stage"><div class="ui-example__canvas">…예시 마크업…</div></div>
-             <template class="ui-example__source">…코드로 보일 글자(없으면 캔버스 마크업)…</template></figure>
+   마크업: <figure class="cherrie-example" data-cherrie="example">
+             <figcaption class="cherrie-example__bar"><p class="cherrie-example__title">주 단추</p></figcaption>
+             <div class="cherrie-example__stage"><div class="cherrie-example__canvas">…예시 마크업…</div></div>
+             <template class="cherrie-example__source">…코드로 보일 글자(없으면 캔버스 마크업)…</template></figure>
    막대 오른쪽에 테마(밝음·어두움)와 폭(기본·넓게·390) 분할 선택, 코드 펼치기 단추, 코드 복사 단추를 만든다.
    테마는 캔버스의 data-theme, 폭은 루트의 data-width="full|390"(기본은 속성 없음).
-   넓게(full)는 옆 칸이 있는 읽는 쪽 틀(ui-page[data-frame="read"]) 안에서 옆 칸(목차)을 쪽 머리 아래 한 줄로 접고, 이 예시 틀만 비워진 옆 칸 자리까지 펴는 보기다(page.css · example.css).
+   넓게(full)는 옆 칸이 있는 읽는 쪽 틀(cherrie-page[data-frame="read"]) 안에서 옆 칸(목차)을 쪽 머리 아래 한 줄로 접고, 이 예시 틀만 비워진 옆 칸 자리까지 펴는 보기다(page.css · example.css).
    본문 칸 폭은 그대로라 다른 예시는 움직이지 않고, 누른 예시 틀은 화면에서 같은 높이에 머문다(스크롤을 옮긴 만큼 되돌린다).
    옆 칸이 없는 쪽에서는 이 칸을 두지 않는다. 옆 칸이 이미 접힌 폭(CSS 의 --_full-ok 가 1 이 아님)에서는 칸을 숨겼다가 넓어지면 다시 보인다. data-src 를 주면 캔버스에 그 주소의 iframe 을 넣고
    테마를 주소의 ?theme= 로 넘긴다(components/standalone.js 가 받는다). iframe 은 폭이 실제로 390px 이 되어 @media 규칙도 바뀐다.
    끄기: data-themes="off" · data-widths="off" · data-code="off". 처음 값: data-theme-value="light|dark", data-width-value="wide|full|390"(wide 가 기본),
-   data-code="open"(코드를 펼친 채로 시작). 무대 아래 한 줄 설명은 <p class="ui-example__note"> 이고, 코드 칸은 그 아래에 놓인다.
+   data-code="open"(코드를 펼친 채로 시작). 무대 아래 한 줄 설명은 <p class="cherrie-example__note"> 이고, 코드 칸은 그 아래에 놓인다.
    data-theme-value 가 없으면 쪽 테마(html data-theme, 없으면 운영체제 설정)를 따라가다가, 사용자가 막대에서 테마를 고르면 그 값에 머문다.
-   바뀌면 ui-example:change(detail.theme, detail.width)가 오른다. */
+   바뀌면 cherrie-example:change(detail.theme, detail.width)가 오른다. */
 (() => {
   let uid = 0;
   const inst = new WeakMap();
@@ -32,7 +32,7 @@
   function unicon(html) {
     return html.replace(/<svg\b[^>]*\bdata-icon="([a-z0-9-]+)"[^>]*>[\s\S]*?<\/svg>/g, (m, n) => {
       const w = /\bdata-weight="(bold|fill)"/.exec(m);
-      return `<i class="ui-icon" data-icon="${n}"${w ? ` data-weight="${w[1]}"` : ""}></i>`;
+      return `<i class="cherrie-icon" data-icon="${n}"${w ? ` data-weight="${w[1]}"` : ""}></i>`;
     });
   }
   function pageTheme() {
@@ -41,7 +41,7 @@
     return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
   function segmented(name, label, options, value) {
-    return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${attr(label)}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
+    return `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${attr(label)}"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${options.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="${name}" value="${o.v}"${o.v === value ? " checked" : ""}><span>${o.label}</span></label>`).join("")}</div>`;
   }
 
   /* 예시 틀이 놓인 스크롤 상자. 앱 틀 본문처럼 안에서 스크롤하는 상자가 없으면 창이다 */
@@ -54,28 +54,28 @@
   }
 
   function setup(root) {
-    const id = `ui-example-${++uid}`;
-    const title = root.querySelector(".ui-example__title");
+    const id = `cherrie-example-${++uid}`;
+    const title = root.querySelector(".cherrie-example__title");
     const name = (title && title.textContent.trim()) || root.getAttribute("aria-label") || "예시";
-    let bar = root.querySelector(":scope > .ui-example__bar");
-    if (!bar) { bar = document.createElement("figcaption"); bar.className = "ui-example__bar"; root.insertBefore(bar, root.firstChild); }
-    let stage = root.querySelector(":scope > .ui-example__stage");
-    if (!stage) { stage = document.createElement("div"); stage.className = "ui-example__stage"; bar.insertAdjacentElement("afterend", stage); }
-    let canvas = stage.querySelector(":scope > .ui-example__canvas");
-    if (!canvas) { canvas = document.createElement("div"); canvas.className = "ui-example__canvas"; stage.appendChild(canvas); }
+    let bar = root.querySelector(":scope > .cherrie-example__bar");
+    if (!bar) { bar = document.createElement("figcaption"); bar.className = "cherrie-example__bar"; root.insertBefore(bar, root.firstChild); }
+    let stage = root.querySelector(":scope > .cherrie-example__stage");
+    if (!stage) { stage = document.createElement("div"); stage.className = "cherrie-example__stage"; bar.insertAdjacentElement("afterend", stage); }
+    let canvas = stage.querySelector(":scope > .cherrie-example__canvas");
+    if (!canvas) { canvas = document.createElement("div"); canvas.className = "cherrie-example__canvas"; stage.appendChild(canvas); }
 
-    const tpl = root.querySelector(":scope > template.ui-example__source");
+    const tpl = root.querySelector(":scope > template.cherrie-example__source");
     const src = root.getAttribute("data-src");
     const was = kept.get(root);
     kept.delete(root);
-    /* innerHTML 은 값 없는 속성(data-ui-close·disabled)을 ="" 로 적는다. 손으로 쓴 꼴로 되돌린다(태그 안만) */
+    /* innerHTML 은 값 없는 속성(data-cherrie-close·disabled)을 ="" 로 적는다. 손으로 쓴 꼴로 되돌린다(태그 안만) */
     const bare = html => html.replace(/<[a-zA-Z][^<>]*>/g, tag => tag.replace(/(\s[a-zA-Z_:][-a-zA-Z0-9_:.]*)=""/g, "$1"));
     const source = was ? was.source : dedent(bare(tpl ? tpl.innerHTML : (src ? "" : unicon(canvas.innerHTML))));
     let frame = null;
     if (src) {
       canvas.textContent = "";
       frame = document.createElement("iframe");
-      frame.className = "ui-example__frame";
+      frame.className = "cherrie-example__frame";
       frame.title = `${name} 예시`;
       frame.loading = "lazy";
       canvas.appendChild(frame);
@@ -88,8 +88,8 @@
     let syncing = false;
     /* 「넓게」는 옆 칸(목차)이 있는 읽는 쪽 틀 안에서만 기본과 다르다(옆 칸을 접고 예시 틀을 그 자리까지 편다). 그 밖에서는 눌러도 바뀌는 것이 없어 칸을 두지 않는다.
        옆 칸이 이미 접힌 폭에서는 아래 syncFull 이 칸을 숨긴다 */
-    const readPage = root.closest('.ui-page[data-frame="read"]');
-    const widths = readPage && readPage.querySelector(":scope > .ui-page__aside:not([hidden])") ? WIDTHS : WIDTHS.filter(w => w.v !== "full");
+    const readPage = root.closest('.cherrie-page[data-frame="read"]');
+    const widths = readPage && readPage.querySelector(":scope > .cherrie-page__aside:not([hidden])") ? WIDTHS : WIDTHS.filter(w => w.v !== "full");
     const allowed = v => widths.some(w => w.v === v);
     let width = allowed(root.getAttribute("data-width-value")) ? root.getAttribute("data-width-value") : "wide";
     if (was) { pinned = was.pinned; if (pinned) theme = was.theme; width = allowed(was.width) ? was.width : "wide"; }
@@ -97,29 +97,29 @@
     const withWidths = root.getAttribute("data-widths") !== "off";
     const withCode = root.getAttribute("data-code") !== "off" && !!source;
 
-    let controls = bar.querySelector(":scope > .ui-example__controls");
+    let controls = bar.querySelector(":scope > .cherrie-example__controls");
     const madeControls = !controls;
-    if (!controls) { controls = document.createElement("div"); controls.className = "ui-example__controls"; bar.appendChild(controls); }
+    if (!controls) { controls = document.createElement("div"); controls.className = "cherrie-example__controls"; bar.appendChild(controls); }
     const parts = [];
     if (withThemes) parts.push(segmented(`${id}-theme`, `${name} 테마`, THEMES, theme));
     if (withWidths) parts.push(segmented(`${id}-width`, `${name} 폭`, widths, width));
     if (withCode) {
-      parts.push(`<button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="ui-icon" data-icon="caret-down"></i></button>`);
-      parts.push(`<button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm ui-copy ui-example__copy" data-ui="copy" data-copy-target="${id}-source" aria-label="${attr(name)} 코드 복사"></button>`);
+      parts.push(`<button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-example__toggle" aria-expanded="false" aria-controls="${id}-code"><span>코드</span><i class="cherrie-icon" data-icon="caret-down"></i></button>`);
+      parts.push(`<button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-copy cherrie-example__copy" data-cherrie="copy" data-copy-target="${id}-source" aria-label="${attr(name)} 코드 복사"></button>`);
     }
     controls.innerHTML = parts.join("");
-    const copyBtn = controls.querySelector(".ui-copy");
+    const copyBtn = controls.querySelector(".cherrie-copy");
     if (copyBtn) copyBtn.setAttribute("data-copy", source);
 
     let codeBox = null, toggle = null;
     if (withCode) {
       codeBox = document.createElement("div");
-      codeBox.className = "ui-example__code";
+      codeBox.className = "cherrie-example__code";
       codeBox.id = `${id}-code`;
       codeBox.hidden = true;
       const fig = document.createElement("figure");
-      fig.className = "ui-code-block";
-      fig.setAttribute("data-ui", "code-block");
+      fig.className = "cherrie-code-block";
+      fig.setAttribute("data-cherrie", "code-block");
       fig.setAttribute("data-lang", root.getAttribute("data-lang") || "html");
       fig.setAttribute("data-wrap", "");
       if (root.getAttribute("data-file")) fig.setAttribute("data-file", root.getAttribute("data-file"));
@@ -129,9 +129,9 @@
       code.id = `${id}-source`;
       pre.appendChild(code); fig.appendChild(pre); codeBox.appendChild(fig);
       /* 한 줄 설명(__note)이 있으면 코드 칸은 그 아래다: 예시 → 설명 → 코드 */
-      const note = root.querySelector(":scope > .ui-example__note");
+      const note = root.querySelector(":scope > .cherrie-example__note");
       (note || stage).insertAdjacentElement("afterend", codeBox);
-      toggle = controls.querySelector(".ui-example__toggle");
+      toggle = controls.querySelector(".cherrie-example__toggle");
     }
 
     function frameSrc() { return `${src}${src.indexOf("?") >= 0 ? "&" : "?"}theme=${theme}`; }
@@ -139,7 +139,7 @@
       canvas.setAttribute("data-theme", theme);
       if (width === "wide") root.removeAttribute("data-width"); else root.setAttribute("data-width", width);
       if (frame && frame.getAttribute("src") !== frameSrc()) frame.setAttribute("src", frameSrc());
-      if (!silent) root.dispatchEvent(new CustomEvent("ui-example:change", { bubbles: true, detail: { theme, width } }));
+      if (!silent) root.dispatchEvent(new CustomEvent("cherrie-example:change", { bubbles: true, detail: { theme, width } }));
     }
     /* 코드를 펼치면 CodeBlock 머리줄에 복사 단추가 있으므로 막대의 복사 단추는 숨긴다(같은 코드를 복사하는 단추를 둘 두지 않는다) */
     function setCode(open) {
@@ -167,10 +167,10 @@
     let dropped = false;
     const fullOk = () => getComputedStyle(root).getPropertyValue("--_full-ok").trim() === "1";
     function syncFull() {
-      const inp = controls.querySelector(`.ui-segmented__input[name="${id}-width"][value="full"]`);
+      const inp = controls.querySelector(`.cherrie-segmented__input[name="${id}-width"][value="full"]`);
       if (!inp) return;
       const ok = fullOk();
-      const item = inp.closest(".ui-segmented__item");
+      const item = inp.closest(".cherrie-segmented__item");
       if (item.hidden !== !ok) item.hidden = !ok;
       if (!ok && width === "full") { dropped = true; width = "wide"; check(width, `${id}-width`); apply(); }
       else if (ok && dropped) { dropped = false; if (width === "wide") { width = "full"; check(width, `${id}-width`); apply(); } }
@@ -178,12 +178,12 @@
 
     function onChange(e) {
       const t = e.target;
-      if (syncing || !t.matches || !t.matches(".ui-segmented__input")) return;
+      if (syncing || !t.matches || !t.matches(".cherrie-segmented__input")) return;
       if (t.name === `${id}-theme`) { theme = t.value; pinned = true; apply(); }
       else if (t.name === `${id}-width`) { dropped = false; width = t.value; keepPlace(apply); }
     }
     function onClick(e) {
-      if (toggle && e.target.closest(".ui-example__toggle") === toggle) setCode(codeBox.hidden);
+      if (toggle && e.target.closest(".cherrie-example__toggle") === toggle) setCode(codeBox.hidden);
     }
     /* iframe 안 문서(standalone.js)가 내용 높이를 알려 온다 */
     function onMessage(e) {
@@ -197,7 +197,7 @@
     }
     /* 테마 분할 선택의 고른 칸을 바꾼다. 알약 이동은 change 로 SegmentedControl 이 맡고, 이 change 는 고정으로 치지 않는다 */
     function check(want, group) {
-      controls.querySelectorAll(".ui-segmented__input").forEach(inp => {
+      controls.querySelectorAll(".cherrie-segmented__input").forEach(inp => {
         if (inp.name === group && inp.value === want && !inp.checked) {
           inp.checked = true;
           syncing = true;
@@ -220,7 +220,7 @@
     if (mq && mq.addEventListener) mq.addEventListener("change", follow);
     controls.addEventListener("change", onChange);
     controls.addEventListener("click", onClick);
-    controls.addEventListener("ui-copy:done", onCopied);
+    controls.addEventListener("cherrie-copy:done", onCopied);
     if (frame) window.addEventListener("message", onMessage);
     apply(true);
     /* 쪽 폭이 옆 칸 접힘 경계를 넘으면 「넓게」 칸을 숨기거나 다시 보인다 */
@@ -245,7 +245,7 @@
     return function cleanup() {
       controls.removeEventListener("change", onChange);
       controls.removeEventListener("click", onClick);
-      controls.removeEventListener("ui-copy:done", onCopied);
+      controls.removeEventListener("cherrie-copy:done", onCopied);
       if (mo) mo.disconnect();
       if (ro) ro.disconnect();
       if (mq && mq.removeEventListener) mq.removeEventListener("change", follow);
@@ -260,13 +260,13 @@
   }
 
   function get(idOrEl) {
-    const t = Armatura.byId(idOrEl);
-    if (t && !inst.get(t)) Armatura.init(t.parentNode || document);
+    const t = Cherrie.byId(idOrEl);
+    if (t && !inst.get(t)) Cherrie.init(t.parentNode || document);
     return t && inst.get(t);
   }
 
-  Armatura.register("example", setup);
-  Armatura.example = {
+  Cherrie.register("example", setup);
+  Cherrie.example = {
     set(idOrEl, o) { const a = get(idOrEl); if (a) a.set(o); },
     state(idOrEl) { const a = get(idOrEl); return a ? a.state() : null; },
     source(idOrEl) { const a = get(idOrEl); return a ? a.source() : ""; },

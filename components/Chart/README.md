@@ -22,10 +22,10 @@
 
 ## 마크업
 
-선언형이다. 요소에 `data-ui="chart"`를 달고 안에 JSON을 넣는다.
+선언형이다. 요소에 `data-cherrie="chart"`를 달고 안에 JSON을 넣는다.
 
 ```html
-<div data-ui="chart">
+<div data-cherrie="chart">
   <script type="application/json" data-chart-spec>
     {"type":"bar","title":"월별 매출","subtitle":"단위: 원","locale":"ko-KR",
      "x":{"key":"month","type":"time","format":"month"},
@@ -36,7 +36,7 @@
 </div>
 ```
 
-스크립트에서는 `Armatura.chart.render(el, spec)`다. 다시 그리려면 `Armatura.chart.update(el, { texture: true })`처럼 바꿀 것만 준다. 둘 다 `{ update, destroy }`를 돌려준다.
+스크립트에서는 `Cherrie.chart.render(el, spec)`다. 다시 그리려면 `Cherrie.chart.update(el, { texture: true })`처럼 바꿀 것만 준다. 둘 다 `{ update, destroy }`를 돌려준다.
 
 ## spec
 
@@ -50,7 +50,7 @@
 | `partialFrom` | x 값 | 이 x 값부터 끝까지를 끝나지 않은 구간(집계 중)으로 그린다. 행마다 `partial: true`를 달아도 된다 |
 | `data[].note` · `data[].tone` | 글자 · `"danger"` `"warning"` `"success"` `"info"` | 상태 글자. 막대 값 라벨 뒤에 「 · note」를 tone 글자색(`danger-text` 등) 600으로 붙이고, 툴팁 제목에도 붙인다. 막대 색은 바꾸지 않는다 — 차트의 상태는 색이 아니라 글자로 알린다. 예: `{ cat: "의료", amount: 380000, note: "예산 넘음", tone: "danger" }` |
 | `highlight` | x 값 | 계열이 하나인 막대 차트에서 이 x 값의 막대 하나만 `key` 색으로 칠한다(오늘·선택된 막대). 계열이 여럿이거나 누적·선 차트에서는 무시한다 |
-| `y` | `{ format, min, max, currency, unit }` | `format`은 `"number"` · `"compact"` · `"percent"`(값은 0.256 꼴 비율) · `"currency"`. 줄임은 `Armatura.format.compact`다 |
+| `y` | `{ format, min, max, currency, unit }` | `format`은 `"number"` · `"compact"` · `"percent"`(값은 0.256 꼴 비율) · `"currency"`. 줄임은 `Cherrie.format.compact`다 |
 | `stacked` | `true` · `"percent"` | 누적. `"percent"`는 한 칸을 100%로 맞춘다 |
 | `horizontal` | `true` | 가로 막대 |
 | `area` | `true` | 선 아래를 계열 색 10% 옅은 면으로 채운다(0부터 시작) |
@@ -72,7 +72,7 @@
 - 막대 값은 끝에 쓰되, 한 계열이거나 누적 합계일 때 항목이 12개 이하이고 글자가 들어갈 자리가 있을 때만 쓴다. 자리가 없으면 쓰지 않고 툴팁과 표가 맡는다.
 - 가로 막대(계열 하나, 누적 아님)는 그림 폭이 480px보다 좁으면 축을 그리지 않고 행마다 이름·값을 막대 위 한 줄(이름 왼쪽, 값 오른쪽)로 올린다. 막대는 폭 전체를 쓰고 두께 12px다. 이름과 막대 사이는 4px, 막대와 다음 이름 사이는 16px다.
 - 막대 끝 값이 다음 격자선 위에 걸치면(「38만원」과 40만 선) 격자선을 그 값 상자만큼 끊어 그린다. 바탕을 칠하지 않으므로 판 색과 테마에 상관없이 맞다.
-- 차트가 놓인 바탕색은 `ui-chart`의 `--_surface`다. 값 이름표 글자 둘레선, 점 둘레 고리, 집계 중 막대 섞임색이 이 값을 쓴다. 기본은 본문 바탕 `bg`다. 카드·통계 칸(`ui-stat`)·앱 틀 상세(`ui-app-shell__detail`) 안은 `surface`, 대화상자·서랍·바닥 시트·팝오버·호버 카드 안은 `surface-raised`, `ui-card--sunken` 안은 `surface-sunken`, `ui-card--product` 안은 `bg`다. 600px 미만 이어 붙인 통계 띠(`ui-stat-group--joined`)의 칸 안은 칸 바탕(`--_cell-bg`, `bg`)을 따른다. 이 목록에 없는 면(제품이 칠한 바탕) 위에 차트를 두면 그 요소에 `.ui-chart { --_surface: 그 바탕색 }`을 둔다. 값이 바탕과 다르면 어두운 테마에서 이름표와 점마다 다른 색 테두리가 보인다.
+- 차트가 놓인 바탕색은 `cherrie-chart`의 `--_surface`다. 값 이름표 글자 둘레선, 점 둘레 고리, 집계 중 막대 섞임색이 이 값을 쓴다. 기본은 본문 바탕 `bg`다. 카드·통계 칸(`cherrie-stat`)·앱 틀 상세(`cherrie-app-shell__detail`) 안은 `surface`, 대화상자·서랍·바닥 시트·팝오버·호버 카드 안은 `surface-raised`, `cherrie-card--sunken` 안은 `surface-sunken`, `cherrie-card--product` 안은 `bg`다. 640px 미만 이어 붙인 통계 띠(`cherrie-stat-group--joined`)의 칸 안은 칸 바탕(`--_cell-bg`, `bg`)을 따른다. 이 목록에 없는 면(제품이 칠한 바탕) 위에 차트를 두면 그 요소에 `.cherrie-chart { --_surface: 그 바탕색 }`을 둔다. 값이 바탕과 다르면 어두운 테마에서 이름표와 점마다 다른 색 테두리가 보인다.
 - 선 끝 이름이 그려지면 범례는 같은 말을 되풀이하므로 숨긴다.
 - 선 끝 이름은 계열이 2~4개일 때 쓴다. 가장 긴 이름의 폭을 재서 그만큼 오른쪽 여백을 늘리고, 그러고도 그림 폭이 60%(최소 160px) 남으면 그린다. 넓은 화면과 390px에 같은 규칙이다. 자리가 없으면 쓰지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다.
 - 끝 점끼리 14px 안에 붙으면 이름을 위아래로 벌려 놓는다(그림 위아래 4px까지). 벌릴 자리도 없으면 전부 접고 범례와 툴팁에 맡긴다.
@@ -129,7 +129,7 @@
 
 ## 스파크라인
 
-`type: "sparkline"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `ui-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다. 선 색은 `data-1`이다. 계열이 하나라 `role: "current"`를 달아도 `key`가 되지 않는다.
+`type: "sparkline"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `cherrie-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다. 선 색은 `data-1`이다. 계열이 하나라 `role: "current"`를 달아도 `key`가 되지 않는다.
 
 ## 소비자가 주는 것
 
@@ -143,7 +143,7 @@
 - 막대 차트는 0에서 시작한다. `y.min`은 선에만 먹는다.
 
 ```html
-<div data-ui="chart">
+<div data-cherrie="chart">
   <script type="application/json" data-chart-spec>
     {"type":"bar","title":"월별 매출","subtitle":"단위: 만 원","locale":"ko-KR",
      "x":{"key":"month","type":"category"},
@@ -161,6 +161,6 @@
 - 파이·도넛·이중 축·3D를 만들지 않는다.
 
 ```html
-<p style="color: var(--data-3); margin: 0">구독 매출 2,110만 원</p>
+<p style="color: var(--cherrie-data-3); margin: 0">구독 매출 2,110만 원</p>
 ```
 

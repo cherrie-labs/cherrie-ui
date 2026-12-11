@@ -11,38 +11,39 @@
 ## 마크업
 
 ```html
-<button type="button" class="ui-chat-launcher" data-ui="chat-launcher" aria-controls="ask" aria-expanded="false">
+<button type="button" class="cherrie-chat-launcher" data-cherrie="chat-launcher" aria-controls="ask" aria-expanded="false">
   <img src="bot.svg" alt="">물어보기
 </button>
 
-<section class="ui-chat-panel" id="ask" data-ui="chat-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title" hidden>
-  <header class="ui-chat-panel__head">
+<section class="cherrie-chat-panel" id="ask" data-cherrie="chat-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title" hidden>
+  <header class="cherrie-chat-panel__head">
     <img src="bot.svg" alt="">
-    <h2 class="ui-chat-panel__title" id="ask-title">HQ Board에 묻기<span class="ui-chat-panel__sub">모인 자료로만 답합니다</span></h2>
-    <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+    <h2 class="cherrie-chat-panel__title" id="ask-title">HQ Board에 묻기<span class="cherrie-chat-panel__sub">모인 자료로만 답합니다</span></h2>
+    <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
   </header>
-  <div class="ui-chat" data-ui="chat" role="log" aria-live="polite" aria-label="대화">
-    <div class="ui-chat__intro">
+  <div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화">
+    <div class="cherrie-chat__intro">
       <p>막힌 곳, 할 일, 기획서에 대해 물어보세요.</p>
-      <div class="ui-chat__suggest">
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-chat-suggest>기획 결정을 기다리는 것은?</button>
+      <div class="cherrie-chat__suggest">
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-chat-suggest>기획 결정을 기다리는 것은?</button>
       </div>
     </div>
   </div>
-  <div class="ui-chat-panel__foot"><form class="ui-composer" data-ui="composer">…</form></div>
+  <div class="cherrie-chat-panel__foot"><form class="cherrie-composer" data-cherrie="composer">…</form></div>
 </section>
 ```
 
-- 여는 단추(`ui-chat-launcher`)는 알약 모양이다. 떠 있는 단추는 동그란 것으로 보고, 화면의 다른 단추(사각 8)와 구별한다. 창이 열리면 단추는 숨는다.
-- 창은 머리(`__head`, 높이는 상단 막대와 같은 56px) · 대화(`ui-chat`) · 발(`__foot`, `Composer`)이다.
-- 첫 화면은 `ui-chat__intro`: 할 수 있는 일 한 문장과, 눌러서 바로 보내는 예시(`data-chat-suggest`)다.
+- 여는 단추(`cherrie-chat-launcher`)는 알약 모양이다. 떠 있는 단추는 동그란 것으로 보고, 화면의 다른 단추(사각 8)와 구별한다. 창이 열리면 단추는 숨는다.
+- 창은 머리(`__head`, 높이는 상단 막대와 같은 56px) · 대화(`cherrie-chat`) · 발(`__foot`, `Composer`)이다.
+- 첫 화면은 `cherrie-chat__intro`: 할 수 있는 일 한 문장과, 눌러서 바로 보내는 예시(`data-chat-suggest`)다.
 
 ## 행동
 
-- 여는 단추가 창을 열고 닫는다(`aria-controls`·`aria-expanded`). `Armatura.chatPanel.open(id)`·`close(id)`·`toggle(id)`도 있다.
+- 여는 단추가 창을 열고 닫는다(`aria-controls`·`aria-expanded`). `Cherrie.get(창).open()`·`close()`·`toggle()`도 있다.
 - 모달이 아니다. 포커스를 가두지 않고 막도 없다. 창 안에 포커스가 있을 때 Esc가 창을 닫고, 닫으면 여는 단추로 포커스가 돌아간다.
 - 열면 입력 칸에 포커스가 가고 대화의 바닥으로 내려간다.
-- 500px 이하에서는 화면 전체를 덮는다.
+- 열림은 창의 `hidden`을 따른다. 앱이 `panel.hidden = true`로 직접 숨기면 여는 단추가 `aria-expanded="false"`로 돌아와 다시 보이고, 누르면 창이 열린다. React의 `<ChatPanel hidden>`은 처음 값만 정한다.
+- 500px 미만에서는 화면 전체를 덮는다.
 
 ## 움직임
 
@@ -60,9 +61,9 @@
 - 오른쪽 상세 서랍과 겹치게 두지 않는다. 서랍이 열려 있으면 소비자가 창을 서랍 왼쪽으로 옮긴다(`right` 값).
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <button type="button" class="ui-chat-launcher" aria-expanded="false">물어보기</button>
-  <button type="button" class="ui-chat-launcher" aria-expanded="false">고객 상담</button>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <button type="button" class="cherrie-chat-launcher" aria-expanded="false">물어보기</button>
+  <button type="button" class="cherrie-chat-launcher" aria-expanded="false">고객 상담</button>
 </div>
 ```
 

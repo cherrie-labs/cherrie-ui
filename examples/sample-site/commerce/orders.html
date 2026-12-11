@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,73 +15,74 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="orders" data-title="주문">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div class="ui-page" data-width="full">
+<body class="cherrie-root">
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="orders" data-title="주문">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div class="cherrie-page" data-width="full">
         <div id="banner" hidden></div>
-        <header class="ui-page-header">
-          <div class="ui-page-header__row"><h2 class="ui-page-header__title">주문</h2></div>
-          <p class="ui-page-header__desc app-orders-desc">주문을 고르면 상품·결제·배송지와 처리 기록을 봅니다.<span class="app-wide-text"> 여러 건을 골라 한 번에 출고할 수 있습니다.</span></p>
+        <header class="cherrie-page-header">
+          <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title">주문</h2></div>
+          <p class="cherrie-page-header__desc app-orders-desc">주문을 고르면 상품·결제·배송지와 처리 기록을 봅니다.<span class="app-wide-text"> 여러 건을 골라 한 번에 출고할 수 있습니다.</span></p>
         </header>
         <div id="view">
-          <div class="ui-stack ui-stack--group" aria-hidden="true">
-            <span class="ui-skeleton ui-skeleton--text"></span>
-            <span class="ui-skeleton ui-skeleton--block"></span>
-            <span class="ui-skeleton ui-skeleton--block"></span>
+          <div class="cherrie-stack cherrie-stack--group" aria-hidden="true">
+            <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+            <span class="cherrie-skeleton cherrie-skeleton--block"></span>
+            <span class="cherrie-skeleton cherrie-skeleton--block"></span>
           </div>
-          <span class="ui-sr-only">불러오는 중</span>
+          <span class="cherrie-sr-only">불러오는 중</span>
         </div>
       </div>
     </main>
-    <aside class="ui-app-shell__detail app-pane" id="detail-pane" aria-labelledby="detail-pane-title" hidden>
-      <div class="ui-app-shell__detail-head">
-        <h2 class="ui-app-shell__detail-title" id="detail-pane-title">주문</h2>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="상세 닫기"><i class="ui-icon" data-icon="x"></i></button>
+    <aside class="cherrie-app-shell__detail app-pane" id="detail-pane" aria-labelledby="detail-pane-title" hidden>
+      <div class="cherrie-app-shell__detail-head">
+        <h2 class="cherrie-app-shell__detail-title" id="detail-pane-title">주문</h2>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-close aria-label="상세 닫기"><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
       <div class="app-pane__slot" data-detail-slot></div>
     </aside>
   </div>
 </div>
 
-<dialog class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" aria-labelledby="detail-title">
-  <section class="ui-drawer">
-    <div class="ui-drawer__head">
-      <h2 class="ui-drawer__title" id="detail-title">주문</h2>
-      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--drawer" id="detail" data-cherrie="drawer" aria-labelledby="detail-title">
+  <section class="cherrie-drawer" data-cherrie-part="panel">
+    <div class="cherrie-drawer__head">
+      <h2 class="cherrie-drawer__title" id="detail-title">주문</h2>
+      <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-drawer__body" id="detail-body"></div>
-    <div class="ui-drawer__foot" id="detail-foot"></div>
+    <div class="cherrie-drawer__body" data-cherrie-part="body" id="detail-body"></div>
+    <div class="cherrie-drawer__foot" id="detail-foot"></div>
   </section>
 </dialog>
 
-<dialog class="ui-overlay ui-overlay--sheet" id="invoice" data-ui="dialog" aria-labelledby="invoice-t">
-  <form class="ui-dialog" id="invoice-form" data-ui="field-validate" novalidate>
-    <div class="ui-dialog__head">
-      <h2 class="ui-dialog__title" id="invoice-t">송장 등록</h2>
-      <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--sheet" id="invoice" data-cherrie="dialog" data-sheet-form aria-labelledby="invoice-t">
+  <form class="cherrie-dialog" id="invoice-form" data-cherrie="field-validate" novalidate>
+    <div class="cherrie-dialog__head">
+      <h2 class="cherrie-dialog__title" id="invoice-t">송장 등록</h2>
+      <button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-dialog__body">
-      <div class="ui-stack ui-stack--group">
-        <p class="ui-text" id="invoice-d"></p>
-        <div class="ui-field">
-          <label class="ui-field__label" for="inv-carrier">택배사</label>
-          <div class="ui-select-wrap"><select class="ui-select" id="inv-carrier"><option>CJ대한통운</option><option>우체국택배</option><option>한진택배</option></select><i class="ui-icon" data-icon="caret-down"></i></div>
+    <div class="cherrie-dialog__body">
+      <div class="cherrie-stack cherrie-stack--group">
+        <p class="cherrie-text" id="invoice-d"></p>
+        <div class="cherrie-field" data-cherrie-part="field">
+          <label class="cherrie-field__label" for="inv-carrier">택배사</label>
+          <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="inv-carrier"><option>CJ대한통운</option><option>우체국택배</option><option>한진택배</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
-        <div class="ui-field">
-          <label class="ui-field__label" for="inv-no">송장 번호</label>
-          <input class="ui-input" id="inv-no" inputmode="numeric" autocomplete="off" required pattern="\d{10,13}" aria-describedby="inv-help" data-error-missing="송장 번호를 입력해 주세요." data-error-invalid="송장 번호는 숫자 10~13자리입니다. 붙임표(-) 없이 입력해 주세요.">
-          <div class="ui-field__help" id="inv-help">택배사 송장에 적힌 번호입니다.</div>
+        <div class="cherrie-field" data-cherrie-part="field">
+          <label class="cherrie-field__label" for="inv-no">송장 번호</label>
+          <input class="cherrie-input" id="inv-no" inputmode="numeric" autocomplete="off" required pattern="\d{10,13}" aria-describedby="inv-help" data-error-missing="송장 번호를 입력해 주세요." data-error-invalid="송장 번호는 숫자 10~13자리입니다. 붙임표(-) 없이 입력해 주세요.">
+          <div class="cherrie-field__help" id="inv-help">택배사 송장에 적힌 번호입니다.</div>
         </div>
       </div>
     </div>
-    <div class="ui-dialog__foot">
-      <button type="button" class="ui-btn ui-btn--secondary" data-ui-close>취소</button>
-      <button type="submit" class="ui-btn ui-btn--primary">등록하고 출고 처리</button>
+    <div class="cherrie-dialog__foot">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>취소</button>
+      <button type="submit" class="cherrie-btn cherrie-btn--primary">등록하고 출고 처리</button>
     </div>
   </form>
 </dialog>
@@ -99,7 +100,7 @@
 <script src="assets/order-detail.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, esc = App.esc, NOW = data.NOW, C = SampleCatalog;
+  const F = Cherrie.format, esc = App.esc, NOW = data.NOW, C = SampleCatalog;
   let orders = data.orders.slice();
   let current = null;
   let group = App.params.get("group") || "all";
@@ -114,10 +115,10 @@ App.boot((data, view) => {
   function inGroup(o) { return group === "all" || o.group === group; }
   function count(g) { return orders.filter(o => g === "all" || o.group === g).length; }
   function check(label) {
-    return `<label class="ui-check"><input type="checkbox" aria-label="${esc(label)}"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+    return `<label class="cherrie-check"><input type="checkbox" aria-label="${esc(label)}"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
   }
   function row(o) {
-    return `<tr data-key="${o.key}"><td class="ui-table__select">${check(`${o.key} 고르기`)}</td><td data-col="no" data-value="${o.key} ${esc(o.recipient)} ${esc(o.customer.name)}"><span class="ui-table__nowrap app-order-no">${o.key}</span><span class="ui-table__sub ui-table__truncate">${esc(o.recipient)}${o.gift ? "(선물)" : ""}</span></td><td class="ui-table__primary" data-col="product" data-value="${esc(o.lines.map(l => l.name).join(" "))}"><span class="ui-table__truncate">${esc(o.summary)}</span><span class="ui-table__sub">${o.itemCount}개</span></td><td data-col="status" data-value="${o.status}">${App.badge(o.status)}</td><td class="ui-table__nowrap" data-col="pay" data-value="${o.payment}" data-collapse>${esc(o.payment)}</td><td class="ui-table__num ui-table__nowrap" data-col="amount" data-value="${o.amounts.total}">${App.won(o.amounts.total)}${o.refund ? `<span class="ui-table__sub">환불 ${App.won(o.refund)}</span>` : ""}</td><td class="ui-table__nowrap" data-col="at" data-value="${o.ts}">${F.date(o.ts)}</td></tr>`;
+    return `<tr data-key="${o.key}"><td class="cherrie-table__select">${check(`${o.key} 고르기`)}</td><td data-col="no" data-value="${o.key} ${esc(o.recipient)} ${esc(o.customer.name)}"><span class="cherrie-table__nowrap app-order-no">${o.key}</span><span class="cherrie-table__sub cherrie-table__truncate">${esc(o.recipient)}${o.gift ? "(선물)" : ""}</span></td><td class="cherrie-table__primary" data-col="product" data-value="${esc(o.lines.map(l => l.name).join(" "))}"><span class="cherrie-table__truncate">${esc(o.summary)}</span><span class="cherrie-table__sub">${o.itemCount}개</span></td><td data-col="status" data-value="${o.status}">${App.badge(o.status)}</td><td class="cherrie-table__nowrap" data-col="pay" data-value="${o.payment}" data-collapse>${esc(o.payment)}</td><td class="cherrie-table__num cherrie-table__nowrap" data-col="amount" data-value="${o.amounts.total}">${App.won(o.amounts.total)}${o.refund ? `<span class="cherrie-table__sub">환불 ${App.won(o.refund)}</span>` : ""}</td><td class="cherrie-table__nowrap" data-col="at" data-value="${o.ts}">${F.date(o.ts)}</td></tr>`;
   }
   /* 상태 칩은 화면 코드가 직접 거른다. 좁은 폭에서 칩 묶음이 「필터 N」 시트(body 아래)로 옮겨 가므로
      데이터 표의 위임 거르기(data-dt-filter) 대신 묶음에 붙인 click 으로 받는다.
@@ -127,26 +128,26 @@ App.boot((data, view) => {
   function inStatus(o) { return !picked.size || picked.has(o.status); }
   function statusTags() {
     return Object.keys(C.STATUS).filter(s => (group === "all" || C.STATUS[s].group === group) && orders.some(o => o.status === s))
-      .map(s => `<span class="ui-overflow__item"><button type="button" class="ui-tag ui-tag--filter" aria-pressed="${picked.has(s)}" data-status="${s}">${s}</button></span>`).join("");
+      .map(s => `<span class="cherrie-overflow__item" data-cherrie-part="item"><button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="${picked.has(s)}" data-status="${s}">${s}</button></span>`).join("");
   }
   /* 묶음을 바꾸면 칩만 갈아 끼우고 OverflowList 가 한 줄에 들 개수를 다시 잰다 */
   function swapStatusTags() {
     const ov = document.getElementById("status-ov");
-    ov.querySelectorAll(".ui-overflow__item").forEach(i => { i.remove(); });
-    ov.querySelector(".ui-overflow__more").insertAdjacentHTML("beforebegin", statusTags());
-    Armatura.overflowList.refresh(ov);
+    ov.querySelectorAll(".cherrie-overflow__item").forEach(i => { i.remove(); });
+    ov.querySelector(".cherrie-overflow__more").insertAdjacentHTML("beforebegin", statusTags());
+    Cherrie.get(ov)?.refresh();
   }
   function segment() {
-    return C.GROUPS.map(g => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="grp" value="${g.key}"${g.key === group ? " checked" : ""}><span>${g.label}<span class="app-seg-count">${F.number(count(g.key))}</span></span></label>`).join("");
+    return C.GROUPS.map(g => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="grp" value="${g.key}"${g.key === group ? " checked" : ""}><span>${g.label}<span class="app-seg-count">${F.number(count(g.key))}</span></span></label>`).join("");
   }
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--group"><div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="주문 묶음" id="groups"><span class="ui-segmented__thumb" aria-hidden="true"></span>${segment()}</div><div class="ui-datatable" id="orders" data-ui="datatable" data-size="20" data-row-open><div class="ui-datatable__head"><div class="ui-datatable__toolbar"><div class="ui-filter-bar app-toolbar-bar" data-ui="filter-bar" role="group" aria-label="주문 도구"><div class="ui-input-wrap ui-filter-bar__search"><i class="ui-icon" data-icon="magnifying-glass"></i><input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" data-placeholder-narrow="주문 찾기" aria-label="주문 검색"></div><div class="ui-tag-group ui-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags"><div class="ui-overflow" data-ui="overflow-list" id="status-ov"><div class="ui-overflow__track">${statusTags()}<button type="button" class="ui-btn ui-btn--secondary ui-overflow__more" hidden>더 보기</button></div><div class="ui-popover ui-overflow__panel" popover><div class="ui-overflow__panel-list"></div></div></div></div><div class="ui-filter-bar__actions"><div class="ui-tabs ui-tabs--segmented app-rows" data-ui="tabs"><div class="ui-tabs__list" role="tablist" aria-label="행 높이"><button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button><button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button><button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button></div></div><button type="button" class="ui-btn ui-btn--secondary app-pick-toggle" id="pick-mode" aria-pressed="false">고르기</button><span class="ui-tooltip-anchor" data-ui="tooltip"><button type="button" class="ui-btn ui-btn--secondary ui-btn--icon" id="reload" aria-label="목록 새로고침" aria-describedby="tip-reload"><i class="ui-icon" data-icon="arrow-clockwise"></i></button><span class="ui-tooltip ui-tooltip--bottom" id="tip-reload" role="tooltip">새로고침</span></span></div></div></div><div class="ui-datatable__bulk" role="group" aria-label="고른 주문 일괄 동작"><span class="ui-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="ui-datatable__bulk-actions"><button type="button" class="ui-btn ui-btn--text" data-action="ship">송장 자동 발급하고 출고</button><button type="button" class="ui-btn ui-btn--text" data-action="export">엑셀로 받기</button></div><button type="button" class="ui-btn ui-btn--text ui-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="ui-table-wrap ui-table-wrap--scroll" style="--_max: 64vh"><table class="ui-table"><caption class="ui-sr-only">주문 목록</caption><thead><tr><th scope="col" class="ui-table__select">${check("이 쪽의 주문 모두 고르기")}</th><th scope="col" data-col="no" data-type="text" aria-sort="none" data-narrow="title">주문</th><th scope="col" class="ui-table__primary" data-col="product" data-type="text" aria-sort="none" data-narrow="meta">상품</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" data-narrow="hide" data-collapse>결제 수단</th><th scope="col" class="ui-table__num" data-col="amount" data-type="number" aria-sort="none" data-narrow="end">결제 금액</th><th scope="col" data-col="at" data-type="date" aria-sort="descending" data-narrow="meta">주문 일시</th></tr></thead><tbody></tbody></table></div><div class="ui-datatable__foot"><span class="ui-datatable__range" data-dt="range"></span><div class="ui-datatable__foot-end"><label class="ui-datatable__size">쪽당 <span class="ui-select-wrap"><select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="ui-icon" data-icon="caret-down"></i></span></label><nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
+    `<div class="cherrie-stack cherrie-stack--group"><div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="주문 묶음" id="groups"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${segment()}</div><div class="cherrie-datatable" id="orders" data-cherrie="datatable" data-size="20" data-row-open><div class="cherrie-datatable__head"><div class="cherrie-datatable__toolbar" data-cherrie-part="toolbar"><div class="cherrie-filter-bar app-toolbar-bar" data-cherrie="filter-bar" role="group" aria-label="주문 도구"><div class="cherrie-input-wrap cherrie-filter-bar__search"><i class="cherrie-icon" data-icon="magnifying-glass"></i><input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="주문 번호·이름·상품으로 찾기" data-placeholder-narrow="주문 찾기" aria-label="주문 검색"></div><div class="cherrie-tag-group cherrie-filter-bar__group" role="group" aria-label="상태" data-narrow="sheet" id="status-tags"><div class="cherrie-overflow" data-cherrie="overflow-list" id="status-ov"><div class="cherrie-overflow__track" data-cherrie-part="track">${statusTags()}<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-overflow__more" data-cherrie-part="more" hidden>더 보기</button></div><div class="cherrie-popover cherrie-overflow__panel" data-cherrie-part="panel" popover><div class="cherrie-overflow__panel-list" data-cherrie-part="list"></div></div></div></div><div class="cherrie-filter-bar__actions"><div class="cherrie-tabs cherrie-tabs--segmented app-rows" data-variant="segmented" data-cherrie="tabs"><div class="cherrie-tabs__list" role="tablist" aria-label="행 높이"><button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button><button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button><button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button></div></div><button type="button" class="cherrie-btn cherrie-btn--secondary app-pick-toggle" id="pick-mode" aria-pressed="false">고르기</button><span class="cherrie-tooltip-anchor" data-cherrie="tooltip"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--icon" id="reload" aria-label="목록 새로고침" aria-describedby="tip-reload"><i class="cherrie-icon" data-icon="arrow-clockwise"></i></button><span class="cherrie-tooltip" data-side="bottom" id="tip-reload" role="tooltip">새로고침</span></span></div></div></div><div class="cherrie-datatable__bulk" data-cherrie-part="bulk" role="group" aria-label="고른 주문 일괄 동작"><span class="cherrie-datatable__count"><span data-dt="count">0</span>건 고름</span><div class="cherrie-datatable__bulk-actions"><button type="button" class="cherrie-btn cherrie-btn--text" data-action="ship">송장 자동 발급하고 출고</button><button type="button" class="cherrie-btn cherrie-btn--text" data-action="export">엑셀로 받기</button></div><button type="button" class="cherrie-btn cherrie-btn--text cherrie-datatable__bulk-end" data-dt="clear">고르기 해제</button></div></div><div class="cherrie-table-wrap cherrie-table-wrap--scroll" style="--_max: 64vh"><table class="cherrie-table"><caption class="cherrie-sr-only">주문 목록</caption><thead><tr><th scope="col" class="cherrie-table__select">${check("이 쪽의 주문 모두 고르기")}</th><th scope="col" data-col="no" data-type="text" aria-sort="none" data-narrow="title">주문</th><th scope="col" class="cherrie-table__primary" data-col="product" data-type="text" aria-sort="none" data-narrow="meta">상품</th><th scope="col" data-col="status" data-type="text" aria-sort="none" data-narrow="end">상태</th><th scope="col" data-col="pay" data-type="text" aria-sort="none" data-narrow="hide" data-collapse>결제 수단</th><th scope="col" class="cherrie-table__num" data-col="amount" data-type="number" aria-sort="none" data-narrow="end">결제 금액</th><th scope="col" data-col="at" data-type="date" aria-sort="descending" data-narrow="meta">주문 일시</th></tr></thead><tbody></tbody></table></div><div class="cherrie-datatable__foot"><span class="cherrie-datatable__range" data-dt="range"></span><div class="cherrie-datatable__foot-end"><label class="cherrie-datatable__size">쪽당 <span class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수"><option value="20" selected>20개</option><option value="50">50개</option><option value="100">100개</option></select><i class="cherrie-icon" data-icon="caret-down"></i></span></label><nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav></div></div><div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div></div></div>`;
 
   const table = document.getElementById("orders");
 
-  /* 좁은 폭(600px 미만): 검색 자리표시는 칸에 드는 「주문 찾기」로 줄인다 */
-  const narrowMq = matchMedia("(max-width: 599.98px)");
+  /* 좁은 폭(640px 미만): 검색 자리표시는 칸에 드는 「주문 찾기」로 줄인다 */
+  const narrowMq = matchMedia("(max-width: 639.98px)");
   const search = table.querySelector('input[data-dt="search"]');
   const wideHint = search.placeholder;
   function fitPlaceholder() { search.placeholder = narrowMq.matches ? search.dataset.placeholderNarrow : wideHint; }
@@ -171,7 +172,7 @@ App.boot((data, view) => {
   const detail = SampleDetail.create({ drawer: "detail", pane: "detail-pane", table, title: "detail-title", parts: ["detail-body", "detail-foot"] });
   function byKey(k) { for (let i = 0; i < orders.length; i++) if (orders[i].key === k) return orders[i]; return null; }
   function refresh() {
-    Armatura.datatable.setRows(table, orders.filter(o => inGroup(o) && inStatus(o)).map(row).join(""));
+    Cherrie.datatable.setRows(table, orders.filter(o => inGroup(o) && inStatus(o)).map(row).join(""));
     App.sidebarCounts({ orders });
   }
   function replace(o) { orders = orders.map(x => x.key === o.key ? o : x); refresh(); if (current === o.key && detail.isOpen()) open(o.key); }
@@ -183,7 +184,7 @@ App.boot((data, view) => {
     /* ?act=select — 고르기를 켜고 첫 두 주문을 고른 채로 본다 */
     if (App.params.get("act") === "select") {
       setPickMode(true);
-      table.querySelectorAll("tbody tr .ui-table__select input").forEach((c, i) => { if (i < 2) c.click(); });
+      table.querySelectorAll("tbody tr .cherrie-table__select input").forEach((c, i) => { if (i < 2) c.click(); });
     }
     if (wantStatus) { const f = document.querySelector(`[data-status="${wantStatus}"]`); if (f) f.click(); }
     const want = App.params.get("open");
@@ -194,7 +195,7 @@ App.boot((data, view) => {
     }
   });
 
-  document.getElementById("groups").addEventListener("ui-segmented:change", e => {
+  document.getElementById("groups").addEventListener("cherrie-segmented:change", e => {
     group = e.detail.value;
     picked = new Set();
     swapStatusTags();
@@ -218,16 +219,16 @@ App.boot((data, view) => {
     document.getElementById("detail-foot").innerHTML = OrderDetail.footer(o);
     detail.open(key, opener);
   }
-  table.addEventListener("ui-datatable:open", e => { open(e.detail.key, table.querySelector(`tr[data-key="${e.detail.key}"]`)); });
+  table.addEventListener("cherrie-datatable:open", e => { open(e.detail.key, table.querySelector(`tr[data-key="${e.detail.key}"]`)); });
 
   /* 새로고침: 예시 데이터라 달라지는 주문은 없다. 불러온 시각만 알린다. */
   document.getElementById("reload").addEventListener("click", () => {
     refresh();
-    Armatura.toast.show({ tone: "success", title: "주문 목록을 새로 불러왔습니다", text: `${F.date(NOW, "time")} 기준 ${F.number(orders.length)}건` });
+    Cherrie.get("toast-region").show({ tone: "success", title: "주문 목록을 새로 불러왔습니다", text: `${F.date(NOW, "time")} 기준 ${F.number(orders.length)}건` });
   });
   document.getElementById("detail-body").addEventListener("click", e => {
     const b = e.target.closest("[data-print]");
-    if (b) Armatura.toast.show({ tone: "info", title: "예시 화면이라 인쇄하지 않습니다", text: `실제 제품에서는 ${current} ${b.getAttribute("data-print")} 인쇄 창이 열립니다.` });
+    if (b) Cherrie.get("toast-region").show({ tone: "info", title: "예시 화면이라 인쇄하지 않습니다", text: `실제 제품에서는 ${current} ${b.getAttribute("data-print")} 인쇄 창이 열립니다.` });
   });
 
   /* 상세(칸·서랍)의 동작 단추 */
@@ -237,21 +238,21 @@ App.boot((data, view) => {
     if (id === "invoice") {
       document.getElementById("invoice-d").textContent = `${o.key} · ${o.recipient} · ${o.summary}`;
       document.getElementById("inv-no").value = "";
-      Armatura.dialog.open("invoice");
+      Cherrie.get("invoice").open();
       if (App.params.get("invalid")) document.getElementById("invoice-form").requestSubmit();
       return;
     }
-    if (id === "confirm-deposit") { replace(OrderDetail.next(o, NOW, "출고 준비", "입금 확인", "운영자가 입금을 확인했습니다")); Armatura.toast.show({ tone: "success", title: `${o.key} 입금을 확인했습니다` }); return; }
-    if (id === "approve-return") { replace(OrderDetail.next(o, NOW, "반품 요청", "반품 승인", "회수 기사 배정을 기다립니다")); Armatura.toast.show({ tone: "success", title: "반품을 승인했습니다", text: "회수가 끝나면 환불합니다." }); return; }
-    if (id === "resend") { replace(OrderDetail.next(o, NOW, "출고 준비", "주소 수정", "고객 확인 뒤 다시 보냅니다")); Armatura.toast.show({ tone: "success", title: "다시 보낼 주문에 넣었습니다" }); return; }
+    if (id === "confirm-deposit") { replace(OrderDetail.next(o, NOW, "출고 준비", "입금 확인", "운영자가 입금을 확인했습니다")); Cherrie.get("toast-region").show({ tone: "success", title: `${o.key} 입금을 확인했습니다` }); return; }
+    if (id === "approve-return") { replace(OrderDetail.next(o, NOW, "반품 요청", "반품 승인", "회수 기사 배정을 기다립니다")); Cherrie.get("toast-region").show({ tone: "success", title: "반품을 승인했습니다", text: "회수가 끝나면 환불합니다." }); return; }
+    if (id === "resend") { replace(OrderDetail.next(o, NOW, "출고 준비", "주소 수정", "고객 확인 뒤 다시 보냅니다")); Cherrie.get("toast-region").show({ tone: "success", title: "다시 보낼 주문에 넣었습니다" }); return; }
     if (id === "cancel" || id === "approve-cancel") {
       const before = o;
       replace(OrderDetail.next(o, NOW, "취소됨", id === "cancel" ? "운영자 취소" : "취소 승인", `전액 환불 ${App.won(o.amounts.total)}`, { refund: o.deposit && o.status !== "취소 요청" ? 0 : o.amounts.total }));
       detail.close();
-      Armatura.toast.show({ tone: "success", title: `${o.key} 주문을 취소했습니다`, action: { label: "되돌리기", onClick() { replace(before); } } });
+      Cherrie.get("toast-region").show({ tone: "success", title: `${o.key} 주문을 취소했습니다`, action: { label: "되돌리기", onClick() { replace(before); } } });
       return;
     }
-    Armatura.toast.show({ tone: "info", title: "예시 화면이라 보내지 않습니다", text: `실제 제품에서는 ${id === "carrier" ? "택배사 문의 창" : "고객 알림 문자"}이 열립니다.` });
+    Cherrie.get("toast-region").show({ tone: "info", title: "예시 화면이라 보내지 않습니다", text: `실제 제품에서는 ${id === "carrier" ? "택배사 문의 창" : "고객 알림 문자"}이 열립니다.` });
   }
   document.getElementById("detail-foot").addEventListener("click", e => {
     const b = e.target.closest("[data-act]");
@@ -262,15 +263,15 @@ App.boot((data, view) => {
     if (e.defaultPrevented) return;
     e.preventDefault();
     const o = byKey(current), no = document.getElementById("inv-no").value, carrier = document.getElementById("inv-carrier").value;
-    Armatura.dialog.close("invoice");
+    Cherrie.get("invoice").close();
     replace(OrderDetail.next(o, NOW, "배송 중", "출고", `${carrier} ${no}`, { tracking: no, carrier, shipAt: NOW, lines: o.lines.map(l => Object.assign({}, l, { state: "출고됨" })) }));
-    Armatura.toast.show({ tone: "success", title: `${o.key} 송장을 등록했습니다` });
+    Cherrie.get("toast-region").show({ tone: "success", title: `${o.key} 송장을 등록했습니다` });
   });
 
   /* 일괄 출고: 출고 준비만 처리하고, 나머지는 몇 건을 왜 건너뛰었는지 알린다 */
-  table.addEventListener("ui-datatable:bulk", e => {
+  table.addEventListener("cherrie-datatable:bulk", e => {
     const keys = e.detail.keys;
-    if (e.detail.action === "export") { Armatura.toast.show({ tone: "info", title: `${keys.length}건을 엑셀로 받습니다`, text: "예시 화면이라 파일을 만들지 않습니다." }); return; }
+    if (e.detail.action === "export") { Cherrie.get("toast-region").show({ tone: "info", title: `${keys.length}건을 엑셀로 받습니다`, text: "예시 화면이라 파일을 만들지 않습니다." }); return; }
     const ok = keys.map(byKey).filter(o => o && o.status === "출고 준비");
     const skipped = keys.length - ok.length;
     ok.forEach((o, i) => {
@@ -279,8 +280,8 @@ App.boot((data, view) => {
     });
     refresh();
     const clear = table.querySelector('[data-dt="clear"]'); if (clear) clear.click();
-    if (ok.length) Armatura.toast.show({ tone: skipped ? "warning" : "success", title: `${ok.length}건을 출고 처리했습니다`, text: skipped ? `출고 준비가 아닌 ${skipped}건은 건너뛰었습니다.` : undefined });
-    else Armatura.toast.show({ tone: "warning", title: "출고할 주문이 없습니다", text: `고른 ${keys.length}건 가운데 출고 준비 상태인 주문이 없습니다.` });
+    if (ok.length) Cherrie.get("toast-region").show({ tone: skipped ? "warning" : "success", title: `${ok.length}건을 출고 처리했습니다`, text: skipped ? `출고 준비가 아닌 ${skipped}건은 건너뛰었습니다.` : undefined });
+    else Cherrie.get("toast-region").show({ tone: "warning", title: "출고할 주문이 없습니다", text: `고른 ${keys.length}건 가운데 출고 준비 상태인 주문이 없습니다.` });
   });
 });
 </script>

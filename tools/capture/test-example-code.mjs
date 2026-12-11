@@ -1,12 +1,13 @@
 // 미리보기 예시 코드 시험. 컴포넌트 상세의 예시 틀(examples/sample-site/system/build.py 가 만든 component-docs.js)마다
 // 미리보기(preview.html?example=<이름>)와, 그 예시의 코드만 빈 쪽에 붙여 넣은 문서를 800px 에서 그려 견준다.
-//   - 붙여 넣은 쪽에 보이는 부품 요소(ui-* 클래스, 배치 부품 Stack·Cluster·Grid 제외)가 미리보기보다 크게 적으면 실패
+//   - 붙여 넣은 쪽에 보이는 부품 요소(cherrie-* 클래스, 배치 부품 Stack·Cluster·Grid 제외)가 미리보기보다 크게 적으면 실패
 //     (미리보기 조작부 pv-control·결과 칸 pv-out 안의 요소는 코드에 없으므로 세지 않는다)
 //   - 붙여 넣은 쪽에서 실행 오류가 나면 실패
 // 또 컴포넌트 상세(component.html?name=)의 해야 할 것·하지 말 것 그림 칸(DoDont)을 1200·390px 에서 본다.
 //   - 그림 칸이 비었거나(보이는 요소 없음), 가로로 넘치거나(scrollWidth > clientWidth), 그림 속 요소가 칸 밖에 그려지면 실패
 // 빌드된 tokens.css·components/bundle.css·bundle.js 와 component-docs.js 를 쓴다(python3 examples/sample-site/system/build.py 먼저).
 // --only Button,DataTable 처럼 부품을 고를 수 있다. --cells-only 는 그림 칸만 본다.
+// --shard 1/4 처럼 쓰면 부품을 번호순으로 4묶음 나눠 그 첫째 묶음만 본다(CI 가 시간을 나누려고 쓴다. 묶음 4개를 다 돌면 전부와 같다).
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
@@ -15,10 +16,16 @@ import { launchBrowser } from './browser.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const args = process.argv.slice(2);
-const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
+const onlyArg = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
+const shardArg = args.includes('--shard') ? args[args.indexOf('--shard') + 1].match(/^(\d+)\/(\d+)$/) : null;
+if (args.includes('--shard') && !shardArg) throw new Error('--shard 는 1/4 꼴로 쓴다');
+const shard = shardArg ? { k: Number(shardArg[1]), n: Number(shardArg[2]) } : null;
+if (shard && !(shard.k >= 1 && shard.k <= shard.n)) throw new Error(`--shard ${shard.k}/${shard.n}: 번호는 1 이상 ${shard.n} 이하`);
 const cellsOnly = args.includes('--cells-only'); // 그림 칸만 본다
 const src = await fs.readFile(path.join(root, 'examples/sample-site/system/assets/component-docs.js'), 'utf8');
 const docs = new Function('window', `${src}; return window.SystemComponentDocs;`)({});
+// 부품 이름을 번호순(docs 의 순서)으로 세어 묶음에 나눈다. 새 부품도 어느 묶음에든 든다
+const only = shard ? Object.keys(docs).filter((n, i) => i % shard.n === shard.k - 1 && (!onlyArg || onlyArg.includes(n))) : onlyArg;
 const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'armatura-example-code-'));
 const href = p => pathToFileURL(path.join(root, p)).href;
 
@@ -26,10 +33,10 @@ const href = p => pathToFileURL(path.join(root, p)).href;
 const fewer = (a, b) => b < a * 0.85 && a - b >= 3 || (a > 0 && b === 0);
 
 function probe() {
-  const LAYOUT = /^ui-(root|stack|cluster|grid)(--|$)/;
+  const LAYOUT = /^cherrie-(root|stack|cluster|grid)(--|$)/;
   let n = 0;
   for (const e of document.body.querySelectorAll('*')) {
-    if (!Array.prototype.some.call(e.classList, c => c.startsWith('ui-') && !LAYOUT.test(c))) continue;
+    if (!Array.prototype.some.call(e.classList, c => c.startsWith('cherrie-') && !LAYOUT.test(c))) continue;
     if (e.closest('.pv-control, .pv-controls, .pv-out, .pv-result, dialog:not([open]), [popover]:not(:popover-open), [hidden]')) continue;
     const r = e.getBoundingClientRect();
     if (!r.width && !r.height) continue;
@@ -64,7 +71,7 @@ try {
       const a = await page.evaluate(probe);
       errs.length = 0;
       const file = path.join(tmp, `${i}.html`);
-      await fs.writeFile(file, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="${href('tokens.css')}"><link rel="stylesheet" href="${href('components/bundle.css')}"><style>html{background:var(--bg);color:var(--text)}body{margin:0;padding:var(--space-16)}</style><script src="${href('components/bundle.js')}"></script></head><body class="ui-root">\n${job.ex.source}\n</body></html>`);
+      await fs.writeFile(file, `<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="${href('tokens.css')}"><link rel="stylesheet" href="${href('components/bundle.css')}"><style>html{background:var(--cherrie-bg);color:var(--cherrie-text)}body{margin:0;padding:var(--cherrie-space-16)}</style><script src="${href('components/bundle.js')}"></script></head><body class="cherrie-root">\n${job.ex.source}\n</body></html>`);
       await page.goto(pathToFileURL(file).href, { waitUntil: 'load' });
       await page.waitForTimeout(slow);
       const b = await page.evaluate(probe);
@@ -83,9 +90,9 @@ try {
   // 해야 할 것·하지 말 것 그림 칸
   const names = Object.keys(docs).filter(n => (!only || only.includes(n)) && (docs[n].doExample || docs[n].dontExample));
   // 그림 속 DoDont(DoDont 부품 자기 예시)는 세지 않는다. 스크롤 상자 안에서 잘려 보이는 요소는 칸 밖으로 나간 것이 아니다
-  const cellProbe = () => [...document.querySelectorAll('.ui-do-dont__item')].filter(item => !item.parentElement.closest('.ui-do-dont__example')).map(item => {
-    const kind = item.classList.contains('ui-do-dont__item--dont') ? '하지 말 것' : '해야 할 것';
-    const ex = item.querySelector('.ui-do-dont__example');
+  const cellProbe = () => [...document.querySelectorAll('.cherrie-do-dont__item')].filter(item => !item.parentElement.closest('.cherrie-do-dont__example')).map(item => {
+    const kind = item.classList.contains('cherrie-do-dont__item--dont') ? '하지 말 것' : '해야 할 것';
+    const ex = item.querySelector('.cherrie-do-dont__example');
     if (!ex) return { kind, missing: true };
     const box = item.getBoundingClientRect();
     let shown = 0, escaped = '';

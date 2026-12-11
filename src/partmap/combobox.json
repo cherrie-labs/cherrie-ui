@@ -1,0 +1,39 @@
+{
+  "component": "Combobox",
+  "headless": "combobox",
+  "parts": {
+    "root": { "name": "Field", "class": "cherrie-combobox", "states": ["aria-busy"] },
+    "control": { "name": "InputGroup", "design": true, "class": "cherrie-combobox__control", "in": "root" },
+    "input": { "name": "Input",
+      "class": "cherrie-combobox__input", "in": "control", "props": { "type": "text" },
+      "states": ["aria-expanded", "aria-invalid", ":disabled", "[readonly]"]
+    },
+    "source": { "name": "Source", "class": "cherrie-combobox__source", "in": "root", "props": { "hidden": true } },
+    "sourceOption": { "name": "Option", "in": "source" },
+    "hidden": { "name": "HiddenInput", "in": "root", "note": "헤드리스가 만드는 폼 값 칸" },
+    "clear": { "name": "Clear", "class": "cherrie-combobox__clear", "in": "control", "states": ["[hidden]"] },
+    "toggle": { "name": "Trigger", "class": "cherrie-combobox__toggle", "in": "control" },
+    "listbox": { "name": "Listbox", "class": "cherrie-listbox", "in": "root", "states": [":popover-open", "aria-busy"] },
+    "live": { "name": "Live", "in": "root", "note": "결과 수를 읽어 주는 알림 칸. 화면에서 숨긴 모양은 헤드리스가 준다" },
+    "option": { "vnode": true, "class": "cherrie-listbox__option", "in": "listbox", "states": ["aria-selected", "aria-disabled", "data-highlighted"] },
+    "create-option": { "vnode": true, "class": "cherrie-listbox__option", "in": "listbox", "states": ["data-highlighted"] },
+    "group": { "vnode": true, "class": "cherrie-listbox__groupbox", "in": "listbox" },
+    "group-label": { "vnode": true, "class": "cherrie-listbox__group", "in": "group" },
+    "separator": { "vnode": true, "class": "cherrie-listbox__sep", "in": "listbox" },
+    "status": { "vnode": true, "class": "cherrie-listbox__status", "in": "listbox" },
+    "spinner": { "vnode": true, "class": "cherrie-spinner", "in": "status" },
+    "option-icon": { "vnode": true, "class": "cherrie-listbox__icon", "in": "option" },
+    "create-icon": { "vnode": true, "class": "cherrie-listbox__icon cherrie-listbox__icon--create", "in": "create-option" },
+    "option-label": { "vnode": true, "class": "cherrie-listbox__label", "in": "option" },
+    "hit": { "vnode": true, "class": "cherrie-listbox__hit", "in": "option-label" },
+    "option-meta": { "vnode": true, "class": "cherrie-listbox__meta", "in": "option" },
+    "option-check": { "vnode": true, "class": "cherrie-listbox__check", "in": "option" }
+  },
+  "iconSlots": [
+    { "part": "clear", "icon": "x" },
+    { "part": "toggle", "icon": "caret-down" },
+    { "part": "option-check", "icon": "check" },
+    { "part": "create-icon", "icon": "plus" },
+    { "part": "option-icon", "icon": "*", "note": "옵션의 data-icon 값. 앱이 쓰는 아이콘을 아이콘 등록부에 더한다" }
+  ]
+}

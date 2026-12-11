@@ -9,15 +9,15 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
   /* 견본 칸은 이름표·부품·결과 세 줄을 부모 격자의 행에 맞춘다(subgrid): 이름표 줄 수가 달라도 옆 칸 부품의 윗선이 한 줄에 선다 */
-  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--gap-section) var(--space-24); align-items: start; }
-  .pv-grid > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--space-8); align-content: start; align-items: start; min-width: 0; }
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cherrie-gap-section) var(--cherrie-space-24); align-items: start; }
+  .pv-grid > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: var(--cherrie-space-8); align-content: start; align-items: start; min-width: 0; }
   /* 이름표 줄은 옆 칸의 긴 이름표에 맞춰 높아진다. 짧은 이름표는 줄 아래에 붙여 제 부품과 가깝게 둔다 */
   .pv-grid > section > .pv-cap { align-self: end; }
-  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-2); }
-  .pv-stack { display: grid; gap: var(--space-16); }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-out { font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+  .pv-stack { display: grid; gap: var(--cherrie-space-16); }
   .pv-pad { height: 160px; }
 </style>
 <!-- 에이전트용 짝 문서 -->
@@ -26,52 +26,52 @@
 <!-- /에이전트용 짝 문서 -->
 </head>
 
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-grid">
 
   <section data-example="6자리">
     <div class="pv-cap">눌러 보기 — 6자리. 숫자를 치면 다음 칸으로 넘어가고, 붙여넣으면 한 번에 채워진다. 맞는 번호는 123456이다.</div>
-    <div class="ui-field">
-      <span class="ui-field__label" id="otp6-l">인증번호 6자리</span>
-      <div class="ui-otp-input" data-ui="otp-input" data-length="6" data-name="code" data-timer="180" id="otp6" role="group" aria-labelledby="otp6-l">
-        <div class="ui-otp-input__resend">
-          <span>남은 시간 <span class="ui-type-numeric" data-otp-timer>03:00</span></span>
-          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-otp-resend disabled>다시 보내기</button>
+    <div class="cherrie-field">
+      <span class="cherrie-field__label" id="otp6-l">인증번호 6자리</span>
+      <div class="cherrie-otp-input" data-cherrie="otp-input" data-length="6" data-name="code" data-timer="180" id="otp6" role="group" aria-labelledby="otp6-l">
+        <div class="cherrie-otp-input__resend">
+          <span>남은 시간 <span class="cherrie-type-numeric" data-otp-timer>03:00</span></span>
+          <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-otp-resend disabled>다시 보내기</button>
         </div>
       </div>
-      <div class="ui-field__help">문자로 받은 인증번호를 입력해 주세요.</div>
+      <div class="cherrie-field__help">문자로 받은 인증번호를 입력해 주세요.</div>
     </div>
     <div class="pv-out" id="out-otp6" role="status"></div>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="otp-fake-paste">「123456」 붙여넣기 흉내</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="otp-fake-paste">「123456」 붙여넣기 흉내</button>
   </section>
 
   <section data-example="4자리">
     <div class="pv-cap">눌러 보기 — 4자리. 번호는 4829다.</div>
-    <div class="ui-field">
-      <span class="ui-field__label" id="otp4-l">확인 번호 4자리</span>
-      <div class="ui-otp-input" data-ui="otp-input" data-length="4" data-name="pin" id="otp4" role="group" aria-labelledby="otp4-l"></div>
+    <div class="cherrie-field">
+      <span class="cherrie-field__label" id="otp4-l">확인 번호 4자리</span>
+      <div class="cherrie-otp-input" data-cherrie="otp-input" data-length="4" data-name="pin" id="otp4" role="group" aria-labelledby="otp4-l"></div>
     </div>
     <div class="pv-out" id="out-otp4" role="status"></div>
   </section>
 
   <section data-example="오류">
     <div class="pv-cap">오류</div>
-    <div class="ui-field">
-      <span class="ui-field__label" id="otp-err-l">인증번호 6자리</span>
-      <div class="ui-otp-input" data-ui="otp-input" data-length="6" data-value="482915" data-invalid="인증번호가 맞지 않습니다. 다시 확인해 주세요." role="group" aria-labelledby="otp-err-l"></div>
+    <div class="cherrie-field">
+      <span class="cherrie-field__label" id="otp-err-l">인증번호 6자리</span>
+      <div class="cherrie-otp-input" data-cherrie="otp-input" data-length="6" data-value="482915" data-invalid="인증번호가 맞지 않습니다. 다시 확인해 주세요." role="group" aria-labelledby="otp-err-l"></div>
     </div>
   </section>
 
   <section data-example="꺼짐 · 읽기 전용">
     <div class="pv-cap">꺼짐 · 읽기 전용</div>
     <div class="pv-stack">
-      <div class="ui-field">
-        <span class="ui-field__label" id="otp-dis-l">인증번호 4자리</span>
-        <div class="ui-otp-input" data-ui="otp-input" data-length="4" data-disabled role="group" aria-labelledby="otp-dis-l"></div>
+      <div class="cherrie-field">
+        <span class="cherrie-field__label" id="otp-dis-l">인증번호 4자리</span>
+        <div class="cherrie-otp-input" data-cherrie="otp-input" data-length="4" data-disabled role="group" aria-labelledby="otp-dis-l"></div>
       </div>
-      <div class="ui-field">
-        <span class="ui-field__label" id="otp-ro-l">인증번호 4자리</span>
-        <div class="ui-otp-input" data-ui="otp-input" data-length="4" data-value="7301" data-readonly role="group" aria-labelledby="otp-ro-l"></div>
+      <div class="cherrie-field">
+        <span class="cherrie-field__label" id="otp-ro-l">인증번호 4자리</span>
+        <div class="cherrie-otp-input" data-cherrie="otp-input" data-length="4" data-value="7301" data-readonly role="group" aria-labelledby="otp-ro-l"></div>
       </div>
     </div>
   </section>
@@ -82,30 +82,30 @@
   const six = document.getElementById("otp6"), four = document.getElementById("otp4");
   let tries = 0;
 
-  six.addEventListener("ui-otp:complete", e => {
+  six.addEventListener("cherrie-otp-input:complete", e => {
     out("out-otp6", "확인하는 중입니다.");
     setTimeout(() => {
       if (e.detail.value === "123456") { out("out-otp6", "인증했습니다."); return; }
       tries += 1;
       out("out-otp6", "");
-      Armatura.otpInput.setError(six, `인증번호가 맞지 않습니다. 남은 시도는 ${Math.max(0, 5 - tries)}회입니다.`);
+      Cherrie.get(six).setError(`인증번호가 맞지 않습니다. 남은 시도는 ${Math.max(0, 5 - tries)}회입니다.`);
     }, 500);
   });
-  six.addEventListener("ui-otp:resend", () => {
+  six.addEventListener("cherrie-otp-input:resend", () => {
     out("out-otp6", "인증번호를 다시 보냈습니다.");
-    Armatura.otpInput.reset(six);
-    Armatura.otpInput.startTimer(six, 180);
+    Cherrie.get(six).reset();
+    Cherrie.get(six).startTimer(180);
   });
-  four.addEventListener("ui-otp:complete", e => {
+  four.addEventListener("cherrie-otp-input:complete", e => {
     if (e.detail.value === "4829") { out("out-otp4", "확인했습니다."); return; }
     out("out-otp4", "");
-    Armatura.otpInput.setError(four, "번호가 맞지 않습니다. 4자리를 다시 입력해 주세요.");
+    Cherrie.get(four).setError("번호가 맞지 않습니다. 4자리를 다시 입력해 주세요.");
   });
-  four.addEventListener("ui-otp:change", () => { if (four.getAttribute("data-error") === null) out("out-otp4", ""); });
+  four.addEventListener("cherrie-otp-input:change", () => { if (four.getAttribute("data-invalid") === null) out("out-otp4", ""); });
 
   // 클립보드 권한 없이 붙여넣기를 시험해 볼 수 있게 한다.
   document.getElementById("otp-fake-paste").addEventListener("click", () => {
-    const cell = six.querySelector(".ui-otp-input__cell");
+    const cell = six.querySelector(".cherrie-otp-input__cell");
     cell.focus();
     const dt = new DataTransfer();
     dt.setData("text", "123456");

@@ -1,22 +1,24 @@
-/* CopyButton — 이름·값 옆에 붙는 작은 복사 단추. 모양은 Button(ui-btn ui-btn--ghost ui-btn--icon ui-btn--xs)이고,
+/* CopyButton — 이름·값 옆에 붙는 작은 복사 단추. 모양은 Button(cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--xs)이고,
    이 파일은 복사 아이콘이 체크로 바뀌는 움직임과 단추 위 「복사했습니다」 말풍선만 더한다 */
 /* 이름과 단추를 한 덩어리로: 줄이 바뀌어도 단추만 다음 줄로 떨어지지 않는다 */
-.ui-copy-text { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; vertical-align: middle; }
-.ui-copy-text > :first-child { min-width: 0; }
-.ui-copy { flex: none; }
-.ui-copy__icon { position: relative; display: inline-block; width: var(--_i, var(--icon-sm)); height: var(--_i, var(--icon-sm)); flex: none; }
-.ui-btn--xs .ui-copy__icon { --_i: 14px; }
-.ui-copy__icon > svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out); }
-.ui-copy__icon > svg:last-child { opacity: 0; scale: var(--scale-large); color: var(--success-text); }
-.ui-copy[data-copied] .ui-copy__icon > svg:first-child { opacity: 0; scale: var(--scale-large); }
-.ui-copy[data-copied] .ui-copy__icon > svg:last-child { opacity: 1; scale: 1; }
+.cherrie-copy-text { display: inline-flex; align-items: center; gap: var(--cherrie-space-2); max-width: 100%; vertical-align: middle; }
+.cherrie-copy-text > :first-child { min-width: 0; }
+.cherrie-copy { flex: none; }
+.cherrie-copy__icon { position: relative; display: inline-block; width: var(--_i, var(--cherrie-icon-sm)); height: var(--_i, var(--cherrie-icon-sm)); flex: none; }
+.cherrie-btn--xs .cherrie-copy__icon { --_i: 14px; }
+.cherrie-copy__icon > svg { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), scale var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
+.cherrie-copy__icon > svg:last-child { opacity: 0; scale: var(--cherrie-scale-large); color: var(--cherrie-success-text); }
+.cherrie-copy[data-copied] .cherrie-copy__icon > svg:first-child { opacity: 0; scale: var(--cherrie-scale-large); }
+.cherrie-copy[data-copied] .cherrie-copy__icon > svg:last-child { opacity: 1; scale: 1; }
+/* 아직 띄운 적 없는 말풍선(popover 속성이 붙기 전)은 자리를 차지하지 않는다. 빈 칸으로 남으면 .cherrie-copy-text 의 gap 이 단추 뒤에 한 번 더 붙는다 */
+.cherrie-copy__bubble:not([popover]) { display: none; }
 /* 말풍선: 최상위 층(popover)에 떠서 표 상자·스크롤 영역에 잘리지 않는다. 단추 위, 자리가 없으면 아래 */
-.ui-copy__bubble[popover] {
-  position: fixed; inset: auto; margin: 0; position-area: block-start; margin-block: var(--space-4); position-try-fallbacks: flip-block;
-  padding: var(--space-4) var(--space-8); border: 0; border-radius: var(--radius-xs); background: var(--tooltip-bg); color: var(--tooltip-text);
-  box-shadow: var(--shadow-md); font: var(--type-caption); white-space: nowrap; pointer-events: none;
-  opacity: 1; scale: 1; transition: opacity var(--duration-quick) var(--ease-smooth-out), scale var(--duration-quick) var(--ease-smooth-out),
-    display var(--duration-quick) allow-discrete, overlay var(--duration-quick) allow-discrete;
+.cherrie-copy__bubble[popover] {
+  position: fixed; inset: auto; margin: 0; position-area: block-start; margin-block: var(--cherrie-space-4); position-try-fallbacks: flip-block;
+  padding: var(--cherrie-space-4) var(--cherrie-space-8); border: 0; border-radius: var(--cherrie-radius-xs); background: var(--cherrie-tooltip-bg); color: var(--cherrie-tooltip-text);
+  box-shadow: var(--cherrie-shadow-md); font: var(--cherrie-type-caption); white-space: nowrap; pointer-events: none;
+  opacity: 1; scale: 1; transition: opacity var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), scale var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out),
+    display var(--cherrie-duration-quick) allow-discrete, overlay var(--cherrie-duration-quick) allow-discrete;
 }
-.ui-copy__bubble[popover]:not(:popover-open) { display: none; opacity: 0; scale: var(--scale-small); }
-@starting-style { .ui-copy__bubble[popover]:popover-open { opacity: 0; scale: var(--scale-small); } }
+.cherrie-copy__bubble[popover]:not(:popover-open) { display: none; opacity: 0; scale: var(--cherrie-scale-small); }
+@starting-style { .cherrie-copy__bubble[popover]:popover-open { opacity: 0; scale: var(--cherrie-scale-small); } }

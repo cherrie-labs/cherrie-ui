@@ -6,7 +6,11 @@
       "icon.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
+    "js": [
+      "h-accordion.js",
+      "h-runtime.js",
+      "h-start.js"
+    ],
     "icons": [
       "caret-down"
     ]
@@ -17,23 +21,16 @@
       "action-bar.css",
       "app-shell.css",
       "button.css",
-      "dialog.css",
-      "drawer.css",
-      "icon.css",
       "metadata-list.css",
-      "sidebar.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
-      "drawer.js"
+      "h-app-shell.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js"
     ],
-    "icons": [
-      "arrow-left",
-      "trash"
-    ]
+    "icons": []
   },
   "Alert": {
     "css": [
@@ -64,6 +61,7 @@
       "field.css",
       "icon.css",
       "list.css",
+      "mobile-nav.css",
       "section-summary.css",
       "section.css",
       "sidebar.css",
@@ -73,14 +71,15 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
-      "drawer.js",
-      "sidebar.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-dialog.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "arrow-left",
       "bell",
       "chart-bar",
       "chat-circle",
@@ -90,7 +89,6 @@
       "house",
       "list",
       "magnifying-glass",
-      "trash",
       "users",
       "x"
     ]
@@ -141,7 +139,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "banner.js"
+      "h-banner.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "check-circle",
@@ -172,13 +172,19 @@
       "bottom-sheet.css",
       "button.css",
       "check.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "list.css",
       "zz-reduced-motion.css"
     ],
     "js": [
       "02-format.js",
-      "bottom-sheet.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
       "export",
@@ -227,7 +233,10 @@
     ],
     "js": [
       "02-format.js",
-      "menu.js"
+      "h-float.js",
+      "h-menu.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-down"
@@ -236,31 +245,17 @@
   "Calendar": {
     "css": [
       "00-base.css",
-      "badge.css",
       "button.css",
       "calendar.css",
-      "chart.css",
-      "code-block.css",
-      "diagram.css",
-      "field.css",
-      "icon.css",
-      "mermaid.css",
-      "segmented.css",
-      "table.css",
-      "tabs.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "00-core.js",
-      "02-format.js",
-      "04-date-util.js",
-      "calendar.js",
-      "chart.js"
+      "h-calendar.js",
+      "h-date.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
-    "icons": [
-      "caret-left",
-      "caret-right"
-    ]
+    "icons": []
   },
   "Card": {
     "css": [
@@ -293,7 +288,11 @@
     ],
     "js": [
       "02-format.js",
-      "chart.js"
+      "chart.js",
+      "h-chart.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-start.js"
     ],
     "icons": [
       "arrow-down",
@@ -311,12 +310,15 @@
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "chat.js",
+      "h-chat-panel.js",
+      "h-chat.js",
+      "h-composer.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
-      "arrow-down",
       "arrow-up",
-      "check",
       "copy",
       "paperclip",
       "sparkle",
@@ -335,13 +337,15 @@
     ],
     "js": [
       "01-icons.js",
-      "chat.js"
+      "chat.js",
+      "h-chat-panel.js",
+      "h-chat.js",
+      "h-composer.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
-      "arrow-down",
       "arrow-up",
-      "check",
-      "copy",
       "sparkle",
       "trash",
       "warning-circle",
@@ -372,21 +376,21 @@
       "heading.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "select.css",
       "tag.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "bottom-sheet.js",
-      "select.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "caret-down",
-      "check",
-      "trash",
-      "x"
+      "caret-down"
     ]
   },
   "CodeBlock": {
@@ -400,7 +404,11 @@
     ],
     "js": [
       "01-icons.js",
-      "code-block.js"
+      "code-block.js",
+      "h-code-block.js",
+      "h-overflow.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-down",
@@ -422,19 +430,16 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "03-listbox.js",
-      "combobox.js"
+      "h-combobox.js",
+      "h-float.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
-      "caret-down",
-      "check",
       "globe-simple",
       "map-pin",
-      "plus",
-      "trash",
-      "warning-circle",
-      "x"
+      "warning-circle"
     ]
   },
   "CommandPalette": {
@@ -442,6 +447,8 @@
       "00-base.css",
       "button.css",
       "command-palette.css",
+      "dialog.css",
+      "drawer.css",
       "empty.css",
       "icon.css",
       "kbd.css",
@@ -449,41 +456,38 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "command-palette.js"
+      "h-command-palette.js",
+      "h-dialog.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "caret-right",
       "file-text",
       "gear",
       "house",
       "magnifying-glass",
-      "trash",
       "users"
     ]
   },
   "Composer": {
     "css": [
       "00-base.css",
-      "avatar.css",
       "button.css",
       "chat.css",
       "icon.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "chat.js"
+      "h-composer.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
-      "arrow-down",
       "arrow-up",
-      "check",
-      "copy",
       "image",
-      "paperclip",
-      "trash",
-      "warning-circle"
+      "paperclip"
     ]
   },
   "Container": {
@@ -510,8 +514,11 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "context-menu.js"
+      "h-context-menu.js",
+      "h-float.js",
+      "h-menu.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-right",
@@ -537,7 +544,10 @@
     "js": [
       "01-icons.js",
       "code-block.js",
-      "copy-button.js"
+      "h-copy-button.js",
+      "h-float.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-down",
@@ -561,7 +571,6 @@
       "field.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "pagination.css",
       "select.css",
       "skeleton.css",
@@ -571,12 +580,18 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "bottom-sheet.js",
-      "datatable.js",
-      "menu.js",
-      "select.js",
-      "tabs.js"
+      "datatable-draw.js",
+      "h-bottom-sheet.js",
+      "h-datatable.js",
+      "h-dialog.js",
+      "h-float.js",
+      "h-listbox.js",
+      "h-menu.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-tabs.js"
     ],
     "icons": [
       "caret-down",
@@ -587,118 +602,82 @@
       "dots-three-vertical",
       "export",
       "magnifying-glass",
-      "trash",
-      "tray",
-      "x"
+      "tray"
     ]
   },
   "DateInput": {
     "css": [
       "00-base.css",
-      "badge.css",
       "button.css",
       "calendar.css",
-      "chart.css",
-      "code-block.css",
       "date-input.css",
       "date-range-input.css",
       "datetime-input.css",
-      "diagram.css",
       "field.css",
-      "icon.css",
-      "mermaid.css",
       "popover.css",
-      "segmented.css",
-      "table.css",
-      "tabs.css",
       "time-input.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "00-core.js",
-      "02-format.js",
-      "04-date-util.js",
-      "calendar.js",
-      "chart.js",
-      "date-input.js"
+      "h-calendar.js",
+      "h-date-input.js",
+      "h-date.js",
+      "h-field-error.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
-    "icons": [
-      "caret-left",
-      "caret-right"
-    ]
+    "icons": []
   },
   "DateRangeInput": {
     "css": [
       "00-base.css",
-      "badge.css",
       "button.css",
       "calendar.css",
-      "chart.css",
-      "code-block.css",
       "date-input.css",
       "date-range-input.css",
-      "diagram.css",
+      "datetime-input.css",
       "field.css",
-      "icon.css",
-      "mermaid.css",
       "popover.css",
-      "segmented.css",
-      "table.css",
-      "tabs.css",
       "time-input.css",
       "toggle-button.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "00-core.js",
-      "02-format.js",
-      "04-date-util.js",
-      "calendar.js",
-      "chart.js",
-      "date-range-input.js"
+      "h-calendar.js",
+      "h-date-input.js",
+      "h-date-range-input.js",
+      "h-date.js",
+      "h-field-error.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
-    "icons": [
-      "caret-left",
-      "caret-right"
-    ]
+    "icons": []
   },
   "DateTimeInput": {
     "css": [
       "00-base.css",
-      "badge.css",
       "button.css",
       "calendar.css",
-      "chart.css",
-      "code-block.css",
       "date-input.css",
       "date-range-input.css",
       "datetime-input.css",
-      "diagram.css",
       "field.css",
       "icon.css",
-      "mermaid.css",
       "popover.css",
-      "segmented.css",
-      "table.css",
-      "tabs.css",
       "time-input.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "00-core.js",
-      "02-format.js",
-      "04-date-util.js",
-      "calendar.js",
-      "chart.js",
-      "date-input.js",
-      "datetime-input.js",
-      "time-input.js"
+      "h-calendar.js",
+      "h-date-input.js",
+      "h-date.js",
+      "h-datetime-input.js",
+      "h-field-error.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-time-input.js"
     ],
-    "icons": [
-      "caret-left",
-      "caret-right",
-      "globe-hemisphere-east"
-    ]
+    "icons": []
   },
   "Diagram": {
     "css": [
@@ -724,8 +703,11 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "dialog.js",
-      "segmented.js"
+      "h-dialog.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
       "x"
@@ -783,13 +765,12 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "02-format.js",
-      "drawer.js"
+      "h-dialog.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "arrow-left",
-      "trash",
       "x"
     ]
   },
@@ -835,9 +816,15 @@
       "02-format.js",
       "chart.js",
       "code-block.js",
-      "copy-button.js",
       "example.js",
-      "segmented.js"
+      "h-chart.js",
+      "h-code-block.js",
+      "h-copy-button.js",
+      "h-float.js",
+      "h-overflow.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-down",
@@ -850,14 +837,15 @@
     "css": [
       "00-base.css",
       "button.css",
-      "field.css",
       "icon.css",
       "progress.css",
       "upload.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "upload.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-upload.js"
     ],
     "icons": [
       "upload-simple",
@@ -869,31 +857,25 @@
       "00-base.css",
       "bottom-sheet.css",
       "button.css",
+      "dialog.css",
+      "drawer.css",
       "field.css",
       "filter-bar.css",
       "icon.css",
-      "listbox.css",
-      "multi-select.css",
-      "spinner.css",
       "tag.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "03-listbox.js",
-      "bottom-sheet.js",
-      "filter-bar.js",
-      "multi-select.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-filter-bar.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "caret-down",
-      "check",
       "export",
-      "funnel",
-      "magnifying-glass",
-      "plus",
-      "trash",
-      "x"
+      "magnifying-glass"
     ]
   },
   "FormLayout": {
@@ -911,22 +893,22 @@
       "form-layout.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "select.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "bottom-sheet.js",
-      "form-layout.js",
-      "select.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-form-layout.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-down",
-      "check",
-      "trash",
-      "warning-circle",
-      "x"
+      "warning-circle"
     ]
   },
   "Frame": {
@@ -948,7 +930,11 @@
       "text.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
+    "js": [
+      "h-frame.js",
+      "h-runtime.js",
+      "h-start.js"
+    ],
     "icons": [
       "arrow-left",
       "calendar-blank",
@@ -969,20 +955,20 @@
       "grid.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "select.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "bottom-sheet.js",
-      "select.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "caret-down",
-      "check",
-      "trash",
-      "x"
+      "caret-down"
     ]
   },
   "Heading": {
@@ -1010,7 +996,10 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "hover-card.js"
+      "h-float.js",
+      "h-hover-card.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": []
   },
@@ -1084,20 +1073,17 @@
       "badge.css",
       "button.css",
       "card.css",
-      "icon.css",
       "inline-confirm.css",
       "metadata-list.css",
       "section.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "inline-confirm.js"
+      "h-inline-confirm.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
-    "icons": [
-      "trash",
-      "warning-circle"
-    ]
+    "icons": []
   },
   "Kbd": {
     "css": [
@@ -1142,7 +1128,10 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "list.js"
+      "h-list.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "bell",
@@ -1175,6 +1164,12 @@
       "02-format.js",
       "code-block.js",
       "diagram-render.js",
+      "h-code-block.js",
+      "h-mermaid.js",
+      "h-overflow.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-tooltip.js",
       "markdown.js",
       "mermaid.js"
     ],
@@ -1182,6 +1177,9 @@
       "caret-down",
       "check",
       "copy",
+      "corners-in",
+      "magnifying-glass-minus",
+      "magnifying-glass-plus",
       "trash",
       "warning-circle"
     ]
@@ -1199,7 +1197,10 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "menu.js"
+      "h-float.js",
+      "h-menu.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "arrow-right",
@@ -1229,11 +1230,17 @@
       "01-icons.js",
       "02-format.js",
       "diagram-render.js",
+      "h-mermaid.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-tooltip.js",
       "mermaid.js"
     ],
     "icons": [
-      "check",
       "copy",
+      "corners-in",
+      "magnifying-glass-minus",
+      "magnifying-glass-plus",
       "trash",
       "warning-circle"
     ]
@@ -1249,13 +1256,12 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "metadata-list.js"
+      "h-metadata-list.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
-      "check",
-      "copy",
-      "trash"
+      "copy"
     ]
   },
   "MobileNav": {
@@ -1263,6 +1269,8 @@
       "00-base.css",
       "button.css",
       "cluster.css",
+      "dialog.css",
+      "drawer.css",
       "heading.css",
       "icon.css",
       "mobile-nav.css",
@@ -1272,8 +1280,13 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "mobile-nav.js",
-      "sidebar.js"
+      "h-channel.js",
+      "h-dialog.js",
+      "h-mobile-nav.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
       "bell",
@@ -1289,63 +1302,53 @@
   "MultiSelect": {
     "css": [
       "00-base.css",
-      "button.css",
       "field.css",
       "icon.css",
       "listbox.css",
       "multi-select.css",
-      "spinner.css",
       "tag.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "03-listbox.js",
-      "multi-select.js"
+      "h-listbox.js",
+      "h-multi-select.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
-      "caret-down",
-      "check",
-      "plus",
-      "trash",
-      "warning-circle",
-      "x"
+      "warning-circle"
     ]
   },
   "NumberInput": {
     "css": [
       "00-base.css",
       "field.css",
-      "icon.css",
       "number-input.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "number-input.js"
+      "h-field-error.js",
+      "h-number-input.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
-    "icons": [
-      "trash",
-      "warning-circle"
-    ]
+    "icons": []
   },
   "OtpInput": {
     "css": [
       "00-base.css",
       "button.css",
       "field.css",
-      "icon.css",
       "otp-input.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "otp-input.js"
+      "h-field-error.js",
+      "h-otp-input.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
-    "icons": [
-      "trash",
-      "warning-circle"
-    ]
+    "icons": []
   },
   "OverflowList": {
     "css": [
@@ -1362,7 +1365,10 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "overflow-list.js"
+      "h-float.js",
+      "h-overflow-list.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": []
   },
@@ -1397,17 +1403,19 @@
     ],
     "js": [
       "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
       "code-block.js",
-      "drawer.js",
-      "mobile-nav.js",
-      "sidebar.js",
-      "table-of-contents.js",
-      "top-nav.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-dialog.js",
+      "h-mobile-nav.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-table-of-contents.js",
+      "h-top-nav.js"
     ],
     "icons": [
-      "arrow-left",
       "caret-down",
       "caret-right",
       "check",
@@ -1429,7 +1437,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "pagination.js"
+      "h-pagination.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-left",
@@ -1449,7 +1459,10 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "popover.js"
+      "h-float.js",
+      "h-popover.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "funnel"
@@ -1482,7 +1495,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "row-list.js"
+      "h-row-list.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": []
   },
@@ -1496,7 +1511,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "scroll-area.js"
+      "h-runtime.js",
+      "h-scroll-area.js",
+      "h-start.js"
     ],
     "icons": []
   },
@@ -1534,7 +1551,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "segmented.js"
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-start.js"
     ],
     "icons": [
       "eye",
@@ -1557,21 +1576,21 @@
       "field.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "select.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "bottom-sheet.js",
-      "select.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
       "caret-down",
-      "check",
-      "trash",
-      "warning-circle",
-      "x"
+      "warning-circle"
     ]
   },
   "SelectableCard": {
@@ -1594,11 +1613,15 @@
       "00-base.css",
       "badge.css",
       "icon.css",
+      "mobile-nav.css",
       "sidebar.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "sidebar.js"
+      "h-channel.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-start.js"
     ],
     "icons": [
       "archive",
@@ -1629,7 +1652,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "slider.js"
+      "h-runtime.js",
+      "h-slider.js",
+      "h-start.js"
     ],
     "icons": []
   },
@@ -1658,22 +1683,22 @@
       "heading.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "select.css",
       "stack.css",
       "text.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "bottom-sheet.js",
-      "select.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "caret-down",
-      "check",
-      "trash",
-      "x"
+      "caret-down"
     ]
   },
   "Stat": {
@@ -1690,7 +1715,11 @@
     "js": [
       "02-format.js",
       "chart.js",
-      "stat.js"
+      "h-chart.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-start.js",
+      "h-stat.js"
     ],
     "icons": [
       "arrow-down",
@@ -1726,7 +1755,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "stepper.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-stepper.js"
     ],
     "icons": []
   },
@@ -1764,7 +1795,6 @@
   "TableOfContents": {
     "css": [
       "00-base.css",
-      "app-shell.css",
       "button.css",
       "code-block.css",
       "heading.css",
@@ -1779,7 +1809,9 @@
     "js": [
       "01-icons.js",
       "code-block.js",
-      "table-of-contents.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-table-of-contents.js"
     ],
     "icons": [
       "caret-down",
@@ -1796,7 +1828,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "tabs.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-tabs.js"
     ],
     "icons": []
   },
@@ -1817,26 +1851,19 @@
       "00-base.css",
       "button.css",
       "field.css",
-      "icon.css",
       "listbox.css",
-      "spinner.css",
       "tag-input.css",
       "tag.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "02-format.js",
-      "03-listbox.js",
-      "tag-input.js"
+      "h-field-error.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-tag-input.js"
     ],
-    "icons": [
-      "check",
-      "plus",
-      "trash",
-      "warning-circle",
-      "x"
-    ]
+    "icons": []
   },
   "TemplateAgentWork": {
     "css": [
@@ -1850,6 +1877,7 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
+      "mobile-nav.css",
       "prose.css",
       "sidebar.css",
       "text.css",
@@ -1858,17 +1886,23 @@
     ],
     "js": [
       "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
       "chat.js",
       "code-block.js",
-      "drawer.js",
-      "sidebar.js",
-      "toast.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-chat-panel.js",
+      "h-chat.js",
+      "h-code-block.js",
+      "h-composer.js",
+      "h-dialog.js",
+      "h-overflow.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-down",
-      "arrow-left",
       "arrow-up",
       "caret-down",
       "check",
@@ -1910,32 +1944,29 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
-      "bottom-sheet.js",
-      "chat.js",
-      "drawer.js",
-      "select.js",
-      "sidebar.js",
-      "toast.js"
+      "h-app-shell.js",
+      "h-bottom-sheet.js",
+      "h-channel.js",
+      "h-composer.js",
+      "h-dialog.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-down",
-      "arrow-left",
       "arrow-up",
       "brackets-curly",
       "caret-down",
-      "check",
-      "copy",
       "list",
       "list-bullets",
       "magnifying-glass",
       "paperclip",
       "pencil-simple",
       "table",
-      "trash",
-      "warning-circle",
       "x"
     ]
   },
@@ -1946,7 +1977,6 @@
       "avatar.css",
       "badge.css",
       "button.css",
-      "calendar.css",
       "card.css",
       "chart.css",
       "code-block.css",
@@ -1956,6 +1986,7 @@
       "field.css",
       "icon.css",
       "mermaid.css",
+      "mobile-nav.css",
       "page.css",
       "segmented.css",
       "sidebar.css",
@@ -1966,28 +1997,28 @@
     ],
     "js": [
       "00-core.js",
-      "01-icons.js",
       "02-format.js",
-      "04-date-util.js",
-      "app-shell.js",
-      "calendar.js",
       "chart.js",
-      "drawer.js",
-      "segmented.js",
-      "sidebar.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-chart.js",
+      "h-dialog.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "arrow-left",
+      "arrow-down",
+      "arrow-up",
       "bell",
-      "caret-left",
-      "caret-right",
       "chart-bar",
       "funnel",
       "gear",
       "globe-simple",
       "list",
       "squares-four",
-      "trash",
       "x"
     ]
   },
@@ -2002,6 +2033,8 @@
       "card.css",
       "cluster.css",
       "code-block.css",
+      "dialog.css",
+      "drawer.css",
       "grid.css",
       "icon.css",
       "mobile-nav.css",
@@ -2017,9 +2050,13 @@
     "js": [
       "01-icons.js",
       "code-block.js",
-      "mobile-nav.js",
-      "table-of-contents.js",
-      "top-nav.js"
+      "h-dialog.js",
+      "h-mobile-nav.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-table-of-contents.js",
+      "h-top-nav.js"
     ],
     "icons": [
       "arrow-left",
@@ -2046,7 +2083,6 @@
       "icon.css",
       "link.css",
       "page.css",
-      "select.css",
       "spinner.css",
       "text.css",
       "toast.css",
@@ -2054,8 +2090,11 @@
     ],
     "js": [
       "01-icons.js",
-      "field.js",
-      "toast.js"
+      "h-field-error.js",
+      "h-field-validate.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
       "eye",
@@ -2071,7 +2110,6 @@
       "badge.css",
       "bottom-sheet.css",
       "button.css",
-      "calendar.css",
       "card.css",
       "chart.css",
       "code-block.css",
@@ -2081,15 +2119,13 @@
       "field.css",
       "filter-bar.css",
       "icon.css",
-      "listbox.css",
       "mermaid.css",
-      "multi-select.css",
+      "mobile-nav.css",
       "page.css",
       "scroll-area.css",
       "section.css",
       "segmented.css",
       "sidebar.css",
-      "spinner.css",
       "table.css",
       "tabs.css",
       "tag.css",
@@ -2099,36 +2135,30 @@
     ],
     "js": [
       "00-core.js",
-      "01-icons.js",
       "02-format.js",
-      "03-listbox.js",
-      "04-date-util.js",
-      "app-shell.js",
-      "bottom-sheet.js",
-      "calendar.js",
       "chart.js",
-      "drawer.js",
-      "filter-bar.js",
-      "multi-select.js",
-      "scroll-area.js",
-      "sidebar.js",
-      "toast.js"
+      "h-app-shell.js",
+      "h-bottom-sheet.js",
+      "h-channel.js",
+      "h-chart.js",
+      "h-dialog.js",
+      "h-filter-bar.js",
+      "h-runtime.js",
+      "h-scroll-area.js",
+      "h-segmented.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-left",
       "bell",
       "calendar-blank",
-      "caret-down",
-      "caret-left",
-      "caret-right",
-      "check",
       "columns",
-      "funnel",
       "house",
       "list",
       "magnifying-glass",
       "plus",
-      "trash",
       "users",
       "x"
     ]
@@ -2159,11 +2189,9 @@
       "form-layout.css",
       "icon.css",
       "list.css",
-      "listbox.css",
       "menu.css",
       "mermaid.css",
       "mobile-nav.css",
-      "multi-select.css",
       "page.css",
       "popover.css",
       "section-summary.css",
@@ -2171,7 +2199,6 @@
       "segmented.css",
       "select.css",
       "sidebar.css",
-      "spinner.css",
       "switch.css",
       "table.css",
       "tabs.css",
@@ -2182,42 +2209,38 @@
     ],
     "js": [
       "00-core.js",
-      "01-icons.js",
       "02-format.js",
-      "03-listbox.js",
-      "04-date-util.js",
-      "app-shell.js",
-      "bottom-sheet.js",
-      "calendar.js",
       "chart.js",
-      "date-input.js",
-      "dialog.js",
-      "drawer.js",
-      "field.js",
-      "filter-bar.js",
-      "multi-select.js",
-      "select.js",
-      "sidebar.js",
-      "time-input.js",
-      "toast.js"
+      "h-app-shell.js",
+      "h-bottom-sheet.js",
+      "h-calendar.js",
+      "h-channel.js",
+      "h-chart.js",
+      "h-date-input.js",
+      "h-date.js",
+      "h-dialog.js",
+      "h-field-error.js",
+      "h-field-validate.js",
+      "h-filter-bar.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-select.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-time-input.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-left",
       "bell",
       "calendar-blank",
       "calendar-plus",
       "caret-down",
-      "caret-left",
-      "caret-right",
-      "check",
       "columns",
-      "funnel",
       "house",
       "list",
-      "plus",
-      "trash",
       "users",
-      "warning-circle",
       "x"
     ]
   },
@@ -2233,6 +2256,7 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
+      "mobile-nav.css",
       "prose.css",
       "sidebar.css",
       "tag.css",
@@ -2242,17 +2266,23 @@
     ],
     "js": [
       "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
       "chat.js",
       "code-block.js",
-      "drawer.js",
-      "sidebar.js",
-      "toast.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-chat-panel.js",
+      "h-chat.js",
+      "h-code-block.js",
+      "h-composer.js",
+      "h-dialog.js",
+      "h-overflow.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-down",
-      "arrow-left",
       "arrow-up",
       "caret-down",
       "check",
@@ -2285,6 +2315,7 @@
       "icon.css",
       "link.css",
       "list.css",
+      "mobile-nav.css",
       "page.css",
       "section-summary.css",
       "section.css",
@@ -2297,29 +2328,30 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
       "02-format.js",
-      "app-shell.js",
       "chart.js",
-      "chat.js",
-      "drawer.js",
-      "sidebar.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-chart.js",
+      "h-chat-panel.js",
+      "h-chat.js",
+      "h-composer.js",
+      "h-dialog.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js"
     ],
     "icons": [
-      "arrow-down",
-      "arrow-left",
       "arrow-up",
-      "check",
       "check-square",
       "clock",
-      "copy",
       "list",
       "magnifying-glass",
       "sparkle",
       "squares-four",
-      "trash",
       "warning",
-      "warning-circle",
       "x"
     ]
   },
@@ -2333,6 +2365,7 @@
       "dialog.css",
       "drawer.css",
       "icon.css",
+      "mobile-nav.css",
       "page.css",
       "prose.css",
       "section-summary.css",
@@ -2345,15 +2378,19 @@
     ],
     "js": [
       "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
       "code-block.js",
-      "drawer.js",
-      "sidebar.js",
-      "table-of-contents.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-code-block.js",
+      "h-dialog.js",
+      "h-overflow.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-table-of-contents.js"
     ],
     "icons": [
-      "arrow-left",
       "caret-down",
       "caret-right",
       "check",
@@ -2385,7 +2422,6 @@
       "field.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "section-summary.css",
       "section.css",
       "segmented.css",
@@ -2402,31 +2438,32 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
       "02-format.js",
-      "app-shell.js",
-      "bottom-sheet.js",
-      "drawer.js",
-      "menu.js",
-      "segmented.js",
-      "select.js",
-      "slider.js",
-      "toast.js",
-      "toggle-button.js",
-      "toggle-group.js",
-      "toolbar.js",
-      "tree-list.js"
+      "h-app-shell.js",
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-float.js",
+      "h-listbox.js",
+      "h-menu.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-select.js",
+      "h-slider.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js",
+      "h-toggle-button.js",
+      "h-toggle-group.js",
+      "h-toolbar.js",
+      "h-tree-list.js"
     ],
     "icons": [
       "arrow-clockwise",
       "arrow-counter-clockwise",
-      "arrow-left",
       "bounding-box",
       "caret-down",
       "caret-right",
-      "check",
       "cursor-click",
-      "dots-three",
       "export",
       "file",
       "image",
@@ -2440,8 +2477,6 @@
       "text-align-center",
       "text-align-left",
       "text-align-right",
-      "text-b",
-      "trash",
       "warning-circle",
       "x"
     ]
@@ -2460,6 +2495,7 @@
       "icon.css",
       "link.css",
       "list.css",
+      "mobile-nav.css",
       "page.css",
       "progress.css",
       "section-summary.css",
@@ -2470,21 +2506,22 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
       "02-format.js",
-      "app-shell.js",
-      "drawer.js",
-      "sidebar.js",
-      "toast.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-dialog.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-left",
       "folder",
       "gear",
       "house",
       "list",
       "plus",
-      "trash",
       "tray",
       "users",
       "x"
@@ -2495,7 +2532,6 @@
       "00-base.css",
       "button.css",
       "heading.css",
-      "icon.css",
       "link.css",
       "page.css",
       "spinner.css",
@@ -2505,8 +2541,10 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "tabs.js",
-      "toast.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-tabs.js",
+      "h-toast.js"
     ],
     "icons": []
   },
@@ -2525,7 +2563,6 @@
       "form-layout.css",
       "icon.css",
       "menu.css",
-      "mobile-nav.css",
       "page.css",
       "select.css",
       "spinner.css",
@@ -2533,19 +2570,20 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "bottom-sheet.js",
-      "form-layout.js",
-      "select.js",
-      "toast.js"
+      "h-bottom-sheet.js",
+      "h-dialog.js",
+      "h-form-layout.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
       "caret-down",
       "caret-right",
-      "check",
-      "trash",
-      "warning-circle",
-      "x"
+      "warning-circle"
     ]
   },
   "TemplateGallery": {
@@ -2569,10 +2607,13 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "dialog.js",
-      "mobile-nav.js",
-      "segmented.js",
-      "top-nav.js"
+      "h-dialog.js",
+      "h-mobile-nav.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-top-nav.js"
     ],
     "icons": [
       "arrow-left",
@@ -2591,7 +2632,6 @@
       "avatar.css",
       "badge.css",
       "button.css",
-      "calendar.css",
       "chart.css",
       "cluster.css",
       "code-block.css",
@@ -2604,6 +2644,7 @@
       "icon.css",
       "list.css",
       "mermaid.css",
+      "mobile-nav.css",
       "prose.css",
       "section-summary.css",
       "section.css",
@@ -2622,17 +2663,21 @@
       "00-core.js",
       "01-icons.js",
       "02-format.js",
-      "04-date-util.js",
-      "app-shell.js",
-      "calendar.js",
       "chart.js",
       "code-block.js",
-      "drawer.js",
-      "list.js",
-      "segmented.js",
-      "sidebar.js",
-      "toast.js",
-      "tooltip.js"
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-chart.js",
+      "h-dialog.js",
+      "h-list.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js",
+      "h-tooltip.js"
     ],
     "icons": [
       "archive",
@@ -2640,13 +2685,13 @@
       "arrow-u-up-left",
       "arrow-u-up-right",
       "caret-down",
-      "caret-left",
-      "caret-right",
       "check",
       "copy",
       "download-simple",
+      "export",
       "eye-slash",
       "file",
+      "file-text",
       "folder",
       "list",
       "magnifying-glass",
@@ -2677,6 +2722,7 @@
       "link.css",
       "menu.css",
       "metadata-list.css",
+      "mobile-nav.css",
       "page.css",
       "pagination.css",
       "section-summary.css",
@@ -2690,17 +2736,20 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
       "02-format.js",
-      "app-shell.js",
-      "datatable.js",
-      "drawer.js",
-      "inline-confirm.js",
-      "sidebar.js",
-      "toast.js"
+      "datatable-draw.js",
+      "h-app-shell.js",
+      "h-channel.js",
+      "h-datatable.js",
+      "h-dialog.js",
+      "h-inline-confirm.js",
+      "h-runtime.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-left",
       "bell",
       "caret-left",
       "caret-right",
@@ -2711,10 +2760,8 @@
       "list",
       "magnifying-glass",
       "plus",
-      "trash",
       "tray",
       "users",
-      "warning-circle",
       "x"
     ]
   },
@@ -2727,6 +2774,8 @@
       "button.css",
       "card.css",
       "cluster.css",
+      "dialog.css",
+      "drawer.css",
       "grid.css",
       "heading.css",
       "icon.css",
@@ -2742,9 +2791,14 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "mobile-nav.js",
-      "segmented.js",
-      "top-nav.js"
+      "h-accordion.js",
+      "h-dialog.js",
+      "h-mobile-nav.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-top-nav.js"
     ],
     "icons": [
       "caret-down",
@@ -2763,6 +2817,8 @@
       "button.css",
       "card.css",
       "cluster.css",
+      "dialog.css",
+      "drawer.css",
       "grid.css",
       "icon.css",
       "link.css",
@@ -2779,10 +2835,14 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "mobile-nav.js",
-      "tabs.js",
-      "toast.js",
-      "top-nav.js"
+      "h-dialog.js",
+      "h-mobile-nav.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-tabs.js",
+      "h-toast.js",
+      "h-top-nav.js"
     ],
     "icons": [
       "caret-right",
@@ -2822,27 +2882,26 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "02-format.js",
-      "app-shell.js",
-      "bottom-sheet.js",
-      "dialog.js",
-      "drawer.js",
-      "field.js",
-      "select.js",
-      "sidebar.js",
-      "toast.js"
+      "h-app-shell.js",
+      "h-bottom-sheet.js",
+      "h-channel.js",
+      "h-dialog.js",
+      "h-field-error.js",
+      "h-field-validate.js",
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-select.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-left",
       "bell",
       "caret-down",
-      "check",
       "list",
       "shield-check",
-      "trash",
       "user",
-      "warning-circle",
       "x"
     ]
   },
@@ -2854,7 +2913,6 @@
       "badge.css",
       "bottom-sheet.css",
       "button.css",
-      "calendar.css",
       "chart.css",
       "check.css",
       "code-block.css",
@@ -2867,18 +2925,15 @@
       "field.css",
       "filter-bar.css",
       "icon.css",
-      "listbox.css",
       "menu.css",
       "mermaid.css",
       "mobile-nav.css",
-      "multi-select.css",
       "page.css",
       "pagination.css",
       "segmented.css",
       "select.css",
       "sidebar.css",
       "skeleton.css",
-      "spinner.css",
       "table.css",
       "tabs.css",
       "tag.css",
@@ -2887,26 +2942,29 @@
     ],
     "js": [
       "00-core.js",
-      "01-icons.js",
       "02-format.js",
-      "03-listbox.js",
-      "04-date-util.js",
-      "app-shell.js",
-      "bottom-sheet.js",
-      "calendar.js",
       "chart.js",
-      "datatable.js",
-      "drawer.js",
-      "filter-bar.js",
-      "menu.js",
-      "multi-select.js",
-      "select.js",
-      "sidebar.js",
-      "tabs.js",
-      "toast.js"
+      "datatable-draw.js",
+      "h-app-shell.js",
+      "h-bottom-sheet.js",
+      "h-channel.js",
+      "h-chart.js",
+      "h-datatable.js",
+      "h-dialog.js",
+      "h-filter-bar.js",
+      "h-float.js",
+      "h-listbox.js",
+      "h-menu.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-select.js",
+      "h-sidebar.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-tabs.js",
+      "h-toast.js"
     ],
     "icons": [
-      "arrow-left",
       "bell",
       "caret-down",
       "caret-left",
@@ -2915,13 +2973,11 @@
       "columns",
       "cube",
       "download-simple",
-      "funnel",
       "gear",
       "house",
       "list",
       "magnifying-glass",
       "plus",
-      "trash",
       "tray",
       "truck",
       "users",
@@ -2958,15 +3014,16 @@
     "css": [
       "00-base.css",
       "button.css",
-      "check.css",
       "field.css",
       "icon.css",
-      "select.css",
       "stack.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "field.js"
+      "h-field-error.js",
+      "h-field-validate.js",
+      "h-runtime.js",
+      "h-start.js"
     ],
     "icons": [
       "magnifying-glass",
@@ -2976,37 +3033,23 @@
   "TimeInput": {
     "css": [
       "00-base.css",
-      "badge.css",
       "button.css",
-      "calendar.css",
-      "chart.css",
-      "code-block.css",
       "date-input.css",
       "date-range-input.css",
       "datetime-input.css",
-      "diagram.css",
       "field.css",
-      "icon.css",
-      "mermaid.css",
       "popover.css",
-      "segmented.css",
-      "table.css",
-      "tabs.css",
       "time-input.css",
       "zz-reduced-motion.css"
     ],
     "js": [
-      "00-core.js",
-      "02-format.js",
-      "04-date-util.js",
-      "calendar.js",
-      "chart.js",
-      "time-input.js"
+      "h-date.js",
+      "h-field-error.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-time-input.js"
     ],
-    "icons": [
-      "caret-left",
-      "caret-right"
-    ]
+    "icons": []
   },
   "Timeline": {
     "css": [
@@ -3030,7 +3073,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "timer.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-timer.js"
     ],
     "icons": [
       "arrow-counter-clockwise",
@@ -3056,7 +3101,9 @@
       "01-icons.js",
       "02-format.js",
       "code-block.js",
-      "timestamp.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-timestamp.js"
     ],
     "icons": [
       "caret-down",
@@ -3075,7 +3122,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "toast.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-toast.js"
     ],
     "icons": [
       "check-circle",
@@ -3092,7 +3141,11 @@
       "toggle-button.css",
       "zz-reduced-motion.css"
     ],
-    "js": [],
+    "js": [
+      "h-runtime.js",
+      "h-start.js",
+      "h-toggle-button.js"
+    ],
     "icons": [
       "bell",
       "heart",
@@ -3111,16 +3164,16 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "toggle-button.js",
-      "toggle-group.js"
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-toggle-button.js",
+      "h-toggle-group.js"
     ],
     "icons": [
       "text-align-center",
       "text-align-left",
-      "text-align-right",
-      "text-b",
-      "trash"
+      "text-align-right"
     ]
   },
   "Toolbar": {
@@ -3138,18 +3191,19 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "menu.js",
-      "segmented.js",
-      "toggle-button.js",
-      "toggle-group.js",
-      "toolbar.js"
+      "h-float.js",
+      "h-listbox.js",
+      "h-menu.js",
+      "h-runtime.js",
+      "h-segmented.js",
+      "h-start.js",
+      "h-toggle-button.js",
+      "h-toggle-group.js",
+      "h-toolbar.js"
     ],
     "icons": [
       "arrow-u-up-left",
       "arrow-u-up-right",
-      "check",
-      "dots-three",
       "image",
       "link-simple",
       "text-align-center",
@@ -3157,8 +3211,7 @@
       "text-align-right",
       "text-b",
       "text-italic",
-      "text-underline",
-      "trash"
+      "text-underline"
     ]
   },
   "Tooltip": {
@@ -3172,7 +3225,9 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "tooltip.js"
+      "h-runtime.js",
+      "h-start.js",
+      "h-tooltip.js"
     ],
     "icons": [
       "magnifying-glass",
@@ -3186,6 +3241,8 @@
       "avatar.css",
       "button.css",
       "context-menu.css",
+      "dialog.css",
+      "drawer.css",
       "icon.css",
       "menu.css",
       "mobile-nav.css",
@@ -3194,9 +3251,14 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "menu.js",
-      "mobile-nav.js",
-      "top-nav.js"
+      "h-dialog.js",
+      "h-float.js",
+      "h-menu.js",
+      "h-mobile-nav.js",
+      "h-runtime.js",
+      "h-stack.js",
+      "h-start.js",
+      "h-top-nav.js"
     ],
     "icons": [
       "bell",
@@ -3222,15 +3284,16 @@
       "zz-reduced-motion.css"
     ],
     "js": [
-      "01-icons.js",
-      "tree-list.js"
+      "h-listbox.js",
+      "h-runtime.js",
+      "h-start.js",
+      "h-tree-list.js"
     ],
     "icons": [
       "caret-right",
       "file",
       "folder",
-      "folder-open",
-      "trash"
+      "folder-open"
     ]
   }
 }

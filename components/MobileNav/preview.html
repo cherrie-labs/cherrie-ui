@@ -5,82 +5,82 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); justify-items: start; } @media (min-width: 600px) { .pv-page { max-width: 390px; margin-inline: auto; } } /* 이름표와 휴대폰 틀을 틀 폭으로 묶어 600px 이상에서 가운데(한쪽 빈 상자). 좁은 화면은 시작선 16(390px 수렴) */
-  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-phone { position: relative; display: flex; flex-direction: column; width: 390px; max-width: 100%; margin-inline: auto; height: 520px; border: 1px solid var(--border-strong); border-radius: var(--radius-xl); overflow: hidden; container-type: inline-size; contain: layout; background: var(--bg); }
-  .pv-top { flex: none; height: 56px; padding: 0 var(--space-16); background: var(--surface); border-bottom: 1px solid var(--border); }
-  .pv-screen { flex: 1; min-height: 0; overflow-y: auto; padding: var(--space-16); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-space-16); justify-items: start; } @media (min-width: 640px) { .pv-page { max-width: 390px; margin-inline: auto; } } /* 이름표와 휴대폰 틀을 틀 폭으로 묶어 640px 이상에서 가운데(한쪽 빈 상자). 좁은 화면은 시작선 16(390px 수렴) */
+  .pv-cap { margin: 0; font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-phone { position: relative; display: flex; flex-direction: column; width: 390px; max-width: 100%; margin-inline: auto; height: 520px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-xl); overflow: hidden; container-type: inline-size; contain: layout; background: var(--cherrie-bg); }
+  .pv-top { flex: none; height: 56px; padding: 0 var(--cherrie-space-16); background: var(--cherrie-surface); border-bottom: 1px solid var(--cherrie-border); }
+  .pv-screen { flex: 1; min-height: 0; overflow-y: auto; padding: var(--cherrie-space-16); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/MobileNav.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-page">
   <p class="pv-cap">눌러 보기 — 아래 탭을 누르면 선택이 바뀌고(아이콘 색과 글자 굵기), 오른쪽 위 단추는 전체 화면 메뉴를 연다</p>
   <div class="pv-phone" data-example="하단 탭과 전체 메뉴" data-example-unwrap>
-    <div class="pv-top ui-cluster ui-cluster--8 ui-cluster--between ui-cluster--nowrap"><h1 class="ui-heading ui-heading--3" id="mn-title">홈</h1><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-open="mn-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="ui-icon" data-icon="list"></i></button></div>
-    <main class="pv-screen ui-stack ui-stack--8"><h2 class="ui-heading ui-heading--2" id="mn-head">오늘 할 일</h2><p class="ui-text ui-text--muted" id="mn-text">아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.</p></main>
-    <nav class="ui-mobile-nav" data-ui="mobile-nav" data-select aria-label="하단 메뉴">
-      <a class="ui-mobile-nav__item" href="#" aria-current="page"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="house"></i></span><span class="ui-mobile-nav__label">홈</span></a>
-      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="magnifying-glass"></i></span><span class="ui-mobile-nav__label">검색</span></a>
-      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="chat-circle"></i></span><span class="ui-mobile-nav__label">메시지</span></a>
-      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="bell"></i></span><span class="ui-mobile-nav__label">알림</span></a>
-      <a class="ui-mobile-nav__item" href="#"><span class="ui-mobile-nav__icon"><i class="ui-icon" data-icon="user"></i></span><span class="ui-mobile-nav__label">내 정보</span></a>
+    <div class="pv-top cherrie-cluster cherrie-cluster--8 cherrie-cluster--between cherrie-cluster--nowrap"><h1 class="cherrie-heading cherrie-heading--3" id="mn-title">홈</h1><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-open="mn-menu" aria-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false"><i class="cherrie-icon" data-icon="list"></i></button></div>
+    <main class="pv-screen cherrie-stack cherrie-stack--8"><h2 class="cherrie-heading cherrie-heading--2" id="mn-head">오늘 할 일</h2><p class="cherrie-text cherrie-text--muted" id="mn-text">아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.</p></main>
+    <nav class="cherrie-mobile-nav" data-cherrie="mobile-nav" data-select aria-label="하단 메뉴">
+      <a class="cherrie-mobile-nav__item" href="#" aria-current="page"><span class="cherrie-mobile-nav__icon"><i class="cherrie-icon" data-icon="house"></i></span><span class="cherrie-mobile-nav__label">홈</span></a>
+      <a class="cherrie-mobile-nav__item" href="#"><span class="cherrie-mobile-nav__icon"><i class="cherrie-icon" data-icon="magnifying-glass"></i></span><span class="cherrie-mobile-nav__label">검색</span></a>
+      <a class="cherrie-mobile-nav__item" href="#"><span class="cherrie-mobile-nav__icon"><i class="cherrie-icon" data-icon="chat-circle"></i></span><span class="cherrie-mobile-nav__label">메시지</span></a>
+      <a class="cherrie-mobile-nav__item" href="#"><span class="cherrie-mobile-nav__icon"><i class="cherrie-icon" data-icon="bell"></i></span><span class="cherrie-mobile-nav__label">알림</span></a>
+      <a class="cherrie-mobile-nav__item" href="#"><span class="cherrie-mobile-nav__icon"><i class="cherrie-icon" data-icon="user"></i></span><span class="cherrie-mobile-nav__label">내 정보</span></a>
     </nav>
-    <dialog class="ui-mobile-menu" id="mn-menu" data-ui="mobile-menu" aria-label="전체 메뉴">
-      <div class="ui-mobile-menu__panel">
-        <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">메뉴</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-        <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
+    <dialog class="cherrie-mobile-menu" id="mn-menu" data-cherrie="mobile-menu" aria-label="전체 메뉴">
+      <div class="cherrie-mobile-menu__panel">
+        <div class="cherrie-mobile-menu__head"><p class="cherrie-mobile-menu__title">메뉴</p><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+        <nav class="cherrie-mobile-menu__body" aria-label="전체 메뉴">
           <div>
-            <p class="ui-mobile-menu__group-title">서비스</p>
-            <ul class="ui-mobile-menu__list">
-              <li><a class="ui-mobile-menu__link" href="#" aria-current="page">홈<i class="ui-icon" data-icon="caret-right"></i></a></li>
-              <li><a class="ui-mobile-menu__link" href="#">예약 내역<i class="ui-icon" data-icon="caret-right"></i></a></li>
-              <li><a class="ui-mobile-menu__link" href="#">결제 수단<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            <p class="cherrie-mobile-menu__group-title">서비스</p>
+            <ul class="cherrie-mobile-menu__list">
+              <li><a class="cherrie-mobile-menu__link" href="#" aria-current="page">홈<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+              <li><a class="cherrie-mobile-menu__link" href="#">예약 내역<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+              <li><a class="cherrie-mobile-menu__link" href="#">결제 수단<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
             </ul>
           </div>
           <div>
-            <p class="ui-mobile-menu__group-title">도움</p>
-            <ul class="ui-mobile-menu__list">
-              <li><a class="ui-mobile-menu__link" href="#">자주 묻는 질문<i class="ui-icon" data-icon="caret-right"></i></a></li>
-              <li><a class="ui-mobile-menu__link" href="#">문의하기<i class="ui-icon" data-icon="caret-right"></i></a></li>
+            <p class="cherrie-mobile-menu__group-title">도움</p>
+            <ul class="cherrie-mobile-menu__list">
+              <li><a class="cherrie-mobile-menu__link" href="#">자주 묻는 질문<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+              <li><a class="cherrie-mobile-menu__link" href="#">문의하기<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
             </ul>
           </div>
         </nav>
-        <div class="ui-mobile-menu__foot"><button type="button" class="ui-btn ui-btn--secondary ui-btn--lg" data-ui-close>로그아웃</button></div>
+        <div class="cherrie-mobile-menu__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--lg" data-cherrie-close>로그아웃</button></div>
       </div>
     </dialog>
   </div>
-  <p class="pv-cap">쪽이 많은 메뉴 — 본문 안에 ui-sidebar 나무(묶음 머리 · 접히는 하위 목록 · 지금 쪽)를 그대로 둔다. 메뉴를 연 상태 그대로 보인다</p>
+  <p class="pv-cap">쪽이 많은 메뉴 — 본문 안에 cherrie-sidebar 나무(묶음 머리 · 접히는 하위 목록 · 지금 쪽)를 그대로 둔다. 메뉴를 연 상태 그대로 보인다</p>
   <div class="pv-phone" data-example="쪽이 많은 메뉴">
-    <div class="ui-mobile-menu__panel" role="group" aria-label="전체 메뉴(열린 상태)">
-      <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">도움말</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-mobile-menu__body">
-        <nav class="ui-sidebar" data-ui="sidebar" aria-label="도움말 메뉴">
-          <div class="ui-sidebar__group">
-            <p class="ui-sidebar__group-title">시작</p>
-            <ul class="ui-sidebar__list">
-              <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">처음 쓰는 분께</span></a></li>
-              <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">요금 안내</span></a></li>
+    <div class="cherrie-mobile-menu__panel" role="group" aria-label="전체 메뉴(열린 상태)">
+      <div class="cherrie-mobile-menu__head"><p class="cherrie-mobile-menu__title">도움말</p><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-mobile-menu__body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="도움말 메뉴">
+          <div class="cherrie-sidebar__group">
+            <p class="cherrie-sidebar__group-title">시작</p>
+            <ul class="cherrie-sidebar__list">
+              <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">처음 쓰는 분께</span></a></li>
+              <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">요금 안내</span></a></li>
             </ul>
           </div>
-          <div class="ui-sidebar__group">
-            <p class="ui-sidebar__group-title">기능</p>
-            <ul class="ui-sidebar__list">
-              <li><button type="button" class="ui-sidebar__item" aria-expanded="true" aria-controls="mn-sub-book"><span class="ui-sidebar__label">예약</span><span class="ui-sidebar__count">3</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button>
-                <ul class="ui-sidebar__sub" id="mn-sub-book">
-                  <li><a class="ui-sidebar__sublink" href="#">예약 만들기</a></li>
-                  <li><a class="ui-sidebar__sublink" href="#" aria-current="page">예약 바꾸기</a></li>
-                  <li><a class="ui-sidebar__sublink" href="#">예약 취소</a></li>
+          <div class="cherrie-sidebar__group">
+            <p class="cherrie-sidebar__group-title">기능</p>
+            <ul class="cherrie-sidebar__list">
+              <li><button type="button" class="cherrie-sidebar__item" aria-expanded="true" aria-controls="mn-sub-book"><span class="cherrie-sidebar__label">예약</span><span class="cherrie-sidebar__count">3</span><span class="cherrie-sidebar__chevron" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></button>
+                <ul class="cherrie-sidebar__sub" id="mn-sub-book">
+                  <li><a class="cherrie-sidebar__sublink" href="#">예약 만들기</a></li>
+                  <li><a class="cherrie-sidebar__sublink" href="#" aria-current="page">예약 바꾸기</a></li>
+                  <li><a class="cherrie-sidebar__sublink" href="#">예약 취소</a></li>
                 </ul></li>
-              <li><button type="button" class="ui-sidebar__item" aria-expanded="false" aria-controls="mn-sub-pay"><span class="ui-sidebar__label">결제</span><span class="ui-sidebar__count">2</span><span class="ui-sidebar__chevron" aria-hidden="true"><i class="ui-icon" data-icon="caret-right"></i></span></button>
-                <ul class="ui-sidebar__sub" id="mn-sub-pay" hidden>
-                  <li><a class="ui-sidebar__sublink" href="#">결제 수단</a></li>
-                  <li><a class="ui-sidebar__sublink" href="#">영수증</a></li>
+              <li><button type="button" class="cherrie-sidebar__item" aria-expanded="false" aria-controls="mn-sub-pay"><span class="cherrie-sidebar__label">결제</span><span class="cherrie-sidebar__count">2</span><span class="cherrie-sidebar__chevron" aria-hidden="true"><i class="cherrie-icon" data-icon="caret-right"></i></span></button>
+                <ul class="cherrie-sidebar__sub" id="mn-sub-pay" hidden>
+                  <li><a class="cherrie-sidebar__sublink" href="#">결제 수단</a></li>
+                  <li><a class="cherrie-sidebar__sublink" href="#">영수증</a></li>
                 </ul></li>
             </ul>
           </div>
@@ -93,8 +93,8 @@
   (() => {
     const heads = { "홈": "오늘 할 일", "검색": "최근 검색", "메시지": "안 읽은 메시지", "알림": "새 소식", "내 정보": "계정" };
     const texts = { "홈": "아래 탭에서 화면을 고릅니다. 선택한 탭은 같은 선 아이콘의 색이 바뀌고 글자가 굵어집니다.", "검색": "찾을 말을 입력하는 화면입니다.", "메시지": "받은 메시지가 모이는 화면입니다.", "알림": "새 소식이 모이는 화면입니다.", "내 정보": "계정과 설정을 바꾸는 화면입니다." };
-    document.querySelector(".pv-phone").addEventListener("ui-mobile-nav:select", e => {
-      const name = e.detail.item.querySelector(".ui-mobile-nav__label").textContent;
+    document.querySelector(".pv-phone").addEventListener("cherrie-mobile-nav:select", e => {
+      const name = e.detail.item.querySelector(".cherrie-mobile-nav__label").textContent;
       document.getElementById("mn-title").textContent = name; document.getElementById("mn-head").textContent = heads[name]; document.getElementById("mn-text").textContent = texts[name];
     });
     document.addEventListener("click", e => { if (e.target.closest("a[href='#']")) e.preventDefault(); });

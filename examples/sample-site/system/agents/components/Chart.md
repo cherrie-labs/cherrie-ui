@@ -1,42 +1,44 @@
 # Chart
 
-Armatura 컴포넌트(분류: 데이터). 막대·선·스파크라인 차트. 라이브러리 없이 인라인 SVG로 그리고, 색은 `data-1`~`data-8` 토큰이라 테마가 바뀌어도 다시 그리지 않는다.
+Cherrie 컴포넌트(분류: 데이터). 막대·선·스파크라인 차트. 라이브러리 없이 인라인 SVG로 그리고, 색은 `data-1`~`data-8` 토큰이라 테마가 바뀌어도 다시 그리지 않는다.
 
-- 사람이 보는 쪽: <https://yjun1806.github.io/armatura/examples/sample-site/system/component.html?name=Chart>
-- 원천: <https://yjun1806.github.io/armatura/components/Chart/README.md>, <https://yjun1806.github.io/armatura/components/Chart/preview.html>
-- 짝 문서 전체 목록: <https://yjun1806.github.io/armatura/llms.txt>
+- 사람이 보는 쪽: <https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/component.html?name=Chart>
+- 원천: <https://cherrie-labs.github.io/cherrie-ui/components/Chart/README.md>, <https://cherrie-labs.github.io/cherrie-ui/components/Chart/preview.html>
+- 짝 문서 전체 목록: <https://cherrie-labs.github.io/cherrie-ui/llms.txt>
 
 ## 불러올 파일
 
-쓰는 부품만 받는다. 제품 저장소에서는 설치 명령으로 제품 폴더에 넣는다.
+쓰는 부품만 받는다. 제품 저장소에서는 CLI로 제품 폴더에 넣는다.
 
 ```bash
-curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
+npx @cherrie-labs/ui add Chart
 ```
 
-설치 명령은 제품 폴더 `armatura/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `armatura.css`·`armatura.js`, 규칙 요약 `AGENTS.armatura.md`, 받은 판과 부품을 적은 `armatura.json`을 넣는다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="armatura/armatura.css">`와 `<script src="armatura/armatura.js" defer></script>`로 부른다(경로는 제품에 맞춘다).
+CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품·아이콘)만 담은 `cherrie.css`·`cherrie.js`, 규칙 요약 `AGENTS.cherrie.md`, 받은 판과 부품을 적은 `cherrie.json`을 넣는다. Node 18 이상이 있어야 한다. 부품을 더하면 `add <이름>`, 빼면 `remove <이름>`, 판을 올리면 `update`를 같은 꼴로 돌린다. 두 파일은 기록으로 다시 만들므로 손으로 고치지 않는다. 미리보기 밖 아이콘은 `--icons <이름,…>`, 주석 없는 압축판은 `--min`을 붙인다. 화면은 `<link rel="stylesheet" href="cherrie/cherrie.css">`와 `<script src="cherrie/cherrie.js" defer></script>`로 부른다(경로는 제품에 맞춘다). 부품 짝 문서는 `npx @cherrie-labs/ui docs <부품>`으로도 읽는다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 10개(토큰 포함)와 스크립트 4개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 14.6KB · JS 약 15.3KB다(전체 압축판은 CSS 41.0KB · JS 117.5KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-labs/ui/css";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
+
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 10개(토큰 포함)와 스크립트 8개 · 아이콘 2개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 15.0KB · JS 약 38.2KB다(전체 압축판은 CSS 42.4KB · JS 168.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/cherrie-labs/cherrie-ui/releases>에 있다.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/card.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/chart.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/segmented.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/stat.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.1.<N>/dist/parts/css/zz-reduced-motion.min.css">
-<script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-down.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/icons/arrow-up.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/02-format.min.js,gh/yjun1806/armatura@v0.1.<N>/dist/parts/js/chart.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/tokens.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/00-base.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/button.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/card.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/chart.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/icon.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/segmented.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/stat.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/table.min.css,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
+<script src="https://cdn.jsdelivr.net/combine/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/00-core.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/icons/arrow-down.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/icons/arrow-up.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/02-format.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/chart.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/h-runtime.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/h-chart.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/h-segmented.min.js,gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/parts/js/h-start.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `arrow-down`, `arrow-up`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 설치 명령에는 `--icons <이름,…>`을 붙이고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `arrow-down`, `arrow-up`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx @cherrie-labs/ui add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Cherrie: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
 전체 파일은 시험하거나 여러 부품을 넓게 쓸 때 부른다. 공개 주소는 저장소 `main`을 내보내므로 PR이 병합될 때마다 바뀐다. 제품에는 판을 고정한 주소를 부르거나 그 판의 파일을 내려받는다.
 
-판은 `v0.1.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/yjun1806/armatura/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/yjun1806/armatura/releases/download/v0.1.<N>/armatura.min.css`(스크립트는 `armatura.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Armatura @v0.1.<N> …`)가 찍혀 있다.
+판은 `v0.2.<N>` 꼴이고, PR이 병합될 때마다 N이 하나씩 오른다. 판 목록과 판마다 바뀐 내용은 <https://github.com/cherrie-labs/cherrie-ui/releases>에 있다. 판 고정 주소의 `<N>`에 고른 판 번호를 넣는다. 내려받으려면 `curl -fsSLO https://github.com/cherrie-labs/cherrie-ui/releases/download/v0.2.<N>/cherrie.min.css`(스크립트는 `cherrie.min.js`, 주석이 있는 원본은 `.min`을 뺀 이름)로 그 판의 릴리스 파일을 받는다. 릴리스 파일은 첫 줄에 판 머리(`/* Cherrie @v0.2.<N> …`)가 찍혀 있다.
 
-| 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 복사 경로(Armatura 저장소 안) |
+| 무엇 | 공개 주소(시험용) | 판 고정 주소(제품용) | 원본 저장소 안 경로 |
 | --- | --- | --- | --- |
-| CSS(토큰 포함) | https://yjun1806.github.io/armatura/dist/armatura.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.css | `dist/armatura.css` |
-| 스크립트 | https://yjun1806.github.io/armatura/dist/armatura.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.js | `dist/armatura.js` |
-| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://yjun1806.github.io/armatura/dist/armatura.min.css | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.css | `dist/armatura.min.css` |
-| 스크립트 압축판 | https://yjun1806.github.io/armatura/dist/armatura.min.js | https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.<N>/dist/armatura.min.js | `dist/armatura.min.js` |
+| CSS(토큰 포함) | https://cherrie-labs.github.io/cherrie-ui/dist/cherrie.css | https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/cherrie.css | `dist/cherrie.css` |
+| 스크립트 | https://cherrie-labs.github.io/cherrie-ui/dist/cherrie.js | https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/cherrie.js | `dist/cherrie.js` |
+| CSS 압축판(토큰 포함, 주석·빈칸 없음) | https://cherrie-labs.github.io/cherrie-ui/dist/cherrie.min.css | https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/cherrie.min.css | `dist/cherrie.min.css` |
+| 스크립트 압축판 | https://cherrie-labs.github.io/cherrie-ui/dist/cherrie.min.js | https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.2.<N>/dist/cherrie.min.js | `dist/cherrie.min.js` |
 | 본문 글꼴 Pretendard | https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css | 왼쪽과 같다 | 없음(CDN) |
 | 코드 글꼴 IBM Plex Mono | https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap | 왼쪽과 같다 | 없음(CDN) |
 
@@ -48,88 +50,88 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="armatura.css">
+<link rel="stylesheet" href="cherrie/cherrie.css">
 </head>
-<body class="ui-root">
-  <main class="ui-page">
-    <header class="ui-page-header">
-      <div class="ui-page-header__row">
-        <h1 class="ui-page-header__title">쪽 제목</h1>
-        <div class="ui-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
+<body class="cherrie-root">
+  <main class="cherrie-page">
+    <header class="cherrie-page-header">
+      <div class="cherrie-page-header__row">
+        <h1 class="cherrie-page-header__title">쪽 제목</h1>
+        <div class="cherrie-page-header__actions"><!-- 쪽 동작 단추(있으면) --></div>
       </div>
-      <p class="ui-page-header__desc">쪽 설명 한 줄</p>
+      <p class="cherrie-page-header__desc">쪽 설명 한 줄</p>
     </header>
     <!-- 아래 「마크업」을 여기에 둔다. 절이 여럿이면 Section, 입력 칸 묶음은 FormLayout 으로 묶는다 -->
   </main>
-  <script src="armatura.js"></script>
+  <script src="cherrie/cherrie.js" defer></script>
 </body>
 </html>
 ```
 
-한 쪽 화면은 쪽 틀 `ui-page`(쪽 머리 `ui-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md)·[Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
+한 쪽 화면은 쪽 틀 `cherrie-page`(쪽 머리 `cherrie-page-header`)에 담는다. 쪽 틀과 절의 마크업은 [Page](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Page.md)·[Section](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Section.md) README 「마크업」 첫 코드 그대로다:
 
 `Page`:
 
 ```html
 <!-- 상단 막대 사이트: 한 열 쪽 -->
-<header class="ui-top-nav">…</header>
-<main class="ui-page">
-  <header class="ui-page-header">…</header>
+<header class="cherrie-top-nav">…</header>
+<main class="cherrie-page">
+  <header class="cherrie-page-header">…</header>
   …덩어리 또는 절…
 </main>
 
 <!-- 앱 틀 사이트: 본문 안의 쪽. 여백은 앱 틀 본문이 준다 -->
-<main class="ui-app-shell__main">
-  <div class="ui-page" data-frame="read">
-    <header class="ui-page-header">…</header>
-    <div class="ui-page__body">…절…</div>
-    <aside class="ui-page__aside"><nav class="ui-toc ui-toc--sticky" data-ui="toc">…</nav></aside>
+<main class="cherrie-app-shell__main">
+  <div class="cherrie-page" data-frame="read">
+    <header class="cherrie-page-header">…</header>
+    <div class="cherrie-page__body">…절…</div>
+    <aside class="cherrie-page__aside"><nav class="cherrie-toc cherrie-toc--sticky" data-cherrie="toc">…</nav></aside>
   </div>
 </main>
 
 <!-- 띠 쪽 -->
-<main class="ui-page" data-frame="bands">
-  <section class="ui-band">…</section>
-  <section class="ui-band ui-band--subtle">…</section>
+<main class="cherrie-page" data-frame="bands">
+  <section class="cherrie-band">…</section>
+  <section class="cherrie-band cherrie-band--subtle">…</section>
 </main>
 
 <!-- 왼쪽 탐색이 있는 문서 사이트 -->
-<header class="ui-top-nav ui-top-nav--full">…</header>
-<div class="ui-page-shell">
-  <nav class="ui-page-shell__nav" aria-label="문서 탐색"><div class="ui-sidebar">…</div></nav>
-  <main class="ui-page" data-frame="read">…</main>
+<header class="cherrie-top-nav cherrie-top-nav--full">…</header>
+<div class="cherrie-page-shell">
+  <nav class="cherrie-page-shell__nav" aria-label="문서 탐색"><div class="cherrie-sidebar">…</div></nav>
+  <main class="cherrie-page" data-frame="read">…</main>
 </div>
 ```
 
 `Section`:
 
 ```html
-<section class="ui-section" aria-labelledby="s-open">
-  <div class="ui-section__header">
-    <div class="ui-section__heading">
-      <p class="ui-section__eyebrow">이번 주</p>
-      <div class="ui-section__titleline">
-        <h2 class="ui-section__title" id="s-open">열린 항목</h2>
-        <span class="ui-section__count">3</span>
+<section class="cherrie-section" aria-labelledby="s-open">
+  <div class="cherrie-section__header">
+    <div class="cherrie-section__heading">
+      <p class="cherrie-section__eyebrow">이번 주</p>
+      <div class="cherrie-section__titleline">
+        <h2 class="cherrie-section__title" id="s-open">열린 항목</h2>
+        <span class="cherrie-section__count">3</span>
       </div>
-      <p class="ui-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
+      <p class="cherrie-section__desc">아직 끝나지 않은 일을 보여 줍니다.</p>
     </div>
-    <div class="ui-section__actions">
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">항목 추가</button>
+    <div class="cherrie-section__actions">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">항목 추가</button>
     </div>
   </div>
   …내용…
 </section>
 ```
 
-- `class="ui-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
-- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
-- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 `armatura.css` 뒤에 `https://yjun1806.github.io/armatura/themes/<id>.css`를 더 불러온다([테마](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/themes.md)).
-- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `button.css`, `card.css`, `chart.css`, `icon.css`, `segmented.css`, `stat.css`, `table.css`, `zz-reduced-motion.css`. 전용 스크립트: `02-format.js`, `chart.js`. 아이콘: `arrow-down`, `arrow-up`.
-- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--`를 붙여 `var(--space-16)`·`var(--border)`·`var(--text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
-- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)).
-- 배치 분류 부품: [Accordion](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Card.md), [Cluster](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Cluster.md), [Container](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Container.md), [Divider](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Frame.md), [Grid](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Grid.md), [Lines](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Lines.md), [Link](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Link.md), [Page](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Section.md), [Stack](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stack.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md), [Tabs](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `ui-cluster`, 세로 쌓기는 `ui-stack`, 칸 나누기는 `ui-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
-- 아이콘(`<i class="ui-icon" data-icon="<이름>"></i>`)은 `armatura.js`가 svg 로 바꾼다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 118개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `github-logo` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
+- `class="cherrie-root"`를 앱 바깥 요소에 단다. `data-theme`은 `light`·`dark`이고, 없으면 시스템 설정을 따른다.
+- `data-density`는 `compact` · `regular` · `spacious`다. 사이트 하나에 밀도 하나다([간격과 밀도](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/space.md)).
+- 견본 테마(`ink`(먹) · `forest`(숲) · `plum`(자두))를 쓰려면 Cherrie CSS 뒤에 `https://cherrie-labs.github.io/cherrie-ui/themes/<id>.css`를 더 불러온다([테마](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/themes.md)).
+- 묶음 주소에 든 원천 파일. CSS 조각: `00-base.css`, `button.css`, `card.css`, `chart.css`, `icon.css`, `segmented.css`, `stat.css`, `table.css`, `zz-reduced-motion.css`. 전용 스크립트: `02-format.js`, `chart.js`, `h-chart.js`, `h-runtime.js`, `h-segmented.js`, `h-start.js`. 아이콘: `arrow-down`, `arrow-up`.
+- 토큰은 CSS 변수로 읽는다: 토큰 이름 앞에 `--cherrie-`를 붙여 `var(--cherrie-space-16)`·`var(--cherrie-border)`·`var(--cherrie-text-2)`처럼 쓴다. 아래 역할 토큰 밖의 이름(`control-md` 같은 원시 크기, 색)의 값과 쓰임은 [토큰](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/tokens.md)에서 가는 기초 쪽 짝 문서의 토큰 표에 있다.
+- 화면을 조립하는 간격·여백·높이·글자는 밀도 역할 토큰 28개다: `gap-tight` · `gap-item` · `gap-group` · `gap-block` · `gap-section` · `gap-aside` · `page-pad-top` · `page-pad-bottom` · `page-gutter` · `band-pad` · `pad-box-block` · `pad-box-inline` · `pad-row-block` · `control-h` · `control-icon` · `control-h-row` · `row-h` · `copy-body` · `copy-prose` · `copy-lead` · `copy-cell` · `copy-card` · `heading-page` · `heading-section` · `heading-card` · `heading-prose-2` · `heading-prose-3` · `read-max`. 원시 간격(`space-*`)은 부품 안쪽 고정 치수에만 쓴다([간격과 밀도](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/space.md)).
+- 배치 분류 부품: [Accordion](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Accordion.md), [AppShell](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/AppShell.md), [AspectRatio](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/AspectRatio.md), [Card](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Card.md), [Cluster](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Cluster.md), [Container](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Container.md), [Divider](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Divider.md), [FormLayout](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/FormLayout.md), [Frame](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Frame.md), [Grid](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Grid.md), [Lines](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Lines.md), [Link](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Link.md), [Page](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Page.md), [ScrollArea](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/ScrollArea.md), [Section](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Section.md), [Stack](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Stack.md), [Table](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Table.md), [Tabs](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Tabs.md). 가로 줄은 `cherrie-cluster`, 세로 쌓기는 `cherrie-stack`, 칸 나누기는 `cherrie-grid`이고, 클래스와 변형은 각 짝 문서에 있다.
+- 아이콘(`<i class="cherrie-icon" data-icon="<이름>"></i>`)은 Cherrie 스크립트(`cherrie.js`)가 svg 로 바꾼다. `@cherrie-labs/ui/react`의 부품은 svg 를 직접 그린다. 스크립트를 빼면 아이콘이 비어 보인다. 묶음 주소로 받았으면 그 묶음에 든 아이콘만 그려지므로, 다른 이름은 「불러올 파일」 첫 절대로 묶음에 더한다. 쓸 수 있는 이름 118개: `archive` · `arrow-clockwise` · `arrow-counter-clockwise` · `arrow-down` · `arrow-left` · `arrow-right` · `arrow-u-up-left` · `arrow-u-up-right` · `arrow-up` · `article` · `bell` · `bounding-box` · `brackets-curly` · `calendar-blank` · `calendar-plus` · `calendar-x` · `cards` · `caret-down` · `caret-left` · `caret-right` · `caret-up` · `chart-bar` · `chat-circle` · `chat-text` · `check` · `check-circle` · `check-square` · `clock` · `clock-counter-clockwise` · `columns` · `compass` · `copy` · `corners-in` · `cube` · `cursor-click` · `dots-three` · `dots-three-vertical` · `download-simple` · `export` · `eye` · `eye-slash` · `file` · `file-text` · `folder` · `folder-open` · `funnel` · `gear` · `git-pull-request` · `github-logo` · `globe-hemisphere-east` · `globe-simple` · `heart` · `house` · `image` · `info` · `layout` · `link-simple` · `list` · `list-bullets` · `lock-simple` · `magnifying-glass` · `magnifying-glass-minus` · `magnifying-glass-plus` · `map-pin` · `minus` · `moon` · `palette` · `paperclip` · `pause` · `pencil-simple` · `person-arms-spread` · `play` · `plus` · `puzzle-piece` · `question` · `quotes` · `receipt` · `rocket-launch` · `ruler` · `shapes` · `shield-check` · `shopping-bag` · `shopping-cart` · `sidebar-simple` · `sign-out` · `signpost` · `sort-ascending` · `sparkle` · `squares-four` · `stack` · `star` · `storefront` · `sun` · `swatches` · `table` · `text-aa` · `text-align-center` · `text-align-left` · `text-align-right` · `text-b` · `text-italic` · `text-underline` · `textbox` · `timer` · `trash` · `tray` · `truck` · `upload-simple` · `user` · `user-circle` · `users` · `wallet` · `warning` · `warning-circle` · `wave-sine` · `wifi-slash` · `x` · `x-circle`.
 
 ## 언제 쓰나
 
@@ -153,10 +155,10 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 
 ## 마크업
 
-선언형이다. 요소에 `data-ui="chart"`를 달고 안에 JSON을 넣는다.
+선언형이다. 요소에 `data-cherrie="chart"`를 달고 안에 JSON을 넣는다.
 
 ```html
-<div data-ui="chart">
+<div data-cherrie="chart">
   <script type="application/json" data-chart-spec>
     {"type":"bar","title":"월별 매출","subtitle":"단위: 원","locale":"ko-KR",
      "x":{"key":"month","type":"time","format":"month"},
@@ -167,20 +169,20 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 </div>
 ```
 
-스크립트에서는 `Armatura.chart.render(el, spec)`다. 다시 그리려면 `Armatura.chart.update(el, { texture: true })`처럼 바꿀 것만 준다. 둘 다 `{ update, destroy }`를 돌려준다.
+스크립트에서는 `Cherrie.chart.render(el, spec)`다. 다시 그리려면 `Cherrie.chart.update(el, { texture: true })`처럼 바꿀 것만 준다. 둘 다 `{ update, destroy }`를 돌려준다.
 
 ## 예시 묶음
 
-`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://yjun1806.github.io/armatura/components/Chart/preview.html?example=<이름>`을 연다.
+`preview.html`의 예시 묶음(`data-example`) 코드 그대로다. 하나만 보려면 `https://cherrie-labs.github.io/cherrie-ui/components/Chart/preview.html?example=<이름>`을 연다.
 
 ### 질감과 범례
 
-범례를 누르면 계열이 꺼지고, Shift+누름은 그 계열만 남긴다. 차트 위에서 좌우 방향키로 값을 읽는다. Armatura.chart.update(차트, { texture: true })는 45°·135° 빗금으로도 계열을 가른다
+범례를 누르면 계열이 꺼지고, Shift+누름은 그 계열만 남긴다. 차트 위에서 좌우 방향키로 값을 읽는다. Cherrie.chart.update(차트, { texture: true })는 45°·135° 빗금으로도 계열을 가른다
 
 ```html
-<button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="texture-toggle" aria-pressed="false">질감 켜기</button>
-<div class="ui-card">
-  <div data-ui="chart" id="texture-chart">
+<button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="texture-toggle" aria-pressed="false">질감 켜기</button>
+<div class="cherrie-card">
+  <div data-cherrie="chart" id="texture-chart">
     <script type="application/json" data-chart-spec>
       {"type":"bar","title":"분기별 매출","subtitle":"단위: 원","locale":"ko-KR",
        "x":{"key":"q","type":"category"},
@@ -196,13 +198,13 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 </div>
 <script>
   (() => {
-    /* 단추가 질감을 켜고 끈다. Armatura.chart.update 는 바꿀 값만 받아 다시 그린다 */
+    /* 단추가 질감을 켜고 끈다. Cherrie.chart.update 는 바꿀 값만 받아 다시 그린다 */
     const toggle = document.getElementById("texture-toggle");
     toggle.addEventListener("click", () => {
       const on = toggle.getAttribute("aria-pressed") !== "true";
       toggle.setAttribute("aria-pressed", String(on));
       toggle.textContent = on ? "질감 끄기" : "질감 켜기";
-      Armatura.chart.update(document.getElementById("texture-chart"), { texture: on });
+      Cherrie.chart.update(document.getElementById("texture-chart"), { texture: on });
     });
   })();
 </script>
@@ -213,8 +215,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 다섯 계열 + 「기타」(회색)
 
 ```html
-<div class="ui-card">
-  <div data-ui="chart">
+<div class="cherrie-card">
+  <div data-cherrie="chart">
     <script type="application/json" data-chart-spec>
       {"type":"bar","stacked":true,"title":"채널별 방문 수","subtitle":"월 합계","locale":"ko-KR",
        "x":{"key":"m","type":"time","format":"month"},
@@ -238,8 +240,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 세 계열 · 한국어 줄임(만·억)
 
 ```html
-<div class="ui-card">
-  <div data-ui="chart">
+<div class="cherrie-card">
+  <div data-cherrie="chart">
     <script type="application/json" data-chart-spec>
       {"type":"bar","title":"월별 매출","subtitle":"단위: 원","locale":"ko-KR",
        "x":{"key":"month","type":"time","format":"month"},
@@ -268,8 +270,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 지금 계열(key)과 비교 계열(회색) · 끝나지 않은 구간은 점선(partialFrom)
 
 ```html
-<div class="ui-card">
-  <div data-ui="chart">
+<div class="cherrie-card">
+  <div data-cherrie="chart">
     <script type="application/json" data-chart-spec>
       {"type":"line","title":"주별 매출","subtitle":"단위: 원","locale":"ko-KR","partialFrom":"12월 1주",
        "x":{"key":"w","type":"category"},
@@ -291,8 +293,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 이번 달만 집계 중(행의 partial: true)이라 옅고, highlight 로 그 막대 하나만 key
 
 ```html
-<div class="ui-card">
-  <div data-ui="chart">
+<div class="cherrie-card">
+  <div data-cherrie="chart">
     <script type="application/json" data-chart-spec>
       {"type":"bar","height":200,"title":"월별 주문 수","subtitle":"단위: 건","locale":"ko-KR",
        "x":{"key":"m","type":"time","format":"month"},
@@ -310,8 +312,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 막대 색은 그대로 두고 값 라벨 뒤에 「 · 예산 넘음」을 상태 글자색으로 붙인다. 이번 달은 집계 중(partial)이라 옅다
 
 ```html
-<div class="ui-card">
-  <div data-ui="chart">
+<div class="cherrie-card">
+  <div data-cherrie="chart">
     <script type="application/json" data-chart-spec>{"type":"bar","horizontal":true,"height":200,"title":"분류별 지출","subtitle":"단위: 원","locale":"ko-KR","x":{"key":"cat","type":"category"},"series":[{"key":"amount","label":"지출"}],"y":{"format":"number","unit":"원"},"data":[{"cat":"식비","amount":212000},{"cat":"의료","amount":238000,"note":"예산 넘음","tone":"danger"},{"cat":"교통","amount":96000},{"cat":"선물","amount":50000,"note":"예산 넘음","tone":"danger","partial":true}]}</script>
   </div>
 </div>
@@ -322,7 +324,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 두 계열 · 30일 · 영어 줄임(K) · 끝 라벨은 자리가 있을 때만
 
 ```html
-<div class="ui-card">
+<div class="cherrie-card">
   <div id="dau-chart"></div>
 </div>
 <script>
@@ -336,7 +338,7 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
       const app = Math.round((3900 + i * 120 + Math.cos(i * 0.7) * 300) * wk);
       rows.push({ day: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, web, app });
     }
-    Armatura.chart.render(document.getElementById("dau-chart"), {
+    Cherrie.chart.render(document.getElementById("dau-chart"), {
       type: "line", title: "Daily active users", subtitle: "Last 30 days", locale: "en-US",
       x: { key: "day", type: "time" },
       series: [{ key: "web", label: "Web" }, { key: "app", label: "App" }],
@@ -351,8 +353,8 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 한 계열(범례 없음, 제목이 이름) · 값은 끝에
 
 ```html
-<div class="ui-card">
-  <div data-ui="chart">
+<div class="cherrie-card">
+  <div data-cherrie="chart">
     <script type="application/json" data-chart-spec>
       {"type":"bar","horizontal":true,"title":"지역별 주문 수","subtitle":"2026년 3분기","locale":"ko-KR",
        "x":{"key":"region","type":"category","label":"지역"},
@@ -373,12 +375,12 @@ curl -fsSL https://yjun1806.github.io/armatura/install.sh | sh -s -- add Chart
 Stat 타일 안 (축 없이 선 하나, 마지막 점)
 
 ```html
-<div class="ui-stat-group">
-  <div class="ui-stat">
-    <div class="ui-stat__label">방문자</div>
-    <div class="ui-stat__value"><span class="ui-stat__number">12.8</span><span class="ui-stat__unit">만 명</span></div>
-    <div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="ui-stat__vs">지난주보다</span></div>
-    <div class="ui-stat__spark" data-ui="chart">
+<div class="cherrie-stat-group">
+  <div class="cherrie-stat">
+    <div class="cherrie-stat__label">방문자</div>
+    <div class="cherrie-stat__value"><span class="cherrie-stat__number">12.8</span><span class="cherrie-stat__unit">만 명</span></div>
+    <div class="cherrie-stat__delta cherrie-stat__delta--success"><i class="cherrie-icon" data-icon="arrow-up"></i><span>12.4%</span><span class="cherrie-stat__vs">지난주보다</span></div>
+    <div class="cherrie-stat__spark" data-cherrie="chart">
       <script type="application/json" data-chart-spec>
         {"type":"sparkline","title":"방문자 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"방문자"}],
          "y":{"format":"number","unit":"명"},
@@ -386,11 +388,11 @@ Stat 타일 안 (축 없이 선 하나, 마지막 점)
       </script>
     </div>
   </div>
-  <div class="ui-stat">
-    <div class="ui-stat__label">결제 금액</div>
-    <div class="ui-stat__value"><span class="ui-stat__number">3.9</span><span class="ui-stat__unit">억 원</span></div>
-    <div class="ui-stat__delta ui-stat__delta--danger"><i class="ui-icon" data-icon="arrow-down"></i><span>3.1%</span><span class="ui-stat__vs">지난주보다</span></div>
-    <div class="ui-stat__spark" data-ui="chart">
+  <div class="cherrie-stat">
+    <div class="cherrie-stat__label">결제 금액</div>
+    <div class="cherrie-stat__value"><span class="cherrie-stat__number">3.9</span><span class="cherrie-stat__unit">억 원</span></div>
+    <div class="cherrie-stat__delta cherrie-stat__delta--danger"><i class="cherrie-icon" data-icon="arrow-down"></i><span>3.1%</span><span class="cherrie-stat__vs">지난주보다</span></div>
+    <div class="cherrie-stat__spark" data-cherrie="chart">
       <script type="application/json" data-chart-spec>
         {"type":"sparkline","title":"결제 금액 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"결제 금액"}],
          "y":{"format":"currency"},
@@ -398,11 +400,11 @@ Stat 타일 안 (축 없이 선 하나, 마지막 점)
       </script>
     </div>
   </div>
-  <div class="ui-stat">
-    <div class="ui-stat__label">ACTIVE USERS</div>
-    <div class="ui-stat__value"><span class="ui-stat__number">12.3K</span></div>
-    <div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>4.2%</span><span class="ui-stat__vs">vs last week</span></div>
-    <div class="ui-stat__spark" data-ui="chart">
+  <div class="cherrie-stat">
+    <div class="cherrie-stat__label">ACTIVE USERS</div>
+    <div class="cherrie-stat__value"><span class="cherrie-stat__number">12.3K</span></div>
+    <div class="cherrie-stat__delta cherrie-stat__delta--success"><i class="cherrie-icon" data-icon="arrow-up"></i><span>4.2%</span><span class="cherrie-stat__vs">vs last week</span></div>
+    <div class="cherrie-stat__spark" data-cherrie="chart">
       <script type="application/json" data-chart-spec>
         {"type":"sparkline","title":"Active users, last 12 days","locale":"en-US","x":{"key":"d","type":"time"},"series":[{"key":"v","label":"Active users"}],
          "y":{"format":"number"},
@@ -418,8 +420,8 @@ Stat 타일 안 (축 없이 선 하나, 마지막 점)
 부분과 전체 · 가로 · 네 계열
 
 ```html
-<div class="ui-card">
-  <div data-ui="chart">
+<div class="cherrie-card">
+  <div data-cherrie="chart">
     <script type="application/json" data-chart-spec>
       {"type":"share","title":"결제 수단 비중","subtitle":"분기별, 결제 건수 기준","locale":"ko-KR",
        "x":{"key":"q","type":"category","label":"분기"},
@@ -446,7 +448,7 @@ Stat 타일 안 (축 없이 선 하나, 마지막 점)
 - 막대 차트는 0에서 시작한다. `y.min`은 선에만 먹는다.
 
 ```html
-<div data-ui="chart">
+<div data-cherrie="chart">
   <script type="application/json" data-chart-spec>
     {"type":"bar","title":"월별 매출","subtitle":"단위: 만 원","locale":"ko-KR",
      "x":{"key":"month","type":"category"},
@@ -464,12 +466,12 @@ Stat 타일 안 (축 없이 선 하나, 마지막 점)
 - 파이·도넛·이중 축·3D를 만들지 않는다.
 
 ```html
-<p style="color: var(--data-3); margin: 0">구독 매출 2,110만 원</p>
+<p style="color: var(--cherrie-data-3); margin: 0">구독 매출 2,110만 원</p>
 ```
 
 ## 좁은 폭
 
-README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md)와 [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md)를 따른다. 390px에서 가로 넘침이 없어야 한다.
+README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/layout.md)와 [간격과 밀도](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/space.md)를 따른다. 390px에서 가로 넘침이 없어야 한다.
 
 ## 접근성
 
@@ -495,7 +497,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 | `partialFrom` | x 값 | 이 x 값부터 끝까지를 끝나지 않은 구간(집계 중)으로 그린다. 행마다 `partial: true`를 달아도 된다 |
 | `data[].note` · `data[].tone` | 글자 · `"danger"` `"warning"` `"success"` `"info"` | 상태 글자. 막대 값 라벨 뒤에 「 · note」를 tone 글자색(`danger-text` 등) 600으로 붙이고, 툴팁 제목에도 붙인다. 막대 색은 바꾸지 않는다 — 차트의 상태는 색이 아니라 글자로 알린다. 예: `{ cat: "의료", amount: 380000, note: "예산 넘음", tone: "danger" }` |
 | `highlight` | x 값 | 계열이 하나인 막대 차트에서 이 x 값의 막대 하나만 `key` 색으로 칠한다(오늘·선택된 막대). 계열이 여럿이거나 누적·선 차트에서는 무시한다 |
-| `y` | `{ format, min, max, currency, unit }` | `format`은 `"number"` · `"compact"` · `"percent"`(값은 0.256 꼴 비율) · `"currency"`. 줄임은 `Armatura.format.compact`다 |
+| `y` | `{ format, min, max, currency, unit }` | `format`은 `"number"` · `"compact"` · `"percent"`(값은 0.256 꼴 비율) · `"currency"`. 줄임은 `Cherrie.format.compact`다 |
 | `stacked` | `true` · `"percent"` | 누적. `"percent"`는 한 칸을 100%로 맞춘다 |
 | `horizontal` | `true` | 가로 막대 |
 | `area` | `true` | 선 아래를 계열 색 10% 옅은 면으로 채운다(0부터 시작) |
@@ -517,7 +519,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 - 막대 값은 끝에 쓰되, 한 계열이거나 누적 합계일 때 항목이 12개 이하이고 글자가 들어갈 자리가 있을 때만 쓴다. 자리가 없으면 쓰지 않고 툴팁과 표가 맡는다.
 - 가로 막대(계열 하나, 누적 아님)는 그림 폭이 480px보다 좁으면 축을 그리지 않고 행마다 이름·값을 막대 위 한 줄(이름 왼쪽, 값 오른쪽)로 올린다. 막대는 폭 전체를 쓰고 두께 12px다. 이름과 막대 사이는 4px, 막대와 다음 이름 사이는 16px다.
 - 막대 끝 값이 다음 격자선 위에 걸치면(「38만원」과 40만 선) 격자선을 그 값 상자만큼 끊어 그린다. 바탕을 칠하지 않으므로 판 색과 테마에 상관없이 맞다.
-- 차트가 놓인 바탕색은 `ui-chart`의 `--_surface`다. 값 이름표 글자 둘레선, 점 둘레 고리, 집계 중 막대 섞임색이 이 값을 쓴다. 기본은 본문 바탕 `bg`다. 카드·통계 칸(`ui-stat`)·앱 틀 상세(`ui-app-shell__detail`) 안은 `surface`, 대화상자·서랍·바닥 시트·팝오버·호버 카드 안은 `surface-raised`, `ui-card--sunken` 안은 `surface-sunken`, `ui-card--product` 안은 `bg`다. 600px 미만 이어 붙인 통계 띠(`ui-stat-group--joined`)의 칸 안은 칸 바탕(`--_cell-bg`, `bg`)을 따른다. 이 목록에 없는 면(제품이 칠한 바탕) 위에 차트를 두면 그 요소에 `.ui-chart { --_surface: 그 바탕색 }`을 둔다. 값이 바탕과 다르면 어두운 테마에서 이름표와 점마다 다른 색 테두리가 보인다.
+- 차트가 놓인 바탕색은 `cherrie-chart`의 `--_surface`다. 값 이름표 글자 둘레선, 점 둘레 고리, 집계 중 막대 섞임색이 이 값을 쓴다. 기본은 본문 바탕 `bg`다. 카드·통계 칸(`cherrie-stat`)·앱 틀 상세(`cherrie-app-shell__detail`) 안은 `surface`, 대화상자·서랍·바닥 시트·팝오버·호버 카드 안은 `surface-raised`, `cherrie-card--sunken` 안은 `surface-sunken`, `cherrie-card--product` 안은 `bg`다. 640px 미만 이어 붙인 통계 띠(`cherrie-stat-group--joined`)의 칸 안은 칸 바탕(`--_cell-bg`, `bg`)을 따른다. 이 목록에 없는 면(제품이 칠한 바탕) 위에 차트를 두면 그 요소에 `.cherrie-chart { --_surface: 그 바탕색 }`을 둔다. 값이 바탕과 다르면 어두운 테마에서 이름표와 점마다 다른 색 테두리가 보인다.
 - 선 끝 이름이 그려지면 범례는 같은 말을 되풀이하므로 숨긴다.
 - 선 끝 이름은 계열이 2~4개일 때 쓴다. 가장 긴 이름의 폭을 재서 그만큼 오른쪽 여백을 늘리고, 그러고도 그림 폭이 60%(최소 160px) 남으면 그린다. 넓은 화면과 390px에 같은 규칙이다. 자리가 없으면 쓰지 않고 범례(계열이 둘 이상이면 늘 있다)가 대신한다.
 - 끝 점끼리 14px 안에 붙으면 이름을 위아래로 벌려 놓는다(그림 위아래 4px까지). 벌릴 자리도 없으면 전부 접고 범례와 툴팁에 맡긴다.
@@ -566,32 +568,32 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 ## 스파크라인
 
-`type: "sparkline"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `ui-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다. 선 색은 `data-1`이다. 계열이 하나라 `role: "current"`를 달아도 `key`가 되지 않는다.
+`type: "sparkline"`은 축·격자·범례·제목이 없는 선 하나다. 첫 계열만 그리고 마지막 점에 점을 찍는다. `Stat` 안에서는 `cherrie-stat__spark` 요소에 달아 쓴다. 마우스를 올리거나 방향키로 옮기면 그 시점의 값이 위로 뜬다. `title`은 화면에 보이지 않고 낭독용 이름이 된다. 선 색은 `data-1`이다. 계열이 하나라 `role: "current"`를 달아도 `key`가 되지 않는다.
 
 ## 관련
 
-- 관련 부품(README 글에 나온 차례): [Stat](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Stat.md), [Table](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/components/Table.md)
-- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/space.md), [레이아웃](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/layout.md), [그림자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/shadow.md), [글자](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/type.md), [모서리](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/radius.md), [색](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/color.md), [움직임](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/motion.md), [접근성](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/foundations/accessibility.md)
-- 원칙: [원칙](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/patterns.md)
+- 관련 부품(README 글에 나온 차례): [Stat](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Stat.md), [Table](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/components/Table.md)
+- 기초 규칙(이 부품이 읽는 토큰의 쪽): [간격과 밀도](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/space.md), [레이아웃](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/layout.md), [그림자](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/shadow.md), [글자](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/type.md), [모서리](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/radius.md), [색](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/color.md), [움직임](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/motion.md), [접근성](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/foundations/accessibility.md)
+- 원칙: [원칙](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/principles.md) · 문구: [문구](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/content.md) · 패턴: [패턴](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/patterns.md)
 
 ## 끝나면 확인할 것
 
 1. 콘솔 오류가 0개인지 본다.
-2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.ui-icon[data-icon]').length`가 `0`이면 `armatura.js`가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 Cherrie 스크립트가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Cherrie: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
 3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
-4. 색을 Armatura 토큰(`var(--text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
+4. 색을 Cherrie 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
 5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.
 6. 키보드 Tab 으로 조작 요소를 모두 지나가 본다. 포커스 윤곽(2px `focus-ring`)이 보이고, 글자 없는 단추에는 `aria-label`이 있어야 한다.
 7. 간격 규칙을 검사한다. 검사기는 `tokens.json`을 한 폴더 위에서 읽는다:
 
    ```sh
-   mkdir -p .armatura-check/scripts
-   curl -fsSL -o .armatura-check/scripts/check_spacing.py https://yjun1806.github.io/armatura/scripts/check_spacing.py
-   curl -fsSL -o .armatura-check/tokens.json https://yjun1806.github.io/armatura/tokens.json
-   python3 .armatura-check/scripts/check_spacing.py --root <화면 폴더> --verbose
+   mkdir -p .cherrie-check/scripts
+   curl -fsSL -o .cherrie-check/scripts/check_spacing.py https://cherrie-labs.github.io/cherrie-ui/scripts/check_spacing.py
+   curl -fsSL -o .cherrie-check/tokens.json https://cherrie-labs.github.io/cherrie-ui/tokens.json
+   python3 .cherrie-check/scripts/check_spacing.py --root <화면 폴더> --verbose
    ```
 
    나온 경고(원시 간격 `padding: 13px`, `data-density` 없음 등)를 고친다.
 8. 「하지 말 것」 목록을 한 줄씩 결과와 대조한다.
 
-브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `ui-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.
+브라우저나 웹을 쓸 수 없어 위 번호 가운데 돌리지 못한 것이 있으면, 그 대신 글로 대조한다. 쓴 `cherrie-` 클래스가 모두 이 문서나 관련 짝 문서에 나오는지, `style`과 `<style>`의 색·간격이 모두 `var(--…)`인지, 글자 없는 단추에 `aria-label`이 있는지 본다. 돌리지 못한 확인은 결과 보고에 적는다.

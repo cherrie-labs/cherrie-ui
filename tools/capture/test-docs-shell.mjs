@@ -42,13 +42,13 @@ function boxes() {
   const b = sel => {
     const el = [...document.querySelectorAll(sel)].find(e => e.getClientRects().length && !e.closest('[hidden]'));
     if (!el) return null;
-    const r = el.getBoundingClientRect(), nav = el.closest('.ui-page-shell__nav');
+    const r = el.getBoundingClientRect(), nav = el.closest('.cherrie-page-shell__nav');
     return { x: Math.round(r.left), y: Math.round(r.top + scrollY + (nav && nav !== el ? nav.scrollTop : 0)), w: Math.round(r.width), h: Math.round(r.height) };
   };
   return {
-    bar: b('.ui-top-nav'), brand: b('.ui-top-nav__brand'), side: b('.ui-page-shell__nav'), sideItem: b('.ui-page-shell__nav .ui-sidebar__item'),
-    sideCur: b('.ui-page-shell__nav .ui-sidebar [aria-current="page"]'),
-    title: b('.ui-page > .ui-page-header .ui-page-header__title'), body: b('#view'), toc: b('.ui-page > .ui-page__aside'),
+    bar: b('.cherrie-top-nav'), brand: b('.cherrie-top-nav__brand'), side: b('.cherrie-page-shell__nav'), sideItem: b('.cherrie-page-shell__nav .cherrie-sidebar__item'),
+    sideCur: b('.cherrie-page-shell__nav .cherrie-sidebar [aria-current="page"]'),
+    title: b('.cherrie-page > .cherrie-page-header .cherrie-page-header__title'), body: b('#view'), toc: b('.cherrie-page > .cherrie-page__aside'),
   };
 }
 const KEYS = { bar: ['x', 'y', 'w', 'h'], brand: ['x', 'y', 'w'], side: ['x', 'y', 'w', 'h'], sideItem: ['x', 'y', 'w'], sideCur: ['x', 'y', 'w'], title: ['x', 'y'], body: ['x', 'w'], toc: ['x', 'w'] };
@@ -89,7 +89,7 @@ try {
       const pre = await p0.evaluate(boxes);
       errors.length = 0;
       await p1.goto(url, { waitUntil: 'load' });
-      await p1.waitForFunction(() => { const v = document.getElementById('view'); return v && !v.hasAttribute('aria-busy') && !v.querySelector('.ui-skeleton'); }, null, { timeout: 15000 });
+      await p1.waitForFunction(() => { const v = document.getElementById('view'); return v && !v.hasAttribute('aria-busy') && !v.querySelector('.cherrie-skeleton'); }, null, { timeout: 15000 });
       await p1.waitForTimeout(600);
       const post = await p1.evaluate(boxes);
       const cls = await p1.evaluate(() => window.__cls);

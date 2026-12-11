@@ -85,12 +85,12 @@ def css(item, doc=None):
     doc = doc or load()
     light_id, dark_id = themes(doc)[0], themes(doc)[-1]
     d = declarations(item)
-    block = lambda decls, pad="  ": [f"{pad}--{n}: {v};" for n, v in decls]
+    block = lambda decls, pad="  ": [f"{pad}--cherrie-{n}: {v};" for n, v in decls]
     lines = []
     if item.get("import"):
         lines += [f'@import url("{item["import"]}");', ""]
     lines += [
-        f"/* Armatura 견본 테마 「{item['name']}」({item['id']}) — {MARK}. 손으로 고치지 않는다.",
+        f"/* Cherrie 견본 테마 「{item['name']}」({item['id']}) — {MARK}. 손으로 고치지 않는다.",
         f"   {item['summary']}",
         f"   대표색 {item['brand']} → brand-{STEPS[0]}~{STEPS[-1]}. tokens.css 다음에 불러온다. 바꾸는 값: 브랜드 색 · 글꼴 · 모서리 · 그림자. */",
         "",

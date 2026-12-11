@@ -1,0 +1,237 @@
+# 모든 작업은 이 저장소 주인의 Mac 에 등록한 자체 러너(self-hosted·macOS·ARM64·armatura)에서 돈다. GitHub 제공 러너는 쓰지 않는다(사용량 초과로 비용이 든다).
+# 러너는 작업이 끝나도 남고(같은 Mac 에 여러 개를 등록해 작업을 동시에 돈다), 작업 폴더는 러너마다 따로다. 시험 서버는 모두 빈 포트(listen(0))를 쓴다.
+# PR(모든 base 브랜치)과 push 마다 docs/maintaining.md 의 검사를 돈다. release.yml(main 병합 뒤 판·배포)과 따로다.
+# 작업은 다섯이다. changes 는 바뀐 파일을 보고 브라우저 시험이 필요한지 정한다(문서·cli 만 바뀐 PR 은 건너뛴다. main push 는 늘 전부). check 는 브라우저 없이 되는 검사와 CLI 시험, browser 는 tools/capture 의 시험, react 는 React·Vue 부품 시험, headless 는 바닐라 헤드리스 장면 시험이다. browser 는 2조각, react 는 3조각으로 나눠 동시에 돈다(조각의 합 = 전체는 check 작업이 본다). 브라우저는 Playwright 전용 브라우저다.
+# 전체 캡처(tools/capture/capture.mjs, 1,700장)는 오래 걸려 여기서 돌리지 않는다. 화면을 바꾼 PR 은 손으로 돌린다.
+name: check
+
+# push 는 main 만 돈다. 다른 브랜치는 PR 을 열면 pull_request 로 돈다(같은 커밋이 두 번 돌지 않게 한다). cherrie/0.2 는 PR 검사로 충분하고 러너가 적어 병합마다 전체를 다시 돌면 줄이 막혀 push 에서 뺐다
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# 같은 브랜치의 앞선 실행은 새 실행이 오면 끝낸다
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+# 러너 Mac 의 시간대(한국)에서는 UTC 자정 근처에 서버 날짜와 브라우저 날짜가 갈린다. 로컬 시험 관례와 옛 GitHub 러너처럼 UTC 로 고정한다. node 와 Playwright 가 띄우는 브라우저가 이 TZ 를 물려받는다. 시간대별 경우는 시험이 timezoneId 로 직접 다룬다
+env:
+  TZ: UTC
+
+jobs:
+  # 바뀐 파일이 문서·cli 뿐이면 브라우저 시험(browser·react·headless)을 건너뛴다. 판정표는 tools/ci/needs-browser.sh(안전 쪽: 하나라도 밖이면 전부 돈다). push(main)는 늘 전부 돈다
+  changes:
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 5
+    outputs:
+      heavy: ${{ steps.diff.outputs.heavy }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then echo "heavy=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git diff --name-only "$BASE...HEAD" > /tmp/changed-$GITHUB_RUN_ID.txt || { echo "heavy=true" >> "$GITHUB_OUTPUT"; exit 0; }
+          cat /tmp/changed-$GITHUB_RUN_ID.txt
+          sh tools/ci/needs-browser.sh < /tmp/changed-$GITHUB_RUN_ID.txt | tee -a "$GITHUB_OUTPUT"
+          rm -f /tmp/changed-$GITHUB_RUN_ID.txt
+
+  check:
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # npm 캐시는 자체 러너(이 Mac)에 남는다. GitHub 캐시 저장소(setup-node 의 cache: npm)는 복원에서 13분 멈춘 적이 있어 쓰지 않는다
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # esbuild(압축판 만들기)와 playwright-core 가 tools/capture 의 의존이다. test_build_dist.py 와 test-built-fresh 가 esbuild 를 쓴다
+      - name: tools/capture 의존 설치
+        run: npm ci --prefix tools/capture
+      # TypeScript 5.0·5.4·5.9·최신, attw, publint, vue-tsc, React 18·19 타입. 타입 게이트(docs/maintaining.md 「타입 게이트」)가 쓴다
+      - name: tools/types 의존 설치
+        run: npm ci --prefix tools/types
+      - name: Python 시험
+        run: |
+          status=0
+          for t in scripts/test_*.py scripts/migrate/test_migrate.py; do
+            echo "::group::$t"
+            python3 "$t" || { echo "::error::$t 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
+      - name: Python 검사(check_*.py, 규칙 요약 최신)
+        run: |
+          status=0
+          for c in scripts/check_*.py; do
+            echo "::group::$c"
+            python3 "$c" || { echo "::error::$c 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          python3 scripts/build_rules.py --check || status=1
+          exit $status
+      - name: 만든 파일이 원천과 맞는지(브라우저 없이)
+        run: |
+          status=0
+          for t in tools/capture/test-built-fresh.mjs tools/capture/test-image-check.mjs; do
+            echo "::group::$t"
+            node "$t" || { echo "::error::$t 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
+      # 부위 대응표가 디자인 CSS·코어와 맞는지, 코어 없는 부품의 클래스가 대응표에 빠지지 않았는지(브라우저 없이 node 로 돈다)
+      - name: 부위 대응표·헤드리스 코어 시험(브라우저 없이)
+        run: |
+          node tools/headless/test-partmap.mjs
+          node tools/headless/test-core.mjs
+      # 브라우저 시험을 조각으로 나눈 규칙과 건너뛰기 판정표(브라우저 없이)
+      - name: 나눠 돌리기·건너뛰기 규칙 시험
+        run: |
+          node tools/react/test-shard.mjs
+          sh tools/ci/test-capture-shard.sh
+          sh tools/ci/test-needs-browser.sh
+      # 문서의 React 예: 점 표기 부위를 쓰는 예가 "use client" 를 밝히는지, 없는 부위를 적지 않는지(브라우저 없이). 예를 그려 보는 시험은 react 작업의 doc 절이다
+      - name: 문서의 React 예 검사(브라우저 없이)
+        run: node tools/react/check-doc-use-client.mjs
+      - name: CLI 시험(끝에서 끝까지 포함)
+        run: node --test cli/test/*.test.mjs
+      - name: 패키지 꼴
+        run: |
+          node cli/check-package.mjs --strict
+          npm pack --dry-run
+      # 패키지 타입 해석(attw·publint), checkJs 허용 목록, 손 d.ts ↔ 구현 대조, 공개 타입 any, 소비자 시험(TS 판 × 해석 × React 판, vue-tsc).
+      # PR 이면 예외 목록 넷이 base 보다 늘지 않았는지도 본다
+      - name: 타입 게이트
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          status=0
+          for t in check-package-types check-js check-emits check-api check-dts check-decl check-any check-consumer; do
+            echo "::group::$t"
+            node "tools/types/$t.mjs" || { echo "::error::tools/types/$t.mjs 실패"; status=1; }
+            echo "::endgroup::"
+          done
+          if [ -n "$BASE_REF" ]; then
+            echo "::group::check-lists"
+            node tools/types/check-lists.mjs --base "origin/$BASE_REF" || { echo "::error::tools/types/check-lists.mjs 실패"; status=1; }
+            echo "::endgroup::"
+          fi
+          exit $status
+
+  browser:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 60
+    # 시험 파일을 이름순으로 2조각에 나눈다(tools/ci/capture-shard.sh). 가장 긴 test-example-code 는 부품을 2조각으로 나눠 조각마다 하나씩 돈다
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    name: browser (${{ matrix.shard }}/2)
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: tools/capture 의존 설치
+        run: npm ci --prefix tools/capture
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
+      - name: 브라우저 설치
+        run: tools/ci/ensure-browser.sh
+      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 기준값을 만든 환경이 macOS 라 글꼴을 따로 깔지 않는다(Linux 러너에서는 Pretendard·IBM Plex Mono 를 깔았다). 시험이 쓰는 한글 시스템 글꼴이 있는지만 본다
+      - name: 글꼴 확인
+        run: |
+          fc-list 2>/dev/null | grep -ci -E 'apple sd gothic neo' || true
+          system_profiler SPFontsDataType 2>/dev/null | grep -c -i 'AppleSDGothicNeo' || true
+      - name: tools/capture 시험(${{ matrix.shard }}/2 조각)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: tools/ci/capture-shard.sh "$SHARD" 2
+
+  # React·Vue 부품 시험은 오래 걸려 browser 작업과 나눈다(한 작업에 두면 40분을 넘겼다). test-react 가 tools/capture 의 브라우저를 쓰므로 설치 단계는 browser 작업과 같다
+  react:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 60
+    # test-react.mjs --shard k/3: 미리보기와 견주는 판(React 19·18·StrictMode·SSR 수화·390px)과 나머지 절을 3조각에 나눈다(tools/react/shard.mjs)
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    name: react (${{ matrix.shard }}/3)
+    steps:
+      # 견주기 시험의 옛 쪽은 태그(tools/headless/legacy.json)의 파일이다. 전체 기록과 태그를 함께 받는다
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: tools/capture 의존 설치
+        run: npm ci --prefix tools/capture
+      # browser.mjs 가 쓰는 전용 창 없는 브라우저. macOS 는 시스템 라이브러리를 더 깔 필요가 없다(--with-deps 는 apt 용). 이미 있으면 건너뛰고, 없을 때만 러너끼리 한 번에 하나씩 설치한다(tools/ci/ensure-browser.sh)
+      - name: 브라우저 설치
+        run: tools/ci/ensure-browser.sh
+      # 시험은 웹 글꼴을 막고 시스템 글꼴로 잰다. 기준값을 만든 환경이 macOS 라 글꼴을 따로 깔지 않는다(Linux 러너에서는 Pretendard·IBM Plex Mono 를 깔았다). 시험이 쓰는 한글 시스템 글꼴이 있는지만 본다
+      - name: 글꼴 확인
+        run: |
+          fc-list 2>/dev/null | grep -ci -E 'apple sd gothic neo' || true
+          system_profiler SPFontsDataType 2>/dev/null | grep -c -i 'AppleSDGothicNeo' || true
+      # 스타일 입힌 React·Vue 부품: 타입(통과·반례), 서버 그리기, 코어 없는 부품이 미리보기와 같은 DOM인지(양성 대조 포함)
+      - name: tools/react 의존 설치
+        run: |
+          npm ci --prefix tools/react
+          npm ci --prefix tools/react/r18
+      - name: React·Vue 부품 시험(${{ matrix.shard }}/3 조각, 타입·서버 그리기·코어 없는 부품)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          status=0
+          # tsc 는 첫 조각에서만 돈다(모든 조각에서 돌 필요가 없다)
+          if [ "$SHARD" = 1 ]; then
+            tools/react/node_modules/.bin/tsc -p tools/react/tsconfig.json || { echo "::error::tsc 실패"; status=1; }
+            # 꾸러미 실행 시험: npm pack 결과를 깨끗한 폴더에 풀어 node · React 18·19 로 돌리고, Dialog 하나만 가져온 앱의 묶음 크기를 본다
+            node tools/react/test-package.mjs || { echo "::error::test-package 실패"; status=1; }
+            # 문서의 「React로 쓰기」 부위 구조 코드 전부를 같은 tsc 로 본다
+            CI=1 python3 examples/sample-site/system/test_react_doc.py || { echo "::error::test_react_doc 실패"; status=1; }
+          fi
+          node tools/react/test-react.mjs --shard "$SHARD/3" || { echo "::error::test-react $SHARD/3 실패"; status=1; }
+          exit $status
+
+  # 바닐라 헤드리스 장면 시험: 같은 장면을 지금 미리보기와 헤드리스 시범 화면에서 돌려 동작·캡처를 견준다(React 시험의 바닐라 쪽 짝). 맨 쪽(bare.html)·입력 부품 검사도 같이 돈다
+  headless:
+    needs: changes
+    if: needs.changes.outputs.heavy == 'true'
+    runs-on: [self-hosted, macOS, ARM64, armatura]
+    timeout-minutes: 60
+    steps:
+      # 견주기 시험의 옛 쪽은 태그(tools/headless/legacy.json)의 파일이다. 전체 기록과 태그를 함께 받는다
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: tools/capture 의존 설치
+        run: npm ci --prefix tools/capture
+      - name: 브라우저 설치
+        run: tools/ci/ensure-browser.sh
+      - name: 헤드리스 장면 시험
+        run: node tools/headless/test-browser.mjs

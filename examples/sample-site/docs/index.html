@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,50 +14,50 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root" data-page="index">
-<a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+<body class="cherrie-root" data-page="index">
+<a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
 <div data-shell="top"></div>
 <div id="banner"></div>
-<div class="ui-page-shell">
-  <div class="ui-page-shell__nav" data-shell="side"></div>
-  <main class="ui-page" data-frame="read" data-width="fill" id="main" tabindex="-1">
-    <div id="view" class="ui-page__body">
-      <div class="ui-stack ui-stack--block" aria-hidden="true">
-        <span class="ui-skeleton ui-skeleton--title"></span>
-        <span class="ui-skeleton ui-skeleton--text"></span>
-        <span class="ui-skeleton ui-skeleton--text"></span>
-        <span class="ui-skeleton ui-skeleton--block"></span>
+<div class="cherrie-page-shell">
+  <div class="cherrie-page-shell__nav" data-shell="side"></div>
+  <main class="cherrie-page" data-frame="read" data-width="fill" id="main" tabindex="-1">
+    <div id="view" class="cherrie-page__body">
+      <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+        <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+        <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+        <span class="cherrie-skeleton cherrie-skeleton--text"></span>
+        <span class="cherrie-skeleton cherrie-skeleton--block"></span>
       </div>
-      <span class="ui-sr-only">불러오는 중</span>
+      <span class="cherrie-sr-only">불러오는 중</span>
     </div>
-    <aside class="ui-page__aside" hidden><nav class="ui-toc ui-toc--sticky" id="toc" data-ui="toc" aria-label="이 쪽의 목차"><p class="ui-toc__title">이 쪽의 목차</p><ol class="ui-toc__list"></ol></nav></aside>
+    <aside class="cherrie-page__aside" hidden><nav class="cherrie-toc cherrie-toc--sticky" id="toc" data-cherrie="toc" aria-label="이 쪽의 목차"><p class="cherrie-toc__title">이 쪽의 목차</p><ol class="cherrie-toc__list"></ol></nav></aside>
   </main>
 </div>
 
 <template id="doc">
-  <header class="ui-page-header">
-    <div class="ui-page-header__row"><h1 class="ui-page-header__title">설치와 첫 알림</h1></div>
-    <p class="ui-page-header__desc">잇다는 정한 시각에 브라우저 알림이나 메일을 보내는 작은 JS 라이브러리입니다. 이 쪽을 따라 하면 5분 뒤에 첫 알림을 받습니다. 잇다와 이 문서의 함수는 Armatura 샘플을 위해 지어낸 예시이고, 설치 명령은 실제로 동작하지 않습니다.</p>
+  <header class="cherrie-page-header">
+    <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">설치와 첫 알림</h1></div>
+    <p class="cherrie-page-header__desc">잇다는 정한 시각에 브라우저 알림이나 메일을 보내는 작은 JS 라이브러리입니다. 이 쪽을 따라 하면 5분 뒤에 첫 알림을 받습니다. 잇다와 이 문서의 함수는 Cherrie 샘플을 위해 지어낸 예시이고, 설치 명령은 실제로 동작하지 않습니다.</p>
   </header>
 
-  <article class="ui-prose">
+  <article class="cherrie-prose">
     <h2 id="install">설치</h2>
     <p>잇다는 Node.js 20 이상과 ES 모듈을 씁니다. 쓰는 패키지 관리자의 탭을 고릅니다.</p>
 
-    <div class="ui-tabs" data-ui="tabs">
-      <div class="ui-tabs__list" role="tablist" aria-label="패키지 관리자">
-        <button type="button" class="ui-tabs__tab" role="tab" id="pm-npm" aria-selected="true" aria-controls="pm-npm-p">npm</button>
-        <button type="button" class="ui-tabs__tab" role="tab" id="pm-pnpm" aria-selected="false" aria-controls="pm-pnpm-p" tabindex="-1">pnpm</button>
-        <button type="button" class="ui-tabs__tab" role="tab" id="pm-yarn" aria-selected="false" aria-controls="pm-yarn-p" tabindex="-1">yarn</button>
+    <div class="cherrie-tabs" data-cherrie="tabs">
+      <div class="cherrie-tabs__list" role="tablist" aria-label="패키지 관리자">
+        <button type="button" class="cherrie-tabs__tab" role="tab" id="pm-npm" aria-selected="true" aria-controls="pm-npm-p">npm</button>
+        <button type="button" class="cherrie-tabs__tab" role="tab" id="pm-pnpm" aria-selected="false" aria-controls="pm-pnpm-p" tabindex="-1">pnpm</button>
+        <button type="button" class="cherrie-tabs__tab" role="tab" id="pm-yarn" aria-selected="false" aria-controls="pm-yarn-p" tabindex="-1">yarn</button>
       </div>
-      <div class="ui-tabs__panel" role="tabpanel" id="pm-npm-p" aria-labelledby="pm-npm">
-        <figure class="ui-code-block" data-ui="code-block" data-lang="bash"><pre><code>npm install itda@3.2.0</code></pre></figure>
+      <div class="cherrie-tabs__panel" role="tabpanel" id="pm-npm-p" aria-labelledby="pm-npm">
+        <figure class="cherrie-code-block" data-cherrie="code-block" data-lang="bash"><pre><code>npm install itda@3.2.0</code></pre></figure>
       </div>
-      <div class="ui-tabs__panel" role="tabpanel" id="pm-pnpm-p" aria-labelledby="pm-pnpm" hidden>
-        <figure class="ui-code-block" data-ui="code-block" data-lang="bash"><pre><code>pnpm add itda@3.2.0</code></pre></figure>
+      <div class="cherrie-tabs__panel" role="tabpanel" id="pm-pnpm-p" aria-labelledby="pm-pnpm" hidden>
+        <figure class="cherrie-code-block" data-cherrie="code-block" data-lang="bash"><pre><code>pnpm add itda@3.2.0</code></pre></figure>
       </div>
-      <div class="ui-tabs__panel" role="tabpanel" id="pm-yarn-p" aria-labelledby="pm-yarn" hidden>
-        <figure class="ui-code-block" data-ui="code-block" data-lang="bash"><pre><code>yarn add itda@3.2.0</code></pre></figure>
+      <div class="cherrie-tabs__panel" role="tabpanel" id="pm-yarn-p" aria-labelledby="pm-yarn" hidden>
+        <figure class="cherrie-code-block" data-cherrie="code-block" data-lang="bash"><pre><code>yarn add itda@3.2.0</code></pre></figure>
       </div>
     </div>
 
@@ -66,7 +66,7 @@
     <h2 id="permission">알림 권한 받기</h2>
     <p>브라우저 알림은 사용자가 허락해야 보입니다. 권한은 사용자가 단추를 누른 뒤에 묻습니다. 쪽을 열자마자 물으면 브라우저가 요청을 막습니다.</p>
 
-    <figure class="ui-code-block" data-ui="code-block" data-file="permission.js" data-lang="javascript"><pre><code>const button = document.querySelector("#enable-reminders");
+    <figure class="cherrie-code-block" data-cherrie="code-block" data-file="permission.js" data-lang="javascript"><pre><code>const button = document.querySelector("#enable-reminders");
 
 button.addEventListener("click", async () =&gt; {
   const state = await Notification.requestPermission();
@@ -75,18 +75,18 @@ button.addEventListener("click", async () =&gt; {
   }
 });</code></pre></figure>
 
-    <div class="ui-alert ui-alert--warning" role="status">
-      <i class="ui-icon" data-icon="warning"></i>
-      <div class="ui-alert__body">
-        <div class="ui-alert__title">탭을 닫으면 브라우저 알림이 가지 않습니다</div>
-        <div class="ui-alert__text">잇다는 열린 탭 안에서 시계를 봅니다. 탭이 닫혀 있어도 보내려면 <code>channel</code>에 <code>"email"</code>을 더합니다. 자세한 방법은 안내서의 「전달 실패와 다시 보내기」에 있습니다.</div>
+    <div class="cherrie-alert cherrie-alert--warning" role="status">
+      <i class="cherrie-icon" data-icon="warning"></i>
+      <div class="cherrie-alert__body">
+        <div class="cherrie-alert__title">탭을 닫으면 브라우저 알림이 가지 않습니다</div>
+        <div class="cherrie-alert__text">잇다는 열린 탭 안에서 시계를 봅니다. 탭이 닫혀 있어도 보내려면 <code>channel</code>에 <code>"email"</code>을 더합니다. 자세한 방법은 안내서의 「전달 실패와 다시 보내기」에 있습니다.</div>
       </div>
     </div>
 
     <h2 id="first">첫 알림 보내기</h2>
     <p><code>createReminder</code>에 시각과 문장을 넘기면 예약이 끝납니다. 아래 코드는 지금부터 5분 뒤에 알림을 보냅니다.</p>
 
-    <figure class="ui-code-block ui-code-block--numbered" data-ui="code-block" data-file="first.js" data-lang="javascript" data-highlight="5-8"><pre><code>import { createReminder } from "itda";
+    <figure class="cherrie-code-block cherrie-code-block--numbered" data-cherrie="code-block" data-file="first.js" data-lang="javascript" data-highlight="5-8"><pre><code>import { createReminder } from "itda";
 
 const fiveMinutes = 5 * 60 * 1000;
 
@@ -99,11 +99,11 @@ console.log(reminder.id, reminder.state); // "rm_8f2c1a" "scheduled"</code></pre
 
     <p><code>reminder.state</code>는 처음에 <code>"scheduled"</code>입니다. 보낸 뒤에는 <code>"delivered"</code>가 됩니다. 상태가 바뀌는 길은 안내서의 「알림의 상태」에 그림으로 있습니다.</p>
 
-    <div class="ui-alert" role="status">
-      <i class="ui-icon" data-icon="info"></i>
-      <div class="ui-alert__body">
-        <div class="ui-alert__title">시각 문자열에는 시간대를 붙입니다</div>
-        <div class="ui-alert__text"><code>"2026-12-05T09:00"</code>처럼 시간대가 없으면 잇다는 브라우저의 시간대로 읽습니다. 다른 나라 사용자에게도 서울 09:00에 보내려면 <code>"2026-12-05T09:00+09:00"</code>으로 씁니다.</div>
+    <div class="cherrie-alert" role="status">
+      <i class="cherrie-icon" data-icon="info"></i>
+      <div class="cherrie-alert__body">
+        <div class="cherrie-alert__title">시각 문자열에는 시간대를 붙입니다</div>
+        <div class="cherrie-alert__text"><code>"2026-12-05T09:00"</code>처럼 시간대가 없으면 잇다는 브라우저의 시간대로 읽습니다. 다른 나라 사용자에게도 서울 09:00에 보내려면 <code>"2026-12-05T09:00+09:00"</code>으로 씁니다.</div>
       </div>
     </div>
 

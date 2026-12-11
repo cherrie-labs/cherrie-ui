@@ -10,65 +10,65 @@
 <link rel="stylesheet" href="assets/recipe.css">
 <script src="assets/recipe.js"></script>
 </head>
-<body class="ui-root">
-<a class="ui-skip" href="#main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-skip" href="#main">본문으로 건너뛰기</a>
 <!-- 3단 메일: 앱형 + 둘째 칸(sub). 768px 미만(틀 폭)에서 목록과 읽기 창을 한 칸씩 본다(data-fold="swap").
      목록의 항목(data-frame-view="main")을 누르면 틀에 data-view="main" 이 걸려 읽기 창이, 「목록으로」(data-frame-view="sub")를 누르면 목록이 보인다.
      읽는 글은 읽기 창 가운데 글 폭 한 열(data-max="text")에 놓인다. 막대는 끝까지(data-max="none") -->
-<div class="ui-frame" data-arrange="app" data-scroll="regions">
+<div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
   <header data-region="head" data-surface="base" data-line="bottom">
-    <div class="ui-lines" data-pad="0" data-max="none">
-      <div class="ui-cluster ui-cluster--between ui-cluster--nowrap rc-bar">
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-flush-start" data-frame-open popovertarget="mail-nav" aria-label="메뉴 열기"><i class="ui-icon" data-icon="list"></i></button>
+    <div class="cherrie-lines" data-pad="0" data-max="none">
+      <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap rc-bar">
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-flush-start" data-frame-open popovertarget="mail-nav" aria-label="메뉴 열기"><i class="cherrie-icon" data-icon="list"></i></button>
           <p class="rc-title">받은편지함</p>
         </div>
-        <div class="ui-cluster ui-cluster--nowrap">
-          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">편지 쓰기</button>
+        <div class="cherrie-cluster cherrie-cluster--nowrap">
+          <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm">편지 쓰기</button>
         </div>
       </div>
     </div>
   </header>
   <nav data-region="nav" id="mail-nav" popover data-surface="side" aria-label="편지함">
-    <div class="ui-sidebar">
-      <p class="ui-sidebar__brand">소담 편지</p>
-      <div class="ui-sidebar__group">
-        <ul class="ui-sidebar__list">
-          <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="tray" data-weight="fill"></i><span class="ui-sidebar__label">받은편지함</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="export"></i><span class="ui-sidebar__label">보낸편지함</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="file"></i><span class="ui-sidebar__label">임시 보관</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="archive"></i><span class="ui-sidebar__label">보관함</span></a></li>
-          <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="trash"></i><span class="ui-sidebar__label">휴지통</span></a></li>
+    <div class="cherrie-sidebar">
+      <p class="cherrie-sidebar__brand">소담 편지</p>
+      <div class="cherrie-sidebar__group">
+        <ul class="cherrie-sidebar__list">
+          <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="tray" data-weight="fill"></i><span class="cherrie-sidebar__label">받은편지함</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="export"></i><span class="cherrie-sidebar__label">보낸편지함</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="file"></i><span class="cherrie-sidebar__label">임시 보관</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="archive"></i><span class="cherrie-sidebar__label">보관함</span></a></li>
+          <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="trash"></i><span class="cherrie-sidebar__label">휴지통</span></a></li>
         </ul>
       </div>
     </div>
   </nav>
   <section data-region="sub" data-fold="swap" data-line="end" aria-label="편지 목록">
-    <div class="ui-lines" data-max="none">
-    <ul class="ui-list ui-list--divided">
-        <li><a class="ui-list__row" href="#" data-frame-view="main" aria-current="true"><span class="ui-list__body"><span class="ui-list__title">김서연</span><span class="ui-list__description">다음 주 배송 일정 공유</span></span><span class="ui-list__meta">12:00</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">박지후</span><span class="ui-list__description">12월 정산 확인 부탁드립니다</span></span><span class="ui-list__meta">11:01</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">이하은</span><span class="ui-list__description">분청 접시 재입고 문의</span></span><span class="ui-list__meta">10:02</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">최도윤</span><span class="ui-list__description">촬영 일정 변경</span></span><span class="ui-list__meta">9:03</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">정민준</span><span class="ui-list__description">포장재 견적</span></span><span class="ui-list__meta">8:04</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">한예린</span><span class="ui-list__description">교환 요청</span></span><span class="ui-list__meta">7:05</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">오지안</span><span class="ui-list__description">공방 수업 신청</span></span><span class="ui-list__meta">6:00</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">서하준</span><span class="ui-list__description">납품 계약서</span></span><span class="ui-list__meta">5:01</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">윤채원</span><span class="ui-list__description">후기 사진 사용 허락</span></span><span class="ui-list__meta">4:02</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">임시우</span><span class="ui-list__description">세금계산서 발행</span></span><span class="ui-list__meta">12:03</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">강다은</span><span class="ui-list__description">배송지 변경</span></span><span class="ui-list__meta">11:04</span></a></li>
-        <li><a class="ui-list__row" href="#" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">조은우</span><span class="ui-list__description">도매 문의</span></span><span class="ui-list__meta">10:05</span></a></li>
+    <div class="cherrie-lines" data-max="none">
+    <ul class="cherrie-list cherrie-list--divided">
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main" aria-current="true"><span class="cherrie-list__body"><span class="cherrie-list__title">김서연</span><span class="cherrie-list__description">다음 주 배송 일정 공유</span></span><span class="cherrie-list__meta">12:00</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">박지후</span><span class="cherrie-list__description">12월 정산 확인 부탁드립니다</span></span><span class="cherrie-list__meta">11:01</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">이하은</span><span class="cherrie-list__description">분청 접시 재입고 문의</span></span><span class="cherrie-list__meta">10:02</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">최도윤</span><span class="cherrie-list__description">촬영 일정 변경</span></span><span class="cherrie-list__meta">9:03</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">정민준</span><span class="cherrie-list__description">포장재 견적</span></span><span class="cherrie-list__meta">8:04</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">한예린</span><span class="cherrie-list__description">교환 요청</span></span><span class="cherrie-list__meta">7:05</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">오지안</span><span class="cherrie-list__description">공방 수업 신청</span></span><span class="cherrie-list__meta">6:00</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">서하준</span><span class="cherrie-list__description">납품 계약서</span></span><span class="cherrie-list__meta">5:01</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">윤채원</span><span class="cherrie-list__description">후기 사진 사용 허락</span></span><span class="cherrie-list__meta">4:02</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">임시우</span><span class="cherrie-list__description">세금계산서 발행</span></span><span class="cherrie-list__meta">12:03</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">강다은</span><span class="cherrie-list__description">배송지 변경</span></span><span class="cherrie-list__meta">11:04</span></a></li>
+        <li><a class="cherrie-list__row" href="#" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">조은우</span><span class="cherrie-list__description">도매 문의</span></span><span class="cherrie-list__meta">10:05</span></a></li>
     </ul>
     </div>
   </section>
   <main data-region="main" id="main" tabindex="-1">
-    <div class="ui-lines" data-max="text">
-      <div class="ui-cluster"><button type="button" class="ui-btn ui-btn--text" data-frame-view="sub"><i class="ui-icon" data-icon="arrow-left"></i>목록으로</button></div>
-      <header class="ui-page-header">
-        <div class="ui-page-header__row"><h1 class="ui-page-header__title">다음 주 배송 일정 공유</h1></div>
-        <p class="ui-page-header__desc">김서연 · 12월 8일 오후 12:00</p>
+    <div class="cherrie-lines" data-max="text">
+      <div class="cherrie-cluster"><button type="button" class="cherrie-btn cherrie-btn--text" data-frame-view="sub"><i class="cherrie-icon" data-icon="arrow-left"></i>목록으로</button></div>
+      <header class="cherrie-page-header">
+        <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title">다음 주 배송 일정 공유</h1></div>
+        <p class="cherrie-page-header__desc">김서연 · 12월 8일 오후 12:00</p>
       </header>
-      <div class="ui-prose">
+      <div class="cherrie-prose">
         <p>안녕하세요. 다음 주 배송 일정을 정리해 보냅니다. 월요일 오전에 출고 목록을 확정하고, 화요일부터 목요일까지 하루 두 번 나눠 보냅니다.</p>
         <p>분청 접시는 포장재가 바뀌어 상자 하나에 네 개까지 넣습니다. 여섯 개 묶음 주문은 상자 두 개로 나가니 배송비 안내 문구를 고쳐 주세요.</p>
         <p>금요일은 공방 수업이 있어 출고하지 않습니다. 급한 주문은 목요일 오후 세 시까지 알려 주시면 맞춰 보겠습니다.</p>

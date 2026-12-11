@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="regular" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="regular" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,20 +15,20 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="report" data-title="연간 보고">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div id="view" class="ui-page">
-        <div class="ui-stack ui-stack--block" aria-hidden="true">
-          <span class="ui-skeleton ui-skeleton--title"></span>
-          <div class="ui-grid ui-grid--4"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
-          <span class="ui-skeleton ui-skeleton--block"></span>
+<body class="cherrie-root">
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="report" data-title="연간 보고">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div id="view" class="cherrie-page">
+        <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+          <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+          <div class="cherrie-grid cherrie-grid--4"><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span></div>
+          <span class="cherrie-skeleton cherrie-skeleton--block"></span>
         </div>
-        <span class="ui-sr-only">불러오는 중</span>
+        <span class="cherrie-sr-only">불러오는 중</span>
       </div>
     </main>
   </div>
@@ -45,12 +45,12 @@
 <script src="assets/app.js"></script>
 <script>
 App.boot((data, view, m) => {
-  const F = Armatura.format, H = FinanceData.helpers, C = FinanceCatalog, esc = App.esc;
+  const F = Cherrie.format, H = FinanceData.helpers, C = FinanceCatalog, esc = App.esc;
   const year = m.y;
 
   if (!data.transactions.length) {
-    view.innerHTML = `<div class="ui-stack ui-stack--block"><div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">${year}년 보고</h2></div>${App.emptyState({ icon: "file-text", title: "보고서에 넣을 거래가 없습니다", text: "한 달 넘게 거래를 적으면 달마다 수입과 지출을 견줘 볼 수 있습니다.",
-  action: '<a class="ui-btn ui-btn--primary" href="transactions.html?add=1"><i class="ui-icon" data-icon="plus"></i>거래 추가</a>' })}</div>`;
+    view.innerHTML = `<div class="cherrie-stack cherrie-stack--block"><div class="cherrie-heading-group"><h2 class="cherrie-heading cherrie-heading--1">${year}년 보고</h2></div>${App.emptyState({ icon: "file-text", title: "보고서에 넣을 거래가 없습니다", text: "한 달 넘게 거래를 적으면 달마다 수입과 지출을 견줘 볼 수 있습니다.",
+  action: '<a class="cherrie-btn cherrie-btn--primary" href="transactions.html?add=1"><i class="cherrie-icon" data-icon="plus"></i>거래 추가</a>' })}</div>`;
     return;
   }
 
@@ -74,7 +74,7 @@ App.boot((data, view, m) => {
   /* 만 단위는 소수 없이(7,306만), 억 단위부터 소수 한 자리(1.1억) */
   function short(n) { return Math.abs(n) >= 1e8 ? F.compact(n, { trim: true }) : F.compact(n, { decimals: 0 }); }
   function stat(label, n, vs) {
-    return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${n}</span><span class="ui-stat__unit">${/%$/.test(n) ? "" : "원"}</span></div><div class="ui-stat__delta"><span class="ui-stat__vs">${vs}</span></div></div>`;
+    return `<div class="cherrie-stat"><div class="cherrie-stat__label">${label}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${n}</span><span class="cherrie-stat__unit">${/%$/.test(n) ? "" : "원"}</span></div><div class="cherrie-stat__delta"><span class="cherrie-stat__vs">${vs}</span></div></div>`;
   }
   const biggest = expenseCats.map(c => ({
     c,
@@ -82,9 +82,9 @@ App.boot((data, view, m) => {
   })).sort((a, b) => b.v - a.v)[0];
 
   view.innerHTML =
-    `<div class="ui-stack ui-stack--section"><div class="ui-heading-group"><div class="ui-heading-row"><h2 class="ui-heading ui-heading--1">${year}년 살림 보고</h2><div class="ui-heading-row__actions"><button type="button" class="ui-btn ui-btn--secondary" id="csv"><i class="ui-icon" data-icon="download-simple"></i>CSV로 받기</button></div></div><p class="ui-heading__desc">1월 1일부터 ${m.m}월 ${m.d}일까지 셉니다. ${m.m}월은 아직 ${m.d}일 치뿐이라 월평균에서 뺐습니다. 가장 많이 쓴 분류는 ${esc(biggest.c)}(${App.won(biggest.v)})입니다.</p></div><div class="ui-stat-group">${stat("올해 수입", short(Y.income), `정확히 ${App.won(Y.income)}`)}${stat("올해 지출", short(Y.expense), `정확히 ${App.won(Y.expense)}`)}${stat("올해 저축", short(Y.saving), "적금과 청약")}${stat("저축률", Y.income ? F.percent(Y.saving / Y.income, { decimals: 1 }) : "—", "수입 가운데 저축한 몫")}</div>${Y.moved ? `<div class="ui-alert" role="status"><i class="ui-icon" data-icon="info"></i><div class="ui-alert__body"><div class="ui-alert__title">내 통장 사이 이체 ${short(Y.moved)}원은 수입에 넣지 않았습니다</div><div class="ui-alert__text">6월 30일 정기예금 만기 ${App.won(Y.moved)}으로 대출을 갚았습니다. 수입·지출 합계에서는 빼고 거래 내역에만 남깁니다.</div><div class="ui-alert__actions"><a class="ui-btn ui-btn--secondary" href="transactions.html?open=big&from=2026-06-01&to=2026-06-30">거래 보기</a></div></div></div>` : ""}<div id="chart-month" data-ui="chart"></div><section class="ui-section" aria-labelledby="t-table"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-table">분류별 달마다 쓴 돈</h3><span class="ui-section__count">${expenseCats.length}</span></div><p class="ui-section__desc">단위는 원입니다. 환불이 많은 달은 음수가 됩니다. 표를 가로로 밀어도 분류 열은 남습니다.</p></div></div><div class="ui-table-wrap"><table class="ui-table"><caption class="ui-sr-only">${year}년 분류별 달마다 쓴 돈</caption><thead><tr><th scope="col" class="ui-table__sticky ui-table__nowrap">분류</th>${months.map(x => `<th scope="col" class="ui-table__num">${x.m}월</th>`).join("")}<th scope="col" class="ui-table__num">합계</th><th scope="col" class="ui-table__num">월평균</th></tr></thead><tbody>${expenseCats.map(c => `<tr><td class="ui-table__sticky ui-table__nowrap"><span class="ui-table__primary">${esc(c)}</span></td>${months.map(x => `<td class="ui-table__num">${F.number(x.t.byCat[c] || 0)}</td>`).join("")}<td class="ui-table__num"><span class="ui-table__primary">${F.number(catSum(c))}</span></td><td class="ui-table__num">${F.number(Math.round(catAvg(c)))}</td></tr>`).join("")}<tr><td class="ui-table__sticky ui-table__nowrap"><span class="ui-table__primary">지출 합계</span></td>${months.map(x => `<td class="ui-table__num"><span class="ui-table__primary">${F.number(x.t.expense)}</span></td>`).join("")}<td class="ui-table__num"><span class="ui-table__primary">${F.number(Y.expense)}</span></td><td class="ui-table__num">${F.number(Math.round(full.reduce((s, x) => s + x.t.expense, 0) / Math.max(1, full.length)))}</td></tr></tbody></table></div></section></div>`;
+    `<div class="cherrie-stack cherrie-stack--section"><div class="cherrie-heading-group"><div class="cherrie-heading-row"><h2 class="cherrie-heading cherrie-heading--1">${year}년 살림 보고</h2><div class="cherrie-heading-row__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary" id="csv"><i class="cherrie-icon" data-icon="download-simple"></i>CSV로 받기</button></div></div><p class="cherrie-heading__desc">1월 1일부터 ${m.m}월 ${m.d}일까지 셉니다. ${m.m}월은 아직 ${m.d}일 치뿐이라 월평균에서 뺐습니다. 가장 많이 쓴 분류는 ${esc(biggest.c)}(${App.won(biggest.v)})입니다.</p></div><div class="cherrie-stat-group">${stat("올해 수입", short(Y.income), `정확히 ${App.won(Y.income)}`)}${stat("올해 지출", short(Y.expense), `정확히 ${App.won(Y.expense)}`)}${stat("올해 저축", short(Y.saving), "적금과 청약")}${stat("저축률", Y.income ? F.percent(Y.saving / Y.income, { decimals: 1 }) : "—", "수입 가운데 저축한 몫")}</div>${Y.moved ? `<div class="cherrie-alert" role="status"><i class="cherrie-icon" data-icon="info"></i><div class="cherrie-alert__body"><div class="cherrie-alert__title">내 통장 사이 이체 ${short(Y.moved)}원은 수입에 넣지 않았습니다</div><div class="cherrie-alert__text">6월 30일 정기예금 만기 ${App.won(Y.moved)}으로 대출을 갚았습니다. 수입·지출 합계에서는 빼고 거래 내역에만 남깁니다.</div><div class="cherrie-alert__actions"><a class="cherrie-btn cherrie-btn--secondary" href="transactions.html?open=big&from=2026-06-01&to=2026-06-30">거래 보기</a></div></div></div>` : ""}<div id="chart-month" data-cherrie="chart"></div><section class="cherrie-section" aria-labelledby="t-table"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="t-table">분류별 달마다 쓴 돈</h3><span class="cherrie-section__count">${expenseCats.length}</span></div><p class="cherrie-section__desc">단위는 원입니다. 환불이 많은 달은 음수가 됩니다. 표를 가로로 밀어도 분류 열은 남습니다.</p></div></div><div class="cherrie-table-wrap"><table class="cherrie-table"><caption class="cherrie-sr-only">${year}년 분류별 달마다 쓴 돈</caption><thead><tr><th scope="col" class="cherrie-table__sticky cherrie-table__nowrap">분류</th>${months.map(x => `<th scope="col" class="cherrie-table__num">${x.m}월</th>`).join("")}<th scope="col" class="cherrie-table__num">합계</th><th scope="col" class="cherrie-table__num">월평균</th></tr></thead><tbody>${expenseCats.map(c => `<tr><td class="cherrie-table__sticky cherrie-table__nowrap"><span class="cherrie-table__primary">${esc(c)}</span></td>${months.map(x => `<td class="cherrie-table__num">${F.number(x.t.byCat[c] || 0)}</td>`).join("")}<td class="cherrie-table__num"><span class="cherrie-table__primary">${F.number(catSum(c))}</span></td><td class="cherrie-table__num">${F.number(Math.round(catAvg(c)))}</td></tr>`).join("")}<tr><td class="cherrie-table__sticky cherrie-table__nowrap"><span class="cherrie-table__primary">지출 합계</span></td>${months.map(x => `<td class="cherrie-table__num"><span class="cherrie-table__primary">${F.number(x.t.expense)}</span></td>`).join("")}<td class="cherrie-table__num"><span class="cherrie-table__primary">${F.number(Y.expense)}</span></td><td class="cherrie-table__num">${F.number(Math.round(full.reduce((s, x) => s + x.t.expense, 0) / Math.max(1, full.length)))}</td></tr></tbody></table></div></section></div>`;
 
-  Armatura.chart.render(document.getElementById("chart-month"), {
+  Cherrie.chart.render(document.getElementById("chart-month"), {
     type: "bar", title: "달마다 들어온 돈과 나간 돈", subtitle: `저축과 내 통장 사이 이체는 빼고 ${m.m}월은 ${m.d}일까지 셌습니다. 단위는 원입니다.`, locale: "ko-KR",
     x: { key: "month", type: "time", format: "month" }, y: { format: "currency" },
     series: [{ key: "income", label: "수입" }, { key: "expense", label: "지출" }],
@@ -106,7 +106,7 @@ App.boot((data, view, m) => {
     a.href = URL.createObjectURL(new Blob([`${rows.map(r => r.join(",")).join("\n")}`], { type: "text/csv" }));
     a.download = `살림-${year}년-보고.csv`;
     document.body.appendChild(a); a.click(); a.remove();
-    Armatura.toast.show({ tone: "success", title: "보고서를 CSV로 받았습니다", text: `분류 ${expenseCats.length}개 × ${months.length}달` });
+    Cherrie.get("toast-region").show({ tone: "success", title: "보고서를 CSV로 받았습니다", text: `분류 ${expenseCats.length}개 × ${months.length}달` });
   });
 }, { errorTitle: "연간 보고를 불러오지 못했습니다" });
 </script>

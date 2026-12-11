@@ -1,0 +1,17 @@
+{
+  "component": "Container",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-container",
+      "variants": {
+        "measure": {
+          "fluid": "cherrie-container--fluid",
+          "prose": "cherrie-container--prose"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "cherrie-types-check",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node check-package-types.mjs && node check-js.mjs && node check-emits.mjs && node check-api.mjs && node check-dts.mjs && node check-decl.mjs && node check-any.mjs && node check-consumer.mjs"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@types/react": "19.3.3",
+    "@types/react-18": "npm:@types/react@18.3.32",
+    "@types/react-dom": "19.3.0",
+    "publint": "0.3.25",
+    "typescript": "5.9.3",
+    "typescript-5.0": "npm:typescript@5.0.4",
+    "typescript-5.4": "npm:typescript@5.4.5",
+    "typescript-latest": "npm:typescript@7.0.2",
+    "vue": "3.5.47",
+    "vue-tsc": "3.4.1"
+  }
+}

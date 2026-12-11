@@ -94,7 +94,7 @@ export function audit() {
     // A composite widget can style sibling labels/tags/units from its disabled input.
     // Exempt its text only when every visible control in that widget is disabled.
     for (let p = el; p && p !== document.body; p = p.parentElement) {
-      if (!p.matches('[data-ui],[role="combobox"],[role="spinbutton"],[role="checkbox"],[role="switch"]')) continue;
+      if (!p.matches('[data-cherrie],[role="combobox"],[role="spinbutton"],[role="checkbox"],[role="switch"]')) continue;
       const controls = [...p.querySelectorAll('input:not([type="hidden"]),select,textarea,button')]
         .filter(c => isVisible(c, c.getClientRects()));
       if (controls.length && controls.every(c => c.matches(':disabled') || c.closest('[aria-disabled="true"]'))) return true;
@@ -133,10 +133,10 @@ export function audit() {
     const ratio = inked / ((x1 - x0 + 1) * (y1 - y0 + 1));
     if (ratio > .75) filledIcons.push({ selector: selector(svg), icon: svg.getAttribute('data-icon'), ratio: +ratio.toFixed(3) });
   }
-  // ui-* 안 기본 링크 색: 브라우저 기본 링크 색(파랑 rgb(0,0,238)·방문 보라 rgb(85,26,139))이 계산값으로 남은 글자. 부품이 <a> 를 감쌀 때 color 를 이어받지 않은 것이다
+  // cherrie-* 안 기본 링크 색: 브라우저 기본 링크 색(파랑 rgb(0,0,238)·방문 보라 rgb(85,26,139))이 계산값으로 남은 글자. 부품이 <a> 를 감쌀 때 color 를 이어받지 않은 것이다
   const linkLeaks = [];
   for (const [el] of entries) {
-    if (!el.closest('[class*="ui-"]')) continue;
+    if (!el.closest('[class*="cherrie-"]')) continue;
     const c = getComputedStyle(el).color;
     if (c === 'rgb(0, 0, 238)' || c === 'rgb(85, 26, 139)') linkLeaks.push({ selector: selector(el), text: (el.textContent || '').trim().slice(0, 40), color: c });
   }
@@ -149,9 +149,9 @@ export function audit() {
     const s = getComputedStyle(active);
     if (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) programFocusRing = { selector: selector(active), outline: `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}` };
   }
-  // 떠 있는 층과 기준 요소: Armatura.float 로 연 층(position-anchor ↔ 기준의 anchor-name)이 기준을 덮거나(covers),
+  // 떠 있는 층과 기준 요소: 연 층(position-anchor ↔ 기준의 anchor-name)이 기준을 덮거나(covers),
   // 기준과 가로로 한 점도 겹치지 않는 다른 칸에 뜨거나(detached), 화면 왼쪽·오른쪽 끝에 붙으면(edge) 실패다.
-  // 잡은 결함: 좁은 폭 팝오버 규칙이 시각 목록(ui-time-input__pop)까지 왼쪽 여백선으로 옮긴 것, --top·--end 팝오버가 x=0 에 붙거나 단추를 덮은 것
+  // 잡은 결함: 좁은 폭 팝오버 규칙이 시각 목록(cherrie-time-input__pop)까지 왼쪽 여백선으로 옮긴 것, --top·--end 팝오버가 x=0 에 붙거나 단추를 덮은 것
   // 최상위 층(top layer)의 요소는 문서 높이 밖에 있을 수 있어 isVisible 대신 상자 크기와 visibility 로 본다
   const shown = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility === 'visible' && !el.closest('dialog:not([open]), [hidden]'); };
   const floatAnchors = [];
@@ -169,11 +169,11 @@ export function audit() {
     if (p.left < 1 || p.right > innerWidth - 1) problems.push('edge');
     if (problems.length) floatAnchors.push({ selector: selector(pop), anchor: selector(ref), problems, float: [p.left, p.top, p.right, p.bottom].map(Math.round), ref: [a.left, a.top, a.right, a.bottom].map(Math.round) });
   }
-  // 대화상자 발이 본문을 덮음: 스크롤이 없는 대화상자에서 발(ui-dialog__foot)의 위 끝이 앞 형제(머리·본문)의 아래 끝보다 위에 있으면 실패다.
+  // 대화상자 발이 본문을 덮음: 스크롤이 없는 대화상자에서 발(cherrie-dialog__foot)의 위 끝이 앞 형제(머리·본문)의 아래 끝보다 위에 있으면 실패다.
   // 스크롤되는 긴 시트는 발이 본문 위에 붙는 것이 뜻이라 뺀다. 잡은 결함: 시트 발 sticky 가 안쪽 여백만큼 떠올라 본문 마지막 줄을 덮은 것
   const footCover = [];
-  for (const foot of document.querySelectorAll('.ui-dialog__foot')) {
-    const dlg = foot.closest('.ui-dialog');
+  for (const foot of document.querySelectorAll('.cherrie-dialog__foot')) {
+    const dlg = foot.closest('.cherrie-dialog');
     if (!dlg || !shown(foot) || dlg.scrollHeight > dlg.clientHeight + 1) continue;
     const f = foot.getBoundingClientRect();
     for (let sib = foot.previousElementSibling; sib; sib = sib.previousElementSibling) {
@@ -222,17 +222,17 @@ export function audit() {
   const stateShown = el => isVisible(el, el.getClientRects());
   const contexts = [];
   // 1) 고른·지금·눌린 요소: 놓인 면(부모)과 견준다. 표 행은 칸(td)이 면을 칠하므로 표 바깥 면과 견준다
-  for (const el of document.querySelectorAll('[aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]:not(input), .ui-tabs__indicator, .ui-segmented__thumb')) {
+  for (const el of document.querySelectorAll('[aria-selected="true"], [aria-current]:not([aria-current="false"]), [aria-pressed="true"], [aria-checked="true"]:not(input), .cherrie-tabs__indicator, .cherrie-segmented__thumb')) {
     if (!el.parentElement || !stateShown(el)) continue;
     contexts.push(el);
     const row = el.tagName === 'TR', faceEl = row ? el.querySelector(':scope > td, :scope > th') : el;
     if (!faceEl) continue;
     judge('고른 면', faceEl, paint(row ? (el.closest('table')?.parentElement || el.parentElement) : el.parentElement), '놓인 면');
-    // 상태 세기 순서: 사이드바의 지금 항목은 같은 목록의 hover 바탕(--bg-side-hover)보다 옆 띠와 더 갈려야 한다.
+    // 상태 세기 순서: 사이드바의 지금 항목은 같은 목록의 hover 바탕(--cherrie-bg-side-hover)보다 옆 띠와 더 갈려야 한다.
     // hover 는 캡처에 찍히지 않으므로 토큰 값을 옆 띠에 칠해 견준다. 고리가 있어도 면이 hover 보다 약하면 마우스를 올린 항목이 더 눈에 띈다
-    if (!row && faceEl.closest('.ui-sidebar') && ownBg(faceEl)[3] >= .5) {
+    if (!row && faceEl.closest('.cherrie-sidebar') && ownBg(faceEl)[3] >= .5) {
       // 옆 띠(bg-side) 위에 놓인 사이드바만 본다. 휴대폰 메뉴처럼 다른 면에 둔 사이드바는 hover 규칙도 다르다
-      const cs = getComputedStyle(faceEl), hoverCss = cs.getPropertyValue('--bg-side-hover').trim(), sideCss = cs.getPropertyValue('--bg-side').trim();
+      const cs = getComputedStyle(faceEl), hoverCss = cs.getPropertyValue('--cherrie-bg-side-hover').trim(), sideCss = cs.getPropertyValue('--cherrie-bg-side').trim();
       const side = paint(el.parentElement);
       if (hoverCss && sideCss && ratioOf(side, over(rgba(sideCss), [255, 255, 255, 1])) < 1.01) {
         stateChecked++;
@@ -252,7 +252,7 @@ export function audit() {
       if (r < STATE_MIN) stateSurface.push({ kind: '꺼짐과 고름', selector: selector(sib), ratio: +r.toFixed(3), ring: 1, face: a.slice(0, 3).map(Math.round), against: b.slice(0, 3).map(Math.round), againstLabel: selector(faceEl), threshold: STATE_MIN });
     }
   }
-  // 2) 꺼지거나 읽기 전용인 입력 칸: 테두리와 바탕이 있는 가장 가까운 틀을 같은 테마의 보통 칸 바탕(--surface)과 견준다
+  // 2) 꺼지거나 읽기 전용인 입력 칸: 테두리와 바탕이 있는 가장 가까운 틀을 같은 테마의 보통 칸 바탕(--cherrie-surface)과 견준다
   for (const input of document.querySelectorAll('input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]):is(:disabled, [readonly]), textarea:is(:disabled, [readonly]), select:disabled')) {
     let box = null;
     for (let p = input, depth = 0; p && depth < 4; p = p.parentElement, depth++) {
@@ -260,15 +260,15 @@ export function audit() {
     }
     if (!box || !stateShown(box)) continue;
     contexts.push(box);
-    const normal = over(rgba(getComputedStyle(box).getPropertyValue('--surface').trim() || 'transparent'), [255, 255, 255, 1]);
-    judge('꺼진 칸', box, normal, '보통 칸(--surface)', false);
+    const normal = over(rgba(getComputedStyle(box).getPropertyValue('--cherrie-surface').trim() || 'transparent'), [255, 255, 255, 1]);
+    judge('꺼진 칸', box, normal, '보통 칸(--cherrie-surface)', false);
   }
   // 3) 상태 면 안의 태그·배지: 놓인 면과 같은 바탕이면 태그인지 알 수 없다
-  for (const ctx of contexts) for (const chip of ctx.querySelectorAll('.ui-tag, .ui-badge:not(.ui-badge--count)')) {
+  for (const ctx of contexts) for (const chip of ctx.querySelectorAll('.cherrie-tag, .cherrie-badge:not(.cherrie-badge--count)')) {
     if (chip.parentElement && stateShown(chip)) judge('상태 면 위 태그', chip, paint(chip.parentElement), '놓인 면');
   }
   // 4) 중립 개수 원(탭 안 개수 등): 놓인 면과 같은 회색이면 원 모양이 사라지고 숫자만 뜬다. 색 있는 개수 원은 judge 가 색으로 통과시킨다
-  for (const chip of document.querySelectorAll('.ui-badge--count')) {
+  for (const chip of document.querySelectorAll('.cherrie-badge--count')) {
     if (chip.parentElement && stateShown(chip)) judge('개수 원', chip, paint(chip.parentElement), '놓인 면');
   }
   const width = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
@@ -287,8 +287,8 @@ export function audit() {
 // the caller opts into --layout-strict. No DOM/style mutations are made here.
 // 줄 맨 앞 아이콘 시작선(auditIconStart). 바탕·테두리 없는 단추(아이콘 도구 단추, 테두리 없는 토글)가 줄 맨 앞에 오면
 // 보이는 시작선은 단추 가장자리가 아니라 아이콘(글자)의 왼쪽 끝이다. 그 끝이 줄의 시작선(단추를 감싼 상자들의 안쪽 왼쪽 끝 중 가장 안쪽)보다
-// 0.5px 넘게 들어가 있으면 잡는다. 고치는 법은 단추에 ui-flush-start(--_flush 만큼 음수 여백)다.
-// 거꾸로 더 당겨진 것도 잡는다: 아이콘이 시작선보다 0.5px 넘게 밖에 있거나(이미 맞은 단추에 음수 여백을 또 줌), 음수 여백을 받은 단추가 같은 줄의 앞 요소와 겹친다(줄 맨 앞이 아닌 단추에 ui-flush-start).
+// 0.5px 넘게 들어가 있으면 잡는다. 고치는 법은 단추에 cherrie-flush-start(--_flush 만큼 음수 여백)다.
+// 거꾸로 더 당겨진 것도 잡는다: 아이콘이 시작선보다 0.5px 넘게 밖에 있거나(이미 맞은 단추에 음수 여백을 또 줌), 음수 여백을 받은 단추가 같은 줄의 앞 요소와 겹친다(줄 맨 앞이 아닌 단추에 cherrie-flush-start).
 // 빼는 경우: 가운데·오른쪽 정렬 줄(표의 동작 칸), 담은 상자 폭을 다 쓰는 단추의 가운데 글자(보드 칸의 「더 보기」), margin-inline-start: auto 로 오른쪽 끝에 민 묶음, 같은 줄에서 아이콘 앞에 다른 글자·요소가 있음, 단추가 상자를 채우는 묶음(Toolbar·ToggleGroup·분할 선택·단추 묶음·쪽 넘김·달력 머리·예시 틀 조작 묶음),
 // 겹쳐 뜨는 층(메뉴·대화상자·말풍선 등)
 export function auditIconStart() {
@@ -299,10 +299,10 @@ export function auditIconStart() {
   const rect = el => el.getBoundingClientRect();
   const clear = c => !c || c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c);
   const painted = el => { const s = style(el); return !clear(s.backgroundColor) || s.boxShadow !== 'none' || ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(s['border' + k + 'Width']) > 0 && !clear(s['border' + k + 'Color'])); };
-  const FLOATING = 'dialog, [popover], .ui-overlay, .ui-menu, .ui-tooltip, .ui-popover, .ui-hover-card, .ui-toast, .ui-toast-region, .ui-command-palette, .ui-bottom-sheet, .ui-mobile-menu, .ui-sr-only, template';
+  const FLOATING = 'dialog, [popover], .cherrie-overlay, .cherrie-menu, .cherrie-tooltip, .cherrie-popover, .cherrie-hover-card, .cherrie-toast, .cherrie-toast-region, .cherrie-command-palette, .cherrie-bottom-sheet, .cherrie-mobile-menu, .cherrie-sr-only, template';
   // 단추가 상자를 채우는 묶음: 첫 단추의 면이 묶음 상자의 가장자리이므로 아이콘을 당기지 않는다
   // 날짜 칸이 가운데 정렬인 달력 머리, 예시 틀 막대의 조작 묶음도 같은 묶음으로 본다(위아래에 맞출 글자 시작선이 없다)
-  const GROUPS = '.ui-toolbar, [role="toolbar"], .ui-toggle-group, .ui-segmented, .ui-btn-group, .ui-button-group, .ui-pagination, .ui-calendar__head, .ui-example__controls';
+  const GROUPS = '.cherrie-toolbar, [role="toolbar"], .cherrie-toggle-group, .cherrie-segmented, .cherrie-btn-group, .cherrie-button-group, .cherrie-pagination, .cherrie-calendar__head, .cherrie-example__controls';
   function visible(el) {
     const r = rect(el);
     if (r.width < .5 || r.height < .5) return false;
@@ -313,7 +313,7 @@ export function auditIconStart() {
   function inkRight(b) {
     const xs = [];
     for (const svg of b.querySelectorAll('svg')) if (visible(svg)) xs.push(rect(svg).right);
-    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !n.parentElement.closest('.ui-sr-only, .ui-badge') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !n.parentElement.closest('.cherrie-sr-only, .cherrie-badge') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     const range = document.createRange();
     for (let n = walker.nextNode(); n; n = walker.nextNode()) { range.selectNodeContents(n); for (const q of range.getClientRects()) if (q.width > .5) xs.push(q.right); }
     return xs.length ? Math.max(...xs) : null;
@@ -321,17 +321,17 @@ export function auditIconStart() {
   function inkLeft(b) {
     const xs = [];
     for (const svg of b.querySelectorAll('svg')) if (visible(svg)) xs.push(rect(svg).left);
-    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !n.parentElement.closest('.ui-sr-only, .ui-badge') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !n.parentElement.closest('.cherrie-sr-only, .cherrie-badge') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     const range = document.createRange();
     for (let n = walker.nextNode(); n; n = walker.nextNode()) { range.selectNodeContents(n); for (const r of range.getClientRects()) if (r.width > .5) xs.push(r.left); }
     return xs.length ? Math.min(...xs) : null;
   }
   const selector = el => { const parts = []; while (el && el !== document.documentElement) { if (el.id) { parts.unshift('#' + CSS.escape(el.id)); break; } parts.unshift(el.localName + [...el.classList].slice(0, 3).map(c => '.' + CSS.escape(c)).join('')); el = el.parentElement; } return parts.join(' > '); };
-  for (const b of document.querySelectorAll('.ui-btn, .ui-toggle-button')) {
+  for (const b of document.querySelectorAll('.cherrie-btn, .cherrie-toggle-button')) {
     if (b.closest(FLOATING) || b.closest(GROUPS) || !visible(b) || painted(b)) continue;
     const r = rect(b), ink = inkLeft(b);
     if (ink == null) continue;
-    // 음수 여백(ui-flush-start·부품의 --_flush)을 받은 단추가 같은 줄의 앞 요소와 겹치면 줄 맨 앞이 아닌데 당긴 것이다
+    // 음수 여백(cherrie-flush-start·부품의 --_flush)을 받은 단추가 같은 줄의 앞 요소와 겹치면 줄 맨 앞이 아닌데 당긴 것이다
     if (parseFloat(style(b).marginLeft) < -TOL) {
       const row = el => { const s = style(el); return /^inline/.test(s.display) || (/flex/.test(s.display) && !/column/.test(s.flexDirection)); };
       let x = b, prev = null;
@@ -343,7 +343,7 @@ export function auditIconStart() {
       }
       const pr = prev && rect(prev);
       if (pr && pr.bottom > r.top + 1 && pr.top < r.bottom - 1 && r.left < pr.right - TOL) {
-        warnings.push({ category: '줄 맨 앞 아이콘', message: `음수 여백을 받은 단추가 같은 줄의 앞 요소(x ${round(pr.left)}–${round(pr.right)})와 ${round(pr.right - r.left)}px 겹친다. 줄 맨 앞이 아니면 ui-flush-start 를 떼라`, selector: selector(b), classes: [...b.classList].join(' '), text: (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), ink: round(ink), start: round(pr.right), rect: { x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) } });
+        warnings.push({ category: '줄 맨 앞 아이콘', message: `음수 여백을 받은 단추가 같은 줄의 앞 요소(x ${round(pr.left)}–${round(pr.right)})와 ${round(pr.right - r.left)}px 겹친다. 줄 맨 앞이 아니면 cherrie-flush-start 를 떼라`, selector: selector(b), classes: [...b.classList].join(' '), text: (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), ink: round(ink), start: round(pr.right), rect: { x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) } });
         continue;
       }
     }
@@ -368,14 +368,14 @@ export function auditIconStart() {
     if (/flex/.test(ls.display) && !/column/.test(ls.flexDirection)) { let item = b; while (item.parentElement !== line) item = item.parentElement; if (item !== b && rect(item).left > contentLeft(line) + TOL) continue; }
     // 같은 줄에서 아이콘보다 앞에 놓인 글자·요소가 있으면 줄 맨 앞이 아니다
     const sameRow = q => q.right <= ink + TOL && q.bottom > r.top + 1 && q.top < r.bottom - 1;
-    if ([...line.querySelectorAll('svg, img, input, select, textarea, button, a, .ui-avatar, .ui-badge')].some(el => el !== b && !b.contains(el) && !el.contains(b) && visible(el) && sameRow(rect(el)))) continue;
+    if ([...line.querySelectorAll('svg, img, input, select, textarea, button, a, .cherrie-avatar, .cherrie-badge')].some(el => el !== b && !b.contains(el) && !el.contains(b) && visible(el) && sameRow(rect(el)))) continue;
     const texts = document.createTreeWalker(line, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && !b.contains(n) && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
     let textBefore = false;
     const range = document.createRange();
     for (let n = texts.nextNode(); n && !textBefore; n = texts.nextNode()) { range.selectNodeContents(n); textBefore = [...range.getClientRects()].some(q => q.width > .5 && sameRow(q)); }
     if (textBefore) continue;
     checked++;
-    if (Math.abs(ink - start) > TOL) warnings.push({ category: '줄 맨 앞 아이콘', message: ink > start ? `바탕 없는 단추의 아이콘·글자가 x ${round(ink)} 에서 시작해 줄 시작선 x ${round(start)} 보다 ${round(ink - start)}px 들어가 있다(ui-flush-start)` : `바탕 없는 단추의 아이콘·글자가 x ${round(ink)} 에서 시작해 줄 시작선 x ${round(start)} 보다 ${round(start - ink)}px 밖으로 나가 있다(이미 시작선에 맞은 단추에 음수 여백을 또 줬다)`, selector: selector(b), classes: [...b.classList].join(' '), text: (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), ink: round(ink), start: round(start), rect: { x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) } });
+    if (Math.abs(ink - start) > TOL) warnings.push({ category: '줄 맨 앞 아이콘', message: ink > start ? `바탕 없는 단추의 아이콘·글자가 x ${round(ink)} 에서 시작해 줄 시작선 x ${round(start)} 보다 ${round(ink - start)}px 들어가 있다(cherrie-flush-start)` : `바탕 없는 단추의 아이콘·글자가 x ${round(ink)} 에서 시작해 줄 시작선 x ${round(start)} 보다 ${round(start - ink)}px 밖으로 나가 있다(이미 시작선에 맞은 단추에 음수 여백을 또 줬다)`, selector: selector(b), classes: [...b.classList].join(' '), text: (b.getAttribute('aria-label') || b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40), ink: round(ink), start: round(start), rect: { x: round(r.left + scrollX), y: round(r.top + scrollY), width: round(r.width), height: round(r.height) } });
   }
   return { checked, warnings };
 }
@@ -409,7 +409,7 @@ export function auditHitOverlap() {
   }
   const depth = (el, top) => { let n = 0; for (let p = el; p && p !== top; p = p.parentElement) n++; return n; };
   function near(x, y) { let c = x.parentElement; while (c && !c.contains(y)) c = c.parentElement; return c && depth(x, c) <= 3 && depth(y, c) <= 3; }
-  const items = [...document.querySelectorAll('.ui-btn, .ui-toggle-button')].filter(visible).map(el => ({ el, r: el.getBoundingClientRect(), hit: hitRect(el) }));
+  const items = [...document.querySelectorAll('.cherrie-btn, .cherrie-toggle-button')].filter(visible).map(el => ({ el, r: el.getBoundingClientRect(), hit: hitRect(el) }));
   const checked = items.length;
   for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
     const a = items[i], b = items[j];
@@ -443,10 +443,10 @@ export function auditLayout(options = {}) {
   const styleCache = new Map(), rectCache = new Map();
   const style = el => { if (!styleCache.has(el)) styleCache.set(el, getComputedStyle(el)); return styleCache.get(el); };
   const rect = el => { if (!rectCache.has(el)) rectCache.set(el, el.getBoundingClientRect()); return rectCache.get(el); };
-  const ui = el => [...el.classList].some(c => c.startsWith('ui-') && c !== 'ui-root');
+  const ui = el => [...el.classList].some(c => c.startsWith('cherrie-') && c !== 'cherrie-root');
   const preview = el => [...el.classList].some(c => c.startsWith('pv-'));
   function inComponent(el) {
-    // A ui-* component starts a fresh scope inside a pv-* demonstration wrapper.
+    // A cherrie-* component starts a fresh scope inside a pv-* demonstration wrapper.
     // A nested pv-* branch ends that scope until the next real component.
     for (let p = el; p && p !== document.body; p = p.parentElement) {
       if (preview(p)) return false;
@@ -510,11 +510,11 @@ export function auditLayout(options = {}) {
     if (inlineValue) result.push({ rule: 'style attribute', ...inlineValue });
     return result.slice(-5);
   }
-  const controlsSelector = '.ui-btn,input.ui-input,select.ui-select,.ui-combobox__control,.ui-multi-select__control,.ui-tag-input__control,.ui-number-input,.ui-date-input__box,.ui-time-input__box,.ui-datetime-input__box,.ui-date-range-input__box,.ui-segmented,.ui-toggle-button,.ui-pagination__page';
+  const controlsSelector = '.cherrie-btn,input.cherrie-input,select.cherrie-select,.cherrie-combobox__control,.cherrie-multi-select__control,.cherrie-tag-input__control,.cherrie-number-input,.cherrie-date-input__box,.cherrie-time-input__box,.cherrie-datetime-input__box,.cherrie-date-range-input__box,.cherrie-segmented,.cherrie-toggle-button,.cherrie-pagination__page';
   let controls = [...document.querySelectorAll(controlsSelector)].filter(visible);
-  // Date/time wrappers and their ui-input have the same outer rectangle. Measure
+  // Date/time wrappers and their cherrie-input have the same outer rectangle. Measure
   // the wrapper once, and do not mistake internal controls for peer fields.
-  controls = controls.filter(el => !controls.some(p => p !== el && p.contains(el) && !p.matches('.ui-segmented')));
+  controls = controls.filter(el => !controls.some(p => p !== el && p.contains(el) && !p.matches('.cherrie-segmented')));
   for (const el of controls) {
     checked.controls++;
     const h = rect(el).height;
@@ -555,7 +555,7 @@ export function auditLayout(options = {}) {
     const result = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while (walker.nextNode()) {
       const node = walker.currentNode;
-      if (!node.textContent.trim() || node.parentElement.closest('svg,script,style,.ui-sr-only')) continue;
+      if (!node.textContent.trim() || node.parentElement.closest('svg,script,style,.cherrie-sr-only')) continue;
       if (!visible(node.parentElement, includeClipped)) continue;
       const range = document.createRange(); range.selectNodeContents(node);
       for (const r of range.getClientRects()) if (r.width > .5 && r.height > .5) result.push({ r, el: node.parentElement, text: node.textContent.trim().slice(0, 60) });
@@ -570,8 +570,8 @@ export function auditLayout(options = {}) {
     }
     return rows.length;
   }
-  const atomic = 'svg,.ui-icon,.ui-avatar,.ui-badge,.ui-spinner,.ui-status-dot,.ui-badge__dot,.ui-check__box,.ui-radio__dot,.ui-switch__track,kbd,.ui-kbd';
-  const firstLine = '.ui-alert,.ui-toast,.ui-check,.ui-radio,.ui-field__error,.ui-banner';
+  const atomic = 'svg,.cherrie-icon,.cherrie-avatar,.cherrie-badge,.cherrie-spinner,.cherrie-status-dot,.cherrie-badge__dot,.cherrie-check__box,.cherrie-radio__dot,.cherrie-switch__track,kbd,.cherrie-kbd';
+  const firstLine = '.cherrie-alert,.cherrie-toast,.cherrie-check,.cherrie-radio,.cherrie-field__error,.cherrie-banner';
   function part(el, useFirstLine) {
     const r = rect(el), s = style(el);
     if (el.matches(atomic) || el.matches('button') && el.querySelector('svg') && !el.textContent.trim()) return { ...describe(el), center: round(r.top + r.height/2), method: 'element-box' };
@@ -583,7 +583,7 @@ export function auditLayout(options = {}) {
     }
     const lines = textLines(el);
     if (!lines.length) {
-      if (el.querySelector(atomic) || el.matches('.ui-list__actions')) return { ...describe(el), center: round(r.top+r.height/2), method: 'element-group-box' };
+      if (el.querySelector(atomic) || el.matches('.cherrie-list__actions')) return { ...describe(el), center: round(r.top+r.height/2), method: 'element-group-box' };
       return null;
     }
     const count = lineCount(textLines(el, true));
@@ -595,7 +595,7 @@ export function auditLayout(options = {}) {
     if (parent.matches('svg,svg *')) continue;
     const s = style(parent), first = parent.matches(firstLine);
     const row = /flex/.test(s.display) && !s.flexDirection.startsWith('column');
-    const inline = s.display === 'inline' && (parent.querySelector(atomic) || parent.matches('.ui-breadcrumb__item,.ui-status'));
+    const inline = s.display === 'inline' && (parent.querySelector(atomic) || parent.matches('.cherrie-breadcrumb__item,.cherrie-status'));
     if (!first && !(row && s.alignItems === 'center') && !inline) continue;
     const parts = [];
     for (const node of parent.childNodes) {
@@ -643,7 +643,7 @@ export function auditLayout(options = {}) {
     for (const el of parent.children) {
       if (!inComponent(el) || !visible(el)) continue;
       // Full class set keeps deliberate small/large variants in separate groups.
-      if (![...el.classList].some(c=>c.startsWith('ui-') && repeatedPattern.test(c)) && !el.matches('tr')) continue;
+      if (![...el.classList].some(c=>c.startsWith('cherrie-') && repeatedPattern.test(c)) && !el.matches('tr')) continue;
       const key = [...el.classList].sort().join(' ') + '|' + el.localName;
       if (!buckets.has(key)) buckets.set(key, []);
       buckets.get(key).push(el);
@@ -679,25 +679,25 @@ export function auditPage(options = {}) {
   const TOL = .5;
   const warnings = [], skipped = [], checked = {};
   const round = n => Math.round(n * 10) / 10;
-  // 메타 줄(ui-text--meta)은 줄 첫머리 점 띠만큼 시작선 왼쪽으로 내밀고 그 띠를 잘라 숨긴다. 보이는 시작선은 띠 오른쪽이다
+  // 메타 줄(cherrie-text--meta)은 줄 첫머리 점 띠만큼 시작선 왼쪽으로 내밀고 그 띠를 잘라 숨긴다. 보이는 시작선은 띠 오른쪽이다
   const rect = el => {
     const r = el.getBoundingClientRect();
-    if (!el.matches || !el.matches('.ui-text--meta')) return r;
+    if (!el.matches || !el.matches('.cherrie-text--meta')) return r;
     const band = -parseFloat(getComputedStyle(el).marginLeft) || 0;
     return band > 0 ? new DOMRect(r.left + band, r.top, r.width - band, r.height) : r;
   };
   const style = el => getComputedStyle(el);
-  const narrow = innerWidth < 600;
+  const narrow = innerWidth < 640;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
   // options.only: 이 판정들만 돌린다(check-balance.mjs 가 「한쪽 빈 상자」만 볼 때). 없으면 모두 돈다
   const off = name => Array.isArray(options.only) && !options.only.includes(name);
   // 주소의 #절로 내려온 쪽(댓글로 건너뛴 글 등)도 같은 기준으로 잰다: 창과 앱 틀 본문을 맨 위로 올려 재고, 끝나면 되돌린다.
   // 붙어 따라오는 막대·목차(sticky)가 스크롤 자리에 따라 다른 좌표를 주지 않게 한다
-  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.cherrie-app-shell__main, .cherrie-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
   for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
 
   // ── 화면에 보이는가, 검사에서 뺄 곳인가 ──
-  const FLOATING = 'dialog, [popover], .ui-overlay, .ui-menu, .ui-toast, .ui-toast-region, .ui-tooltip, .ui-popover, .ui-hover-card, .ui-chat-panel, .ui-chat-launcher, .ui-command-palette, .ui-bottom-sheet, .ui-mobile-menu, .ui-app-shell__skip, .ui-sr-only, template, script, style';
+  const FLOATING = 'dialog, [popover], .cherrie-overlay, .cherrie-menu, .cherrie-toast, .cherrie-toast-region, .cherrie-tooltip, .cherrie-popover, .cherrie-hover-card, .cherrie-chat-panel, .cherrie-chat-launcher, .cherrie-command-palette, .cherrie-bottom-sheet, .cherrie-mobile-menu, .cherrie-app-shell__skip, .cherrie-sr-only, template, script, style';
   function preview(el) { for (let p = el; p && p !== document.body; p = p.parentElement) if ([...p.classList].some(c => c.startsWith('pv-'))) return true; return false; }
   function fixedBar(el) { for (let p = el; p && p !== document.body; p = p.parentElement) { const pos = style(p).position; if (pos === 'fixed') return true; } return false; }
   function visible(el) {
@@ -750,7 +750,7 @@ export function auditPage(options = {}) {
     if (key in cache) return cache[key];
     const p = document.createElement('div');
     p.setAttribute('aria-hidden', 'true');
-    p.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;min-width:0;max-width:none;padding:0;border:0;margin:0;width:var(--${name})`;
+    p.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;min-width:0;max-width:none;padding:0;border:0;margin:0;width:var(--cherrie-${name})`;
     host.appendChild(p);
     const w = p.getBoundingClientRect().width;
     p.remove();
@@ -773,7 +773,7 @@ export function auditPage(options = {}) {
   // 글자보다 아이콘(svg)이 먼저 나오면 아이콘 글리프의 왼쪽 끝이다 — 바탕 없는 아이콘 단추는 단추 가장자리가 아니라 아이콘이 보이는 시작이다
   function firstInkX(el) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: n => {
-      if (n.nodeType === 1) return n.localName === 'svg' ? (visible(n) && !n.closest('.ui-sr-only') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) : NodeFilter.FILTER_SKIP;
+      if (n.nodeType === 1) return n.localName === 'svg' ? (visible(n) && !n.closest('.cherrie-sr-only') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) : NodeFilter.FILTER_SKIP;
       return n.textContent.trim() && visible(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     } });
     const n = walker.nextNode();
@@ -795,12 +795,12 @@ export function auditPage(options = {}) {
   const centered = el => { for (let p = el; p && p !== document.body; p = p.parentElement) if (style(p).textAlign === 'center') return true; return false; };
 
   // ── 쪽의 본문 영역과 겉 틀 ──
-  const appShell = document.querySelector('.ui-app-shell');
-  const pageShell = document.querySelector('.ui-page-shell');
-  const topNav = document.querySelector('.ui-top-nav');
+  const appShell = document.querySelector('.cherrie-app-shell');
+  const pageShell = document.querySelector('.cherrie-page-shell');
+  const topNav = document.querySelector('.cherrie-top-nav');
   // 영역 틀의 swap 은 좁은 폭에서 본문(main)을 숨기고 목록 칸을 보인다. 그때는 보이는 목록 칸이 본문 자리다(없으면 body 로 떨어져 막대까지 본문으로 쟀다)
-  const main = [document.querySelector('.ui-app-shell__main'), document.querySelector('main'), document.querySelector('.ui-frame > [data-region="sub"][data-fold="swap"]'), document.querySelector('.ui-page'), document.body].find(el => el && visible(el));
-  const bar = [document.querySelector('.ui-app-shell__top'), topNav].find(el => el && visible(el));
+  const main = [document.querySelector('.cherrie-app-shell__main'), document.querySelector('main'), document.querySelector('.cherrie-frame > [data-region="sub"][data-fold="swap"]'), document.querySelector('.cherrie-page'), document.body].find(el => el && visible(el));
+  const bar = [document.querySelector('.cherrie-app-shell__top'), topNav].find(el => el && visible(el));
 
   // 1. 밀도 속성과 섬
   (() => {
@@ -810,18 +810,18 @@ export function auditPage(options = {}) {
     if (!d) warn(name, root, '<html> 에 data-density 가 없다(regular 로 그려진다)');
     else if (!levels.includes(d)) warn(name, root, `data-density="${d}" 는 세 단계 밖이다`);
     for (const el of document.querySelectorAll('body [data-density]')) {
-      if (!visible(el) || skipFor(el, name) || el.matches('.ui-page, dialog, [popover], .ui-overlay')) continue;
-      if (el.matches('.ui-datatable [data-density], [role="tablist"] [data-density], .ui-segmented [data-density]')) continue;
+      if (!visible(el) || skipFor(el, name) || el.matches('.cherrie-page, dialog, [popover], .cherrie-overlay')) continue;
+      if (el.matches('.cherrie-datatable [data-density], [role="tablist"] [data-density], .cherrie-segmented [data-density]')) continue;
       const s = style(el);
       const edge = ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(s['border' + k + 'Width']) > 0) || (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || s.boxShadow !== 'none';
       if (!edge) warn(name, el, `섬(data-density="${el.getAttribute('data-density')}")이 테두리·바탕이 있는 상자가 아닌 요소에 달렸다`);
     }
-    for (const el of document.querySelectorAll('form, .ui-table, .ui-filter-bar')) {
+    for (const el of document.querySelectorAll('form, .cherrie-table, .cherrie-filter-bar')) {
       if (!usable(el) || skipFor(el, name)) continue;
       const island = el.closest('[data-density]');
       if (!island || island.getAttribute('data-density') !== 'spacious') continue;
-      if (el.matches('form') && el.querySelectorAll('input:not([type=hidden]), select, textarea').length <= 1 && el.querySelectorAll('button, .ui-btn').length <= 1) continue;
-      warn(name, el, `spacious 쪽 안의 ${el.matches('form') ? '폼' : el.matches('.ui-table') ? '표' : '거르기 막대'}가 regular 섬 밖에 있다`);
+      if (el.matches('form') && el.querySelectorAll('input:not([type=hidden]), select, textarea').length <= 1 && el.querySelectorAll('button, .cherrie-btn').length <= 1) continue;
+      warn(name, el, `spacious 쪽 안의 ${el.matches('form') ? '폼' : el.matches('.cherrie-table') ? '표' : '거르기 막대'}가 regular 섬 밖에 있다`);
     }
   })();
 
@@ -829,8 +829,8 @@ export function auditPage(options = {}) {
   (() => {
     const name = '상표와 쪽 제목'; if (off(name)) return; count(name);
     if (appShell) {
-      const brand = appShell.querySelector('.ui-app-shell__side .ui-sidebar__brand');
-      const item = appShell.querySelector('.ui-app-shell__side .ui-sidebar__item');
+      const brand = appShell.querySelector('.cherrie-app-shell__side .cherrie-sidebar__brand');
+      const item = appShell.querySelector('.cherrie-app-shell__side .cherrie-sidebar__item');
       if (brand && item && visible(brand) && visible(item) && !skipFor(brand, name)) {
         // 상표의 시작은 첫 잉크다 — 글자 앞에 상징(svg)이 서면 상징의 왼쪽 끝이 시작선이다
         const bx = firstInkX(brand), ix = rect(item).left + parseFloat(style(item).paddingLeft);
@@ -838,24 +838,24 @@ export function auditPage(options = {}) {
       }
       return;
     }
-    const brand = topNav && topNav.querySelector('.ui-top-nav__brand');
+    const brand = topNav && topNav.querySelector('.cherrie-top-nav__brand');
     if (!brand || !visible(brand) || skipFor(brand, name)) return;
     // 상표의 시작은 첫 잉크다 — 「상징 + 이름」 상표는 상징 svg 의 왼쪽 끝이 시작선이다(글자는 상징 폭과 사이만큼 뒤에 선다)
     const bx = firstInkX(brand) ?? rect(brand).left;
     // 왼쪽 탐색 틀이 좁아 탐색이 서랍으로 간 폭에서는 상표가 메뉴 단추 뒤에 선다. 앱 틀 서랍 폭과 같이 이 판정을 하지 않는다
-    if (pageShell && !visible(pageShell.querySelector('.ui-page-shell__nav'))) return;
+    if (pageShell && !visible(pageShell.querySelector('.cherrie-page-shell__nav'))) return;
     if (pageShell) {
       // 안쪽 x: 항목 왼쪽 + 안쪽 여백. 트리(TreeList) 행이면 첫 펼침 화살표·아이콘이 이 x 에 선다(글자는 그 뒤)
-      const item = pageShell.querySelector('.ui-page-shell__nav :is(.ui-sidebar__item, .ui-tree__row), .ui-page-shell__nav a');
+      const item = pageShell.querySelector('.cherrie-page-shell__nav :is(.cherrie-sidebar__item, .cherrie-tree__row), .cherrie-page-shell__nav a');
       if (!item) return;
       const ix = rect(item).left + parseFloat(style(item).paddingLeft);
-      if (Math.abs(bx - ix) > TOL) warn(name, brand, `왼쪽 탐색 틀: 상표 x ${round(bx)} ≠ 탐색 항목 안쪽 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'ui-page-shell' });
+      if (Math.abs(bx - ix) > TOL) warn(name, brand, `왼쪽 탐색 틀: 상표 x ${round(bx)} ≠ 탐색 항목 안쪽 x ${round(ix)}`, { brandX: round(bx), itemX: round(ix), shell: 'cherrie-page-shell' });
       return;
     }
-    const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
+    const h1 = [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.cherrie-top-nav'));
     if (!h1 || centered(h1) || skipFor(h1, name)) return;
     // 가운데 한 열 쪽(data-width="narrow"): 한 열 폼처럼 좁은 쪽은 상표 시작선 대신 쪽 안쪽 폭 가운데에 선다. 좌우 여백이 같은지 잰다
-    const narrowPage = h1.closest('.ui-page[data-width="narrow"]');
+    const narrowPage = h1.closest('.cherrie-page[data-width="narrow"]');
     if (narrowPage) {
       const col = [...narrowPage.children].find(c => c.contains(h1));
       const pr = rect(narrowPage), ps = style(narrowPage), cr = rect(col);
@@ -864,14 +864,14 @@ export function auditPage(options = {}) {
       return;
     }
     // 제목이 배지·태그(공지·말머리)로 시작하면 그 상자의 왼쪽 끝이 제목의 시작선이다
-    const lead = h1.firstElementChild && h1.firstElementChild.matches('.ui-badge, .ui-tag') && visible(h1.firstElementChild) ? rect(h1.firstElementChild).left : null;
+    const lead = h1.firstElementChild && h1.firstElementChild.matches('.cherrie-badge, .cherrie-tag') && visible(h1.firstElementChild) ? rect(h1.firstElementChild).left : null;
     const textX = firstTextX(h1) ?? rect(h1).left;
     const hx = lead != null ? Math.min(lead, textX) : textX;
     // 좁은 폭에서 메뉴 단추가 상표 앞에 서면 막대의 시작선은 그 단추의 왼쪽 끝이다(상표는 단추 뒤로 밀린다)
-    const toggle = topNav.querySelector('.ui-top-nav__toggle');
+    const toggle = topNav.querySelector('.cherrie-top-nav__toggle');
     if (toggle && visible(toggle) && rect(toggle).right <= rect(brand).left + TOL) {
       // 메뉴 단추는 아이콘 글리프가 시작선에 오도록 바깥으로 물려 있다. 아이콘의 왼쪽 끝을 잰다
-      const glyph = toggle.querySelector('svg, .ui-icon');
+      const glyph = toggle.querySelector('svg, .cherrie-icon');
       const tx = rect(glyph && visible(glyph) ? glyph : toggle).left;
       if (Math.abs(tx - hx) > TOL) warn(name, h1, `상단 막대: 메뉴 단추 x ${round(tx)} ≠ 쪽 제목 x ${round(hx)}`, { toggleX: round(tx), titleX: round(hx), shell: 'TopNav' });
       return;
@@ -880,9 +880,9 @@ export function auditPage(options = {}) {
   })();
 
   // ── 본문 영역의 덩어리(시작선·끝선·390px 수렴이 함께 쓴다) ──
-  const BLOCK = 'h1, h2, h3, .ui-page-header, .ui-do-dont, .ui-timeline, .ui-heading-group, .ui-heading-row, .ui-section__header, .ui-prose, p, .ui-table-wrap, .ui-datatable, .ui-card, .ui-grid, figure, .ui-alert, .ui-form-layout, .ui-list, .ui-stat-group, .ui-tabs__list, .ui-filter-bar, .ui-breadcrumb, .ui-empty, .ui-callout, .ui-row-list';
-  const BOXES = '.ui-banner, .ui-card, .ui-do-dont, .ui-timeline, .ui-table-wrap, .ui-datatable, .ui-list, .ui-grid, .ui-alert, .ui-form-layout, .ui-stat-group, .ui-empty, .ui-prose, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-section__header, figure, .ui-filter-bar, .ui-tabs__list, .ui-callout, .ui-row-list, p, h1, h2, h3, .ui-breadcrumb';
-  const blocks = main ? [...main.querySelectorAll(BLOCK)].filter(el => usable(el) && !centered(el) && !el.parentElement.closest(BOXES) && !el.closest('.ui-page__aside, .ui-app-shell__detail, aside, nav:not(.ui-breadcrumb), .ui-top-nav, .ui-page-shell__nav')) : [];
+  const BLOCK = 'h1, h2, h3, .cherrie-page-header, .cherrie-do-dont, .cherrie-timeline, .cherrie-heading-group, .cherrie-heading-row, .cherrie-section__header, .cherrie-prose, p, .cherrie-table-wrap, .cherrie-datatable, .cherrie-card, .cherrie-grid, figure, .cherrie-alert, .cherrie-form-layout, .cherrie-list, .cherrie-stat-group, .cherrie-tabs__list, .cherrie-filter-bar, .cherrie-breadcrumb, .cherrie-empty, .cherrie-callout, .cherrie-row-list';
+  const BOXES = '.cherrie-banner, .cherrie-card, .cherrie-do-dont, .cherrie-timeline, .cherrie-table-wrap, .cherrie-datatable, .cherrie-list, .cherrie-grid, .cherrie-alert, .cherrie-form-layout, .cherrie-stat-group, .cherrie-empty, .cherrie-prose, .cherrie-page-header, .cherrie-heading-group, .cherrie-heading-row, .cherrie-section__header, figure, .cherrie-filter-bar, .cherrie-tabs__list, .cherrie-callout, .cherrie-row-list, p, h1, h2, h3, .cherrie-breadcrumb';
+  const blocks = main ? [...main.querySelectorAll(BLOCK)].filter(el => usable(el) && !centered(el) && !el.parentElement.closest(BOXES) && !el.closest('.cherrie-page__aside, .cherrie-app-shell__detail, aside, nav:not(.cherrie-breadcrumb), .cherrie-top-nav, .cherrie-page-shell__nav')) : [];
   // 첫 열: 왼쪽에 세로로 겹치는 다른 덩어리가 없는 덩어리
   const firstColumn = blocks.filter(el => { const r = rect(el); return !blocks.some(o => o !== el && rect(o).right <= r.left + 1 && rect(o).bottom > r.top + 1 && rect(o).top < r.bottom - 1); });
   const fullBleed = el => { const r = rect(el); return r.left <= .5 && r.right >= document.documentElement.clientWidth - .5; };
@@ -895,34 +895,34 @@ export function auditPage(options = {}) {
   //      (4) 묶음 사이 글자 거리(앞 묶음 마지막 항목 글자 아래 → 다음 묶음 첫 글자 위)가 항목 사이 글자 거리의 1.5배 이상이다
   (() => {
     const name = '사이드바 간격'; if (off(name)) return; count(name);
-    for (const sb of document.querySelectorAll('.ui-app-shell__side .ui-sidebar, .ui-page-shell__nav .ui-sidebar')) {
+    for (const sb of document.querySelectorAll('.cherrie-app-shell__side .cherrie-sidebar, .cherrie-page-shell__nav .cherrie-sidebar')) {
       if (!visible(sb) || skipFor(sb, name)) continue;
       const sr = rect(sb);
-      const item = [...sb.querySelectorAll('.ui-sidebar__item, .ui-tree__row')].find(visible);
+      const item = [...sb.querySelectorAll('.cherrie-sidebar__item, .cherrie-tree__row')].find(visible);
       if (item) {
         const ir = rect(item), l = ir.left - sr.left, r = sr.right - ir.right;
         if (l < 4 - TOL || l > 16 + TOL) warn(name, item, `항목 면이 사이드바 가장자리에서 ${round(l)}px 들어가 있다(4~16)`, { inset: round(l) });
         else if (Math.abs(l - r) > 1) warn(name, item, `항목 면의 왼쪽 ${round(l)} ≠ 오른쪽 ${round(r)}`, { left: round(l), right: round(r) });
       }
-      for (const t of sb.querySelectorAll('.ui-sidebar__group-title')) {
+      for (const t of sb.querySelectorAll('.cherrie-sidebar__group-title')) {
         if (style(t).display === 'none' || t.closest('[hidden]')) continue;
         if (!t.textContent.trim() || t.getBoundingClientRect().height < 1) warn(name, t, '비었거나 높이 0 인 묶음 제목이 자리를 차지한다');
       }
-      const groups = [...sb.children].filter(g => g.matches('.ui-sidebar__group') && visible(g));
+      const groups = [...sb.children].filter(g => g.matches('.cherrie-sidebar__group') && visible(g));
       const gaps = groups.slice(1).map((g, i) => rect(g).top - rect(groups[i]).bottom);
       if (gaps.some(g => Math.abs(g - gaps[0]) > 1)) warn(name, sb, `묶음 사이 간격이 갈린다: ${gaps.map(round).join(' · ')}`, { gaps: gaps.map(round) });
-      // 글자 거리: 라벨(ui-sidebar__label)이 보일 때만(접힌 레일 모양은 라벨을 숨긴다)
-      const label = el => { const x = el && el.querySelector('.ui-sidebar__label'); return x && visible(x) ? rect(x) : null; };
+      // 글자 거리: 라벨(cherrie-sidebar__label)이 보일 때만(접힌 레일 모양은 라벨을 숨긴다)
+      const label = el => { const x = el && el.querySelector('.cherrie-sidebar__label'); return x && visible(x) ? rect(x) : null; };
       let itemGap = null;
       for (const g of groups) {
-        const its = [...g.querySelectorAll(':scope > .ui-sidebar__list > li > .ui-sidebar__item')].filter(visible);
+        const its = [...g.querySelectorAll(':scope > .cherrie-sidebar__list > li > .cherrie-sidebar__item')].filter(visible);
         for (let i = 1; i < its.length && itemGap == null; i++) { const a = label(its[i - 1]), b = label(its[i]); if (a && b) itemGap = b.top - a.bottom; }
       }
       if (itemGap == null) continue;
       for (let i = 1; i < groups.length; i++) {
-        const prev = [...groups[i - 1].querySelectorAll('.ui-sidebar__item')].filter(visible).pop();
-        const title = [...groups[i].querySelectorAll(':scope > .ui-sidebar__group-title')].find(visible);
-        const first = title ? rect(title) : label([...groups[i].querySelectorAll('.ui-sidebar__item')].find(visible));
+        const prev = [...groups[i - 1].querySelectorAll('.cherrie-sidebar__item')].filter(visible).pop();
+        const title = [...groups[i].querySelectorAll(':scope > .cherrie-sidebar__group-title')].find(visible);
+        const first = title ? rect(title) : label([...groups[i].querySelectorAll('.cherrie-sidebar__item')].find(visible));
         const a = label(prev);
         if (!a || !first) continue;
         const gap = first.top - a.bottom;
@@ -952,15 +952,15 @@ export function auditPage(options = {}) {
 //   단 목록 안 제목 열(앞 표시 없는 행·아래 줄 메타·동작)은 상자 안 목록에서도 잰다
   (() => {
     const name = '절 안 시작선'; if (off(name)) return; count(name);
-    const BOXED = '.ui-list--card, .ui-card, .ui-popover, .ui-menu';
-    const MEDIA = 'svg, img, .ui-icon, .ui-aspect, .ui-avatar, .ui-empty__mark, .ui-skeleton, .ui-check, .ui-switch, input, select, textarea';
+    const BOXED = '.cherrie-list--card, .cherrie-card, .cherrie-popover, .cherrie-menu';
+    const MEDIA = 'svg, img, .cherrie-icon, .cherrie-aspect, .cherrie-avatar, .cherrie-empty__mark, .cherrie-skeleton, .cherrie-check, .cherrie-switch, input, select, textarea';
     const paintedBox = el => { const s = style(el); return (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || ['Left', 'Top'].some(k => parseFloat(s['border' + k + 'Width']) > 0 && s['border' + k + 'Style'] !== 'none'); };
     function inkLeft(el) {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, { acceptNode: n => n.nodeType === 3 ? (n.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) : (n.matches(MEDIA) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
       let best = null;
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         const host = n.nodeType === 3 ? n.parentElement : n;
-        if (!visible(host) || host.closest('.ui-sr-only')) continue;
+        if (!visible(host) || host.closest('.cherrie-sr-only')) continue;
         let x;
         if (n.nodeType === 3) { const range = document.createRange(); range.selectNodeContents(n); const r = [...range.getClientRects()].find(q => q.width > .5 && q.height > .5); if (!r) continue; x = r.left; }
         else { const r = rect(n); if (r.width < .5 || r.height < .5) continue; x = r.left; }
@@ -971,21 +971,21 @@ export function auditPage(options = {}) {
       return best;
     }
     const targets = [];
-    for (const list of document.querySelectorAll('.ui-list')) {
-      if (list.matches('.ui-list--card') || list.closest(BOXED.replace('.ui-list--card, ', '')) || !usable(list) || centered(list) || paintedBox(list) || skipFor(list, name)) continue;
+    for (const list of document.querySelectorAll('.cherrie-list')) {
+      if (list.matches('.cherrie-list--card') || list.closest(BOXED.replace('.cherrie-list--card, ', '')) || !usable(list) || centered(list) || paintedBox(list) || skipFor(list, name)) continue;
       // 앞 표시가 있는 행의 본문 x: 앞 표시 없는 행은 이 x(제목 열)에서 시작해도 된다(List 가 본문을 앞 칸 폭만큼 민다)
-      const LEAD = ':scope > :is(.ui-list__leading, .ui-avatar)';
-      const titleXs = [...list.querySelectorAll('.ui-list__row')].filter(r => r.querySelector(LEAD) && r.querySelector(':scope > .ui-list__body')).map(r => rect(r.querySelector(':scope > .ui-list__body')).left);
-      for (const row of list.querySelectorAll(':scope > .ui-list__row, :scope > li > .ui-list__row, :scope > .ui-list__heading, :scope > li > .ui-list__heading, :scope > .ui-empty, :scope > li > .ui-empty')) targets.push({ el: row, edge: list, what: row.matches('.ui-list__heading') ? '묶음 머리' : row.matches('.ui-empty') ? '목록 안 빈 상태' : '목록 행', also: row.matches('.ui-list__row') && !row.querySelector(LEAD) ? titleXs : [] });
+      const LEAD = ':scope > :is(.cherrie-list__leading, .cherrie-avatar)';
+      const titleXs = [...list.querySelectorAll('.cherrie-list__row')].filter(r => r.querySelector(LEAD) && r.querySelector(':scope > .cherrie-list__body')).map(r => rect(r.querySelector(':scope > .cherrie-list__body')).left);
+      for (const row of list.querySelectorAll(':scope > .cherrie-list__row, :scope > li > .cherrie-list__row, :scope > .cherrie-list__heading, :scope > li > .cherrie-list__heading, :scope > .cherrie-empty, :scope > li > .cherrie-empty')) targets.push({ el: row, edge: list, what: row.matches('.cherrie-list__heading') ? '묶음 머리' : row.matches('.cherrie-empty') ? '목록 안 빈 상태' : '목록 행', also: row.matches('.cherrie-list__row') && !row.querySelector(LEAD) ? titleXs : [] });
     }
-    for (const h of document.querySelectorAll('.ui-list__heading')) if (!h.closest('.ui-list') && !h.closest(BOXED)) targets.push({ el: h, edge: h, what: '묶음 머리' });
-    for (const e of document.querySelectorAll('.ui-empty--compact')) if (!e.closest('.ui-list')) targets.push({ el: e, edge: e.parentElement.closest('td, th') || e, what: '작은 빈 상태' });
-    for (const t of document.querySelectorAll('.ui-tabs__list')) if (!t.closest('.ui-tabs--segmented') && !paintedBox(t.parentElement || t)) { const first = t.querySelector(':scope > [role="tab"], :scope > .ui-tabs__tab'); if (first) targets.push({ el: first, edge: t, what: '밑줄 탭 첫 탭' }); }
+    for (const h of document.querySelectorAll('.cherrie-list__heading')) if (!h.closest('.cherrie-list') && !h.closest(BOXED)) targets.push({ el: h, edge: h, what: '묶음 머리' });
+    for (const e of document.querySelectorAll('.cherrie-empty--compact')) if (!e.closest('.cherrie-list')) targets.push({ el: e, edge: e.parentElement.closest('td, th') || e, what: '작은 빈 상태' });
+    for (const t of document.querySelectorAll('.cherrie-tabs__list')) if (!t.closest('.cherrie-tabs--segmented') && !paintedBox(t.parentElement || t)) { const first = t.querySelector(':scope > [role="tab"], :scope > .cherrie-tabs__tab'); if (first) targets.push({ el: first, edge: t, what: '밑줄 탭 첫 탭' }); }
     for (const t of targets) {
       // 가운데 정렬은 덩어리(목록·탭 줄)에서 본다. 단추로 된 탭·행은 글자 가운데 정렬이 기본값이다
       if (!usable(t.el) || centered(t.edge.matches('td, th') ? t.el : t.edge) || skipFor(t.el, name) || t.el.closest(FLOATING)) continue;
       // 바탕·테두리를 스스로 칠한 행(고른 행 바탕은 빼고)과 덩어리는 상자다
-      if (t.el !== t.edge && t.el.matches('.ui-empty') && paintedBox(t.el)) continue;
+      if (t.el !== t.edge && t.el.matches('.cherrie-empty') && paintedBox(t.el)) continue;
       // 고른 탭으로 가로 스크롤된 탭 줄은 처음 자리로 돌려 재고 되돌린다
       const scrolled = t.edge.scrollLeft;
       if (scrolled) t.edge.scrollLeft = 0;
@@ -1001,10 +1001,10 @@ export function auditPage(options = {}) {
     //   ① 앞 표시 있는 행끼리 제목 x 가 같다. ② 앞 표시 없는 행의 본문 x 는 그 제목 x 나 앞 표시 x(행 시작선) 둘 중 하나다 — 그 사이 어중간한 x 가 아니다.
     //   ③ 본문 아래 줄로 내려간 메타·동작은 본문과 같은 x 에서 시작한다(본문만 밀고 동작은 안 밀면 한 행 안 시작선이 둘이다).
 //      메타와 한 줄에 선 동작은 본문 오른쪽 끝에 맞으면 된다
-    for (const list of document.querySelectorAll('.ui-list')) {
+    for (const list of document.querySelectorAll('.cherrie-list')) {
       if (!usable(list) || centered(list) || skipFor(list, name) || list.closest(FLOATING)) continue;
-      const LEAD = ':scope > :is(.ui-list__leading, .ui-avatar)', BODY = ':scope > .ui-list__body';
-      const rowsIn = [...list.querySelectorAll(':scope > .ui-list__row, :scope > li > .ui-list__row')].filter(r => usable(r) && !skipFor(r, name) && r.querySelector(BODY));
+      const LEAD = ':scope > :is(.cherrie-list__leading, .cherrie-avatar)', BODY = ':scope > .cherrie-list__body';
+      const rowsIn = [...list.querySelectorAll(':scope > .cherrie-list__row, :scope > li > .cherrie-list__row')].filter(r => usable(r) && !skipFor(r, name) && r.querySelector(BODY));
       const led = rowsIn.filter(r => r.querySelector(LEAD)).map(r => ({ row: r, title: inkLeft(r.querySelector(BODY)), lead: inkLeft(r.querySelector(LEAD)) })).filter(v => v.title != null);
       const titles = led.map(v => v.title), leads = led.map(v => v.lead).filter(v => v != null);
       if (titles.length > 1 && Math.max(...titles) - Math.min(...titles) > TOL) warn(name, led.find(v => Math.abs(v.title - Math.min(...titles)) > TOL)?.row || led[0].row, `앞 표시 있는 행의 제목 x 가 여럿이다: ${[...new Set(titles.map(round))].join(' · ')}`, { titleXs: titles.map(round), part: '목록 제목 열' });
@@ -1014,13 +1014,13 @@ export function auditPage(options = {}) {
       }
       for (const row of rowsIn) {
         const br = rect(row.querySelector(BODY));
-        for (const side of row.querySelectorAll(':scope > :is(.ui-list__meta, .ui-list__actions)')) {
+        for (const side of row.querySelectorAll(':scope > :is(.cherrie-list__meta, .cherrie-list__actions)')) {
           if (!usable(side)) continue;
           const sr = rect(side); if (sr.width < .5 || sr.top < br.bottom - TOL) continue;
           const d = round(sr.left - br.left);
           // 메타와 한 줄을 나눠 쓰는 동작은 행 끝(본문 오른쪽 끝)에 선다. 그 경우는 오른쪽 끝선으로 본다
-          if (side.matches('.ui-list__actions') && Math.abs(sr.right - br.right) <= TOL && row.querySelector(':scope > .ui-list__meta')) continue;
-          if (Math.abs(d) > TOL) warn(name, row, `본문 아래 줄로 내려간 ${side.matches('.ui-list__actions') ? '동작' : '메타'}(${round(sr.left)})가 본문(${round(br.left)})과 ${d}px 어긋났다`, { bodyX: round(br.left), sideX: round(sr.left), offset: d, part: '아래 줄 메타·동작' });
+          if (side.matches('.cherrie-list__actions') && Math.abs(sr.right - br.right) <= TOL && row.querySelector(':scope > .cherrie-list__meta')) continue;
+          if (Math.abs(d) > TOL) warn(name, row, `본문 아래 줄로 내려간 ${side.matches('.cherrie-list__actions') ? '동작' : '메타'}(${round(sr.left)})가 본문(${round(br.left)})과 ${d}px 어긋났다`, { bodyX: round(br.left), sideX: round(sr.left), offset: d, part: '아래 줄 메타·동작' });
         }
       }
     }
@@ -1094,17 +1094,17 @@ export function auditPage(options = {}) {
     // 부품 미리보기(options.previews)는 견본 묶음 사이만 본다. 쪽·절·상자 관계는 견본 안의 부품이 정하고 샘플 사이트에서 잰다
     if (options.previews) { exampleGaps(name); return; }
     const relations = [
-      { kind: '쪽 직속 형제', sel: '.ui-page:not([data-frame="bands"]), .ui-page__body', role: 'gap-section' },
-      { kind: '절 직속 형제', sel: '.ui-section', role: 'gap-block' },
-      { kind: '상자 직속 형제', sel: '.ui-card:not(.ui-card--product, .ui-card--compact)', role: 'gap-group' },
+      { kind: '쪽 직속 형제', sel: '.cherrie-page:not([data-frame="bands"]), .cherrie-page__body', role: 'gap-section' },
+      { kind: '절 직속 형제', sel: '.cherrie-section', role: 'gap-block' },
+      { kind: '상자 직속 형제', sel: '.cherrie-card:not(.cherrie-card--product, .cherrie-card--compact)', role: 'gap-group' },
       // 작은 카드(--compact)는 줄 사이가 역할 토큰이 아니라 부품이 정한 값(8)이다. 같은 관계끼리 따로 모으고 기대값은 그 카드의 gap 이다
-      { kind: '작은 상자 직속 형제', sel: '.ui-card--compact:not(.ui-card--product)', role: null },
+      { kind: '작은 상자 직속 형제', sel: '.cherrie-card--compact:not(.cherrie-card--product)', role: null },
     ];
     for (const rel of relations) {
       const byIsland = new Map();
       for (const parent of document.querySelectorAll(rel.sel)) {
         if (!usable(parent) || skipFor(parent, name)) continue;
-        if (rel.kind === '쪽 직속 형제' && parent.matches('.ui-page[data-frame="read"]')) continue; // 읽는 쪽은 __body 로 본다
+        if (rel.kind === '쪽 직속 형제' && parent.matches('.cherrie-page[data-frame="read"]')) continue; // 읽는 쪽은 __body 로 본다
         const island = parent.closest('[data-density]') || document.documentElement;
         const expected = round(rel.role ? probe(parent, rel.role) : parseFloat(style(parent).rowGap) || 0);
         for (const g of stackedGaps(parent)) {
@@ -1121,22 +1121,22 @@ export function auditPage(options = {}) {
     }
     // 막대 아래 ↔ 쪽 머리: 앱 틀 본문 안이면 본문 윗선부터, 아니면 상단 막대 아랫선부터.
     // 띠 쪽(bands)은 쪽 틀이 위 여백을 두지 않고 첫 띠의 안쪽 여백(band-pad)이 준다
-    const header = main && [...main.querySelectorAll('.ui-page-header, .ui-heading-group, h1')].find(usable);
+    const header = main && [...main.querySelectorAll('.cherrie-page-header, .cherrie-heading-group, h1')].find(usable);
     // 쪽 머리 위에 다른 내용(상점 닫힘 알림 띠 같은 것)이 먼저 오면 이 관계가 아니다
-    const above = header && [...main.querySelectorAll('*')].some(el => !el.contains(header) && !header.contains(el) && usable(el) && rect(el).height > 0 && rect(el).bottom <= rect(header).top + TOL && !el.closest('.ui-page-header, .ui-heading-group'));
-    // 막대와 쪽 틀 사이에 알림 띠(옛 판 문서 알림 같은 ui-banner)가 끼어도 이 관계가 아니다. 띠는 나타나는 움직임(투명도·위로 민 자리) 중에도 자리를 차지하므로 아랫선만 본다
-    const banner = bar && header && [...document.querySelectorAll('.ui-banner')].some(b => !b.closest('[hidden]') && rect(b).height > 0 && !b.contains(header) && rect(b).bottom > rect(bar).bottom + TOL && rect(b).bottom <= rect(header).top + TOL);
+    const above = header && [...main.querySelectorAll('*')].some(el => !el.contains(header) && !header.contains(el) && usable(el) && rect(el).height > 0 && rect(el).bottom <= rect(header).top + TOL && !el.closest('.cherrie-page-header, .cherrie-heading-group'));
+    // 막대와 쪽 틀 사이에 알림 띠(옛 판 문서 알림 같은 cherrie-banner)가 끼어도 이 관계가 아니다. 띠는 나타나는 움직임(투명도·위로 민 자리) 중에도 자리를 차지하므로 아랫선만 본다
+    const banner = bar && header && [...document.querySelectorAll('.cherrie-banner')].some(b => !b.closest('[hidden]') && rect(b).height > 0 && !b.contains(header) && rect(b).bottom > rect(bar).bottom + TOL && rect(b).bottom <= rect(header).top + TOL);
     if (bar && header && !above && !banner && !skipFor(header, name) && !centered(header)) {
-      const scroller = header.closest('.ui-app-shell__main');
+      const scroller = header.closest('.cherrie-app-shell__main');
       const gap = round(rect(header).top - (scroller ? rect(scroller).top : rect(bar).bottom));
-      const band = header.closest('.ui-page[data-frame="bands"] > .ui-band');
-      const expected = band ? round(probe(band, 'band-pad')) : round(probe(header.closest('.ui-page') || main, 'page-pad-top'));
+      const band = header.closest('.cherrie-page[data-frame="bands"] > .cherrie-band');
+      const expected = band ? round(probe(band, 'band-pad')) : round(probe(header.closest('.cherrie-page') || main, 'page-pad-top'));
       if (Math.abs(gap - expected) > TOL) warn(name, header, `막대 아래 ↔ 쪽 머리가 ${gap}px 다(기대 ${band ? 'band-pad' : 'page-pad-top'} ${expected})`, { relation: '막대 아래 ↔ 쪽 머리', values: [gap], expected });
     }
   })();
   (() => {
     const name = '리듬 밖 값'; if (off(name)) return; count(name);
-    for (const parent of document.querySelectorAll('.ui-page, .ui-page__body, .ui-section, .ui-stack, .ui-grid, .ui-card')) {
+    for (const parent of document.querySelectorAll('.cherrie-page, .cherrie-page__body, .cherrie-section, .cherrie-stack, .cherrie-grid, .cherrie-card')) {
       if (!usable(parent) || skipFor(parent, name)) continue;
       const allowed = rhythm(parent).map(round);
       const bad = stackedGaps(parent).filter(g => g.gap > 1 && !allowed.some(a => Math.abs(a - g.gap) <= 1));
@@ -1149,7 +1149,7 @@ export function auditPage(options = {}) {
     const name = '가운데 축'; if (off(name)) return; count(name);
     for (const el of (main ? main.querySelectorAll('*') : [])) {
       if (style(el).textAlign !== 'center' || (el.parentElement && style(el.parentElement).textAlign === 'center')) continue;
-      if (!usable(el) || skipFor(el, name) || el.matches('th, td, button, .ui-btn, .ui-badge, .ui-tag, input, label, .ui-avatar, .ui-tabs__tab, .ui-segmented, .ui-step, .ui-stepper *, .ui-pagination *, .ui-table *, .ui-calendar *')) continue;
+      if (!usable(el) || skipFor(el, name) || el.matches('th, td, button, .cherrie-btn, .cherrie-badge, .cherrie-tag, input, label, .cherrie-avatar, .cherrie-tabs__tab, .cherrie-segmented, .cherrie-step, .cherrie-stepper *, .cherrie-pagination *, .cherrie-table *, .cherrie-calendar *')) continue;
       const kids = [...el.children].filter(usable);
       if (kids.length < 2) continue;
       const centers = kids.map(k => { const rs = textRects(k); const r = rs.length && style(k).display === 'block' ? { left: Math.min(...rs.map(x => x.left)), right: Math.max(...rs.map(x => x.right)) } : rect(k); return round((r.left + r.right) / 2); });
@@ -1162,12 +1162,12 @@ export function auditPage(options = {}) {
   (() => {
     const name = '상자 안 글자 시작'; if (off(name)) return; count(name);
     // 상품 카드는 테두리·바탕·여백이 없어 상자가 아니다(글자가 사진 왼쪽 끝에서 시작한다)
-    const boxes = firstColumn.filter(el => el.matches('.ui-card:not(.ui-card--product), .ui-table-wrap, .ui-datatable') && !skipFor(el, name) && !(narrow && fullBleed(el)));
+    const boxes = firstColumn.filter(el => el.matches('.cherrie-card:not(.cherrie-card--product), .cherrie-table-wrap, .cherrie-datatable') && !skipFor(el, name) && !(narrow && fullBleed(el)));
     const groups = new Map();
     for (const el of boxes) { const k = Math.round(rect(el).left); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(el); }
     for (const list of groups.values()) {
       if (list.length < 2) continue;
-      const xs = list.map(el => { const t = el.matches('.ui-card') ? el : el.querySelector('th, td') || el; const x = firstInkX(t); return x == null ? null : round(x); }).filter(x => x != null);
+      const xs = list.map(el => { const t = el.matches('.cherrie-card') ? el : el.querySelector('th, td') || el; const x = firstInkX(t); return x == null ? null : round(x); }).filter(x => x != null);
       const distinct = [...new Set(xs)];
       if (distinct.length > 1 && Math.max(...xs) - Math.min(...xs) > TOL) warn(name, list[0], `한 열의 카드·표 상자 안 글자가 ${distinct.join(' · ')} 에서 시작한다`, { values: distinct });
     }
@@ -1178,12 +1178,12 @@ export function auditPage(options = {}) {
     const name = '끝선 수'; if (off(name)) return; count(name);
     // 가로 flex 줄(Cluster 등)의 늘지 않는 자식도 내용 폭으로 줄어드는 요소다
     const rowItem = el => { const ps = el.parentElement && style(el.parentElement); return !!ps && /flex/.test(ps.display) && !/column/.test(ps.flexDirection) && parseFloat(style(el).flexGrow) === 0; };
-    const shrink = el => /inline/.test(style(el).display) || rowItem(el) || el.matches('.ui-btn, .ui-badge, .ui-segmented, .ui-field--short, .ui-field--medium, .ui-breadcrumb, h1, h2, h3, .ui-tabs__list');
+    const shrink = el => /inline/.test(style(el).display) || rowItem(el) || el.matches('.cherrie-btn, .cherrie-badge, .cherrie-segmented, .cherrie-field--short, .cherrie-field--medium, .cherrie-breadcrumb, h1, h2, h3, .cherrie-tabs__list');
     const items = firstColumn.filter(el => !shrink(el) && !fullBleed(el) && !skipFor(el, name));
     if (items.length < 2) return;
     const rights = [...new Set(items.map(el => round(rect(el).right)))].sort((a, b) => a - b);
     // 읽는 쪽 본문은 measure 끝선 하나다. 채우는 읽는 쪽(data-width="fill")은 본문 칸이 본문 폭을 채워, 한 열 쪽처럼 measure · 칸 끝 둘을 허용한다
-    const readBody = items.every(el => el.closest('.ui-page[data-frame="read"]:not([data-width="fill"])'));
+    const readBody = items.every(el => el.closest('.cherrie-page[data-frame="read"]:not([data-width="fill"])'));
     const limit = readBody ? 1 : 2;
     const close = rights.some((r, i) => i && r - rights[i - 1] > TOL && r - rights[i - 1] < 8);
     if (rights.length > limit || close) warn(name, items[0], `한 열의 끝선이 ${rights.length}개다: ${rights.join(' · ')}${readBody ? '(읽는 쪽 본문)' : ''}`, { values: rights });
@@ -1195,8 +1195,8 @@ export function auditPage(options = {}) {
   //    가운데 한 열(좌우 여백이 같은 칸 — 가입 폼, 받은편지함 읽기 창)은 칸 자체의 폭이라 세지 않는다. 폭 선의 data-span="text" 도 뺀다
   (() => {
     const name = '오른쪽 끝선 어긋남'; if (off(name)) return; count(name);
-    const TEXT = 'p, ul, ol, dl, blockquote, .ui-prose, .ui-text, .ui-page-header__desc, .ui-heading__desc, .ui-section__desc, .ui-form-layout__desc, .ui-blockquote__body, .ui-diagram__caption';
-    const wide = 'pre, table, figure, .ui-code-block, .ui-prose__scroll, .ui-table-wrap';
+    const TEXT = 'p, ul, ol, dl, blockquote, .cherrie-prose, .cherrie-text, .cherrie-page-header__desc, .cherrie-heading__desc, .cherrie-section__desc, .cherrie-form-layout__desc, .cherrie-blockquote__body, .cherrie-diagram__caption';
+    const wide = 'pre, table, figure, .cherrie-code-block, .cherrie-prose__scroll, .cherrie-table-wrap';
     const seen = [];
     for (const el of document.querySelectorAll(TEXT)) {
       if (!usable(el) || skipFor(el, name) || seen.some(s => s.contains(el))) continue;
@@ -1227,8 +1227,8 @@ export function auditPage(options = {}) {
   // 9. 옆 칸 거리
   (() => {
     const name = '옆 칸 거리'; if (off(name)) return; count(name);
-    for (const page of document.querySelectorAll('.ui-page[data-frame="read"]')) {
-      const body = page.querySelector(':scope > .ui-page__body'), aside = page.querySelector(':scope > .ui-page__aside');
+    for (const page of document.querySelectorAll('.cherrie-page[data-frame="read"]')) {
+      const body = page.querySelector(':scope > .cherrie-page__body'), aside = page.querySelector(':scope > .cherrie-page__aside');
       if (!body || !aside || !usable(body) || !usable(aside) || skipFor(aside, name)) continue;
       if (style(aside).getPropertyValue('--_folded').trim() === '1') continue;
       const gap = round(rect(aside).left - rect(body).right), expected = round(probe(page, 'gap-aside'));
@@ -1240,15 +1240,15 @@ export function auditPage(options = {}) {
   (() => {
     const name = '행 높이'; if (off(name)) return; count(name);
     const groups = [];
-    for (const tbody of document.querySelectorAll('.ui-table tbody')) {
+    for (const tbody of document.querySelectorAll('.cherrie-table tbody')) {
       if (!usable(tbody) || skipFor(tbody, name)) continue;
-      const table = tbody.closest('.ui-table');
+      const table = tbody.closest('.cherrie-table');
       // 쌓인 표: 좁은 화면이거나, 넓은 화면이어도 칸이 좁아 행이 쌓였으면(컨테이너 쿼리) 행 높이를 재지 않는다
-      if (table.matches('.ui-table--stack') && (narrow || (tbody.rows[0] && style(tbody.rows[0]).display !== 'table-row'))) continue;
-      const rows = [...tbody.rows].filter(r => usable(r) && !r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') && !r.querySelector('th[scope="rowgroup"], th[scope="colgroup"], td[colspan]'));
+      if (table.matches('.cherrie-table--stack') && (narrow || (tbody.rows[0] && style(tbody.rows[0]).display !== 'table-row'))) continue;
+      const rows = [...tbody.rows].filter(r => usable(r) && !r.matches('.cherrie-table__group, .cherrie-table__detail, .cherrie-table__empty') && !r.querySelector('th[scope="rowgroup"], th[scope="colgroup"], td[colspan]'));
       const single = [], double = [];
       for (const r of rows) {
-        const sub = r.querySelector('.ui-table__sub');
+        const sub = r.querySelector('.cherrie-table__sub');
         const subShown = sub && visible(sub);
         // 글자가 없는 칸(색 견본·배지 묶음)이 두 줄로 감긴 것도 접힌 행이다: 칸 안 자식 상자를 모은 높이가 줄 높이의 1.8 배를 넘으면 뺀다
         const stackedKids = c => { const ks = [...c.children].filter(usable); if (!ks.length || subShown && c.contains(sub)) return false; const rs = ks.map(rect); const lh = parseFloat(style(c).lineHeight) || 20; return Math.max(...rs.map(x => x.bottom)) - Math.min(...rs.map(x => x.top)) > lh * 1.8 && [...c.querySelectorAll('*')].some(k => usable(k) && rect(k).top >= Math.min(...rs.map(x => x.top)) + lh); };
@@ -1259,9 +1259,9 @@ export function auditPage(options = {}) {
       groups.push({ el: tbody, rows: single, expected: round(probe(tbody, 'row-h')), label: '한 줄 행' });
       groups.push({ el: tbody, rows: double, expected: null, label: '보조 줄 행' });
     }
-    for (const list of document.querySelectorAll('.ui-list')) {
+    for (const list of document.querySelectorAll('.cherrie-list')) {
       if (!usable(list) || skipFor(list, name)) continue;
-      const rows = [...list.querySelectorAll(':scope > li > .ui-list__row, :scope > .ui-list__row')].filter(r => usable(r) && lineCount(r) <= 1);
+      const rows = [...list.querySelectorAll(':scope > li > .cherrie-list__row, :scope > .cherrie-list__row')].filter(r => usable(r) && lineCount(r) <= 1);
       groups.push({ el: list, rows, expected: null, label: '목록 한 줄 행' });
     }
     for (const g of groups) {
@@ -1283,9 +1283,9 @@ export function auditPage(options = {}) {
   // 11. 막대 안 높이
   (() => {
     const name = '막대 안 높이'; if (off(name)) return; count(name);
-    for (const b of document.querySelectorAll('.ui-top-nav, .ui-app-shell__top')) {
+    for (const b of document.querySelectorAll('.cherrie-top-nav, .cherrie-app-shell__top')) {
       if (!visible(b) || skipFor(b, name)) continue;
-      const btns = [...b.querySelectorAll('.ui-btn:not(.ui-btn--icon):not(.ui-btn--ghost)')].filter(x => visible(x) && x.textContent.trim() && !x.closest(FLOATING));
+      const btns = [...b.querySelectorAll('.cherrie-btn:not(.cherrie-btn--icon):not(.cherrie-btn--ghost)')].filter(x => visible(x) && x.textContent.trim() && !x.closest(FLOATING));
       const hs = [...new Set(btns.map(x => round(rect(x).height)))];
       if (hs.length > 1 && Math.max(...hs) - Math.min(...hs) > TOL) warn(name, b, `막대 안 글자 단추 높이가 ${hs.join(' · ')}px 다`, { values: hs });
     }
@@ -1294,7 +1294,7 @@ export function auditPage(options = {}) {
   // 12. 칸 빈칸(경고)
   (() => {
     const name = '칸 빈칸'; if (off(name)) return; count(name);
-    for (const table of document.querySelectorAll('.ui-table:not(.ui-table--fixed)')) {
+    for (const table of document.querySelectorAll('.cherrie-table:not(.cherrie-table--fixed)')) {
       if (!usable(table) || rect(table).width < 960 || skipFor(table, name)) continue;
       const head = table.tHead && table.tHead.rows[0];
       if (!head) continue;
@@ -1316,26 +1316,26 @@ export function auditPage(options = {}) {
     if (narrow) return;
     for (const el of document.querySelectorAll('form input[type="tel"], form input[type="number"], form input[type="date"], form input[autocomplete="postal-code"]')) {
       if (!usable(el) || skipFor(el, name)) continue;
-      const w = rect(el.closest('.ui-input-wrap, .ui-number-input, .ui-date-input') || el).width;
-      if (w > 320) warn(name, el, `짧은 값 칸이 ${round(w)}px 로 넓다(ui-field--short 120 · --medium 240)`, { width: round(w) });
+      const w = rect(el.closest('.cherrie-input-wrap, .cherrie-number-input, .cherrie-date-input') || el).width;
+      if (w > 320) warn(name, el, `짧은 값 칸이 ${round(w)}px 로 넓다(cherrie-field--short 120 · --medium 240)`, { width: round(w) });
     }
   })();
 
   // 13-2. 열 폭 불균형(관문) — 한 열이 절반 넘게(내용 폭 이상, 48px 이상) 비는데 다른 열의 글이 두 줄로 꺾이거나 말줄임으로 잘린다.
-  // 남는 폭을 가질 열은 하나다(docs/foundations/layout.md 「끝선은 하나다」). 짧은 열(숫자·날짜·상태)은 내용 폭, 남는 폭은 ui-table__primary 열 하나가 갖는다.
+  // 남는 폭을 가질 열은 하나다(docs/foundations/layout.md 「끝선은 하나다」). 짧은 열(숫자·날짜·상태)은 내용 폭, 남는 폭은 cherrie-table__primary 열 하나가 갖는다.
   // 쌓인 표(display: block)와 열 머리가 없는 표는 열이 없어 보지 않는다. 행 묶음·상세·빈 행처럼 칸 수가 다른 행도 뺀다
   // 13-2-2. 한 열 몰림(경고) — 본문 폭(1200)보다 넓은 표에서 한 열이 표 폭의 40% 넘게 비어 상자 안 한쪽만 빈다(2560 화면 TemplateTable 의 상품 열 1,000px).
-  // 넓은 쪽에서는 남는 폭을 열마다 나눈다(table.css 의 @container ui-page (min-width: 1201px)). 같은 측정을 쓰므로 열 폭 불균형과 한 묶음으로 돈다
+  // 넓은 쪽에서는 남는 폭을 열마다 나눈다(table.css 의 @container cherrie-page (min-width: 1201px)). 같은 측정을 쓰므로 열 폭 불균형과 한 묶음으로 돈다
   (() => {
     const name = '열 폭 불균형', mono = '한 열 몰림'; if (off(name) && off(mono)) return;
     if (!off(name)) count(name);
     if (!off(mono)) count(mono);
-    for (const table of document.querySelectorAll('.ui-table, .ui-prose table')) {
+    for (const table of document.querySelectorAll('.cherrie-table, .cherrie-prose table')) {
       if (!usable(table) || style(table).display !== 'table') continue;
-      if (table.parentElement.closest('.ui-table__detail')) continue; // 하위 표는 부모 열 폭을 복사한다
+      if (table.parentElement.closest('.cherrie-table__detail')) continue; // 하위 표는 부모 열 폭을 복사한다
       const head = table.tHead && [...table.tHead.rows].at(-1);
       if (!head || head.cells.length < 2) continue;
-      const rows = [...table.tBodies].flatMap(b => [...b.rows]).filter(r => visible(r) && r.cells.length === head.cells.length && !r.matches('.ui-table__detail, .ui-table__group, .ui-table__empty, .ui-table__loading')).slice(0, 30);
+      const rows = [...table.tBodies].flatMap(b => [...b.rows]).filter(r => visible(r) && r.cells.length === head.cells.length && !r.matches('.cherrie-table__detail, .cherrie-table__group, .cherrie-table__empty, .cherrie-table__loading')).slice(0, 30);
       if (!rows.length) continue;
       const cols = [...head.cells].map((th, i) => ({ i, th, cells: rows.map(r => r.cells[i]) }));
       // 글이 아닌 내용(배지·단추·견본 막대): 줄 안 상자(inline-*)·바탕을 칠한 끝 상자·그림·입력, 그리고 가로 줄(flex·grid) 안의 칸은 제 폭이 곧 내용 폭이다
@@ -1356,11 +1356,11 @@ export function auditPage(options = {}) {
             const tops = [...range.getClientRects()].filter(r => r.width > .5).map(r => r.top);
             if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 4) squeezed = { cell: c, how: '두 줄로 꺾였다', text: n.textContent.trim().slice(0, 30) };
           }
-          for (const t of c.querySelectorAll('.ui-table__truncate')) if (!squeezed && visible(t) && t.scrollWidth > t.clientWidth + 1) squeezed = { cell: c, how: '말줄임으로 잘렸다', text: t.textContent.trim().slice(0, 30) };
+          for (const t of c.querySelectorAll('.cherrie-table__truncate')) if (!squeezed && visible(t) && t.scrollWidth > t.clientWidth + 1) squeezed = { cell: c, how: '말줄임으로 잘렸다', text: t.textContent.trim().slice(0, 30) };
         }
         col.content = content; col.loose = col.inner - content; col.squeezed = squeezed;
       }
-      const roomy = cols.filter(c => !c.th.matches('.ui-table__select, .ui-table__actions') && c.loose >= Math.max(48, c.content)).sort((a, b) => b.loose - a.loose);
+      const roomy = cols.filter(c => !c.th.matches('.cherrie-table__select, .cherrie-table__actions') && c.loose >= Math.max(48, c.content)).sort((a, b) => b.loose - a.loose);
       // 말줄임 칸은 제 열이 비어도 걸린다(말줄임 상자가 240px 에서 멈춰 열 폭을 다 쓰지 않는다)
       const tight = cols.find(c => c.squeezed && roomy.some(l => l !== c || c.squeezed.how === '말줄임으로 잘렸다'));
       const tableWidth = rect(table).width;
@@ -1382,7 +1382,7 @@ export function auditPage(options = {}) {
       const xs = [];
       for (const li of rows) {
         const mark = li.firstElementChild;
-        if (!mark || !mark.matches('.ui-badge, .ui-tag, .ui-chip') || !visible(mark)) { xs.length = 0; break; }
+        if (!mark || !mark.matches('.cherrie-badge, .cherrie-tag, .cherrie-chip') || !visible(mark)) { xs.length = 0; break; }
         const m = rect(mark);
         const after = textRects(li).filter(r => r.left >= m.right - .5 && r.top < m.bottom && r.bottom > m.top);
         if (!after.length) { xs.length = 0; break; }
@@ -1394,21 +1394,21 @@ export function auditPage(options = {}) {
     }
   })();
 
-  // 13-6. 쌓인 표 빈 이름표(경고) — 600px 미만에서 행을 쌓은 표의 이름표 칸(data-label)에 값이 없어 「메모」 같은 이름표만 홀로 남는다
+  // 13-6. 쌓인 표 빈 이름표(경고) — 640px 미만에서 행을 쌓은 표의 이름표 칸(data-label)에 값이 없어 「메모」 같은 이름표만 홀로 남는다
   (() => {
     const name = '쌓인 표 빈 이름표'; if (off(name)) return; count(name);
-    for (const td of document.querySelectorAll('.ui-table--stack td[data-label]')) {
+    for (const td of document.querySelectorAll('.cherrie-table--stack td[data-label]')) {
       if (!usable(td) || skipFor(td, name) || style(td.closest('table')).display === 'table') continue;
       if (!td.textContent.trim() && !td.querySelector('img, svg, input, select, textarea, canvas')) warn(name, td, `값 없는 칸이 이름표 「${td.getAttribute('data-label')}」만 보인다. 값이 없으면 칸을 숨긴다(data-narrow="hide")`);
     }
   })();
 
-  // 13-3. 표 가로 스크롤(경고) — 넓은 화면(1200 이상)에서 표가 가로로 밀린다. 첫 열 고정 표(ui-table__sticky)는 밀기를 전제로 짠 표라 뺀다.
-  // 읽는 글 표 감싸개(ui-prose__scroll)는 모든 폭에서 본다. 글 속 표는 몇 열짜리라 390 에서도 칸에 들어가야 한다(칸 하한 폭이 끝 열 값을 잘랐던 회귀)
+  // 13-3. 표 가로 스크롤(경고) — 넓은 화면(1200 이상)에서 표가 가로로 밀린다. 첫 열 고정 표(cherrie-table__sticky)는 밀기를 전제로 짠 표라 뺀다.
+  // 읽는 글 표 감싸개(cherrie-prose__scroll)는 모든 폭에서 본다. 글 속 표는 몇 열짜리라 390 에서도 칸에 들어가야 한다(칸 하한 폭이 끝 열 값을 잘랐던 회귀)
   (() => {
     const name = '표 가로 스크롤'; if (off(name)) return; count(name);
-    for (const wrap of document.querySelectorAll(innerWidth < 1200 ? '.ui-prose__scroll' : '.ui-table-wrap, .ui-prose__scroll')) {
-      if (!usable(wrap) || skipFor(wrap, name) || wrap.querySelector('.ui-table__sticky')) continue;
+    for (const wrap of document.querySelectorAll(innerWidth < 1200 ? '.cherrie-prose__scroll' : '.cherrie-table-wrap, .cherrie-prose__scroll')) {
+      if (!usable(wrap) || skipFor(wrap, name) || wrap.querySelector('.cherrie-table__sticky')) continue;
       if (wrap.scrollWidth > wrap.clientWidth + 1) warn(name, wrap, `표가 ${round(wrap.clientWidth)}px 칸에서 ${round(wrap.scrollWidth - wrap.clientWidth)}px 넘쳐 가로로 밀린다`, { overflow: round(wrap.scrollWidth - wrap.clientWidth), width: round(wrap.clientWidth) });
     }
   })();
@@ -1431,14 +1431,14 @@ export function auditPage(options = {}) {
       const rs = [...textRects(c), ...boxes].filter(r => r.width > .5);
       return rs.length ? (end ? Math.max(...rs.map(r => r.right)) : Math.min(...rs.map(r => r.left))) : null;
     };
-    for (const table of document.querySelectorAll('.ui-table, .ui-prose table')) {
+    for (const table of document.querySelectorAll('.cherrie-table, .cherrie-prose table')) {
       if (!usable(table) || skipFor(table, name) || style(table).display !== 'table') continue;
       const head = table.tHead && [...table.tHead.rows].at(-1);
       if (!head || head.cells.length < 2) continue;
-      const rows = [...table.tBodies].flatMap(b => [...b.rows]).filter(r => visible(r) && r.cells.length === head.cells.length && !r.matches('.ui-table__detail, .ui-table__group, .ui-table__empty, .ui-table__loading')).slice(0, 30);
+      const rows = [...table.tBodies].flatMap(b => [...b.rows]).filter(r => visible(r) && r.cells.length === head.cells.length && !r.matches('.cherrie-table__detail, .cherrie-table__group, .cherrie-table__empty, .cherrie-table__loading')).slice(0, 30);
       if (rows.length < 2) continue;
       [...head.cells].forEach((th, i) => {
-        if (!visible(th) || th.matches('.ui-table__select, .ui-table__actions')) return;
+        if (!visible(th) || th.matches('.cherrie-table__select, .cherrie-table__actions')) return;
         const align = style(th).textAlign;
         if (align === 'center') return;
         const end = align === 'right' || align === 'end';
@@ -1459,17 +1459,17 @@ export function auditPage(options = {}) {
   (() => {
     const name = '제목 순서'; if (off(name)) return; count(name);
     const size = el => parseFloat(style(el).fontSize);
-    const pick = sel => [...document.querySelectorAll(sel)].filter(el => usable(el) && !el.matches('.ui-heading--display, .ui-heading--display-lg') && !skipFor(el, name));
-    const pages = pick('.ui-page-header__title, main h1, .ui-app-shell__main h1, h1.ui-heading');
-    const sections = pick('.ui-section__title');
-    const cards = pick('.ui-card__title');
+    const pick = sel => [...document.querySelectorAll(sel)].filter(el => usable(el) && !el.matches('.cherrie-heading--display, .cherrie-heading--display-lg') && !skipFor(el, name));
+    const pages = pick('.cherrie-page-header__title, main h1, .cherrie-app-shell__main h1, h1.cherrie-heading');
+    const sections = pick('.cherrie-section__title');
+    const cards = pick('.cherrie-card__title');
     const levels = [['쪽 제목', pages], ['절 제목', sections], ['카드 제목', cards]].filter(([, l]) => l.length);
     for (let i = 1; i < levels.length; i++) {
       const [upName, up] = levels[i - 1], [downName, down] = levels[i];
       const upMin = Math.min(...up.map(size)), big = down.find(el => size(el) >= upMin);
       if (big) warn(name, big, `${downName} ${size(big)}px 가 ${upName} ${upMin}px 보다 작지 않다`, { upper: upMin, lower: size(big) });
     }
-    for (const prose of document.querySelectorAll('.ui-prose')) {
+    for (const prose of document.querySelectorAll('.cherrie-prose')) {
       if (!usable(prose) || skipFor(prose, name)) continue;
       const p = [...prose.querySelectorAll('p')].find(visible);
       if (!p) continue;
@@ -1479,29 +1479,29 @@ export function auditPage(options = {}) {
     // 안쪽 절·카드·빈 상태·알림·대화상자 제목은 저마다 단계가 따로 있어 뺀다
     const weight = el => parseFloat(style(el).fontWeight) || 400;
     for (const title of sections) {
-      const sec = title.closest('.ui-section');
+      const sec = title.closest('.cherrie-section');
       if (!sec) continue;
-      for (const h of sec.querySelectorAll('h1, h2, h3, h4, h5, h6, .ui-heading')) {
-        if (h === title || !usable(h) || h.closest('.ui-section') !== sec || h.closest('.ui-section__header, .ui-card, .ui-empty, .ui-alert, .ui-list, table') || skipFor(h, name)) continue;
+      for (const h of sec.querySelectorAll('h1, h2, h3, h4, h5, h6, .cherrie-heading')) {
+        if (h === title || !usable(h) || h.closest('.cherrie-section') !== sec || h.closest('.cherrie-section__header, .cherrie-card, .cherrie-empty, .cherrie-alert, .cherrie-list, table') || skipFor(h, name)) continue;
         const a = size(h), b = size(title);
-        if (a > b + .1 || (Math.abs(a - b) <= .1 && weight(h) > weight(title))) warn(name, h, `절 「${(title.textContent || '').trim().slice(0, 20)}」(${b}px) 안의 제목이 ${a}px${a > b + .1 ? '로 더 크다' : `에 더 굵다(${weight(h)})`} — 절 안 글 제목은 절 제목보다 낮춘다(ui-prose--nested)`, { section: b, inner: a });
+        if (a > b + .1 || (Math.abs(a - b) <= .1 && weight(h) > weight(title))) warn(name, h, `절 「${(title.textContent || '').trim().slice(0, 20)}」(${b}px) 안의 제목이 ${a}px${a > b + .1 ? '로 더 크다' : `에 더 굵다(${weight(h)})`} — 절 안 글 제목은 절 제목보다 낮춘다(cherrie-prose--nested)`, { section: b, inner: a });
       }
     }
-    for (const page of document.querySelectorAll('.ui-page[data-frame="read"]')) {
-      const lead = page.querySelector('.ui-page-header__desc');
-      const body = page.querySelector('.ui-page__body .ui-prose p, .ui-page__body p');
+    for (const page of document.querySelectorAll('.cherrie-page[data-frame="read"]')) {
+      const lead = page.querySelector('.cherrie-page-header__desc');
+      const body = page.querySelector('.cherrie-page__body .cherrie-prose p, .cherrie-page__body p');
       if (lead && body && visible(lead) && visible(body) && size(lead) < size(body)) warn(name, lead, `읽는 쪽 설명(copy-lead) ${size(lead)}px 가 본문(copy-prose) ${size(body)}px 보다 작다`, { lead: size(lead), body: size(body) });
     }
   })();
 
-  // 15. 390px 수렴 — 600px 미만에서만
+  // 15. 390px 수렴 — 640px 미만에서만
   (() => {
     const name = '390px 수렴'; if (off(name)) return; count(name);
     if (!narrow) return;
     for (const el of firstColumn) {
       if (fullBleed(el) || skipFor(el, name)) continue;
       const x = round(rect(el).left);
-      if (Math.abs(x - 16) > TOL) warn(name, el, `600px 미만 시작선 x=${x} (기대 16)`, { x });
+      if (Math.abs(x - 16) > TOL) warn(name, el, `640px 미만 시작선 x=${x} (기대 16)`, { x });
     }
     // 좁은 폭 가장 큰 글자 단계(display, 31px)보다 큰 글자: 좁은 폭 값이 없는 글자 단계(예: display-lg 56px)가 390 에서도 그대로면
     // 숫자 하나·낱말 하나가 다음 줄로 밀린다. 밀도마다 쪽 제목(heading-page)은 heading-1·2 일 수 있어, 그보다 큰 display 숫자는 허용하고 display 를 한도로 둔다
@@ -1515,29 +1515,29 @@ export function auditPage(options = {}) {
         seen.add(el);
         if (!usable(el) || skipFor(el, name)) continue;
         const size = parseFloat(style(el).fontSize);
-        if (size > pageTitle + TOL) warn(name, el, `600px 미만 글자 ${round(size)}px > 좁은 폭 display ${round(pageTitle)}px`, { fontSize: round(size), pageTitle: round(pageTitle) });
+        if (size > pageTitle + TOL) warn(name, el, `640px 미만 글자 ${round(size)}px > 좁은 폭 display ${round(pageTitle)}px`, { fontSize: round(size), pageTitle: round(pageTitle) });
       }
     }
-    for (const r of document.querySelectorAll('.ui-table tbody tr, .ui-list__row')) {
-      if (!usable(r) || skipFor(r, name) || r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty') || r.querySelector('th[scope="colgroup"]')) continue;
+    for (const r of document.querySelectorAll('.cherrie-table tbody tr, .cherrie-list__row')) {
+      if (!usable(r) || skipFor(r, name) || r.matches('.cherrie-table__group, .cherrie-table__detail, .cherrie-table__empty') || r.querySelector('th[scope="colgroup"]')) continue;
       const h = round(rect(r).height);
-      if (h < 44 - TOL) warn(name, r, `600px 미만 행 높이 ${h}px < 44`, { height: h });
+      if (h < 44 - TOL) warn(name, r, `640px 미만 행 높이 ${h}px < 44`, { height: h });
     }
-    for (const c of document.querySelectorAll('.ui-btn:not(.ui-btn--icon):not(.ui-btn--ghost), .ui-input:not(textarea), .ui-select')) {
-      if (!usable(c) || skipFor(c, name) || c.closest('.ui-table, .ui-list__row, .ui-input-wrap__end, .ui-pagination, .ui-tag, .ui-chip') || centered(c) && c.matches('.ui-btn--text')) continue;
-      if (c.matches('.ui-btn') && !c.textContent.trim()) continue;
+    for (const c of document.querySelectorAll('.cherrie-btn:not(.cherrie-btn--icon):not(.cherrie-btn--ghost), .cherrie-input:not(textarea), .cherrie-select')) {
+      if (!usable(c) || skipFor(c, name) || c.closest('.cherrie-table, .cherrie-list__row, .cherrie-input-wrap__end, .cherrie-pagination, .cherrie-tag, .cherrie-chip') || centered(c) && c.matches('.cherrie-btn--text')) continue;
+      if (c.matches('.cherrie-btn') && !c.textContent.trim()) continue;
       const h = round(rect(c).height);
-      if (h < 44 - TOL) warn(name, c, `600px 미만 글자 조작 요소 ${h}px < 44`, { height: h });
+      if (h < 44 - TOL) warn(name, c, `640px 미만 글자 조작 요소 ${h}px < 44`, { height: h });
     }
   })();
 
-  // 16-1. select 화살표 없음 — 선택 상자 감싸개(ui-select-wrap)에 아래 화살표(ui-icon caret-down, 그린 뒤에는 svg)가 없으면 글 입력 칸처럼 보인다.
+  // 16-1. select 화살표 없음 — 선택 상자 감싸개(cherrie-select-wrap)에 아래 화살표(cherrie-icon caret-down, 그린 뒤에는 svg)가 없으면 글 입력 칸처럼 보인다.
   // 클래스는 맞아도 마크업 한 줄이 빠진 것이라 「없는 클래스」처럼 관문이다(Stack·Cluster·Grid·FormLayout 미리보기에서 빠졌었다)
   (() => {
     const name = 'select 화살표 없음'; if (off(name)) return; count(name);
-    for (const wrap of document.querySelectorAll('.ui-select-wrap')) {
+    for (const wrap of document.querySelectorAll('.cherrie-select-wrap')) {
       if (wrap.closest('template') || !visible(wrap) || skipFor(wrap, name)) continue;
-      if (![...wrap.children].some(c => c.matches('svg, .ui-icon'))) warn(name, wrap, '선택 상자 감싸개에 아래 화살표(<i class="ui-icon" data-icon="caret-down">)가 없다');
+      if (![...wrap.children].some(c => c.matches('svg, .cherrie-icon'))) warn(name, wrap, '선택 상자 감싸개에 아래 화살표(<i class="cherrie-icon" data-icon="caret-down">)가 없다');
     }
   })();
 
@@ -1546,9 +1546,9 @@ export function auditPage(options = {}) {
     const name = '없는 클래스'; if (off(name)) return; count(name);
     if (!known.size) return;
     const missing = new Map();
-    for (const el of document.querySelectorAll('[class*="ui-"]')) {
+    for (const el of document.querySelectorAll('[class*="cherrie-"]')) {
       if (el.closest('template')) continue;
-      for (const c of el.classList) if (c.startsWith('ui-') && !known.has(c) && !skipFor(el, name)) { if (!missing.has(c)) missing.set(c, el); }
+      for (const c of el.classList) if (c.startsWith('cherrie-') && !known.has(c) && !skipFor(el, name)) { if (!missing.has(c)) missing.set(c, el); }
     }
     for (const [c, el] of missing) warn(name, el, `클래스 ${c} 가 components/bundle.css 에 없다`, { className: c });
   })();
@@ -1556,27 +1556,27 @@ export function auditPage(options = {}) {
   // 17. 제목 아래 < 제목 위
   (() => {
     const name = '제목 아래 < 제목 위'; if (off(name)) return; count(name);
-    // 폭 선의 띠(ui-lines data-pad="band")는 ui-band 와 같다: 띠 위 여백이 제목 위 공간이고 띠끼리는 맞붙는다
-    const BOUNDARY = '.ui-card, .ui-page, .ui-page__body, main, .ui-app-shell__main, .ui-band, .ui-lines[data-pad="band"], body';
+    // 폭 선의 띠(cherrie-lines data-pad="band")는 cherrie-band 와 같다: 띠 위 여백이 제목 위 공간이고 띠끼리는 맞붙는다
+    const BOUNDARY = '.cherrie-card, .cherrie-page, .cherrie-page__body, main, .cherrie-app-shell__main, .cherrie-band, .cherrie-lines[data-pad="band"], body';
     const prevUsable = el => { let p = el.previousElementSibling; while (p && !usable(p)) p = p.previousElementSibling; return p; };
     const gapBetween = (a, b) => { const ra = rect(a), rb = rect(b); return rb.top >= ra.bottom - 1 ? rb.top - ra.bottom : null; };
     // 제목 위: 제목(또는 그 절)의 앞 형제까지. 앞 형제가 없으면 그릇을 하나씩 올라가되 쪽·카드 경계에서 멈춘다
     const above = el => { for (let e = el; e && !e.matches(BOUNDARY); e = e.parentElement) { const p = prevUsable(e); if (p) return gapBetween(p, e); } return null; };
     const below = el => { let n = el.nextElementSibling; while (n && !usable(n)) n = n.nextElementSibling; return n ? gapBetween(el, n) : null; };
     const heads = main ? [
-      ...[...main.querySelectorAll('.ui-section > .ui-section__header')].filter(usable),
-      ...[...main.querySelectorAll('h2, h3')].filter(h => usable(h) && !h.closest('.ui-card, .ui-section__header, .ui-page-header, .ui-heading-group, .ui-heading-row, .ui-prose, .ui-table, .ui-empty, .ui-alert, header, .ui-band, .ui-lines[data-pad="band"], dl')),
+      ...[...main.querySelectorAll('.cherrie-section > .cherrie-section__header')].filter(usable),
+      ...[...main.querySelectorAll('h2, h3')].filter(h => usable(h) && !h.closest('.cherrie-card, .cherrie-section__header, .cherrie-page-header, .cherrie-heading-group, .cherrie-heading-row, .cherrie-prose, .cherrie-table, .cherrie-empty, .cherrie-alert, header, .cherrie-band, .cherrie-lines[data-pad="band"], dl')),
     ] : [];
     for (const h of heads) {
       if (skipFor(h, name)) continue;
-      const down = below(h), up = above(h.matches('.ui-section__header') ? h.parentElement : h);
+      const down = below(h), up = above(h.matches('.cherrie-section__header') ? h.parentElement : h);
       if (down == null || up == null) continue;
       if (down >= up - TOL) warn(name, h, `제목 아래 ${round(down)}px 가 제목 위 ${round(up)}px 보다 작지 않다`, { below: round(down), above: round(up) });
     }
   })();
 
   // 20. 제목 되풀이(경고) — 상태 화면 규칙: 쪽 머리는 정상 화면과 같게 두고 목록 자리에만 빈 상태·오류를 넣는다.
-  // 절 제목 없이 목록 자리에 놓인 빈 상태(ui-empty)가 보이는 쪽에서 (1) 쪽 제목(h1)이 상태 문장(「~습니다」)이거나, (2) 쪽 제목이 빈 상태와 함께 「없다」를 말하거나
+  // 절 제목 없이 목록 자리에 놓인 빈 상태(cherrie-empty)가 보이는 쪽에서 (1) 쪽 제목(h1)이 상태 문장(「~습니다」)이거나, (2) 쪽 제목이 빈 상태와 함께 「없다」를 말하거나
   // 쪽 머리 설명이 빈 상태 제목과 핵심 낱말 둘 이상(또는 「없다」)을 나누거나, (3) 쪽 제목이 아예 없으면 걸린다. 절 제목(h2·h3) 아래 빈 상태는 절 제목이 상태 문장이면서 빈 상태와 낱말을 나눌 때만 걸린다. 머리(쪽 머리·상세 머리)의 배지·태그와 알림 제목이 같은 말을 해도 걸린다.
   // 쪽 전체가 상태인 화면(h1 이 빈 상태 안에 있는 404 등)은 뺀다. (4) 쪽 제목 바로 다음 첫 묶음·절·카드 제목이 쪽 제목과 같은 말이어도 걸린다(「프로필」 쪽의 「프로필」 묶음)
   (() => {
@@ -1589,23 +1589,23 @@ export function auditPage(options = {}) {
     const sentence = t => /(습니다|니다|어요|아요|해요|세요|까요)[.!?]?$/.test((t || '').trim());
     const text = el => (el && el.textContent || '').replace(/\s+/g, ' ').trim();
     // 쪽 제목: 앱 틀에서는 상단 막대의 h1(상표·맥락)이 아니라 본문 칸의 첫 쪽 제목(쪽 머리 제목 · heading-1 · display, 보통 h2)이다
-    const PAGE_TITLE = '.ui-page-header__title, .ui-heading--1, .ui-heading--display, .ui-heading--display-lg';
+    const PAGE_TITLE = '.cherrie-page-header__title, .cherrie-heading--1, .cherrie-heading--display, .cherrie-heading--display-lg';
     const h1 = appShell
-      ? (main ? [...main.querySelectorAll(`${PAGE_TITLE}, h1`)].find(h => usable(h) && !h.closest('.ui-app-shell__top, .ui-empty, .ui-card, .ui-section')) : null)
-      : [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.ui-top-nav'));
-    const descBox = h1 && h1.closest('.ui-page-header, .ui-heading-group');
-    const desc = descBox ? descBox.querySelector('.ui-page-header__desc, .ui-heading__desc') : null;
-    const empties = main ? [...main.querySelectorAll('.ui-empty')].filter(e => usable(e) && !skipFor(e, name)) : [];
+      ? (main ? [...main.querySelectorAll(`${PAGE_TITLE}, h1`)].find(h => usable(h) && !h.closest('.cherrie-app-shell__top, .cherrie-empty, .cherrie-card, .cherrie-section')) : null)
+      : [...document.querySelectorAll('h1')].find(h => usable(h) && !h.closest('.cherrie-top-nav'));
+    const descBox = h1 && h1.closest('.cherrie-page-header, .cherrie-heading-group');
+    const desc = descBox ? descBox.querySelector('.cherrie-page-header__desc, .cherrie-heading__desc') : null;
+    const empties = main ? [...main.querySelectorAll('.cherrie-empty')].filter(e => usable(e) && !skipFor(e, name)) : [];
     let pageDone = false;
     for (const empty of empties) {
       if (h1 && empty.contains(h1)) continue;
-      const et = text(empty.querySelector('.ui-empty__title')) || text(empty.querySelector('.ui-empty__text'));
+      const et = text(empty.querySelector('.cherrie-empty__title')) || text(empty.querySelector('.cherrie-empty__text'));
       if (!et) continue;
       // 바로 위 절 제목: 빈 상태와 그 조상의 앞 형제 가운데 가장 가까운 h2·h3. 절 제목이 있으면 빈 상태는 그 절(댓글·하위 목록)의 상태다
       let head = null, atTitle = false;
       for (let n = empty; n && n !== main && !head && !atTitle; n = n.parentElement) {
         for (let sib = n.previousElementSibling; sib && !head && !atTitle; sib = sib.previousElementSibling) {
-          if (!visible(sib) || sib.matches('.ui-page-header')) continue;
+          if (!visible(sib) || sib.matches('.cherrie-page-header')) continue;
           head = sib.matches('h2, h3') ? sib : [...sib.querySelectorAll('h2, h3')].filter(visible).pop() || null;
           // 쪽 제목(앱 틀 본문의 h2)에 닿으면 절 제목이 아니라 쪽 머리다: 아래에서 쪽 머리와 견준다
           if (head && h1 && (head === h1 || h1.contains(head) || head.contains(h1))) { head = null; atTitle = true; }
@@ -1619,7 +1619,7 @@ export function auditPage(options = {}) {
       }
       // 절 제목 없이 쪽 머리 바로 아래 목록 자리에 놓인 빈 상태: 쪽 머리와 견준다.
       // 카드·패널(테두리나 바탕이 있는 상자) 안이나 작은 빈 상태(--compact)는 그 상자의 상태라 쪽 머리와 견주지 않는다(랜딩의 제품 화면 견본 등)
-      let boxed = empty.matches('.ui-empty--compact');
+      let boxed = empty.matches('.cherrie-empty--compact');
       for (let p = empty.parentElement; p && p !== main && !boxed; p = p.parentElement) {
         const ps = style(p);
         boxed = ['Top', 'Right', 'Bottom', 'Left'].some(k => parseFloat(ps['border' + k + 'Width']) > 0) || (ps.backgroundColor !== 'rgba(0, 0, 0, 0)' && ps.backgroundColor !== 'transparent' && ps.backgroundColor !== style(main).backgroundColor);
@@ -1634,35 +1634,35 @@ export function auditPage(options = {}) {
       }
     }
     // 쪽 제목 바로 다음 첫 묶음·절·카드 제목이 쪽 제목과 글자까지 같다. 쪽 제목은 앱 틀 머리 막대의 h1 도 친다(TemplateSettings 의 #st-title)
-    // 앱 틀에서는 본문 칸의 쪽 제목과 머리 막대 제목(ui-app-shell__title) 둘 다와 견준다
-    const barTitle = appShell ? [...appShell.querySelectorAll('.ui-app-shell__title')].find(usable) : null;
+    // 앱 틀에서는 본문 칸의 쪽 제목과 머리 막대 제목(cherrie-app-shell__title) 둘 다와 견준다
+    const barTitle = appShell ? [...appShell.querySelectorAll('.cherrie-app-shell__title')].find(usable) : null;
     const flat = t => (t || '').replace(/\s+/g, '').replace(/[()·:.,]/g, '');
     for (const top of [...new Set([h1, barTitle].filter(Boolean))]) {
       if (skipFor(top, name)) continue;
-      const next = [...document.querySelectorAll('h2, h3, legend, .ui-section__title, .ui-card__title')]
+      const next = [...document.querySelectorAll('h2, h3, legend, .cherrie-section__title, .cherrie-card__title')]
         .find(h => usable(h) && h !== top && !top.contains(h) && !(h1 && h1.contains(h)) && h !== h1 && (top.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING));
       if (next && flat(text(next)) && flat(text(next)) === flat(text(top)) && !skipFor(next, name)) { warn(name, next, `첫 묶음 제목 「${text(next).slice(0, 20)}」이 쪽 제목과 같다 — 묶음이 담는 내용으로 이름을 짓는다`, { pageTitle: text(top), sectionTitle: text(next) }); break; }
     }
     // 머리의 배지·태그와 알림 제목: 상태를 배지와 알림이 두 번 말한다(서랍 안 상세 머리도 본다)
     const shown = el => { const r = el.getBoundingClientRect(); if (r.width < .5 || r.height < .5) return false; for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden') return false; } return true; };
-    const badges = [...document.querySelectorAll('.ui-badge, .ui-tag')].filter(b => shown(b) && b.closest('header, .ui-page-header, [class*="__head"]') && text(b).length >= 2);
+    const badges = [...document.querySelectorAll('.cherrie-badge, .cherrie-tag')].filter(b => shown(b) && b.closest('header, .cherrie-page-header, [class*="__head"]') && text(b).length >= 2);
     // 알림 바로 앞 형제(조상 세 단계까지)의 배지도 머리 배지로 본다: 상세 칸·서랍 맨 위 상태 줄(배지 + 주문 시각) 바로 아래 알림.
     // 목록·표는 행마다 배지가 있어 빼고, 배지가 셋 넘게 든 덩어리도 뺀다
     const before = alert => {
       const out = [];
       for (let n = alert, d = 0; n && d < 3 && n !== main; n = n.parentElement, d++) {
         for (let sib = n.previousElementSibling; sib; sib = sib.previousElementSibling) {
-          if (sib.matches('ul, ol, table, .ui-table-wrap, .ui-list, .ui-alert') || !shown(sib)) continue;
-          const bs = [...(sib.matches('.ui-badge, .ui-tag') ? [sib] : []), ...sib.querySelectorAll('.ui-badge, .ui-tag')].filter(b => shown(b) && text(b).length >= 2);
+          if (sib.matches('ul, ol, table, .cherrie-table-wrap, .cherrie-list, .cherrie-alert') || !shown(sib)) continue;
+          const bs = [...(sib.matches('.cherrie-badge, .cherrie-tag') ? [sib] : []), ...sib.querySelectorAll('.cherrie-badge, .cherrie-tag')].filter(b => shown(b) && text(b).length >= 2);
           if (bs.length && bs.length <= 3) out.push(...bs);
         }
       }
       return out;
     };
-    for (const at of document.querySelectorAll('.ui-alert__title')) {
+    for (const at of document.querySelectorAll('.cherrie-alert__title')) {
       if (!shown(at) || skipFor(at, name)) continue;
       const t = text(at), flat = t.replace(/\s+/g, '');
-      const hit = [...badges, ...before(at.closest('.ui-alert'))].find(b => { const bt = text(b).replace(/\s+/g, ''); return !at.closest('.ui-alert').contains(b) && (flat.includes(bt) && bt.length >= 4 || shared(t, text(b)).length >= 2); });
+      const hit = [...badges, ...before(at.closest('.cherrie-alert'))].find(b => { const bt = text(b).replace(/\s+/g, ''); return !at.closest('.cherrie-alert').contains(b) && (flat.includes(bt) && bt.length >= 4 || shared(t, text(b)).length >= 2); });
       if (hit) warn(name, at, `알림 제목 「${t}」이 머리 배지 「${text(hit)}」와 같은 말을 한다 — 알림 제목은 다음 할 일을 말한다`, { alertTitle: t, badge: text(hit) });
     }
   })();
@@ -1676,9 +1676,9 @@ export function auditPage(options = {}) {
     const words = t => new Set((t || '').split(/[^가-힣A-Za-z0-9]+/)
       .map(w => w.replace(/(으로|에서|까지|부터|에게|이|가|을|를|은|는|에|의|로|과|와|도|만)$/, (m, _, i) => i > 0 ? '' : m))
       .filter(w => w.length > 1 && !STOP.has(w)));
-    for (const field of document.querySelectorAll('.ui-field')) {
+    for (const field of document.querySelectorAll('.cherrie-field')) {
       if (!usable(field) || skipFor(field, name)) continue;
-      const help = [...field.querySelectorAll(':scope > .ui-field__help')].find(visible), error = [...field.querySelectorAll(':scope > .ui-field__error')].find(visible);
+      const help = [...field.querySelectorAll(':scope > .cherrie-field__help')].find(visible), error = [...field.querySelectorAll(':scope > .cherrie-field__error')].find(visible);
       if (!help || !error) continue;
       // 오류의 문장 하나하나를 도움말과 견준다. 낱말이 둘 이상인 문장에서 2/3 넘게 도움말에 있으면 그 문장은 도움말을 되풀이한다
       const H = words(help.textContent);
@@ -1688,16 +1688,16 @@ export function auditPage(options = {}) {
     }
   })();
 
-  // 23. 나란한 절 윗선(경고) — 격자 한 줄에 나란히 선 절(ui-section)의 본문(머리 다음 덩어리: 목록·표 상자)이 같은 높이에서 시작하지 않는다.
-  // 한쪽 머리에만 단추·두 줄 설명이 있으면 두 상자의 윗선이 계단이 된다. 고치는 법은 격자에 ui-grid--align-heads(머리 행·본문 행을 subgrid 로 나눠 씀)
+  // 23. 나란한 절 윗선(경고) — 격자 한 줄에 나란히 선 절(cherrie-section)의 본문(머리 다음 덩어리: 목록·표 상자)이 같은 높이에서 시작하지 않는다.
+  // 한쪽 머리에만 단추·두 줄 설명이 있으면 두 상자의 윗선이 계단이 된다. 고치는 법은 격자에 cherrie-grid--align-heads(머리 행·본문 행을 subgrid 로 나눠 씀)
   // 같은 줄 두 절의 본문 상자가 제 내용보다 8px 넘게 길어(늘어나) 상자 아래가 비는 것도 잰다
   (() => {
     const name = '나란한 절 윗선'; if (off(name)) return; count(name);
-    const secOf = el => el.matches('.ui-section') ? el : (el.firstElementChild && el.firstElementChild.matches('.ui-section') && el.children.length === 1 ? el.firstElementChild : null);
-    for (const grid of document.querySelectorAll('.ui-grid')) {
+    const secOf = el => el.matches('.cherrie-section') ? el : (el.firstElementChild && el.firstElementChild.matches('.cherrie-section') && el.children.length === 1 ? el.firstElementChild : null);
+    for (const grid of document.querySelectorAll('.cherrie-grid')) {
       if (!usable(grid)) continue;
       const secs = [...grid.children].map(c => ({ c, s: secOf(c) })).filter(x => x.s && usable(x.s) && !skipFor(x.s, name));
-      const body = s => { const h = s.querySelector(':scope > .ui-section__header'); const b = h && h.nextElementSibling; return b && visible(b) ? b : null; };
+      const body = s => { const h = s.querySelector(':scope > .cherrie-section__header'); const b = h && h.nextElementSibling; return b && visible(b) ? b : null; };
       // 상자 안쪽 아랫선(테두리·안 여백 뺌)과 마지막 보이는 자식 아래(바깥 여백 더함)의 차이
       const slack = b => {
         const kids = [...b.children].filter(k => visible(k)); if (!kids.length) return 0;
@@ -1711,17 +1711,17 @@ export function auditPage(options = {}) {
         const ba = body(secs[i].s), bb = body(secs[j].s);
         if (!ba || !bb) continue;
         const d = round(Math.abs(ba.getBoundingClientRect().top - bb.getBoundingClientRect().top));
-        if (d > 2) warn(name, bb, `나란한 두 절의 본문 윗선이 ${d}px 어긋난다 — 머리 높이가 다르면 격자에 ui-grid--align-heads 를 단다`, { delta: d });
+        if (d > 2) warn(name, bb, `나란한 두 절의 본문 윗선이 ${d}px 어긋난다 — 머리 높이가 다르면 격자에 cherrie-grid--align-heads 를 단다`, { delta: d });
         // 윗선을 맞추느라 짧은 쪽 본문 상자가 긴 쪽 높이까지 늘어나면 상자 아래가 빈다(마지막 자식 아래 ~ 상자 안쪽 아랫선)
         for (const b of [ba, bb]) { const sl = slack(b); if (sl > 8) warn(name, b, `나란한 절의 본문 상자가 내용보다 ${sl}px 길다 — 상자 아래가 빈다. 본문을 align-self: start 로 둔다`, { slack: sl }); }
       }
     }
   })();
 
-  // 24. 오류 요약 순서(경고) — 폼 오류 요약(ui-form-layout__errors)의 링크가 가리키는 칸이 화면 순서(문서 순서)가 아니다. 요약을 읽고 위에서 아래로 고칠 수 없다
+  // 24. 오류 요약 순서(경고) — 폼 오류 요약(cherrie-form-layout__errors)의 링크가 가리키는 칸이 화면 순서(문서 순서)가 아니다. 요약을 읽고 위에서 아래로 고칠 수 없다
   (() => {
     const name = '오류 요약 순서'; if (off(name)) return; count(name);
-    for (const list of document.querySelectorAll('.ui-form-layout__errors')) {
+    for (const list of document.querySelectorAll('.cherrie-form-layout__errors')) {
       if (!visible(list) || skipFor(list, name)) continue;
       const targets = [...list.querySelectorAll('a[href^="#"]')].map(a => ({ a, el: document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))) })).filter(x => x.el);
       for (let i = 1; i < targets.length; i++) {
@@ -1733,13 +1733,13 @@ export function auditPage(options = {}) {
     }
   })();
 
-  // 21. 바닥글 위치(경고) — 쪽이 창보다 짧은데 바닥글이 화면 중간에 떠 아래가 100px 넘게 빈다. 쪽 틀(body 에 바로 둔 ui-page · ui-page-shell)은
+  // 21. 바닥글 위치(경고) — 쪽이 창보다 짧은데 바닥글이 화면 중간에 떠 아래가 100px 넘게 빈다. 쪽 틀(body 에 바로 둔 cherrie-page · cherrie-page-shell)은
   // 세로 flex(min-height 100dvh)라 바닥글이 화면 아래에 붙는다(page.css). 앱 틀은 본문 칸이 스크롤하므로 뺀다
   (() => {
     const name = '바닥글 위치'; if (off(name)) return; count(name);
     if (appShell) return;
     const kids = [...document.body.children];
-    const mi = kids.findIndex(el => el.matches('main, .ui-page, .ui-page-shell') || el.querySelector('main, .ui-page'));
+    const mi = kids.findIndex(el => el.matches('main, .cherrie-page, .cherrie-page-shell') || el.querySelector('main, .cherrie-page'));
     if (mi < 0) return;
     const after = kids.slice(mi + 1).filter(el => visible(el) && !/^(fixed|absolute|sticky)$/.test(style(el).position));
     const foot = after[after.length - 1];
@@ -1749,14 +1749,14 @@ export function auditPage(options = {}) {
     if (gap > 100) warn(name, foot, `쪽이 창(${innerHeight}px)보다 짧은데 바닥글 아래가 ${round(gap)}px 빈다 — 쪽 틀을 세로 flex(min-height: 100dvh)로 둔다`, { gap: round(gap), viewport: innerHeight });
   })();
 
-  // 22. 그림 틀 빈칸(경고) — 비율 틀(ui-aspect 또는 aspect-ratio 를 정한 상자) 안 사진이 틀을 다 채우지 못해 한쪽에 빈 띠가 남는다(사진 높이 < 틀 높이 − 2px).
+  // 22. 그림 틀 빈칸(경고) — 비율 틀(cherrie-aspect 또는 aspect-ratio 를 정한 상자) 안 사진이 틀을 다 채우지 못해 한쪽에 빈 띠가 남는다(사진 높이 < 틀 높이 − 2px).
   // 틀을 채웠어도 object-fit 이 contain·scale-down 이면 비율이 다를 때 띠가 남고, fill 이면 사진이 늘어난다
   (() => {
     const name = '그림 틀 빈칸'; if (off(name)) return; count(name);
     for (const img of document.querySelectorAll('img')) {
       if (!usable(img) || skipFor(img, name)) continue;
       const frame = img.parentElement && img.parentElement.matches('picture') ? img.parentElement.parentElement : img.parentElement;
-      if (!frame || (!frame.matches('.ui-aspect') && style(frame).aspectRatio === 'auto')) continue;
+      if (!frame || (!frame.matches('.cherrie-aspect') && style(frame).aspectRatio === 'auto')) continue;
       const ir = img.getBoundingClientRect(), fw = frame.clientWidth, fh = frame.clientHeight;
       if (fw < 40 || fh < 40) continue;
       if (ir.height < fh - 2 || ir.width < fw - 2) { warn(name, img, `사진(${round(ir.width)}×${round(ir.height)})이 그림 틀(${fw}×${fh})을 다 채우지 못한다 — 틀 안 사진은 width·height 100%와 object-fit: cover`, { image: [round(ir.width), round(ir.height)], frame: [fw, fh] }); continue; }
@@ -1774,7 +1774,7 @@ export function auditPage(options = {}) {
   // 그리드 자신도 본다: 칸 덩어리들이 차지한 폭(합집합)이 그리드 안쪽 폭보다 좁아 한쪽만 비면 걸린다(열 합 < 그릇 폭, 빈 옆 칸).
   // 빼는 것: 읽는 폭(measure 절반 이상)에서 멈춘 글 요소(TEXT)와 글만 든 그리드 칸, 읽는 쪽 안에서 measure 에서 멈춘 글 목록·표, 말줄임 글, 표 칸 안, 폼 조작 칸(시작선에 붙는 것이 폼 규칙이다),
   // 작은 요소(폭 120px 미만·높이 32px 미만), 줄 안 요소, 띄운 요소, 가로 flex 줄의 칸(줄 배치는 정렬 규칙이 맡는다),
-  // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것), 600px 미만에서 시작선에 붙은 것(390px 수렴: 시작선 16),
+  // 들여쓰기(자동이 아닌 margin 만큼 좁아진 것), 640px 미만에서 시작선에 붙은 것(390px 수렴: 시작선 16),
   // data-audit-skip="한쪽 빈 상자: <이유>".
   // 19. 감긴 마지막 줄(경고) — 테두리 상자 하나로 묶인 줄(한 면 묶음 등)이 감겨 마지막 줄이 덜 차 상자 안 한쪽이 빈다(3 + 1).
   // 고치는 법은 그 자리에 맞게 셋 중 하나다: 채우기(최대 폭을 풀거나 --fill) · 가운데(margin-inline: auto) · 상자 폭을 내용에 맞추기
@@ -1785,8 +1785,8 @@ export function auditPage(options = {}) {
     if (onWrap) count(wrapName);
     if (!onMain && !onWrap) return;
     const measure = probe(document.body, 'measure');
-    const TEXT = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, label, figcaption, caption, pre, code, .ui-prose, .ui-text, .ui-heading, .ui-heading__desc, .ui-page-header__desc, .ui-section__desc, .ui-card__desc, .ui-field__help, .ui-field__error, .ui-empty__desc, .ui-empty__text, .ui-alert__text';
-    const CONTROL = 'input, select, textarea, button, .ui-btn, .ui-field, .ui-input, .ui-input-wrap, .ui-select, .ui-number-input, .ui-date-input, .ui-time-input, .ui-datetime-input, .ui-date-range-input, .ui-combobox, .ui-multi-select, .ui-tag-input, .ui-otp, .ui-segmented, .ui-slider, .ui-search, .ui-avatar, .ui-badge, .ui-tag, .ui-toggle-group, .ui-button-group, .ui-toolbar';
+    const TEXT = 'p, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, label, figcaption, caption, pre, code, .cherrie-prose, .cherrie-text, .cherrie-heading, .cherrie-heading__desc, .cherrie-page-header__desc, .cherrie-section__desc, .cherrie-card__desc, .cherrie-field__help, .cherrie-field__error, .cherrie-empty__desc, .cherrie-empty__text, .cherrie-alert__text';
+    const CONTROL = 'input, select, textarea, button, .cherrie-btn, .cherrie-field, .cherrie-input, .cherrie-input-wrap, .cherrie-select, .cherrie-number-input, .cherrie-date-input, .cherrie-time-input, .cherrie-datetime-input, .cherrie-date-range-input, .cherrie-combobox, .cherrie-multi-select, .cherrie-tag-input, .cherrie-otp, .cherrie-segmented, .cherrie-slider, .cherrie-search, .cherrie-avatar, .cherrie-badge, .cherrie-tag, .cherrie-toggle-group, .cherrie-button-group, .cherrie-toolbar';
     const MEDIA = 'img, video, canvas, iframe, picture, object, embed, svg';
     const px = v => parseFloat(v) || 0;
     const clear = c => c === 'rgba(0, 0, 0, 0)' || c === 'transparent';
@@ -1811,7 +1811,7 @@ export function auditPage(options = {}) {
     const boxy = el => !textual(el);
     // 글만 든 덩어리: 글 요소·조작 칸·줄 안 요소만 담은 테두리 없는 감싸개(쪽 머리, 글 본문)
     const textual = (el, depth = 0) => {
-      if (el.matches(TEXT) || el.matches(CONTROL) || el.matches('.ui-skeleton--text, .ui-skeleton--title, .ui-skeleton--circle')) return true; // 글 자리 표시(뼈대)도 글이다
+      if (el.matches(TEXT) || el.matches(CONTROL) || el.matches('.cherrie-skeleton--text, .cherrie-skeleton--title, .cherrie-skeleton--circle')) return true; // 글 자리 표시(뼈대)도 글이다
       if (!el.textContent.trim() && !el.matches(MEDIA)) { const b = rect(el); return b.width < 120 || b.height < 32; } // 글 없는 작은 요소(구분선·점)는 줄 안 부품, 큰 빈 상자는 글이 아니다
       if (depth > 8 || el.matches(MEDIA) || edged(el)) return false;
       return [...el.children].filter(visible).every(k => /^inline/.test(style(k).display) && !k.matches(MEDIA) || textual(k, depth + 1));
@@ -1843,7 +1843,7 @@ export function auditPage(options = {}) {
       if (W <= r.width + 1) return;
       const L = r.left - slot.left, R = slot.right - r.right;
       if (L < -1 || R < -1) return; // 칸 밖으로 넘친 것(가로 스크롤)은 다른 판정이 본다
-      if (narrow && L <= 1) return; // 600px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴: 시작선 16)
+      if (narrow && L <= 1) return; // 640px 미만은 시작선에 붙는 것이 규칙이다(390px 수렴: 시작선 16)
       const diff = Math.abs(L - R), limit = limitOf(W);
       if (diff < limit || skipFor(el, name)) return;
       flagged.push(el);
@@ -1876,10 +1876,10 @@ export function auditPage(options = {}) {
       if (!onMain || flagged.some(f => f.contains(el))) continue;
       // 글: 읽는 폭(measure 의 절반 이상)에서 멈춘 글 요소·말줄임(text-overflow: ellipsis)으로 자르는 글 상자·표 칸 안(칸 글은 시작선에 붙는다)
       if (el.matches(TEXT) && r.width >= measure / 2 - 1 || s.textOverflow === 'ellipsis' || el.closest('td, th')) continue;
-      // 읽는 쪽 글 흐름의 목록·표: 읽는 쪽(read)·읽는 글(ui-prose) 안에서 글만 든 목록(ul·ol·dl)과 표가 글 끝선(measure)에서 멈춘 것은 문단과 같은 읽는 폭이다
-      if (Math.abs(r.width - measure) <= 1 && el.matches('ul, ol, dl, table, .ui-table-wrap') && el.closest('.ui-page[data-frame="read"], .ui-prose') && (el.matches('.ui-table-wrap, table') || textual(el))) continue;
+      // 읽는 쪽 글 흐름의 목록·표: 읽는 쪽(read)·읽는 글(cherrie-prose) 안에서 글만 든 목록(ul·ol·dl)과 표가 글 끝선(measure)에서 멈춘 것은 문단과 같은 읽는 폭이다
+      if (Math.abs(r.width - measure) <= 1 && el.matches('ul, ol, dl, table, .cherrie-table-wrap') && el.closest('.cherrie-page[data-frame="read"], .cherrie-prose') && (el.matches('.cherrie-table-wrap, table') || textual(el))) continue;
       // 폼 조작 칸과 폼 안 달력은 라벨 시작선에 붙는다
-      if (el.matches(CONTROL) || el.closest('.ui-field, .ui-input-wrap, label, .ui-toolbar') || el.matches('.ui-form-layout .ui-calendar')) continue;
+      if (el.matches(CONTROL) || el.closest('.cherrie-field, .cherrie-input-wrap, label, .cherrie-toolbar') || el.matches('.cherrie-form-layout .cherrie-calendar')) continue;
       // 그리드 자신: 칸 덩어리들이 차지한 폭이 그리드 안쪽보다 좁다(열 합 < 그릇 폭, 빈 옆 칸). 칸이 모두 글뿐이면 읽는 폭이라 뺀다
       // 줄 묶음 자신: 칸 덩어리들이 차지한 폭(합집합)이 묶음 안쪽보다 좁다.
       // 그리드(늘리는 정렬)는 열 합 < 그릇 폭이거나 옆 칸이 빈 것, 가로 flex 줄(앞으로 모으는 정렬)은 상자 덩어리가 줄 폭을 다 쓰지 않는 것.
@@ -1892,8 +1892,8 @@ export function auditPage(options = {}) {
         const repeated = grid && tracks.length > 1 && tracks.every(t => Math.abs(t - tracks[0]) <= 1);
         const boxes = items.filter(c => c.el && boxy(c.el));
         // 그리드에 칸 하나·열 하나면 그 덩어리를 칸 기준으로 잰다(아래). 가로 줄의 칸은 아래에서 재지 않으니 하나여도 여기서 잰다
-        // 옆 칸 자리를 잡아 둔 쪽 틀(ui-page[data-aside="reserve"])의 빈 옆 칸은 일부러 비운 자리다. 목차가 있는 쪽과 본문 시작선 · 폭을 맞춘다(Page README 「옆 칸 자리 잡아 두기」)
-        const reserved = grid && el.matches('.ui-page[data-aside="reserve"]');
+        // 옆 칸 자리를 잡아 둔 쪽 틀(cherrie-page[data-aside="reserve"])의 빈 옆 칸은 일부러 비운 자리다. 목차가 있는 쪽과 본문 시작선 · 폭을 맞춘다(Page README 「옆 칸 자리 잡아 두기」)
+        const reserved = grid && el.matches('.cherrie-page[data-aside="reserve"]');
         if (!reserved && (items.length > 1 || tracks.length > 1 || flexRow) && !repeated && (grid ? boxes.length : boxes.length === items.length)) {
           const rs = items.map(c => c.rect);
           // 가로 줄은 가장 넓은 한 줄로 잰다(감긴 줄은 감긴 마지막 줄이 본다)
@@ -1930,7 +1930,7 @@ export function auditPage(options = {}) {
   // 23·24 는 떠 있는 층(대화상자·바닥 시트·토스트)도 본다. 「쓰던 글을 두고 나갈까요?」의 단추 줄과 「국그릇을 뺐습니다」 토스트가 이 결함이 실제로 난 자리다.
   // visible() 은 떠 있는 층과 고정 막대를 빼므로 여기서는 크기·표시 여부만 본다. 닫힌 dialog·popover 는 display: none 이라 빠진다
   const shown = el => {
-    if (!el || !el.isConnected || el.closest('template, script, style, .ui-sr-only')) return false;
+    if (!el || !el.isConnected || el.closest('template, script, style, .cherrie-sr-only')) return false;
     const r = el.getBoundingClientRect();
     if (r.width < .5 || r.height < .5) return false;
     for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || s.contentVisibility === 'hidden' || +s.opacity <= .001) return false; }
@@ -1938,7 +1938,7 @@ export function auditPage(options = {}) {
   };
 
   // 23. 조사 겹쳐 적기(경고) — 「국그릇은(는)」「상품을(를)」처럼 받침을 모른 채 조사 둘을 함께 적으면 템플릿 문자열을 그대로 보인 티가 난다.
-  // 이름 뒤 조사는 Armatura.format.particle 로 고른다. 보이는 글자만 본다(코드 견본 pre·code 는 뺀다)
+  // 이름 뒤 조사는 Cherrie.format.particle 로 고른다. 보이는 글자만 본다(코드 견본 pre·code 는 뺀다)
   (() => {
     const name = '조사 겹쳐 적기'; if (off(name)) return; count(name);
     const RE = /[가-힣A-Za-z0-9)」』'"](은\(는\)|는\(은\)|이\(가\)|가\(이\)|을\(를\)|를\(을\)|과\(와\)|와\(과\)|\(으\)로|\(이\)라)/;
@@ -1947,7 +1947,7 @@ export function auditPage(options = {}) {
       const m = n.textContent.match(RE);
       // 「국그릇은(는)」처럼 틀린 꼴을 낫표·따옴표로 감싸 예로 든 문서 글은 뺀다(바로 뒤가 닫는 낫표·따옴표)
       if (/^[」』"”']/.test(n.textContent.slice(m.index + m[0].length))) continue;
-      warn(name, n.parentElement, `「${n.textContent.slice(Math.max(0, m.index - 8), m.index + m[0].length).trim()}」 — 조사를 둘 다 적었다. 받침에 맞춰 하나만 쓴다(Armatura.format.particle)`, { found: m[1] });
+      warn(name, n.parentElement, `「${n.textContent.slice(Math.max(0, m.index - 8), m.index + m[0].length).trim()}」 — 조사를 둘 다 적었다. 받침에 맞춰 하나만 쓴다(Cherrie.format.particle)`, { found: m[1] });
     }
   })();
 
@@ -1963,7 +1963,7 @@ export function auditPage(options = {}) {
       const kids = [...box.children].filter(k => shown(k) && getComputedStyle(k).position !== 'absolute');
       if (kids.length < 3) continue;
       const last = kids[kids.length - 1];
-      if (!last.matches('.ui-btn, button')) continue;
+      if (!last.matches('.cherrie-btn, button')) continue;
       const lr = rect(last), prev = kids.slice(0, -1).map(rect);
       if (!prev.every(r => r.bottom <= lr.top + 1)) continue;
       const lineTop = Math.max(...prev.map(r => r.top));
@@ -1972,45 +1972,45 @@ export function auditPage(options = {}) {
     }
   })();
 
-  // 25. 빈 상태 주 단추(경고) — 빈 상태 안에 채운 주 단추(ui-btn--primary)가 있는데 같은 화면 다른 자리(쪽 머리 「글쓰기」 등)에도 주 단추가 보인다.
+  // 25. 빈 상태 주 단추(경고) — 빈 상태 안에 채운 주 단추(cherrie-btn--primary)가 있는데 같은 화면 다른 자리(쪽 머리 「글쓰기」 등)에도 주 단추가 보인다.
   // 같은 화면에 주 단추는 하나다(patterns.md 「빈 상태는 쪽 머리·절 제목과 같은 말을 되풀이하지 않는다」). 빈 상태 단추를 빼거나 보조 단추로 둔다.
   // 떠 있는 층·고정 막대 안 단추는 세지 않는다(usable)
   (() => {
     const name = '빈 상태 주 단추'; if (off(name)) return; count(name);
-    const primaries = [...document.body.querySelectorAll('.ui-btn--primary')].filter(usable);
-    const outside = primaries.filter(b => !b.closest('.ui-empty'));
+    const primaries = [...document.body.querySelectorAll('.cherrie-btn--primary')].filter(usable);
+    const outside = primaries.filter(b => !b.closest('.cherrie-empty'));
     if (!outside.length) return;
     for (const b of primaries) {
-      const empty = b.closest('.ui-empty');
+      const empty = b.closest('.cherrie-empty');
       if (!empty || skipFor(b, name)) continue;
       const other = outside[0];
       warn(name, b, `빈 상태 단추 「${(b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 20)}」와 「${(other.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 20)}」가 둘 다 채운 주 단추다 — 빈 상태 단추를 빼거나 보조 단추로 둔다`, { others: outside.length });
     }
   })();
 
-  // 26. 옆 칸 겹침(관문) — 본문 요소가 쪽 옆 칸(읽는 쪽 ui-page__aside, 목차)이나 왼쪽 탐색(ui-page-shell__nav · ui-app-shell__side) 칸에 가로로 1px 넘게 들어간다.
+  // 26. 옆 칸 겹침(관문) — 본문 요소가 쪽 옆 칸(읽는 쪽 cherrie-page__aside, 목차)이나 왼쪽 탐색(cherrie-page-shell__nav · cherrie-app-shell__side) 칸에 가로로 1px 넘게 들어간다.
   // 옆 칸은 붙어 따라오므로(sticky) 스크롤하면 그 본문 위에 겹친다. 문서 사이트 템플릿 상세에서 「넓게」 미리보기가 1440 화면 목차 칸(1168~1408)까지 펴졌었다(2026-12-08).
   // 옆 칸이 본문 옆에 설 때만 잰다(접혀 본문 위로 온 옆 칸은 칸이 아니다). 위에서부터 내려가며, 걸린 요소는 그 요소만 알리고 자손은 보지 않는다.
   // 걸리지 않은 요소가 넘침을 자르면(overflow ≠ visible) 자손도 칸에 닿지 못하므로 내려가지 않는다. 떠 있는 층·고정 막대·iframe 안은 뺀다
   (() => {
     const name = '옆 칸 겹침'; if (off(name)) return; count(name);
     const regions = [];
-    for (const pg of document.querySelectorAll('.ui-page')) {
-      const aside = [...pg.children].find(c => c.matches('.ui-page__aside') && visible(c));
+    for (const pg of document.querySelectorAll('.cherrie-page')) {
+      const aside = [...pg.children].find(c => c.matches('.cherrie-page__aside') && visible(c));
       if (!aside) continue;
       const pr = pg.getBoundingClientRect(), ar = aside.getBoundingClientRect();
       const start = pr.left + (parseFloat(style(pg).paddingLeft) || 0);
       if (ar.left <= start + 1) continue;
-      regions.push({ label: '쪽 옆 칸(ui-page__aside)', side: aside, roots: [...pg.children].filter(c => c !== aside), x0: ar.left, x1: ar.right, y0: pr.top, y1: pr.bottom });
+      regions.push({ label: '쪽 옆 칸(cherrie-page__aside)', side: aside, roots: [...pg.children].filter(c => c !== aside), x0: ar.left, x1: ar.right, y0: pr.top, y1: pr.bottom });
     }
-    for (const nav of document.querySelectorAll('.ui-page-shell__nav, .ui-app-shell__side')) {
+    for (const nav of document.querySelectorAll('.cherrie-page-shell__nav, .cherrie-app-shell__side')) {
       if (!visible(nav)) continue;
-      const shell = nav.closest('.ui-page-shell, .ui-app-shell');
+      const shell = nav.closest('.cherrie-page-shell, .cherrie-app-shell');
       if (!shell) continue;
-      const shellNav = nav.matches('.ui-page-shell__nav');
-      const roots = shellNav ? [...nav.parentElement.children].filter(c => c !== nav) : [...shell.querySelectorAll('.ui-app-shell__main')];
+      const shellNav = nav.matches('.cherrie-page-shell__nav');
+      const roots = shellNav ? [...nav.parentElement.children].filter(c => c !== nav) : [...shell.querySelectorAll('.cherrie-app-shell__main')];
       const nr = nav.getBoundingClientRect(), sr = shell.getBoundingClientRect();
-      regions.push({ label: shellNav ? '왼쪽 탐색(ui-page-shell__nav)' : '앱 틀 사이드(ui-app-shell__side)', side: nav, roots, x0: nr.left, x1: nr.right, y0: sr.top, y1: sr.bottom });
+      regions.push({ label: shellNav ? '왼쪽 탐색(cherrie-page-shell__nav)' : '앱 틀 사이드(cherrie-app-shell__side)', side: nav, roots, x0: nr.left, x1: nr.right, y0: sr.top, y1: sr.bottom });
     }
     for (const reg of regions) {
       const walk = el => {
@@ -2043,8 +2043,8 @@ export function auditPage(options = {}) {
 // 좁은 폭 검사(auditNarrow). 부품 미리보기와 샘플 사이트 모두에서 돈다(capture.mjs: 밝음 테마의 모든 폭). 세 판정 모두 관문이다(실패로 센다).
 // - 칸 넘침(모든 폭): 입력 칸 안 값이 칸보다 길거나(scrollWidth > clientWidth), 칸 안에 절대 위치로 놓인 단추(지우기·달력)가 값 글자 상자와 겹치거나,
 //   조작 요소(입력·선택·숫자 입력·단추 묶음)가 놓인 칸(부모 안쪽 폭)이나 화면 밖으로 나간다. 가로 스크롤 상자 안은 뺀다.
-// - 누름 높이(600px 미만): 눌리는 요소의 누를 자리 높이가 44px 보다 낮다. 누를 자리는 요소 상자와, 절대 위치로 넓힌 ::before·::after 상자 중 큰 쪽이다.
-// - 390px 수렴(600px 미만, 미리보기 견본 포함): 표 행·목록 행 높이가 44px 보다 낮다. auditPage 의 같은 판정은 pv-* 견본 안을 빼므로 부품 미리보기에서는 이것이 대신 돈다.
+// - 누름 높이(640px 미만): 눌리는 요소의 누를 자리 높이가 44px 보다 낮다. 누를 자리는 요소 상자와, 절대 위치로 넓힌 ::before·::after 상자 중 큰 쪽이다.
+// - 390px 수렴(640px 미만, 미리보기 견본 포함): 표 행·목록 행 높이가 44px 보다 낮다. auditPage 의 같은 판정은 pv-* 견본 안을 빼므로 부품 미리보기에서는 이것이 대신 돈다.
 // data-audit-skip="<판정>: <이유>" 로 뺄 수 있다(auditPage 와 같은 규칙. 이유가 없으면 「건너뛰기 이유 없음」으로 실패).
 export const NARROW_GATES = ['칸 넘침', '누름 높이', '390px 수렴'];
 export function auditNarrow(options = {}) {
@@ -2055,11 +2055,11 @@ export function auditNarrow(options = {}) {
   const round = n => Math.round(n * 10) / 10;
   const rect = el => el.getBoundingClientRect();
   const style = (el, pseudo) => getComputedStyle(el, pseudo);
-  const narrow = innerWidth < 600;
+  const narrow = innerWidth < 640;
   const count = name => { checked[name] = (checked[name] || 0) + 1; };
-  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.cherrie-app-shell__main, .cherrie-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
   for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
-  const FLOATING = 'dialog:not([open]), [popover]:not(:popover-open), template, script, style, .ui-sr-only, [inert]';
+  const FLOATING = 'dialog:not([open]), [popover]:not(:popover-open), template, script, style, .cherrie-sr-only, [inert]';
   function visible(el) {
     if (!el || !el.isConnected || el.closest(FLOATING)) return false;
     const r = rect(el);
@@ -2103,7 +2103,7 @@ export function auditNarrow(options = {}) {
   const scrollsX = el => {
     for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
       const s = style(p);
-      if (p.matches('.ui-table-wrap')) return true;
+      if (p.matches('.cherrie-table-wrap')) return true;
       if (/(auto|scroll)/.test(s.overflowX) && p.scrollHeight <= p.clientHeight + 1) return true;
     }
     return false;
@@ -2116,7 +2116,7 @@ export function auditNarrow(options = {}) {
     const ctx = document.createElement('canvas').getContext('2d');
     const TEXT = 'input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=hidden], [type=submit], [type=button])';
     for (const input of document.querySelectorAll(TEXT)) {
-      if (!visible(input) || skipFor(input, name) || scrollsX(input) && input.closest('.ui-table-wrap')) continue;
+      if (!visible(input) || skipFor(input, name) || scrollsX(input) && input.closest('.cherrie-table-wrap')) continue;
       const shown = input.value || input.placeholder || '';
       if (!shown.trim()) continue;
       const s = style(input);
@@ -2128,13 +2128,13 @@ export function auditNarrow(options = {}) {
       const left = s.textAlign === 'center' ? r.left + pl + (inner - w) / 2 : /right|end/.test(s.textAlign) ? r.right - pr - w : r.left + pl;
       const text = { left, right: left + w, top: r.top, bottom: r.bottom };
       const host = input.parentElement;
-      for (const b of host ? host.querySelectorAll(':scope > .ui-btn, :scope > button') : []) {
+      for (const b of host ? host.querySelectorAll(':scope > .cherrie-btn, :scope > button') : []) {
         if (b === input || !visible(b) || !['absolute', 'fixed'].includes(style(b).position)) continue;
         const br = rect(b);
         if (br.left < text.right - TOL && br.right > text.left + TOL && br.top < text.bottom && br.bottom > text.top) warn(name, input, `칸 안 단추(${b.getAttribute('aria-label') || b.className})가 값 글자 상자와 겹친다(글자 끝 x ${round(text.right)} > 단추 x ${round(br.left)})`, { textRight: round(text.right), buttonLeft: round(br.left) });
       }
     }
-    const CONTROLS = '.ui-number-input, .ui-input-wrap, .ui-select-wrap, .ui-date-input__box, .ui-time-input__box, .ui-date-range-input__box, .ui-button-group, .ui-segmented, input.ui-input, select.ui-select';
+    const CONTROLS = '.cherrie-number-input, .cherrie-input-wrap, .cherrie-select-wrap, .cherrie-date-input__box, .cherrie-time-input__box, .cherrie-date-range-input__box, .cherrie-button-group, .cherrie-segmented, input.cherrie-input, select.cherrie-select';
     const vw = document.documentElement.clientWidth;
     for (const c of document.querySelectorAll(CONTROLS)) {
       if (!visible(c) || skipFor(c, name) || scrollsX(c)) continue;
@@ -2148,13 +2148,13 @@ export function auditNarrow(options = {}) {
     }
   })();
 
-  // 2. 누름 높이 — 600px 미만
+  // 2. 누름 높이 — 640px 미만
   (() => {
     const name = '누름 높이'; count(name);
     if (!narrow) return;
-    const TARGETS = '.ui-btn, input.ui-input, select.ui-select, .ui-choice-group > .ui-check, .ui-choice-group > .ui-radio, .ui-number-input__btn, .ui-calendar__day, .ui-tabs__tab';
+    const TARGETS = '.cherrie-btn, input.cherrie-input, select.cherrie-select, .cherrie-choice-group > .cherrie-check, .cherrie-choice-group > .cherrie-radio, .cherrie-number-input__btn, .cherrie-calendar__day, .cherrie-tabs__tab';
     // 틀 안에 꽉 찬 칸(숫자 입력의 빼기·더하기, 분할 탭의 칸)은 틀이 누를 자리다(SegmentedControl 「틀 높이 44px」 규칙)
-    const FRAME = { '.ui-number-input__btn': '.ui-number-input', '.ui-tabs--segmented .ui-tabs__tab': '.ui-tabs__list' };
+    const FRAME = { '.cherrie-number-input__btn': '.cherrie-number-input', '.cherrie-tabs--segmented .cherrie-tabs__tab': '.cherrie-tabs__list' };
     const hit = el => {
       let h = rect(el).height;
       for (const [sel, frame] of Object.entries(FRAME)) if (el.matches(sel) && el.closest(frame)) h = Math.max(h, rect(el.closest(frame)).height);
@@ -2168,20 +2168,20 @@ export function auditNarrow(options = {}) {
     };
     for (const el of document.querySelectorAll(TARGETS)) {
       if (!visible(el) || disabled(el) || skipFor(el, name)) continue;
-      if (el.matches('.ui-calendar__day') && el.closest('td[data-outside]') && el.closest('.ui-calendar[data-months="2"]')) continue;
+      if (el.matches('.cherrie-calendar__day') && el.closest('td[data-outside]') && el.closest('.cherrie-calendar[data-months="2"]')) continue;
       const h = round(hit(el));
-      if (h < TARGET - TOL) warn(name, el, `600px 미만 누를 자리 높이 ${h}px < 44`, { height: h });
+      if (h < TARGET - TOL) warn(name, el, `640px 미만 누를 자리 높이 ${h}px < 44`, { height: h });
     }
   })();
 
-  // 3. 390px 수렴(미리보기) — 600px 미만, 표 행·목록 행
+  // 3. 390px 수렴(미리보기) — 640px 미만, 표 행·목록 행
   (() => {
     const name = '390px 수렴'; count(name);
     if (!narrow || !previewMode) return;
-    for (const r of document.querySelectorAll('.ui-table tbody tr, .ui-list__row')) {
-      if (!visible(r) || skipFor(r, name) || r.matches('.ui-table__group, .ui-table__detail, .ui-table__empty, .ui-table__loading') || r.querySelector('th[scope="colgroup"]')) continue;
+    for (const r of document.querySelectorAll('.cherrie-table tbody tr, .cherrie-list__row')) {
+      if (!visible(r) || skipFor(r, name) || r.matches('.cherrie-table__group, .cherrie-table__detail, .cherrie-table__empty, .cherrie-table__loading') || r.querySelector('th[scope="colgroup"]')) continue;
       const h = round(rect(r).height);
-      if (h < TARGET - TOL) warn(name, r, `600px 미만 행 높이 ${h}px < 44`, { height: h });
+      if (h < TARGET - TOL) warn(name, r, `640px 미만 행 높이 ${h}px < 44`, { height: h });
     }
   })();
 
@@ -2204,13 +2204,13 @@ export function auditNarrow(options = {}) {
 //   가운뎃점·빗금·대시·쉼표 뒤와 여는 괄호 앞은 글의 줄바꿈 자리라 보지 않는다(코드 안은 본다). 줄 폭을 다 채운 inline-block 코드(줄보다 긴 코드)는 안에서 꺾는 것이 규칙이라 뺀다.
 //   표 칸(td·th)은 「감긴 마지막 줄」에서 뺀다: 칸의 감김은 열 폭이 정한다(「열 폭 불균형」이 본다).
 // 「줄 끝 가운뎃점」: 메타 줄(글쓴이 · 시각 · 조회 수처럼 짧은 항목을 「 · 」로 이은 줄)에서 「 · 」가 줄 끝에 매달렸다(「13:25 등록 · / 뒷자리 4508」).
-//   메타 줄은 항목을 span 으로 감싸 ui-text--meta 를 단다(점은 항목 앞에 그리고 줄 첫머리 점을 숨긴다). 앞뒤가 빈칸인 글자 「·」만 본다(「값·옵션」은 글이다).
+//   메타 줄은 항목을 span 으로 감싸 cherrie-text--meta 를 단다(점은 항목 앞에 그리고 줄 첫머리 점을 숨긴다). 앞뒤가 빈칸인 글자 「·」만 본다(「값·옵션」은 글이다).
 //   문장으로 된 글(마침표로 끝나는 문장이 든 덩어리)은 보지 않는다: 문장 속 「 · 」는 쉼표처럼 줄 끝에 와도 된다(가운뎃점은 줄 첫머리에 오지 않는 문장 부호다).
-// 「빈 들여쓰기 줄」: 코드 상자(ui-code-block)의 한 줄이 감기면서 들여쓰기 빈칸만 든 줄이 생기고 첫 글자가 그 아래 줄 0열에서 시작한다.
+// 「빈 들여쓰기 줄」: 코드 상자(cherrie-code-block)의 한 줄이 감기면서 들여쓰기 빈칸만 든 줄이 생기고 첫 글자가 그 아래 줄 0열에서 시작한다.
 //   칠한 조각 묶음(태그 전체)이나 줄 첫 조각을 줄 안 상자로 만들면 생긴다(code-block.css 는 줄 첫 조각이 아닌 낱조각만 덩어리로 둔다).
 //   첫 낱말 하나가 줄 폭보다 긴 줄(빈칸 없는 긴 주소)은 들여쓰기 뒤에 둘 방법이 없어 넘긴다.
 // 「링크 밑줄 빠짐」: 밑줄 있는 링크(a) 안 코드(code)가 줄 안 상자(inline-block)라 링크 밑줄을 받지 못하고 밑줄 없이 그려진다. 같은 줄의 링크 글자와 모양이 갈린다.
-// 빼는 것: 화면 낭독기 글자(ui-sr-only), 미리보기 조작부(pv-control)·결과 칸(pv-out), pre·코드 상자 안(「빈 들여쓰기 줄」만 코드 상자를 본다), data-audit-skip="<판정>: <이유>".
+// 빼는 것: 화면 낭독기 글자(cherrie-sr-only), 미리보기 조작부(pv-control)·결과 칸(pv-out), pre·코드 상자 안(「빈 들여쓰기 줄」만 코드 상자를 본다), data-audit-skip="<판정>: <이유>".
 //   inert 는 조작만 막고 화면에는 그려지므로 빼지 않는다(첫 화면 목업).
 export const WRAP_WARNINGS = ['낱말 안 줄바꿈', '감긴 마지막 줄', '줄 끝 가운뎃점', '빈 들여쓰기 줄', '링크 밑줄 빠짐'];
 export function auditWrap() {
@@ -2229,7 +2229,7 @@ export function auditWrap() {
     return parts.join(' > ');
   }
   function visible(el) {
-    if (!el.isConnected || el.closest('.ui-sr-only, template, script, style, .pv-control, .pv-out, [hidden], details:not([open]) > :not(summary)')) return false;
+    if (!el.isConnected || el.closest('.cherrie-sr-only, template, script, style, .pv-control, .pv-out, [hidden], details:not([open]) > :not(summary)')) return false;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) return false;
     for (let p = el; p; p = p.parentElement) { const s = style(p); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity <= .001) return false; }
@@ -2247,7 +2247,7 @@ export function auditWrap() {
   function chars(el) {
     const out = [], walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), range = document.createRange();
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      if (!n.parentElement || n.parentElement.closest('.ui-sr-only')) continue;
+      if (!n.parentElement || n.parentElement.closest('.cherrie-sr-only')) continue;
       const t = n.textContent;
       for (let i = 0; i < t.length; i++) {
         if (/[​­]/.test(t[i])) continue;
@@ -2260,11 +2260,11 @@ export function auditWrap() {
   }
   const numeric = s => /^[\d:.,\-\/~%+()]+$/.test(s) && /\d/.test(s);
   // 1. 낱말 안 줄바꿈
-  const words = 'code:not(pre code, .ui-code-block code, .ui-mermaid code), td, th, time';
+  const words = 'code:not(pre code, .cherrie-code-block code, .cherrie-mermaid code), td, th, time';
   for (const el of document.querySelectorAll(words)) {
     if (!visible(el) || el.closest('pre') || skip(el, '낱말 안 줄바꿈')) continue;
     if (el.matches('td, th') && el.querySelector('td, th')) continue;
-    // 줄 폭을 다 채운 코드(줄보다 긴 코드)는 안에서 꺾는 것이 규칙이다(prose·ui-code 의 inline-block, max-width: 100%)
+    // 줄 폭을 다 채운 코드(줄보다 긴 코드)는 안에서 꺾는 것이 규칙이다(prose·cherrie-code 의 inline-block, max-width: 100%)
     if (el.matches('code') && /inline-block/.test(style(el).display)) { const host = el.parentElement.closest(':not(a, strong, em, span, b, i, code)') || el.parentElement, hs = style(host); if (el.getBoundingClientRect().width >= host.getBoundingClientRect().width - parseFloat(hs.paddingLeft) - parseFloat(hs.paddingRight) - 2) continue; }
     const cs = chars(el);
     if (cs.length < 2) continue;
@@ -2298,7 +2298,7 @@ export function auditWrap() {
   // 1-2. 글 문단 안 번호·날짜: 붙임표로 이은 숫자 낱말(「12- / 05(토)」, 「JR- / 48452」)이 붙임표에서 갈렸다. 글 낱말의 붙임표는 보지 않는다
   const prose = 'p, li, dd, dt, figcaption, label, h1, h2, h3, h4, h5, h6, [class*="__desc"], [class*="__text"], [class*="__sub"], [class*="__meta"], [class*="__title"]';
   for (const el of document.querySelectorAll(prose)) {
-    if (!visible(el) || el.closest('pre, code, svg, .ui-code-block, td, th, time') || skip(el, '낱말 안 줄바꿈')) continue;
+    if (!visible(el) || el.closest('pre, code, svg, .cherrie-code-block, td, th, time') || skip(el, '낱말 안 줄바꿈')) continue;
     if ([...el.children].some(k => visible(k) && !/^inline|contents/.test(style(k).display))) continue;
     const cs = chars(el);
     for (let i = 1; i < cs.length; i++) {
@@ -2313,12 +2313,12 @@ export function auditWrap() {
   }
   // 1-3. 줄 안 상자 뒤 갈림: 줄 안 상자(인라인 코드 칩) 바로 뒤에 붙은 글자(쉼표·마침표·조사)가 칩과 갈려 다음 줄 첫머리로 떨어졌다(「surface / ,」, 「TopNav / 의」).
   //   브라우저는 줄 안 상자 앞뒤를 줄바꿈 자리로 본다. 칩과 붙은 글자를 한 덩어리(white-space: nowrap)로 묶는다.
-  //   칩 없이 쉼표·마침표만 줄 첫머리로 떨어진 자리도 같이 본다. 칩이 「.」으로 시작하는 경우(「.ui-btn」)는 칩 글자라 넘긴다
+  //   칩 없이 쉼표·마침표만 줄 첫머리로 떨어진 자리도 같이 본다. 칩이 「.」으로 시작하는 경우(「.cherrie-btn」)는 칩 글자라 넘긴다
   const punctBlocks = 'p, li, dd, dt, figcaption, td, th, [class*="__desc"], [class*="__text"], [class*="__note"], [class*="__sub"], [class*="__meta"]';
   // 칩은 인라인 코드(code)다. 키 표시(kbd)·배지 같은 다른 줄 안 상자는 이 판정에서 보지 않는다
   const boxOf = n => { for (let p = n.parentElement; p && p !== document.body; p = p.parentElement) { const d = style(p).display; if (/^inline-(block|flex|grid)$/.test(d)) return p.localName === 'code' ? p : null; if (!/^inline|contents/.test(d)) return null; } return null; };
   for (const el of document.querySelectorAll(punctBlocks)) {
-    if (!visible(el) || el.closest('pre, code, svg, .ui-code-block') || skip(el, '낱말 안 줄바꿈')) continue;
+    if (!visible(el) || el.closest('pre, code, svg, .cherrie-code-block') || skip(el, '낱말 안 줄바꿈')) continue;
     if ([...el.children].some(k => visible(k) && !/^inline|contents/.test(style(k).display))) continue;
     const cs = chars(el);
     for (let i = 1; i < cs.length; i++) {
@@ -2328,7 +2328,7 @@ export function auditWrap() {
       const gap = document.createRange(); gap.setStart(a.node, a.i + 1); gap.setEnd(b.node, b.i);
       if (/\s/.test(gap.toString())) continue;
       const boxA = boxOf(a.node), boxB = boxOf(b.node);
-      if (boxB && boxB !== boxA) continue; // 다음 칩의 첫 글자(「.ui-btn」)
+      if (boxB && boxB !== boxA) continue; // 다음 칩의 첫 글자(「.cherrie-btn」)
       const afterBox = boxA && boxA !== boxB; // 칩 끝 바로 뒤
       if (!afterBox && !(/[,.]/.test(b.ch) && a.node !== b.node)) continue;
       checked.words++;
@@ -2340,7 +2340,7 @@ export function auditWrap() {
   // 표 칸(td·th)은 열 폭이 정한다(「열 폭 불균형」이 본다). 여기서는 글 문단만 본다
   const blocks = 'p, li, dd, dt, figcaption, label, h1, h2, h3, h4, h5, h6, [class*="__desc"], [class*="__text"], [class*="__help"], [class*="__error"], [class*="__note"], [class*="__sub"], [class*="__meta"], [class*="__title"]';
   for (const el of document.querySelectorAll(blocks)) {
-    if (!visible(el) || el.closest('pre, code, svg, .ui-code-block, td, th') || skip(el, '감긴 마지막 줄')) continue;
+    if (!visible(el) || el.closest('pre, code, svg, .cherrie-code-block, td, th') || skip(el, '감긴 마지막 줄')) continue;
     const s = style(el);
     if (/^inline/.test(s.display) || s.whiteSpace === 'nowrap' || s.textOverflow === 'ellipsis' || +s.webkitLineClamp > 0) continue;
     // 줄 안 요소만 담은 글 덩어리
@@ -2373,7 +2373,7 @@ export function auditWrap() {
   const blockOf = n => { let p = n.parentElement; while (p && p !== document.body && /^inline|contents/.test(style(p).display)) p = p.parentElement; return p; };
   const sentence = t => /[^\s\d.][.!?。](\s|$)/.test(t);
   const dotNodes = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n = tw.nextNode(); n; n = tw.nextNode()) if (/\s·\s/.test(n.textContent) && n.parentElement && !n.parentElement.closest('pre, .ui-code-block, svg')) dotNodes.push(n);
+  for (let n = tw.nextNode(); n; n = tw.nextNode()) if (/\s·\s/.test(n.textContent) && n.parentElement && !n.parentElement.closest('pre, .cherrie-code-block, svg')) dotNodes.push(n);
   const seenBlocks = new Set();
   for (const n of dotNodes) {
     const block = blockOf(n);
@@ -2387,12 +2387,12 @@ export function auditWrap() {
       if (a.ch !== '·' || !/\s/.test(t[a.i - 1] || '') || !/\s/.test(t[a.i + 1] || '')) continue;
       if (b.top - a.top < Math.min(a.height, b.height) / 2 || blockOf(b.node) !== block) continue;
       const before = t.slice(0, a.i).trim().split(/\s·\s/).at(-1), after = b.node.textContent.slice(b.i).trim().split(/\s·\s/)[0];
-      warn('줄 끝 가운뎃점', block, `「${before.slice(-16)} · / ${after.slice(0, 16)}」 — 줄 끝에 「·」가 매달린다. 항목을 span 으로 감싸 ui-text--meta 를 단다`, { before, after });
+      warn('줄 끝 가운뎃점', block, `「${before.slice(-16)} · / ${after.slice(0, 16)}」 — 줄 끝에 「·」가 매달린다. 항목을 span 으로 감싸 cherrie-text--meta 를 단다`, { before, after });
       break;
     }
   }
   // 4. 빈 들여쓰기 줄(코드 상자)
-  for (const line of document.querySelectorAll('.ui-code-block__line')) {
+  for (const line of document.querySelectorAll('.cherrie-code-block__line')) {
     if (!visible(line) || skip(line, '빈 들여쓰기 줄')) continue;
     const cs = chars(line);
     const first = cs[0], firstInk = cs.find(c => !/\s/.test(c.ch));
@@ -2422,13 +2422,13 @@ export function auditWrap() {
 // ─────────────────────────────────────────────────────────────────────────────
 // 틀 검사(auditFrame). 쌓임 설계(docs/layout.md 「쌓임 설계」)의 캡처 판정 넷을 화면 안에서 잰다. 다섯째 「날 z-index」는 CSS 파일을 읽는 auditZIndex(Node)가 맡는다.
 // 지금은 모두 경고다. 어느 옮기기 단계에서 관문으로 올리는지는 tools/capture/README.md 「틀 검사」 표에 적었다.
-// - 영역 겹침: 한 틀의 보이는 영역 상자끼리 겹친다. 새 틀(ui-frame)과 옛 틀(AppShell 의 사이드·막대·본문·상세, 왼쪽 탐색 틀의 탐색 칸과 쪽)을 본다.
+// - 영역 겹침: 한 틀의 보이는 영역 상자끼리 겹친다. 새 틀(cherrie-frame)과 옛 틀(AppShell 의 사이드·막대·본문·상세, 왼쪽 탐색 틀의 탐색 칸과 쪽)을 본다.
 //   뜬 영역(over 로 겹친 옆 칸 · 열린 서랍)과, 창이 스크롤하는 틀에서 위에 붙는 머리는 뺀다. 새 틀은 영역 안 요소가 옆 영역 상자로 넘어 들어간 것도 잡는다
 //   (옛 읽는 쪽의 「옆 칸 겹침」은 auditPage 가 따로 본다).
 // - 접기 일치: 「메뉴 단추 보임」 = 「탐색 칸 숨음」. 새 틀은 탐색 칸이 틀 폭 768(data-fold-at="lg" 면 1024) 이상에서만 칸으로 보여야 한다.
 //   옛 틀은 AppShell 메뉴 단추 ⇔ 사이드, TopNav 메뉴 단추 ⇔ 링크 줄, 왼쪽 탐색 틀의 탐색 칸이 숨으면 막대 메뉴 단추가 보이는지 본다.
 // - 뜬 면이 맨 위: 열린 대화상자 · popover · 토스트 자리 · 말풍선의 가운데 점에서 맨 위 요소가 어떤 뜬 면 안에도 없다(흐름 안 견본 · 감춘 말풍선 · inert 안은 뺀다).
-// - 선 맞춤: 새 틀의 머리와 본문이 같은 폭 선(ui-lines, 같은 data-max·--lines-max)을 쓰고 가로 범위가 같으면(또는 머리가 data-track) 본문 줄의 왼쪽·오른쪽 끝이 1px 안에서 같다.
+// - 선 맞춤: 새 틀의 머리와 본문이 같은 폭 선(cherrie-lines, 같은 data-max·--cherrie-lines-max)을 쓰고 가로 범위가 같으면(또는 머리가 data-track) 본문 줄의 왼쪽·오른쪽 끝이 1px 안에서 같다.
 //   옛 틀은 TopNav(--full 아님) 안쪽 줄과 쪽 폭 Container(변형 없음) 안쪽 줄의 왼쪽 끝을 견준다.
 export const FRAME_WARNINGS = ['영역 겹침', '접기 일치', '뜬 면이 맨 위', '선 맞춤'];
 export function auditFrame(options = {}) {
@@ -2452,11 +2452,11 @@ export function auditFrame(options = {}) {
   const cross = (a, b, slack = 1) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > slack && Math.min(a.b, b.b) - Math.max(a.t, b.t) > slack;
   const round = b => [Math.round(b.l), Math.round(b.t), Math.round(b.r), Math.round(b.b)];
   const floating = el => el.matches(':popover-open, dialog[open]') || ['fixed'].includes(getComputedStyle(el).position) || (Number(getComputedStyle(el).zIndex) || 0) >= 30;
-  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.ui-app-shell__main, .ui-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
+  const scrollers = [document.scrollingElement || document.documentElement, ...document.querySelectorAll('.cherrie-app-shell__main, .cherrie-frame[data-scroll="regions"] > [data-region]')].map(el => ({ el, top: el.scrollTop, left: el.scrollLeft }));
   for (const s of scrollers) { s.el.scrollTop = 0; s.el.scrollLeft = 0; }
   try {
     // ── 새 틀 ──
-    for (const frame of document.querySelectorAll('.ui-frame')) {
+    for (const frame of document.querySelectorAll('.cherrie-frame')) {
       if (!visible(frame)) continue;
       checked.frames++;
       const regions = [...frame.children].filter(c => c.hasAttribute('data-region'));
@@ -2482,7 +2482,7 @@ export function auditFrame(options = {}) {
         for (const el of region.querySelectorAll('*')) {
           if (++seen > 4000) break;
           if (el.closest(':popover-open, dialog[open], [popover]:not(:popover-open), [hidden]')) continue;
-          if (el.closest('.ui-frame') !== frame && el.closest('.ui-frame') !== null && !frame.contains(el.closest('.ui-frame'))) continue;
+          if (el.closest('.cherrie-frame') !== frame && el.closest('.cherrie-frame') !== null && !frame.contains(el.closest('.cherrie-frame'))) continue;
           const r = el.getBoundingClientRect();
           if (!r.width || !r.height) continue;
           const b = { l: r.left, t: r.top, r: r.right, b: r.bottom };
@@ -2492,7 +2492,7 @@ export function auditFrame(options = {}) {
       }
       // 접기 일치
       const nav = regions.find(r => r.dataset.region === 'nav');
-      const openers = [...frame.querySelectorAll('[data-frame-open]')].filter(b => b.closest('.ui-frame') === frame);
+      const openers = [...frame.querySelectorAll('[data-frame-open]')].filter(b => b.closest('.cherrie-frame') === frame);
       const openerShown = openers.some(visible);
       if (nav && nav.hasAttribute('popover')) {
         const navInline = visible(nav) && !nav.matches(':popover-open');
@@ -2504,8 +2504,8 @@ export function auditFrame(options = {}) {
     }
     // ── 옛 틀 ──
     const oldRegions = [
-      ['.ui-app-shell__grid', ['.ui-app-shell__side', '.ui-app-shell__top', '.ui-app-shell__main', '.ui-app-shell__detail']],
-      ['.ui-page-shell', ['.ui-page-shell__nav', '.ui-page']],
+      ['.cherrie-app-shell__grid', ['.cherrie-app-shell__side', '.cherrie-app-shell__top', '.cherrie-app-shell__main', '.cherrie-app-shell__detail']],
+      ['.cherrie-page-shell', ['.cherrie-page-shell__nav', '.cherrie-page']],
     ];
     for (const [rootSel, parts] of oldRegions) for (const rootEl of document.querySelectorAll(rootSel)) {
       if (!visible(rootEl)) continue;
@@ -2514,40 +2514,40 @@ export function auditFrame(options = {}) {
       for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length; j++)
         if (cross(box(shown[i]), box(shown[j]))) warn('영역 겹침', rootEl, `「${name(shown[i])}」와 「${name(shown[j])}」 상자가 겹친다`, { a: round(box(shown[i])), b: round(box(shown[j])) });
     }
-    for (const shell of document.querySelectorAll('.ui-app-shell')) {
-      const menu = shell.querySelector('.ui-app-shell__menu'), side = shell.querySelector('.ui-app-shell__side');
+    for (const shell of document.querySelectorAll('.cherrie-app-shell')) {
+      const menu = shell.querySelector('.cherrie-app-shell__menu'), side = shell.querySelector('.cherrie-app-shell__side');
       if (!menu || !side || !visible(shell)) continue;
       // 메뉴 단추 대신 아래 탭 막대(MobileNav)를 둔 틀은 탭 막대가 보이면 탐색 입구가 있다
-      const tabs = [...document.querySelectorAll('.ui-mobile-nav')].some(visible);
+      const tabs = [...document.querySelectorAll('.cherrie-mobile-nav')].some(visible);
       if (visible(side) && visible(menu)) warn('접기 일치', shell, 'AppShell 사이드와 메뉴 단추가 함께 보인다');
       else if (!visible(side) && !visible(menu) && !tabs) warn('접기 일치', shell, 'AppShell 사이드가 숨었는데 메뉴 단추도 아래 탭 막대도 없다');
     }
-    for (const bar of document.querySelectorAll('.ui-top-nav')) {
-      const toggle = bar.querySelector('.ui-top-nav__toggle'), links = bar.querySelector('.ui-top-nav__links');
+    for (const bar of document.querySelectorAll('.cherrie-top-nav')) {
+      const toggle = bar.querySelector('.cherrie-top-nav__toggle'), links = bar.querySelector('.cherrie-top-nav__links');
       if (!toggle || !links || !links.children.length || !visible(bar)) continue;
       if (visible(toggle) === visible(links)) warn('접기 일치', bar, visible(links) ? 'TopNav 링크 줄과 메뉴 단추가 함께 보인다' : 'TopNav 링크 줄이 숨었는데 메뉴 단추가 없다');
     }
-    for (const shell of document.querySelectorAll('.ui-page-shell')) {
-      const nav = [...shell.children].find(c => c.matches('.ui-page-shell__nav'));
+    for (const shell of document.querySelectorAll('.cherrie-page-shell')) {
+      const nav = [...shell.children].find(c => c.matches('.cherrie-page-shell__nav'));
       if (!nav || !visible(shell) || visible(nav)) continue;
-      const toggles = [...document.querySelectorAll('.ui-top-nav__toggle')];
-      if (!toggles.some(visible) && ![...document.querySelectorAll('.ui-mobile-nav')].some(visible)) warn('접기 일치', shell, '왼쪽 탐색 칸이 숨었는데 막대 메뉴 단추가 없다', { width: innerWidth });
+      const toggles = [...document.querySelectorAll('.cherrie-top-nav__toggle')];
+      if (!toggles.some(visible) && ![...document.querySelectorAll('.cherrie-mobile-nav')].some(visible)) warn('접기 일치', shell, '왼쪽 탐색 칸이 숨었는데 막대 메뉴 단추가 없다', { width: innerWidth });
     }
     // ── 뜬 면이 맨 위 ──
-    // 뜬 면: 최상위 층(열린 dialog · popover)과, 아직 최상위 층으로 옮기지 않은 토스트 자리(ui-toast-region) · 말풍선(ui-tooltip).
+    // 뜬 면: 최상위 층(열린 dialog · popover)과, 아직 최상위 층으로 옮기지 않은 토스트 자리(cherrie-toast-region) · 말풍선(cherrie-tooltip).
     // 미리보기처럼 흐름 안에 놓은 견본(position static)과 감춘 말풍선(opacity 0), inert 안(눌러지지 않는 견본)은 뺀다
-    const floats = [...document.querySelectorAll('dialog[open], :popover-open, .ui-toast-region, .ui-tooltip')].filter(el => {
+    const floats = [...document.querySelectorAll('dialog[open], :popover-open, .cherrie-toast-region, .cherrie-tooltip')].filter(el => {
       if (!visible(el) || el.closest('[inert]')) return false;
       if (el.matches('dialog[open], :popover-open')) return true;
       const cs = getComputedStyle(el);
-      return ['fixed', 'absolute'].includes(cs.position) && cs.opacity !== '0' && !el.matches('[data-state="closing"]');
+      return ['fixed', 'absolute'].includes(cs.position) && cs.opacity !== '0' && !el.matches('[data-closing]');
     });
     if (floats.length) {
       const style = document.createElement('style');
       style.textContent = '*, *::before, *::after { pointer-events: auto !important; }';
       document.head.appendChild(style);
       try {
-        const surfaces = 'dialog[open], :popover-open, .ui-toast-region, .ui-tooltip';
+        const surfaces = 'dialog[open], :popover-open, .cherrie-toast-region, .cherrie-tooltip';
         for (const f of floats) {
           const r = f.getBoundingClientRect();
           const x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -2567,14 +2567,14 @@ export function auditFrame(options = {}) {
       p.remove();
       return b;
     };
-    for (const frame of document.querySelectorAll('.ui-frame')) {
+    for (const frame of document.querySelectorAll('.cherrie-frame')) {
       if (!visible(frame)) continue;
       const regions = [...frame.children].filter(c => c.hasAttribute('data-region') && visible(c) && !floating(c));
       const head = regions.find(r => r.dataset.region === 'head'), main = regions.find(r => r.dataset.region === 'main');
       if (!head || !main) continue;
-      const hl = [...head.children].find(c => c.matches('.ui-lines')), ml = [...main.children].find(c => c.matches('.ui-lines'));
-      // 같은 최대 폭(data-max 든 style 의 --lines-max 든 계산값)일 때만 견준다. 가입 폼처럼 본문 줄을 일부러 좁힌 틀은 뺀다
-      const maxOf = el => (el.getAttribute('data-max') || '') + '|' + getComputedStyle(el).getPropertyValue('--lines-max').trim();
+      const hl = [...head.children].find(c => c.matches('.cherrie-lines')), ml = [...main.children].find(c => c.matches('.cherrie-lines'));
+      // 같은 최대 폭(data-max 든 style 의 --cherrie-lines-max 든 계산값)일 때만 견준다. 가입 폼처럼 본문 줄을 일부러 좁힌 틀은 뺀다
+      const maxOf = el => (el.getAttribute('data-max') || '') + '|' + getComputedStyle(el).getPropertyValue('--cherrie-lines-max').trim();
       if (!hl || !ml || maxOf(hl) !== maxOf(ml)) continue;
       const hb = box(head), mb = box(main);
       const sameSpan = Math.abs(hb.l - mb.l) <= 1 && Math.abs(hb.r - mb.r) <= 1;
@@ -2584,11 +2584,11 @@ export function auditFrame(options = {}) {
       const dl = Math.round(a.l - b.l), dr = Math.round(a.r - b.r);
       if (Math.abs(a.l - b.l) > 1 || Math.abs(a.r - b.r) > 1) warn('선 맞춤', frame, `머리와 본문의 본문 줄 끝이 어긋난다(왼쪽 ${dl}px, 오른쪽 ${dr}px)`, { head: [Math.round(a.l), Math.round(a.r)], main: [Math.round(b.l), Math.round(b.r)] });
     }
-    for (const bar of document.querySelectorAll('.ui-top-nav:not(.ui-top-nav--full)')) {
-      const inner = bar.querySelector('.ui-top-nav__inner');
+    for (const bar of document.querySelectorAll('.cherrie-top-nav:not(.cherrie-top-nav--full)')) {
+      const inner = bar.querySelector('.cherrie-top-nav__inner');
       if (!inner || !visible(bar)) continue;
-      // 견줄 쪽 틀은 변형 없는 Container 다. 쪽(ui-page)은 띠 · 가운데 좁은 폼처럼 일부러 다른 줄을 쓰는 일이 많아 보지 않는다
-      const page = [...document.querySelectorAll('.ui-container')].find(el => !/\bui-container--/.test(el.className) && visible(el) && !bar.contains(el) && !el.closest('.ui-page-shell, .ui-app-shell, .ui-frame, dialog, [popover]') && Math.abs(el.getBoundingClientRect().width - bar.getBoundingClientRect().width) <= 1);
+      // 견줄 쪽 틀은 변형 없는 Container 다. 쪽(cherrie-page)은 띠 · 가운데 좁은 폼처럼 일부러 다른 줄을 쓰는 일이 많아 보지 않는다
+      const page = [...document.querySelectorAll('.cherrie-container')].find(el => !/\bcherrie-container--/.test(el.className) && visible(el) && !bar.contains(el) && !el.closest('.cherrie-page-shell, .cherrie-app-shell, .cherrie-frame, dialog, [popover]') && Math.abs(el.getBoundingClientRect().width - bar.getBoundingClientRect().width) <= 1);
       if (!page) continue;
       checked.lines++;
       const pad = (el, side) => parseFloat(getComputedStyle(el)['padding' + side]) || 0;

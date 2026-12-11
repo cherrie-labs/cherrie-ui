@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="spacious" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,58 +15,58 @@
 <!-- /에이전트용 짝 문서 -->
 <script src="assets/motion-init.js"></script>
 </head>
-<body class="ui-root" data-page="pricing">
+<body class="cherrie-root" data-page="pricing">
 <div id="shell-top"></div>
 
-<main id="main" tabindex="-1" class="ui-page" data-frame="bands">
+<main id="main" tabindex="-1" class="cherrie-page" data-frame="bands">
 
-  <section class="ui-band" id="plans" aria-labelledby="plans-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h1 class="ui-page-header__title" id="plans-title">요금제</h1></div>
-      <p class="ui-page-header__desc">월 기본료에 빌드 시간과 대역폭이 들어 있고, 넘은 만큼만 다음 달에 더 냅니다. 금액은 부가세 별도입니다.</p>
+  <section class="cherrie-band" id="plans" aria-labelledby="plans-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title" id="plans-title">요금제</h1></div>
+      <p class="cherrie-page-header__desc">월 기본료에 빌드 시간과 대역폭이 들어 있고, 넘은 만큼만 다음 달에 더 냅니다. 금액은 부가세 별도입니다.</p>
     </header>
-    <div class="ui-table-wrap" id="plans-table" data-density="regular" tabindex="0" role="region" aria-labelledby="plans-title" data-reveal></div>
+    <div class="cherrie-table-wrap" id="plans-table" data-density="regular" tabindex="0" role="region" aria-labelledby="plans-title" data-reveal></div>
   </section>
 
-  <section class="ui-band ui-band--subtle" id="calc" aria-labelledby="calc-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="calc-title">한 달에 얼마 나올까</h2></div>
-      <p class="ui-page-header__desc">요금제와 한 달 사용량을 넣으면 월 예상 요금을 바로 셉니다.</p>
+  <section class="cherrie-band cherrie-band--subtle" id="calc" aria-labelledby="calc-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="calc-title">한 달에 얼마 나올까</h2></div>
+      <p class="cherrie-page-header__desc">요금제와 한 달 사용량을 넣으면 월 예상 요금을 바로 셉니다.</p>
     </header>
-    <div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top" data-reveal>
-      <div class="ui-grid__span-6 ui-card" data-density="regular">
-        <div class="ui-form-layout">
-          <div class="ui-field">
-            <label class="ui-field__label" for="calc-plan">요금제</label>
-            <div class="ui-select-wrap"><select class="ui-select" id="calc-plan"></select><i class="ui-icon" data-icon="caret-down"></i></div>
+    <div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top" data-reveal>
+      <div class="cherrie-grid__span-6 cherrie-card" data-density="regular">
+        <div class="cherrie-form-layout">
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="calc-plan">요금제</label>
+            <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="calc-plan"></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
-          <div class="ui-field">
-            <label class="ui-field__label" for="calc-build">빌드 시간</label>
-            <div class="ui-number-input ui-number-input--block" data-ui="number-input" data-min="0" data-max="100000" data-step="100" data-page-step="1000" data-unit="분" id="calc-build-box" style="--_chars: 8ch">
-              <input class="ui-number-input__input" id="calc-build" type="text" value="4200" aria-describedby="calc-build-h">
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="calc-build">빌드 시간</label>
+            <div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-max="100000" data-step="100" data-page-step="1000" data-unit="분" id="calc-build-box" style="--_chars: 8ch">
+              <input class="cherrie-number-input__input" id="calc-build" type="text" value="4200" aria-describedby="calc-build-h">
             </div>
-            <div class="ui-field__help" id="calc-build-h">미리보기 빌드도 셉니다. 0분부터 10만 분까지 넣습니다.</div>
+            <div class="cherrie-field__help" id="calc-build-h">미리보기 빌드도 셉니다. 0분부터 10만 분까지 넣습니다.</div>
           </div>
-          <div class="ui-field">
-            <label class="ui-field__label" for="calc-band">대역폭</label>
-            <div class="ui-number-input ui-number-input--block" data-ui="number-input" data-min="0" data-max="50000" data-step="10" data-page-step="100" data-unit="GB" id="calc-band-box" style="--_chars: 8ch">
-              <input class="ui-number-input__input" id="calc-band" type="text" value="620" aria-describedby="calc-band-h">
+          <div class="cherrie-field">
+            <label class="cherrie-field__label" for="calc-band">대역폭</label>
+            <div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-max="50000" data-step="10" data-page-step="100" data-unit="GB" id="calc-band-box" style="--_chars: 8ch">
+              <input class="cherrie-number-input__input" id="calc-band" type="text" value="620" aria-describedby="calc-band-h">
             </div>
-            <div class="ui-field__help" id="calc-band-h">방문자에게 내려준 양입니다. 0GB부터 5만 GB까지 넣습니다.</div>
+            <div class="cherrie-field__help" id="calc-band-h">방문자에게 내려준 양입니다. 0GB부터 5만 GB까지 넣습니다.</div>
           </div>
         </div>
       </div>
-      <div class="ui-grid__span-6 ui-stack ui-stack--block app-calc__result" aria-live="polite" id="calc-result"></div>
+      <div class="cherrie-grid__span-6 cherrie-stack cherrie-stack--block app-calc__result" aria-live="polite" id="calc-result"></div>
     </div>
   </section>
 
-  <section class="ui-band" id="faq" aria-labelledby="faq-title">
-    <div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top">
-      <header class="ui-grid__span-4 ui-page-header" data-reveal>
-        <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="faq-title">자주 묻는 질문</h2></div>
-        <p class="ui-page-header__desc">여기 없는 질문은 고객센터나 기술 문의로 남겨 주세요.</p>
+  <section class="cherrie-band" id="faq" aria-labelledby="faq-title">
+    <div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top">
+      <header class="cherrie-grid__span-4 cherrie-page-header" data-reveal>
+        <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="faq-title">자주 묻는 질문</h2></div>
+        <p class="cherrie-page-header__desc">여기 없는 질문은 고객센터나 기술 문의로 남겨 주세요.</p>
       </header>
-      <div class="ui-grid__span-8" data-reveal><div class="ui-accordion" id="faq-list"></div></div>
+      <div class="cherrie-grid__span-8" data-reveal><div class="cherrie-accordion" data-cherrie="accordion" id="faq-list"></div></div>
     </div>
   </section>
 </main>

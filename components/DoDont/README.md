@@ -12,19 +12,19 @@
 ## 마크업
 
 ```html
-<div class="ui-do-dont">
-  <figure class="ui-do-dont__item ui-do-dont__item--do">
-    <div class="ui-do-dont__example">…예시 마크업…</div>
-    <figcaption class="ui-do-dont__body">
-      <p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="check-circle" data-weight="fill"></i>해야 할 것</p>
-      <p class="ui-do-dont__text">확인 단추는 동작 이름을 반복한다.</p>
+<div class="cherrie-do-dont">
+  <figure class="cherrie-do-dont__item cherrie-do-dont__item--do">
+    <div class="cherrie-do-dont__example">…예시 마크업…</div>
+    <figcaption class="cherrie-do-dont__body">
+      <p class="cherrie-do-dont__verdict"><i class="cherrie-icon" data-icon="check-circle" data-weight="fill"></i>해야 할 것</p>
+      <p class="cherrie-do-dont__text">확인 단추는 동작 이름을 반복한다.</p>
     </figcaption>
   </figure>
-  <figure class="ui-do-dont__item ui-do-dont__item--dont">
-    <div class="ui-do-dont__example">…예시 마크업…</div>
-    <figcaption class="ui-do-dont__body">
-      <p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="x-circle" data-weight="fill"></i>하지 말 것</p>
-      <p class="ui-do-dont__text">「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.</p>
+  <figure class="cherrie-do-dont__item cherrie-do-dont__item--dont">
+    <div class="cherrie-do-dont__example">…예시 마크업…</div>
+    <figcaption class="cherrie-do-dont__body">
+      <p class="cherrie-do-dont__verdict"><i class="cherrie-icon" data-icon="x-circle" data-weight="fill"></i>하지 말 것</p>
+      <p class="cherrie-do-dont__text">「확인」「예」처럼 무슨 일인지 알 수 없는 글자를 쓰지 않는다.</p>
     </figcaption>
   </figure>
 </div>
@@ -37,14 +37,14 @@
 - 예시 자리 안의 뜨는 부품(`Menu`·`Popover`·`HoverCard`·`BottomSheet` 판·`Drawer`)은 앵커에 붙어 뜨지 않고 열린 모양을 제자리에 그린다. `Tooltip`은 앵커 위에 뜬 채 늘 보인다.
 - 설명은 한 문장이면 `__text`(`body-sm`, `text-2`), 여러 개면 `__list`(점 목록)다.
 - 두 칸 사이는 가로 24px, 쌓였을 때 세로 `gap-block`(regular 16·compact 12·spacious 24px, 그림 있는 짝은 「좁은 폭」의 `gap-section`)이다. 판정 줄과 설명 사이는 `gap-tight`다.
-- 목록으로 쓸 때는 바깥을 `ul.ui-do-dont`, 칸을 `li.ui-do-dont__item`으로 둬도 된다.
-- 짝이 어떤 상황의 규칙인지 적을 때는 `ui-do-dont` 바로 앞 형제로 상황 줄 `p.ui-do-dont__context`를 둔다(`body-sm`, `text-3`). 중립 선은 상황 줄 위에 긋는다. 그 아래 캡션에는 선이 없다. 선이 상황 줄과 짝 사이에 오면 상황 줄이 앞 짝의 꼬리처럼 읽힌다. 상황 줄과 칸 사이는 `gap-group`이다. 상황 줄을 `ui-do-dont` 안(격자 칸)에 넣지 않는다. 두 칸을 가로지르면 넓은 화면에서 빈 격자 칸이 접히지 않아 두 칸이 좁아진다.
+- 목록으로 쓸 때는 바깥을 `ul.cherrie-do-dont`, 칸을 `li.cherrie-do-dont__item`으로 둬도 된다.
+- 짝이 어떤 상황의 규칙인지 적을 때는 `cherrie-do-dont` 바로 앞 형제로 상황 줄 `p.cherrie-do-dont__context`를 둔다(`body-sm`, `text-3`). 중립 선은 상황 줄 위에 긋는다. 그 아래 캡션에는 선이 없다. 선이 상황 줄과 짝 사이에 오면 상황 줄이 앞 짝의 꼬리처럼 읽힌다. 상황 줄과 칸 사이는 `gap-group`이다. 상황 줄을 `cherrie-do-dont` 안(격자 칸)에 넣지 않는다. 두 칸을 가로지르면 넓은 화면에서 빈 격자 칸이 접히지 않아 두 칸이 좁아진다.
 
 ## 좁은 폭
 
 - 칸은 최소 256px이다. 부모 폭이 두 칸에 모자라면(536px 미만) 한 줄에 하나씩 쌓이고, 해야 할 것이 위에 온다. 390px 화면에서는 늘 쌓인다.
 - 쌓였을 때 그림 있는 짝은 칸 사이를 `gap-section`(regular 32·compact 24·spacious 48px)으로 벌린다. 그림과 제 캡션 사이(`gap-group`)의 세 배라, 하지 말 것 그림이 위 칸 캡션에 붙어 보이지 않는다.
-- 쌓였을 때 그림 없는 짝은 중립 선 하나 아래에 두 캡션이 이어진다. 하지 말 것 캡션 위에는 선을 긋지 않는다. 선마다 한 짝이라 여러 짝을 늘어놓아도 짝이 갈린다. 폭은 `ui-do-dont` 자기 폭으로 잰다(`container-type: inline-size`). 그래서 내용 폭으로 줄어드는 자리(가운데 정렬 격자 등)에 둘 때는 폭을 준다.
+- 쌓였을 때 그림 없는 짝은 중립 선 하나 아래에 두 캡션이 이어진다. 하지 말 것 캡션 위에는 선을 긋지 않는다. 선마다 한 짝이라 여러 짝을 늘어놓아도 짝이 갈린다. 폭은 `cherrie-do-dont` 자기 폭으로 잰다(`container-type: inline-size`). 그래서 내용 폭으로 줄어드는 자리(가운데 정렬 격자 등)에 둘 때는 폭을 준다.
 - 예시가 칸보다 넓으면 예시 자리 안에서 가로로 민다. 칸이 화면 밖으로 넘치지 않는다.
 
 ## 행동
@@ -67,12 +67,12 @@
 - 설명은 규칙 한 문장으로 쓴다. 왜 그런지는 한 절로 덧붙인다.
 
 ```html
-<div class="ui-do-dont" style="inline-size: min(100%, 320px)">
-  <figure class="ui-do-dont__item ui-do-dont__item--do">
-    <figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="check-circle" data-weight="fill"></i>해야 할 것</p><p class="ui-do-dont__text">「계정 삭제」</p></figcaption>
+<div class="cherrie-do-dont" style="inline-size: min(100%, 320px)">
+  <figure class="cherrie-do-dont__item cherrie-do-dont__item--do">
+    <figcaption class="cherrie-do-dont__body"><p class="cherrie-do-dont__verdict"><i class="cherrie-icon" data-icon="check-circle" data-weight="fill"></i>해야 할 것</p><p class="cherrie-do-dont__text">「계정 삭제」</p></figcaption>
   </figure>
-  <figure class="ui-do-dont__item ui-do-dont__item--dont">
-    <figcaption class="ui-do-dont__body"><p class="ui-do-dont__verdict"><i class="ui-icon" data-icon="x-circle" data-weight="fill"></i>하지 말 것</p><p class="ui-do-dont__text">「확인」</p></figcaption>
+  <figure class="cherrie-do-dont__item cherrie-do-dont__item--dont">
+    <figcaption class="cherrie-do-dont__body"><p class="cherrie-do-dont__verdict"><i class="cherrie-icon" data-icon="x-circle" data-weight="fill"></i>하지 말 것</p><p class="cherrie-do-dont__text">「확인」</p></figcaption>
   </figure>
 </div>
 ```
@@ -85,12 +85,12 @@
 - 나쁜 예시를 실제 화면처럼 눌리게 두지 않는다. 예시 안 단추는 시연용이다.
 
 ```html
-<div class="ui-do-dont" style="inline-size: min(100%, 320px)">
-  <figure class="ui-do-dont__item ui-do-dont__item--do">
-    <figcaption class="ui-do-dont__body"><p class="ui-do-dont__text">「계정 삭제」</p></figcaption>
+<div class="cherrie-do-dont" style="inline-size: min(100%, 320px)">
+  <figure class="cherrie-do-dont__item cherrie-do-dont__item--do">
+    <figcaption class="cherrie-do-dont__body"><p class="cherrie-do-dont__text">「계정 삭제」</p></figcaption>
   </figure>
-  <figure class="ui-do-dont__item ui-do-dont__item--dont">
-    <figcaption class="ui-do-dont__body"><p class="ui-do-dont__text">「확인」</p></figcaption>
+  <figure class="cherrie-do-dont__item cherrie-do-dont__item--dont">
+    <figcaption class="cherrie-do-dont__body"><p class="cherrie-do-dont__text">「확인」</p></figcaption>
   </figure>
 </div>
 ```

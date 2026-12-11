@@ -11,15 +11,15 @@
 ## 마크업
 
 ```html
-<div class="ui-scroll-area" data-ui="scroll-area"
+<div class="cherrie-scroll-area" data-cherrie="scroll-area"
      tabindex="0" aria-label="주문 처리 기록"
-     style="--_max: calc(var(--control-lg) * 5)">
-  <ul class="ui-list"><li>주문을 접수했습니다</li></ul>
+     style="--_max: calc(var(--cherrie-control-lg) * 5)">
+  <ul class="cherrie-list"><li>주문을 접수했습니다</li></ul>
 </div>
 
-<div class="ui-scroll-area ui-scroll-area--horizontal"
-     data-ui="scroll-area" tabindex="0" aria-label="주문 단계">
-  <div style="display:flex; width:max-content; gap:var(--space-16)">
+<div class="cherrie-scroll-area cherrie-scroll-area--horizontal"
+     data-cherrie="scroll-area" tabindex="0" aria-label="주문 단계">
+  <div style="display:flex; width:max-content; gap:var(--cherrie-space-16)">
     <span>주문 접수</span><span>결제 확인</span><span>상품 준비</span>
   </div>
 </div>
@@ -31,7 +31,7 @@
 
 가장자리 선은 CSS의 scroll-driven animation(`animation-timeline: scroll(self)`)이 그린다. 스크롤 위치에 따라 위(가로형은 시작)는 맨 위가 아닐 때, 아래(가로형은 끝)는 맨 끝이 아닐 때 선이 보인다. 내용이 전부 들어가면 선이 없다. 스크롤 이벤트를 지켜보지 않으므로 메인 스레드 일이 없다.
 
-`animation-timeline`을 모르는 브라우저에서는 스크립트가 대신 스크롤·크기 변화·내용 변경을 지켜 `data-at-top`·`data-at-bottom`(false면 선)을 단다. 이때는 `Armatura.scrollArea.refresh(rootOrId)`로 다시 잴 수 있다. `tabindex`를 빼면 스크립트가 0을 붙인다. 이름은 소비자가 제공한다. 방향키·Page Up·Page Down·Home·End는 브라우저의 기본 스크롤 동작을 따른다.
+`animation-timeline`을 모르는 브라우저에서는 스크립트가 대신 스크롤·크기 변화·내용 변경을 지켜 `data-at-top`·`data-at-bottom`(false면 선)을 단다. 이때는 `Cherrie.get(뿌리).refresh()`로 다시 잴 수 있다. `tabindex`를 빼면 스크립트가 0을 붙인다. 이름은 소비자가 제공한다. 방향키·Page Up·Page Down·Home·End는 브라우저의 기본 스크롤 동작을 따른다.
 
 ## 움직임
 

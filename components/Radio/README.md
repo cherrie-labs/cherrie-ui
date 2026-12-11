@@ -12,23 +12,23 @@
 ## 마크업
 
 ```html
-<fieldset class="ui-choice-group">
+<fieldset class="cherrie-choice-group">
   <legend>결제 주기</legend>
-  <label class="ui-radio">
+  <label class="cherrie-radio">
     <input type="radio" name="cycle" checked>
-    <span class="ui-radio__dot"></span>
+    <span class="cherrie-radio__dot"></span>
     <span>월간</span>
   </label>
-  <label class="ui-radio">
+  <label class="cherrie-radio">
     <input type="radio" name="cycle">
-    <span class="ui-radio__dot"></span>
+    <span class="cherrie-radio__dot"></span>
     <span>연간</span>
   </label>
 </fieldset>
 ```
 
-- 설명이 붙으면 글자를 `ui-check__text`로 감싸고 `ui-check__desc`를 둔다.
-- 간격은 `ui-choice-group`의 `gap`이 준다.
+- 설명이 붙으면 글자를 `cherrie-check__text`로 감싸고 `cherrie-check__desc`를 둔다.
+- 간격은 `cherrie-choice-group`의 `gap`이 준다.
 
 ## 소비자가 주는 것
 
@@ -44,10 +44,10 @@
 - 꺼진 항목에는 왜 못 고르는지 글자로 적는다(「분기 (준비 중)」).
 
 ```html
-<fieldset class="ui-choice-group">
+<fieldset class="cherrie-choice-group">
   <legend>결제 주기</legend>
-  <label class="ui-radio"><input type="radio" name="dd-rd-a" checked><span class="ui-radio__dot"></span><span>월간</span></label>
-  <label class="ui-radio"><input type="radio" name="dd-rd-a"><span class="ui-radio__dot"></span><span>연간</span></label>
+  <label class="cherrie-radio"><input type="radio" name="dd-rd-a" checked><span class="cherrie-radio__dot"></span><span>월간</span></label>
+  <label class="cherrie-radio"><input type="radio" name="dd-rd-a"><span class="cherrie-radio__dot"></span><span>연간</span></label>
 </fieldset>
 ```
 
@@ -59,13 +59,13 @@
 - 선택된 항목을 색 하나로만 알리지 않는다. 안쪽 점이 함께 나타난다.
 
 ```html
-<label class="ui-radio"><input type="radio" name="dd-rd-b" checked><span class="ui-radio__dot"></span><span>이용 약관에 동의합니다</span></label>
+<label class="cherrie-radio"><input type="radio" name="dd-rd-b" checked><span class="cherrie-radio__dot"></span><span>이용 약관에 동의합니다</span></label>
 ```
 
 ## 좁은 폭·손가락 화면
 
-- 점은 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서 선택지는 세로로 쌓는다(`ui-choice-group`).
-- 손가락 화면(`pointer: coarse`)과 600px 미만 폭에서 묶음(`ui-choice-group`) 안 선택지는 한 줄 높이가 44px 이다. 글자 위아래에 `space-10`을 두고 항목끼리 붙인다(2026-12-07). 데스크톱 간격(32px) 그대로면 옆 항목을 잘못 누르기 쉽다.
+- 점은 18px 이지만 누름 범위는 `label` 전체다. 390px 화면에서 선택지는 세로로 쌓는다(`cherrie-choice-group`).
+- 손가락 화면(`pointer: coarse`)과 640px 미만 폭에서 묶음(`cherrie-choice-group`) 안 선택지는 한 줄 높이가 44px 이다. 글자 위아래에 `space-10`을 두고 항목끼리 붙인다(2026-12-07). 데스크톱 간격(32px) 그대로면 옆 항목을 잘못 누르기 쉽다.
 - 고른 원은 잉크 짝이다: 바탕 `check-fill`, 가운데 점 `check-mark`. consumer 프리셋에서도 체리가 아니다. hover는 `check-fill` 86% 섞음이다.
 - 테두리는 `check-border`(바탕과 3:1 이상)다. hover 때 진해지는 테두리는 마우스가 있는 화면에만 생긴다.
 - 고대비 모드(`forced-colors: active`)에서 테두리는 `CanvasText`, 고른 점은 `Highlight` 면에 `HighlightText` 가운데 점이다.

@@ -1,0 +1,10 @@
+/* 층 순서 시작 CSS 견본(설계 「Tailwind와 함께 쓰기」). 패키지가 나가면 상대 경로가 @cherrie-labs/ui/css · @cherrie-labs/ui/tailwind.css 로 바뀐다 */
+@layer theme, base, cherrie, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "../../dist/cherrie.css";   /* 안에서 @layer cherrie */
+@import "../../dist/tailwind.css";   /* @theme inline + 별칭 변형 */
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "./pages";

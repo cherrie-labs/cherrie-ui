@@ -1,75 +1,75 @@
 /* BottomSheet */
-.ui-bottom-sheet { position: fixed; inset: 0; z-index: var(--z-overlay); overflow: clip; }
-.ui-bottom-sheet::before {
-  content: ""; position: absolute; inset: 0; background: var(--overlay);
-  animation: ui-bs-fade-in var(--duration-slow) var(--ease-smooth-out);
+.cherrie-bottom-sheet { position: fixed; inset: 0; z-index: var(--cherrie-z-overlay); overflow: clip; }
+.cherrie-bottom-sheet::before {
+  content: ""; position: absolute; inset: 0; background: var(--cherrie-overlay);
+  animation: cherrie-bs-fade-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
-.ui-bottom-sheet__panel {
+.cherrie-bottom-sheet__panel {
   --_y: 0px;
-  position: absolute; z-index: var(--z-modal); left: 0; right: 0; bottom: 0; display: flex; flex-direction: column;
-  width: min(640px, 100%); height: calc(100% - var(--space-32)); margin-inline: auto;
-  background: var(--surface-raised); border: 1px solid var(--border); border-bottom: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--shadow-lg);
+  position: absolute; z-index: var(--cherrie-z-modal); left: 0; right: 0; bottom: 0; display: flex; flex-direction: column;
+  width: min(640px, 100%); height: calc(100% - var(--cherrie-space-32)); margin-inline: auto;
+  background: var(--cherrie-surface-raised); border: 1px solid var(--cherrie-border); border-bottom: 0; border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0; box-shadow: var(--cherrie-shadow-lg);
   translate: 0 var(--_y); outline: none;
-  transition: translate var(--duration-medium) var(--ease-smooth-out);
-  animation: ui-bs-in var(--duration-slow) var(--ease-smooth-out);
+  transition: translate var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out);
+  animation: cherrie-bs-in var(--cherrie-duration-slow) var(--cherrie-ease-smooth-out);
 }
 /* 초점이 패널 자체로 갈 때(조작 요소가 없을 때) 윤곽을 그리지 않는다 */
-.ui-bottom-sheet__panel:focus { outline: none; }
-.ui-bottom-sheet[data-dragging] .ui-bottom-sheet__panel { transition: none; }
-.ui-bottom-sheet[data-state="closing"] { pointer-events: none; }
-.ui-bottom-sheet[data-state="closing"]::before { animation: ui-bs-fade-out var(--duration-medium) var(--ease-smooth-out) forwards; }
-.ui-bottom-sheet[data-state="closing"] .ui-bottom-sheet__panel { animation: ui-bs-out var(--duration-medium) var(--ease-smooth-out) forwards; }
-.ui-bottom-sheet__grabber {
-  flex: none; display: grid; place-items: center; width: 100%; height: var(--space-24); padding: 0; border: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+.cherrie-bottom-sheet__panel:focus { outline: none; }
+.cherrie-bottom-sheet[data-dragging] .cherrie-bottom-sheet__panel { transition: none; }
+.cherrie-bottom-sheet[data-closing] { pointer-events: none; }
+.cherrie-bottom-sheet[data-closing]::before { animation: cherrie-bs-fade-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-bottom-sheet[data-closing] .cherrie-bottom-sheet__panel { animation: cherrie-bs-out var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out) forwards; }
+.cherrie-bottom-sheet__grabber {
+  flex: none; display: grid; place-items: center; width: 100%; height: var(--cherrie-space-24); padding: 0; border: 0; border-radius: var(--cherrie-radius-xl) var(--cherrie-radius-xl) 0 0;
   background: transparent; cursor: grab; touch-action: none;
 }
-.ui-bottom-sheet__grabber::before { content: ""; width: var(--space-40); height: var(--space-4); border-radius: var(--radius-full); background: var(--border-strong); }
-.ui-bottom-sheet__grabber:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.ui-bottom-sheet[data-dragging] .ui-bottom-sheet__grabber { cursor: grabbing; }
-.ui-bottom-sheet__head { flex: none; display: flex; align-items: flex-start; gap: var(--space-12); padding: 0 var(--space-16) var(--space-12); touch-action: none; }
-.ui-bottom-sheet__title { flex: 1; margin: 0; font: var(--type-heading-2-weight) var(--type-heading-2-size)/var(--type-heading-2-line) var(--font-sans); letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
-.ui-bottom-sheet__close { display: grid; place-items: center; width: var(--control-sm); height: var(--control-sm); margin-right: -8px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--text-2); cursor: pointer; }
-@media (hover: hover) { .ui-bottom-sheet__close:hover { background: var(--surface-hover); color: var(--text); } }
-.ui-bottom-sheet__close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-bottom-sheet__close svg { width: var(--icon-md); height: var(--icon-md); }
+.cherrie-bottom-sheet__grabber::before { content: ""; width: var(--cherrie-space-40); height: var(--cherrie-space-4); border-radius: var(--cherrie-radius-full); background: var(--cherrie-border-strong); }
+.cherrie-bottom-sheet__grabber:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-bottom-sheet[data-dragging] .cherrie-bottom-sheet__grabber { cursor: grabbing; }
+.cherrie-bottom-sheet__head { flex: none; display: flex; align-items: flex-start; gap: var(--cherrie-space-12); padding: 0 var(--cherrie-space-16) var(--cherrie-space-12); touch-action: none; }
+.cherrie-bottom-sheet__title { flex: 1; margin: 0; font: var(--cherrie-type-heading-2-weight) var(--cherrie-type-heading-2-size)/var(--cherrie-type-heading-2-line) var(--cherrie-font-sans); letter-spacing: -0.01em; color: var(--cherrie-text); text-wrap: balance; }
+.cherrie-bottom-sheet__close { display: grid; place-items: center; width: var(--cherrie-control-sm); height: var(--cherrie-control-sm); margin-right: -8px; border: 0; border-radius: var(--cherrie-radius-md); background: transparent; color: var(--cherrie-text-2); cursor: pointer; }
+@media (hover: hover) { .cherrie-bottom-sheet__close:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); } }
+.cherrie-bottom-sheet__close:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-bottom-sheet__close svg { width: var(--cherrie-icon-md); height: var(--cherrie-icon-md); }
 /* 시트 아래쪽이 화면 밖에 걸쳐 있는 만큼(--_y) 본문 아래에 여백을 두어 끝까지 스크롤된다 */
-.ui-bottom-sheet__body {
+.cherrie-bottom-sheet__body {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
-  padding: 0 var(--space-16) calc(var(--space-16) + var(--_y) + env(safe-area-inset-bottom, 0px)); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2);
+  padding: 0 var(--cherrie-space-16) calc(var(--cherrie-space-16) + var(--_y) + env(safe-area-inset-bottom, 0px)); font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); color: var(--cherrie-text-2);
 }
 /* 고정 바닥: 합계·주 동작. 본문만 스크롤하고 바닥은 늘 보인다. 시트가 화면 밖에 걸친 만큼(--_y) 위로 올라와 단추가 보인다 */
-.ui-bottom-sheet__foot {
-  flex: none; display: flex; flex-direction: column; gap: var(--space-12);
-  padding: var(--space-12) var(--space-16) calc(var(--space-16) + var(--_y) + env(safe-area-inset-bottom, 0px));
-  border-top: 1px solid var(--border); background: var(--surface-raised); font: 400 14px/20px var(--font-sans); color: var(--text-2);
+.cherrie-bottom-sheet__foot {
+  flex: none; display: flex; flex-direction: column; gap: var(--cherrie-space-12);
+  padding: var(--cherrie-space-12) var(--cherrie-space-16) calc(var(--cherrie-space-16) + var(--_y) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--cherrie-border); background: var(--cherrie-surface-raised); font: 400 14px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2);
 }
-.ui-bottom-sheet__foot .ui-btn { --_h: var(--control-lg); }
+.cherrie-bottom-sheet__foot .cherrie-btn { --_h: var(--cherrie-control-lg); }
 /* 바닥이 있으면 화면 밖 여백(--_y)은 바닥이 맡고, 본문은 보통 여백만 둔다 */
-.ui-bottom-sheet__panel:has(> .ui-bottom-sheet__foot) > .ui-bottom-sheet__body { padding-bottom: var(--space-16); }
-.ui-bottom-sheet__body[data-at-top="true"] { touch-action: none; }
-.ui-bottom-sheet[data-dragging] .ui-bottom-sheet__body { overflow: hidden; }
-@keyframes ui-bs-fade-in { from { opacity: 0; } }
-@keyframes ui-bs-fade-out { to { opacity: 0; } }
-@keyframes ui-bs-in { from { translate: 0 100%; filter: blur(var(--blur-small)); } }
-@keyframes ui-bs-out { to { translate: 0 100%; filter: blur(var(--blur-small)); } }
+.cherrie-bottom-sheet__panel:has(> .cherrie-bottom-sheet__foot) > .cherrie-bottom-sheet__body { padding-bottom: var(--cherrie-space-16); }
+.cherrie-bottom-sheet__body[data-at-top="true"] { touch-action: none; }
+.cherrie-bottom-sheet[data-dragging] .cherrie-bottom-sheet__body { overflow: hidden; }
+@keyframes cherrie-bs-fade-in { from { opacity: 0; } }
+@keyframes cherrie-bs-fade-out { to { opacity: 0; } }
+@keyframes cherrie-bs-in { from { translate: 0 100%; filter: blur(var(--cherrie-blur-small)); } }
+@keyframes cherrie-bs-out { to { translate: 0 100%; filter: blur(var(--cherrie-blur-small)); } }
 
 /* 데스크톱 폭(bp-md = 768px 이상): 가운데 Dialog 처럼 */
 @media (min-width: 768px) {
-  .ui-bottom-sheet--adaptive { display: grid; place-items: center; padding: var(--space-16); }
-  .ui-bottom-sheet--adaptive .ui-bottom-sheet__panel {
+  .cherrie-bottom-sheet--adaptive { display: grid; place-items: center; padding: var(--cherrie-space-16); }
+  .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__panel {
     position: relative; inset: auto; width: min(480px, 100%); height: auto; max-height: 100%; margin: 0;
-    border: 0; border-radius: var(--radius-xl); translate: none; transition: none;
-    animation: ui-bs-dialog-in var(--duration-fast) var(--ease-smooth-out);
+    border: 0; border-radius: var(--cherrie-radius-xl); translate: none; transition: none;
+    animation: cherrie-bs-dialog-in var(--cherrie-duration-fast) var(--cherrie-ease-smooth-out);
   }
-  .ui-bottom-sheet--adaptive[data-state="closing"] .ui-bottom-sheet__panel { animation: ui-bs-dialog-out var(--duration-quick) var(--ease-smooth-out) forwards; }
-  .ui-bottom-sheet--adaptive::before { animation-duration: var(--duration-fast); }
-  .ui-bottom-sheet--adaptive[data-state="closing"]::before { animation-duration: var(--duration-quick); }
-  .ui-bottom-sheet--adaptive .ui-bottom-sheet__grabber { display: none; }
-  .ui-bottom-sheet--adaptive .ui-bottom-sheet__head { padding-top: var(--space-16); touch-action: auto; }
-  .ui-bottom-sheet--adaptive .ui-bottom-sheet__body { padding-bottom: var(--space-24); touch-action: auto; }
-  .ui-bottom-sheet--adaptive .ui-bottom-sheet__head, .ui-bottom-sheet--adaptive .ui-bottom-sheet__body, .ui-bottom-sheet--adaptive .ui-bottom-sheet__foot { padding-left: var(--space-24); padding-right: var(--space-24); }
-  .ui-bottom-sheet--adaptive .ui-bottom-sheet__foot { padding-top: var(--space-16); padding-bottom: var(--space-24); }
-  .ui-bottom-sheet--adaptive .ui-bottom-sheet__panel:has(> .ui-bottom-sheet__foot) > .ui-bottom-sheet__body { padding-bottom: var(--space-16); }
+  .cherrie-bottom-sheet--adaptive[data-closing] .cherrie-bottom-sheet__panel { animation: cherrie-bs-dialog-out var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out) forwards; }
+  .cherrie-bottom-sheet--adaptive::before { animation-duration: var(--cherrie-duration-fast); }
+  .cherrie-bottom-sheet--adaptive[data-closing]::before { animation-duration: var(--cherrie-duration-quick); }
+  .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__grabber { display: none; }
+  .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__head { padding-top: var(--cherrie-space-16); touch-action: auto; }
+  .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__body { padding-bottom: var(--cherrie-space-24); touch-action: auto; }
+  .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__head, .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__body, .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__foot { padding-left: var(--cherrie-space-24); padding-right: var(--cherrie-space-24); }
+  .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__foot { padding-top: var(--cherrie-space-16); padding-bottom: var(--cherrie-space-24); }
+  .cherrie-bottom-sheet--adaptive .cherrie-bottom-sheet__panel:has(> .cherrie-bottom-sheet__foot) > .cherrie-bottom-sheet__body { padding-bottom: var(--cherrie-space-16); }
 }
-@keyframes ui-bs-dialog-in { from { opacity: 0; scale: var(--scale-large); } }
-@keyframes ui-bs-dialog-out { to { opacity: 0; scale: var(--scale-large); } }
+@keyframes cherrie-bs-dialog-in { from { opacity: 0; scale: var(--cherrie-scale-large); } }
+@keyframes cherrie-bs-dialog-out { to { opacity: 0; scale: var(--cherrie-scale-large); } }

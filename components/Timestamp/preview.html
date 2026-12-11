@@ -9,27 +9,27 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-24); max-width: 640px; margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-space-24); max-width: 640px; margin-inline: auto; }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Timestamp.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="상대 시각 목록">
     <div class="pv-cap">상대 시각 목록 — 하루 안은 방금 · 3분 전 · 2시간 전, 하루가 넘으면 날짜(12월 3일)</div>
-    <ul class="ui-list ui-list--card ui-list--divided" id="activity">
-      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">새 주문이 들어왔습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
-      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">결제가 완료됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
-      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">배송이 시작됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
-      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">리뷰가 등록됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
-      <li><div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">쿠폰이 만료됐습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div></li>
+    <ul class="cherrie-list cherrie-list--card cherrie-list--divided" id="activity">
+      <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title">새 주문이 들어왔습니다</span></span><span class="cherrie-list__meta"><time class="cherrie-timestamp" data-cherrie="timestamp"></time></span></div></li>
+      <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title">결제가 완료됐습니다</span></span><span class="cherrie-list__meta"><time class="cherrie-timestamp" data-cherrie="timestamp"></time></span></div></li>
+      <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title">배송이 시작됐습니다</span></span><span class="cherrie-list__meta"><time class="cherrie-timestamp" data-cherrie="timestamp"></time></span></div></li>
+      <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title">리뷰가 등록됐습니다</span></span><span class="cherrie-list__meta"><time class="cherrie-timestamp" data-cherrie="timestamp"></time></span></div></li>
+      <li><div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title">쿠폰이 만료됐습니다</span></span><span class="cherrie-list__meta"><time class="cherrie-timestamp" data-cherrie="timestamp"></time></span></div></li>
     </ul>
     <script data-example-script>
     (() => {
@@ -37,36 +37,36 @@
       const ago = [0, 180000, 7500000, 100000000, 864000000];
       document.querySelectorAll("#activity time").forEach((el, i) => {
         el.setAttribute("datetime", new Date(Date.now() - ago[i]).toISOString());
-        Armatura.timestamp.refresh(el);
+        Cherrie.get(el)?.refresh();
       });
     })();
     </script>
-    <div class="ui-cluster ui-cluster--12 pv-control" style="margin-top: var(--space-12)">
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-new">방금 일 추가</button>
-      <button type="button" class="ui-btn ui-btn--text ui-btn--sm" id="pv-skip">시간을 1분 앞으로</button>
+    <div class="cherrie-cluster cherrie-cluster--12 pv-control" style="margin-top: var(--cherrie-space-12)">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-new">방금 일 추가</button>
+      <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" id="pv-skip">시간을 1분 앞으로</button>
     </div>
   </section>
   <section data-example="꼴 고르기">
     <div class="pv-cap">꼴 고르기 (data-style)</div>
-    <div class="ui-cluster ui-cluster--12" id="styles">
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="relative"></time>
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="short"></time>
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="datetime"></time>
-      <time class="ui-timestamp ui-timestamp--body" data-ui="timestamp" data-style="full"></time>
+    <div class="cherrie-cluster cherrie-cluster--12" id="styles">
+      <time class="cherrie-timestamp cherrie-timestamp--body" data-cherrie="timestamp" data-style="relative"></time>
+      <time class="cherrie-timestamp cherrie-timestamp--body" data-cherrie="timestamp" data-style="short"></time>
+      <time class="cherrie-timestamp cherrie-timestamp--body" data-cherrie="timestamp" data-style="datetime"></time>
+      <time class="cherrie-timestamp cherrie-timestamp--body" data-cherrie="timestamp" data-style="full"></time>
     </div>
     <script data-example-script>
     (() => {
       /* 네 칸 모두 같은 시각(지금보다 1시간 30분 전)을 꼴만 바꿔 보인다 */
       const t = new Date(Date.now() - 5400000).toISOString();
-      document.querySelectorAll("#styles time").forEach(el => { el.setAttribute("datetime", t); Armatura.timestamp.refresh(el); });
+      document.querySelectorAll("#styles time").forEach(el => { el.setAttribute("datetime", t); Cherrie.get(el)?.refresh(); });
     })();
     </script>
   </section>
   <section data-example="형식 함수 결과표">
-    <div class="pv-cap">형식 함수 결과표 (Armatura.format)</div>
-    <div class="ui-table-wrap">
-      <table class="ui-table ui-table--compact">
-        <caption class="ui-sr-only">형식 함수 결과표</caption>
+    <div class="pv-cap">형식 함수 결과표 (Cherrie.format)</div>
+    <div class="cherrie-table-wrap">
+      <table class="cherrie-table cherrie-table--compact">
+        <caption class="cherrie-sr-only">형식 함수 결과표</caption>
         <thead><tr><th scope="col">호출</th><th scope="col">결과</th></tr></thead>
         <tbody id="format-rows"></tbody>
       </table>
@@ -74,7 +74,7 @@
     <script data-example-script>
     (() => {
       /* v 는 지금보다 3시간 20분 전이다 */
-      const f = Armatura.format, v = new Date(Date.now() - 3 * 3600000 - 20 * 60000);
+      const f = Cherrie.format, v = new Date(Date.now() - 3 * 3600000 - 20 * 60000);
       const rows = [
         ["date(v, \"short\")", f.date(v, "short")], ["date(v, \"datetime\")", f.date(v, "datetime")],
         ["date(v, \"full\")", f.date(v, "full")], ["date(v, \"long\")", f.date(v, "long")], ["date(v, \"time\")", f.date(v, "time")],
@@ -87,7 +87,7 @@
         ["date(\"잘못된 값\")", f.date("잘못된 값")]
       ];
       const esc = x => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-      document.getElementById("format-rows").innerHTML = rows.map(r => `<tr><td><code class="ui-code">${esc(r[0])}</code></td><td class="ui-text--tabular">${esc(r[1]).replace(/\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?|\d{2}-\d{2} \d{2}:\d{2}/g, "<time>$&</time>")}</td></tr>`).join("");
+      document.getElementById("format-rows").innerHTML = rows.map(r => `<tr><td><code class="cherrie-code">${esc(r[0])}</code></td><td class="cherrie-text--tabular">${esc(r[1]).replace(/\d{4}-\d{2}-\d{2}(?: \d{2}:\d{2})?|\d{2}-\d{2} \d{2}:\d{2}/g, "<time>$&</time>")}</td></tr>`).join("");
     })();
     </script>
   </section>
@@ -97,16 +97,16 @@
   const list = document.getElementById("activity");
   document.getElementById("pv-new").addEventListener("click", () => {
     const li = document.createElement("li");
-    li.innerHTML = '<div class="ui-list__row"><span class="ui-list__body"><span class="ui-list__title">새 알림이 도착했습니다</span></span><span class="ui-list__meta"><time class="ui-timestamp" data-ui="timestamp"></time></span></div>';
+    li.innerHTML = '<div class="cherrie-list__row"><span class="cherrie-list__body"><span class="cherrie-list__title">새 알림이 도착했습니다</span></span><span class="cherrie-list__meta"><time class="cherrie-timestamp" data-cherrie="timestamp"></time></span></div>';
     const el = li.querySelector("time");
     el.setAttribute("datetime", new Date().toISOString());
     list.insertBefore(li, list.firstChild);
-    Armatura.timestamp.refresh(el);
+    Cherrie.get(el)?.refresh();
   });
   document.getElementById("pv-skip").addEventListener("click", () => {
     list.querySelectorAll("time").forEach(el => {
       el.setAttribute("datetime", new Date(new Date(el.getAttribute("datetime")).getTime() - 60000).toISOString());
-      Armatura.timestamp.refresh(el);
+      Cherrie.get(el)?.refresh();
     });
   });
 </script>

@@ -1,21 +1,21 @@
 <!-- @dsCard group="Templates" height=1100 page -->
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-07T10:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-07T10:00:00+09:00">
 <head>
 <script src="../standalone.js"></script><meta charset="utf-8"><title>TemplateAnalytics — preview</title><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
-  /* 화면 배치: 지표 타일 한 줄 → 추이(넓게) + 유입 경로 → 머문 시간 분포 + 많이 본 쪽. 덩어리 사이는 쪽 틀(ui-page)의 gap-section, 한 줄의 카드 사이는 gap-block 이다.
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 560px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
+  /* 화면 배치: 지표 타일 한 줄 → 추이(넓게) + 유입 경로 → 머문 시간 분포 + 많이 본 쪽. 덩어리 사이는 쪽 틀(cherrie-page)의 gap-section, 한 줄의 카드 사이는 gap-block 이다.
      줄이 한 열로 쌓이면 카드 넷이 같은 위계라, 줄 안 세로 간격도 줄 사이와 같은 gap-section 이다(12 · 24 · 12 로 갈리지 않게) */
   .pv-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .pv-row { display: grid; column-gap: var(--gap-block); row-gap: var(--gap-section); }
+  .pv-row { display: grid; column-gap: var(--cherrie-gap-block); row-gap: var(--cherrie-gap-section); }
   .pv-row--wide { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .pv-row--half { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @container ui-app-shell (max-width: 1023px) { .pv-row--wide { grid-template-columns: minmax(0, 1fr); } }
-  @container ui-app-shell (max-width: 767px) {
+  @container cherrie-app-shell (max-width: 1023px) { .pv-row--wide { grid-template-columns: minmax(0, 1fr); } }
+  @container cherrie-app-shell (max-width: 767px) {
     .pv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .pv-row--half { grid-template-columns: minmax(0, 1fr); }
   }
@@ -24,77 +24,77 @@
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#an-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
-        <p class="ui-sidebar__brand">서비스 분석</p>
-        <div class="ui-sidebar__group">
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">요약</span></a></li>
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="chart-bar" data-weight="fill"></i><span class="ui-sidebar__label">방문</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="globe-simple"></i><span class="ui-sidebar__label">유입 경로</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="funnel"></i><span class="ui-sidebar__label">가입 전환</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#an-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
+        <p class="cherrie-sidebar__brand">서비스 분석</p>
+        <div class="cherrie-sidebar__group">
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="squares-four"></i><span class="cherrie-sidebar__label">요약</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="chart-bar" data-weight="fill"></i><span class="cherrie-sidebar__label">방문</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="globe-simple"></i><span class="cherrie-sidebar__label">유입 경로</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="funnel"></i><span class="cherrie-sidebar__label">가입 전환</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="gear"></i><span class="cherrie-sidebar__label">설정</span></a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="an-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">방문</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions">
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" aria-label="알림"><i class="ui-icon" data-icon="bell"></i></button>
-        <span class="ui-avatar ui-avatar--sm" role="img" aria-label="한유진">한</span>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="an-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title">방문</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions">
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" aria-label="알림"><i class="cherrie-icon" data-icon="bell"></i></button>
+        <span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="한유진">한</span>
       </div>
     </header>
-    <main class="ui-app-shell__main" id="an-main" tabindex="-1">
-      <div class="ui-page">
-        <header class="ui-page-header">
-          <div class="ui-page-header__row">
-            <h2 class="ui-page-header__title">방문 분석</h2>
-            <div class="ui-page-header__actions">
-              <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="기간" id="an-period">
-                <span class="ui-segmented__thumb" aria-hidden="true"></span>
-                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="7" checked><span>7일</span></label>
-                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="30"><span>30일</span></label>
-                <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="an-period" value="90"><span>90일</span></label>
+    <main class="cherrie-app-shell__main" id="an-main" tabindex="-1">
+      <div class="cherrie-page">
+        <header class="cherrie-page-header">
+          <div class="cherrie-page-header__row">
+            <h2 class="cherrie-page-header__title">방문 분석</h2>
+            <div class="cherrie-page-header__actions">
+              <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="기간" id="an-period">
+                <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
+                <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="7" checked><span>7일</span></label>
+                <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="30"><span>30일</span></label>
+                <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="an-period" value="90"><span>90일</span></label>
               </div>
             </div>
           </div>
-          <p class="ui-page-header__desc" id="an-range"></p>
+          <p class="cherrie-page-header__desc" id="an-range"></p>
         </header>
 
-        <div class="ui-stat-group ui-stat-group--joined pv-stats" role="group" aria-label="기간 지표" id="an-stats"></div>
+        <div class="cherrie-stat-group cherrie-stat-group--joined pv-stats" role="group" aria-label="기간 지표" id="an-stats"></div>
 
         <div class="pv-row pv-row--wide">
-          <section class="ui-card" aria-label="일별 방문자"><div id="an-trend"></div></section>
-          <section class="ui-card" aria-label="유입 경로"><div id="an-source"></div></section>
+          <section class="cherrie-card" aria-label="일별 방문자"><div id="an-trend"></div></section>
+          <section class="cherrie-card" aria-label="유입 경로"><div id="an-source"></div></section>
         </div>
 
         <div class="pv-row pv-row--half">
-          <section class="ui-card" aria-label="머문 시간 분포"><div id="an-dwell"></div></section>
-          <section class="ui-card" aria-label="많이 본 쪽"><div id="an-pages"></div></section>
+          <section class="cherrie-card" aria-label="머문 시간 분포"><div id="an-dwell"></div></section>
+          <section class="cherrie-card" aria-label="많이 본 쪽"><div id="an-pages"></div></section>
         </div>
       </div>
     </main>
   </div>
 
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="an-nav" data-ui="drawer" aria-label="주 메뉴">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">서비스 분석</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" aria-label="주 메뉴">
-          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="squares-four"></i><span class="ui-sidebar__label">요약</span></a></li>
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="chart-bar" data-weight="fill"></i><span class="ui-sidebar__label">방문</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="globe-simple"></i><span class="ui-sidebar__label">유입 경로</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="funnel"></i><span class="ui-sidebar__label">가입 전환</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="gear"></i><span class="ui-sidebar__label">설정</span></a></li>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="an-nav" data-cherrie="drawer" aria-label="주 메뉴">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">서비스 분석</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" aria-label="주 메뉴">
+          <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="squares-four"></i><span class="cherrie-sidebar__label">요약</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="chart-bar" data-weight="fill"></i><span class="cherrie-sidebar__label">방문</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="globe-simple"></i><span class="cherrie-sidebar__label">유입 경로</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="funnel"></i><span class="cherrie-sidebar__label">가입 전환</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="gear"></i><span class="cherrie-sidebar__label">설정</span></a></li>
           </ul></div>
         </nav>
       </div>
@@ -106,9 +106,9 @@
 <script>
 (() => {
   function start() {
-    const F = Armatura.format;
+    const F = Cherrie.format;
     const DAY = 86400000;
-    const now = Armatura.now();
+    const now = Cherrie.now();
     /* 오늘 0시(현지)와 오늘이 지난 비율. 오늘 칸은 집계 중이라 그만큼만 센다 */
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const doneShare = (now.getTime() - today) / DAY;
@@ -155,16 +155,16 @@
       const up = r >= 0;
       const tone = (up === good) ? "success" : "danger";
       const text = points ? `${F.number(Math.abs(r) * 100, { decimals: 2 })}%p` : F.percent(Math.abs(r), { decimals: 1 });
-      return `<div class="ui-stat__delta ui-stat__delta--${tone}"><i class="ui-icon" data-icon="arrow-${up ? "up" : "down"}"></i><span>${text}</span><span class="ui-stat__vs">${label}</span></div>`;
+      return `<div class="cherrie-stat__delta cherrie-stat__delta--${tone}"><i class="cherrie-icon" data-icon="${up ? "arrow-up" : "arrow-down"}"></i><span>${text}</span><span class="cherrie-stat__vs">${label}</span></div>`;
     }
     function tile(label, number, unit, d) {
-      return `<div class="ui-stat"><div class="ui-stat__label">${label}</div><div class="ui-stat__value"><span class="ui-stat__number">${number}</span>${unit ? `<span class="ui-stat__unit">${unit}</span>` : ""}</div>${d}</div>`;
+      return `<div class="cherrie-stat"><div class="cherrie-stat__label">${label}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${number}</span>${unit ? `<span class="cherrie-stat__unit">${unit}</span>` : ""}</div>${d}</div>`;
     }
 
     const charts = {};
     function draw(id, spec) {
-      if (charts[id]) Armatura.chart.update(id, spec);
-      else charts[id] = Armatura.chart.render(id, spec);
+      if (charts[id]) Cherrie.chart.update(id, spec);
+      else charts[id] = Cherrie.chart.render(id, spec);
     }
 
     function show(n) {
@@ -205,10 +205,10 @@
     }
 
     const period = document.getElementById("an-period");
-    period.addEventListener("ui-segmented:change", e => { show(Number(e.detail.value)); });
-    show(Number(Armatura.segmented.value(period)) || 7);
+    period.addEventListener("cherrie-segmented:change", e => { show(Number(e.detail.value)); });
+    show(Number(Cherrie.get(period)?.value()) || 7);
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

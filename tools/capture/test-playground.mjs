@@ -51,13 +51,13 @@ async function open(url, { width = 1440, theme = 'light', themes = false, contex
       const body = `${await res.text()}\nwindow.PlaygroundData.themes = window.PlaygroundData.themes.concat([{ id: "zz-test", name: "시험", summary: "", href: "../../../themes/zz-test.css" }]);\n`;
       r.fulfill({ response: res, body });
     });
-    await ctx.route(/themes\/zz-test\.css$/, r => r.fulfill({ contentType: 'text/css', body: ':root { --radius-md: 0px; }' }));
+    await ctx.route(/themes\/zz-test\.css$/, r => r.fulfill({ contentType: 'text/css', body: ':root { --cherrie-radius-md: 0px; }' }));
   }
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(`${origin}/${url}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 });
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 10000 });
   await page.waitForTimeout(400);
   page.done = async () => { assert.deepEqual(errors, [], `${url} 스크립트 오류`); if (!context) await ctx.close(); };
   return page;
@@ -75,7 +75,7 @@ async function inFrame(page, fn, arg, timeout = 10000) {
   throw new Error(`미리보기 조건을 기다리다 시간이 지났다: ${fn}`);
 }
 async function frameReady(page) {
-  await inFrame(page, () => document.readyState === 'complete' && !!document.body && !!window.Armatura);
+  await inFrame(page, () => document.readyState === 'complete' && !!document.body && !!window.Cherrie);
 }
 async function waitHash(page) { await page.waitForFunction(() => /^#c=/.test(location.hash), null, { timeout: 5000 }); }
 
@@ -91,19 +91,19 @@ async function openFile(query) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => { if (LOCAL_BLOCKED.test(m.text())) blocked.push(m.text()); });
   await page.goto(`${pathToFileURL(path.join(root, SITE, 'playground.html')).href}${query}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 10000 });
+  await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 10000 });
   page.blocked = blocked;
   page.done = async () => { assert.deepEqual(errors, [], `file:// playground.html${query} 스크립트 오류`); await ctx.close(); };
   return page;
 }
-// 미리보기 문서에 Armatura 가 실렸는지: 토큰(--bg), 주 단추 바탕(투명이 아니다), 글꼴(Pretendard), 스크립트(window.Armatura)
+// 미리보기 문서에 Armatura 가 실렸는지: 토큰(--cherrie-bg), 주 단추 바탕(투명이 아니다), 글꼴(Pretendard), 스크립트(window.Cherrie)
 const styled = () => {
   const b = document.createElement('button');
-  b.className = 'ui-btn ui-btn--primary';
+  b.className = 'cherrie-btn cherrie-btn--primary';
   b.textContent = '시험';
   document.body.appendChild(b);
   const cs = getComputedStyle(b);
-  const out = { bg: cs.backgroundColor, font: getComputedStyle(document.body).fontFamily, token: getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(), armatura: !!window.Armatura };
+  const out = { bg: cs.backgroundColor, font: getComputedStyle(document.body).fontFamily, token: getComputedStyle(document.documentElement).getPropertyValue('--cherrie-bg').trim(), armatura: !!window.Cherrie };
   b.remove();
   return out;
 };
@@ -112,7 +112,7 @@ const styled = () => {
 const FRAGMENT = `<link rel="stylesheet" href="../../../tokens.css">
 <link rel="stylesheet" href="../../../components/bundle.css">
 <script src="../../../components/bundle.js"></script>
-<button class="ui-btn ui-btn--primary">저장</button>`;
+<button class="cherrie-btn cherrie-btn--primary">저장</button>`;
 
 let checks = 0;
 try {
@@ -123,7 +123,7 @@ try {
       { query: '', label: '기본 예시(Card)' },
       { query: '?template=TemplateDashboard', label: '템플릿 Dashboard' },
       { query: '?template=TemplateGallery', label: '템플릿 Gallery(images.js)', check: () => !!window.SampleImages },
-      { query: `?component=Dialog&example=${encodeURIComponent('거의 화면 전체')}`, label: 'Dialog 거의 화면 전체(사진)', check: () => { const i = document.querySelector('.ui-dialog__body img'); return !!i && i.complete && i.naturalWidth > 0; } },
+      { query: `?component=Dialog&example=${encodeURIComponent('거의 화면 전체')}`, label: 'Dialog 거의 화면 전체(사진)', check: () => { const i = document.querySelector('.cherrie-dialog__body img'); return !!i && i.complete && i.naturalWidth > 0; } },
       // <html>·<head> 가 없는 조각 코드. 넣은 bundle.js 주석 속 <html …> 글에 shim 이 끼어 스크립트가 끊기던 경우(본문에 bundle.js 원문이 쏟아졌다)
       { query: '#t=' + encodeURIComponent(JSON.stringify({ v: 1, code: FRAGMENT, theme: 'light', width: 'wide' })), label: '<html>·<head> 없는 조각 코드', noFont: true, check: () => document.body.innerText.trim() === '저장' },
     ];
@@ -134,23 +134,23 @@ try {
       const r = await frameEval(page, styled);
       const where = `file:// ${c.label}`;
       assert.deepEqual(page.blocked, [], `${where}: 막힌 파일 불러오기 0(${page.blocked[0] || ''})`);
-      assert.ok(r.token, `${where}: tokens.css 의 --bg 가 있다`);
-      assert.ok(r.bg && r.bg !== 'rgba(0, 0, 0, 0)' && r.bg !== 'transparent', `${where}: .ui-btn--primary 바탕이 투명이 아니다(${r.bg})`);
+      assert.ok(r.token, `${where}: tokens.css 의 --cherrie-bg 가 있다`);
+      assert.ok(r.bg && r.bg !== 'rgba(0, 0, 0, 0)' && r.bg !== 'transparent', `${where}: .cherrie-btn--primary 바탕이 투명이 아니다(${r.bg})`);
       // 조각 코드는 본문 글꼴을 거는 <body class> 가 없어 글꼴은 보지 않는다
       if (!c.noFont) assert.match(r.font, /Pretendard/, `${where}: 본문 글꼴이 Pretendard 다`);
-      assert.ok(r.armatura, `${where}: bundle.js 가 실려 window.Armatura 가 있다`);
+      assert.ok(r.armatura, `${where}: bundle.js 가 실려 window.Cherrie 가 있다`);
       if (c.check) assert.ok(await frameEval(page, c.check), `${where}: 템플릿·예시가 부르는 다른 파일도 실린다`);
       checks += (c.check ? 6 : 5) - (c.noFont ? 1 : 0);
       await page.done();
     }
     // 견본 테마를 고르면 그 테마 CSS 도 실린다(첫 견본 테마의 brand-400 이 기본값과 다르다)
     const page = await openFile('');
-    await inFrame(page, () => !!window.Armatura);
-    const base = await frameEval(page, () => getComputedStyle(document.documentElement).getPropertyValue('--brand-400').trim());
+    await inFrame(page, () => !!window.Cherrie);
+    const base = await frameEval(page, () => getComputedStyle(document.documentElement).getPropertyValue('--cherrie-brand-400').trim());
     const id = await page.evaluate(() => (window.PlaygroundData.themes[0] || {}).id);
     assert.ok(id, '견본 테마가 하나 이상 있다');
     await page.selectOption('#pg-theme', id);
-    await inFrame(page, b => !!window.Armatura && getComputedStyle(document.documentElement).getPropertyValue('--brand-400').trim() !== b, base);
+    await inFrame(page, b => !!window.Cherrie && getComputedStyle(document.documentElement).getPropertyValue('--cherrie-brand-400').trim() !== b, base);
     assert.deepEqual(page.blocked, [], `file:// 견본 테마 ${id}: 막힌 파일 불러오기 0`);
     assert.match(await page.locator('#pg-code').inputValue(), new RegExp(`<link rel="stylesheet" href="\\.\\./\\.\\./\\.\\./themes/${id}\\.css">`), '편집 칸 코드는 <link> 그대로다(내려받기·공유에 남는 글)');
     checks += 3;
@@ -182,7 +182,7 @@ try {
     await ta.fill(code.replace('3분기 보고서', '놀이터 시험 제목'));
     await inFrame(page, () => document.body?.textContent.includes('놀이터 시험 제목'));
     await frameReady(page);
-    assert.ok(await frameDoc(page).locator('.ui-card__title', { hasText: '놀이터 시험 제목' }).count() === 1, '고친 제목이 미리보기에 그려진다');
+    assert.ok(await frameDoc(page).locator('.cherrie-card__title', { hasText: '놀이터 시험 제목' }).count() === 1, '고친 제목이 미리보기에 그려진다');
     checks++;
     // 타자 입력(키 하나씩)도 반영된다
     await ta.press('End');
@@ -197,19 +197,19 @@ try {
     const page = await open(`${SITE}playground.html`, { themes: true });
     await frameReady(page);
     const before = await page.locator('#pg-code').inputValue();
-    await page.locator('[data-pg="mode"] .ui-segmented__item', { hasText: '어두움' }).click();
+    await page.locator('[data-pg="mode"] .cherrie-segmented__item', { hasText: '어두움' }).click();
     await inFrame(page, () => document.documentElement.getAttribute('data-theme') === 'dark');
     await frameReady(page);
     const dark = await frameEval(page, () => getComputedStyle(document.body).backgroundColor);
     assert.equal(await page.locator('#pg-code').inputValue(), before, '테마는 코드를 고치지 않는다');
-    await page.locator('[data-pg="mode"] .ui-segmented__item', { hasText: '밝음' }).click();
+    await page.locator('[data-pg="mode"] .cherrie-segmented__item', { hasText: '밝음' }).click();
     await inFrame(page, () => document.documentElement.getAttribute('data-theme') === 'light');
     await frameReady(page);
     const light = await frameEval(page, () => getComputedStyle(document.body).backgroundColor);
     assert.notEqual(dark, light, `테마를 바꾸면 미리보기 바탕이 바뀐다(${dark} · ${light})`);
     checks += 2;
 
-    await page.locator('[data-pg="density"] .ui-segmented__item', { hasText: '촘촘' }).click();
+    await page.locator('[data-pg="density"] .cherrie-segmented__item', { hasText: '촘촘' }).click();
     await inFrame(page, () => document.documentElement.getAttribute('data-density') === 'compact');
     assert.match(await page.locator('#pg-code').inputValue(), /<html[^>]*data-density="compact"/, '밀도는 코드의 data-density 를 고친다');
     // 코드에서 밀도를 고치면 고르기가 따라온다
@@ -218,7 +218,7 @@ try {
     await page.waitForFunction(() => document.querySelector('[data-pg="density"] input[value="spacious"]').checked, null, { timeout: 5000 });
     checks += 2;
 
-    await page.locator('[data-pg="width"] .ui-segmented__item', { hasText: '390' }).click();
+    await page.locator('[data-pg="width"] .cherrie-segmented__item', { hasText: '390' }).click();
     await page.waitForTimeout(400);
     const w = await page.evaluate(() => {
       const f = document.querySelector('#pg-frame').getBoundingClientRect(), s = document.querySelector('.app-pg__stage').getBoundingClientRect();
@@ -230,7 +230,7 @@ try {
     assert.equal(inner390, 390, '폭 390: 미리보기 문서의 창 폭 390px(@media 가 휴대폰 폭으로 걸린다)');
     assert.ok(Math.abs(w.left - w.right) <= 1, `폭 390: 무대 가운데(${w.left} · ${w.right})`);
     assert.ok(w.note, '폭 390: 1440 화면에서는 줄이지 않아 「줄여 보임」 표시가 없다');
-    await page.locator('[data-pg="width"] .ui-segmented__item', { hasText: '1280' }).click();
+    await page.locator('[data-pg="width"] .cherrie-segmented__item', { hasText: '1280' }).click();
     await page.waitForTimeout(300);
     await frameReady(page);
     const wide = await page.evaluate(() => ({ f: Math.round(document.querySelector('#pg-frame').getBoundingClientRect().width), s: Math.round(document.querySelector('.app-pg__stage').getBoundingClientRect().width),
@@ -254,7 +254,7 @@ try {
     assert.equal(def.v, 'default', '견본 테마 고르기: 기본 스타일 값은 default 다');
     assert.equal(def.c, def.text, `견본 테마 고르기: 기본 스타일 글자는 본문 글자 색이다(${def.c} · ${def.text})`);
     // 견본 테마가 있으면 쪽 머리 설명이 견본 테마를 말한다
-    assert.match(await page.locator('.ui-page-header__meta:not(.app-agent-line)').innerText(), /견본 테마/);
+    assert.match(await page.locator('.cherrie-page-header__meta:not(.app-agent-line)').innerText(), /견본 테마/);
     checks += 5;
     await page.done();
   }
@@ -267,17 +267,17 @@ try {
     await frameReady(page);
     const edited = (await page.locator('#pg-code').inputValue()).replace('3분기 보고서', '공유 시험 · 따옴표 "와 <꺾쇠>');
     await page.locator('#pg-code').fill(edited);
-    await page.locator('[data-pg="mode"] .ui-segmented__item', { hasText: '어두움' }).click();
-    await page.locator('[data-pg="width"] .ui-segmented__item', { hasText: '390' }).click();
+    await page.locator('[data-pg="mode"] .cherrie-segmented__item', { hasText: '어두움' }).click();
+    await page.locator('[data-pg="width"] .cherrie-segmented__item', { hasText: '390' }).click();
     await waitHash(page);
     await page.waitForTimeout(400);
     const url = page.url();
     assert.ok(url.length < edited.length * 2, `공유 주소는 줄인 글이다(${url.length}자)`);
     await page.locator('#pg-share').click();
-    await page.waitForSelector('.ui-toast', { timeout: 5000 });
+    await page.waitForSelector('.cherrie-toast', { timeout: 5000 });
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     assert.equal(clip, page.url(), '주소 복사: 지금 주소를 클립보드에 넣는다');
-    assert.match(await page.locator('.ui-toast').first().innerText(), /주소를 복사했습니다/);
+    assert.match(await page.locator('.cherrie-toast').first().innerText(), /주소를 복사했습니다/);
     checks += 3;
 
     const dl = page.waitForEvent('download');
@@ -351,7 +351,7 @@ try {
     const p2 = await open(`${SITE}playground.html?template=TemplateDashboard`);
     await frameReady(p2);
     assert.ok((await p2.locator('#pg-code').inputValue()).includes('<title>TemplateDashboard'), '?template= 로 열면 그 템플릿이다');
-    assert.ok(await frameDoc(p2).locator('.ui-page').count() > 0, '?template= 미리보기가 그려진다');
+    assert.ok(await frameDoc(p2).locator('.cherrie-page').count() > 0, '?template= 미리보기가 그려진다');
     checks += 2;
     await p2.done();
 
@@ -365,8 +365,8 @@ try {
     await p3.done();
 
     const p4 = await open(`${SITE}playground.html?template=TemplateNope`);
-    await p4.waitForSelector('.ui-toast', { timeout: 5000 });
-    assert.match(await p4.locator('.ui-toast').first().innerText(), /불러올 코드를 찾지 못했습니다/);
+    await p4.waitForSelector('.cherrie-toast', { timeout: 5000 });
+    assert.match(await p4.locator('.cherrie-toast').first().innerText(), /불러올 코드를 찾지 못했습니다/);
     assert.equal(await p4.locator('#pg-source').inputValue(), 'example:Card:기본', '없는 이름이면 기본 예시를 연다');
     checks += 2;
     await p4.done();
@@ -377,14 +377,14 @@ try {
     const page = await open(`${SITE}component.html?name=Button`);
     const r = await page.evaluate(() => {
       const doc = window.SystemComponentDocs.Button;
-      const links = [...document.querySelectorAll('#main .ui-example .app-play')];
-      return { n: links.length, examples: doc.examples.length, hrefs: links.map(a => a.getAttribute('href')), inBar: links.every(a => a.parentElement.classList.contains('ui-example__bar')),
+      const links = [...document.querySelectorAll('#main .cherrie-example .app-play')];
+      return { n: links.length, examples: doc.examples.length, hrefs: links.map(a => a.getAttribute('href')), inBar: links.every(a => a.parentElement.classList.contains('cherrie-example__bar')),
         first: doc.examples[0] };
     });
     assert.equal(r.n, r.examples, `예시 틀마다 「놀이터에서 열기」(${r.n}/${r.examples})`);
     assert.ok(r.inBar, '「놀이터에서 열기」는 예시 틀 막대에 있다');
     checks += 2;
-    await page.locator('#main .ui-example .app-play').first().click();
+    await page.locator('#main .cherrie-example .app-play').first().click();
     await page.waitForURL(/playground\.html\?component=Button/);
     await page.waitForFunction(() => document.querySelector('#pg-code') && document.querySelector('#pg-code').value.length > 0, null, { timeout: 10000 });
     const v = await page.locator('#pg-code').inputValue();
@@ -393,7 +393,7 @@ try {
     await page.done();
 
     const t = await open(`${SITE}component.html?name=TemplateAuth`);
-    const href = await t.locator('.ui-page-header__meta a', { hasText: '놀이터에서 열기' }).getAttribute('href');
+    const href = await t.locator('.cherrie-page-header__meta a', { hasText: '놀이터에서 열기' }).getAttribute('href');
     assert.equal(href, 'playground.html?template=TemplateAuth', '템플릿 상세 쪽 머리에 「놀이터에서 열기」');
     checks++;
     await t.done();
@@ -492,8 +492,8 @@ try {
   // ── 잘린 공유 주소 · 긴 주소 경고 · deflate-raw 를 못 하는 브라우저 ──
   {
     const page = await open(`${SITE}playground.html#c=AbCdEfGh`);
-    await page.waitForSelector('.ui-toast', { timeout: 5000 });
-    assert.match(await page.locator('.ui-toast').first().innerText(), /주소에 담긴 코드를 열지 못했습니다/, '잘린 #c= 주소: 경고 토스트');
+    await page.waitForSelector('.cherrie-toast', { timeout: 5000 });
+    assert.match(await page.locator('.cherrie-toast').first().innerText(), /주소에 담긴 코드를 열지 못했습니다/, '잘린 #c= 주소: 경고 토스트');
     assert.equal(await page.locator('#pg-source').inputValue(), 'example:Card:기본', '잘린 주소: 기본 예시를 연다');
     checks += 2;
     await page.done();
@@ -503,10 +503,10 @@ try {
     const p2 = await open(`${SITE}playground.html?template=TemplateEditor`, { context: ctx });
     await frameReady(p2);
     await p2.locator('#pg-share').click();
-    await p2.waitForSelector('.ui-toast', { timeout: 5000 });
+    await p2.waitForSelector('.cherrie-toast', { timeout: 5000 });
     const len = (await p2.evaluate(() => navigator.clipboard.readText())).length;
     assert.ok(len > 8000, `TemplateEditor 공유 주소는 8,000자를 넘는다(${len})`);
-    assert.match(await p2.locator('.ui-toast').first().innerText(), /자로 깁니다[\s\S]*HTML 내려받기/, '긴 주소: 내려받기를 권하는 경고 토스트');
+    assert.match(await p2.locator('.cherrie-toast').first().innerText(), /자로 깁니다[\s\S]*HTML 내려받기/, '긴 주소: 내려받기를 권하는 경고 토스트');
     checks += 2;
     await p2.done();
     await ctx.close();
@@ -553,12 +553,12 @@ try {
       const where = `${width}px ${theme}`;
       const r = await page.evaluate(() => {
         const panes = [...document.querySelectorAll('.app-pg__pane')].map(p => p.getBoundingClientRect());
-        const targets = [...document.querySelectorAll('#main .app-pg :is(.ui-btn, .ui-segmented, .ui-select), #main .ui-page-header .ui-btn')].map(e => ({ h: e.getBoundingClientRect().height, t: e.textContent.trim().slice(0, 12) }));
-        const nav = document.querySelector('.ui-top-nav__links a[href="playground.html"]');
+        const targets = [...document.querySelectorAll('#main .app-pg :is(.cherrie-btn, .cherrie-segmented, .cherrie-select), #main .cherrie-page-header .cherrie-btn')].map(e => ({ h: e.getBoundingClientRect().height, t: e.textContent.trim().slice(0, 12) }));
+        const nav = document.querySelector('.cherrie-top-nav__links a[href="playground.html"]');
         return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, panes: panes.map(p => ({ top: Math.round(p.top), left: Math.round(p.left), right: Math.round(p.right), h: Math.round(p.height) })),
           minTarget: Math.min(...targets.map(t => t.h)), small: targets.filter(t => t.h < 44).map(t => `${t.t}:${Math.round(t.h)}`),
-          nav: nav ? { current: nav.getAttribute('aria-current'), side: !!document.querySelector('.ui-page-shell__nav') } : null,
-          h1: document.querySelector('#main h1').textContent, h2: [...document.querySelectorAll('#main .app-pg h2')].map(h => h.textContent) };
+          nav: nav ? { current: nav.getAttribute('aria-current'), side: !!document.querySelector('.cherrie-page-shell__nav') } : null,
+          h1: document.querySelector('#main h1').textContent, h2: [...document.querySelectorAll('#main .app-pg h2')].filter(h => !h.closest('dialog:not([open])')).map(h => h.textContent) };
       });
       assert.equal(r.over, 0, `${where}: 가로 넘침 0`);
       assert.deepEqual([r.h1, r.h2], ['놀이터', ['HTML', '미리보기']], `${where}: 제목 차례 h1 놀이터 → h2 HTML · 미리보기`);

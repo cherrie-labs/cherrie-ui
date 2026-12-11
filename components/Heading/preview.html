@@ -9,72 +9,72 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--space-24); max-width: 720px; margin-inline: auto; }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-note { margin: var(--space-8) 0 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
-  .pv-row { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-space-24); max-width: 720px; margin-inline: auto; }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
+  .pv-note { margin: var(--cherrie-space-8) 0 0; font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+  .pv-row { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-8); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Heading.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
   <section data-example="랜딩 히어로">
-    <div class="pv-cap">랜딩 히어로 (display-lg, 600px 미만에서 display 크기)</div>
-    <div class="ui-card">
-      <p class="ui-heading ui-heading--display-lg">작은 가게의 장부를 한 화면에서</p>
+    <div class="pv-cap">랜딩 히어로 (display-lg, 640px 미만에서 display 크기)</div>
+    <div class="cherrie-card">
+      <p class="cherrie-heading cherrie-heading--display-lg">작은 가게의 장부를 한 화면에서</p>
     </div>
   </section>
   <section data-example="모양 단계">
     <div class="pv-cap">모양 단계 (display · 1 · 2 · 3)</div>
-    <div class="ui-card">
-      <p class="ui-heading ui-heading--display">1,284</p>
-      <h1 class="ui-heading ui-heading--1">결제 수단</h1>
-      <h2 class="ui-heading ui-heading--2">최근 주문</h2>
-      <h3 class="ui-heading ui-heading--3">배송지</h3>
+    <div class="cherrie-card">
+      <p class="cherrie-heading cherrie-heading--display">1,284</p>
+      <h1 class="cherrie-heading cherrie-heading--1">결제 수단</h1>
+      <h2 class="cherrie-heading cherrie-heading--2">최근 주문</h2>
+      <h3 class="cherrie-heading cherrie-heading--3">배송지</h3>
     </div>
   </section>
   <section data-example="태그와 모양 따로">
     <div class="pv-cap">태그 단계와 모양 단계는 따로 고른다 (h2 태그에 1단계 모양)</div>
-    <div class="ui-card">
-      <h2 class="ui-heading ui-heading--1">화면에서는 크게 보이는 절 제목</h2>
-      <h1 class="ui-heading ui-heading--3">문서 구조로는 h1 이지만 작게 보이는 제목</h1>
+    <div class="cherrie-card">
+      <h2 class="cherrie-heading cherrie-heading--1">화면에서는 크게 보이는 절 제목</h2>
+      <h1 class="cherrie-heading cherrie-heading--3">문서 구조로는 h1 이지만 작게 보이는 제목</h1>
     </div>
   </section>
   <section data-example="설명과 동작 줄">
     <div class="pv-cap">위 설명 · 아래 설명 · 배지와 동작 줄</div>
-    <div class="ui-card">
-      <div class="ui-heading-group">
-        <p class="ui-heading__eyebrow">이번 주</p>
-        <div class="ui-heading-row">
-          <h2 class="ui-heading ui-heading--1">주문 현황</h2>
-          <span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>정상</span>
-          <div class="ui-heading-row__actions">
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button>
-            <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 주문</button>
+    <div class="cherrie-card">
+      <div class="cherrie-heading-group">
+        <p class="cherrie-heading__eyebrow">이번 주</p>
+        <div class="cherrie-heading-row">
+          <h2 class="cherrie-heading cherrie-heading--1">주문 현황</h2>
+          <span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>정상</span>
+          <div class="cherrie-heading-row__actions">
+            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">내보내기</button>
+            <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm">새 주문</button>
           </div>
         </div>
-        <p class="ui-heading__desc">지난 7일 동안 들어온 주문을 상태별로 모았습니다.</p>
+        <p class="cherrie-heading__desc">지난 7일 동안 들어온 주문을 상태별로 모았습니다.</p>
       </div>
     </div>
   </section>
   <section data-example="직접 바꿔 보기">
     <div class="pv-cap">직접 바꿔 보기 — 모양 단계를 고른다</div>
-    <div class="ui-card">
+    <div class="cherrie-card">
       <div class="pv-row pv-control" role="group" aria-label="모양 단계">
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="display-lg">display-lg</button>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="display">display</button>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="1">1</button>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="2">2</button>
-        <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-lv="3">3</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-lv="display-lg">display-lg</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-lv="display">display</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-lv="1">1</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-lv="2">2</button>
+        <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-lv="3">3</button>
       </div>
-      <h2 class="ui-heading ui-heading--2" id="pv-demo">이름이 길어지면 줄이 균형 있게 나뉩니다</h2>
-      <p class="pv-note" id="pv-lv">ui-heading--2</p>
+      <h2 class="cherrie-heading cherrie-heading--2" id="pv-demo">이름이 길어지면 줄이 균형 있게 나뉩니다</h2>
+      <p class="pv-note" id="pv-lv">cherrie-heading--2</p>
     </div>
   </section>
 </div>
@@ -82,8 +82,8 @@
   document.querySelectorAll("[data-lv]").forEach(b => {
     b.addEventListener("click", () => {
       const h = document.getElementById("pv-demo");
-      h.className = `ui-heading ui-heading--${b.getAttribute("data-lv")}`;
-      document.getElementById("pv-lv").textContent = h.className.replace("ui-heading ", "");
+      h.className = `cherrie-heading cherrie-heading--${b.getAttribute("data-lv")}`;
+      document.getElementById("pv-lv").textContent = h.className.replace("cherrie-heading ", "");
     });
   });
 </script>

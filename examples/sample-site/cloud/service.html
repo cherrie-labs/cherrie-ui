@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="spacious" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="spacious" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,76 +15,76 @@
 <!-- /에이전트용 짝 문서 -->
 <script src="assets/motion-init.js"></script>
 </head>
-<body class="ui-root" data-page="service">
+<body class="cherrie-root" data-page="service">
 <div id="shell-top"></div>
 
-<main id="main" tabindex="-1" class="ui-page" data-frame="bands">
+<main id="main" tabindex="-1" class="cherrie-page" data-frame="bands">
 
-  <section class="ui-band" aria-labelledby="svc-title">
-    <div class="ui-grid ui-grid--12 ui-grid--gap-section app-svc-hero">
-      <header class="ui-grid__span-6 ui-stack ui-stack--block" data-reveal>
-        <div class="ui-stack ui-stack--group">
-          <p class="ui-page-header__label">핵심 상품</p>
-          <h1 class="ui-heading ui-heading--display-lg" id="svc-title">배포</h1>
-          <p class="ui-text ui-text--lg ui-text--muted">저장소에 푸시하면 빌드하고, 미리보기 주소를 띄우고, 승인을 거쳐 운영으로 반영합니다. 서버에 접속할 일이 없습니다.</p>
+  <section class="cherrie-band" aria-labelledby="svc-title">
+    <div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section app-svc-hero">
+      <header class="cherrie-grid__span-6 cherrie-stack cherrie-stack--block" data-reveal>
+        <div class="cherrie-stack cherrie-stack--group">
+          <p class="cherrie-page-header__label">핵심 상품</p>
+          <h1 class="cherrie-heading cherrie-heading--display-lg" id="svc-title">배포</h1>
+          <p class="cherrie-text cherrie-text--lg cherrie-text--muted">저장소에 푸시하면 빌드하고, 미리보기 주소를 띄우고, 승인을 거쳐 운영으로 반영합니다. 서버에 접속할 일이 없습니다.</p>
         </div>
-        <div class="ui-cluster ui-cluster--item">
-          <a class="ui-btn ui-btn--primary ui-btn--lg" href="#api">예제 보기</a>
-          <a class="ui-btn ui-btn--secondary ui-btn--lg" href="pricing.html#plans">요금제 보기</a>
+        <div class="cherrie-cluster cherrie-cluster--item">
+          <a class="cherrie-btn cherrie-btn--primary cherrie-btn--lg" href="#api">예제 보기</a>
+          <a class="cherrie-btn cherrie-btn--secondary cherrie-btn--lg" href="pricing.html#plans">요금제 보기</a>
         </div>
       </header>
-      <div class="ui-grid__span-6" data-reveal>
-        <div class="ui-aspect ui-aspect--4-3 app-case__photo" id="svc-photo" role="img" aria-label="사무실 사진 자리"><span class="ui-aspect__placeholder"><i class="ui-icon" data-icon="image"></i><span>사무실 사진 자리</span></span></div>
+      <div class="cherrie-grid__span-6" data-reveal>
+        <div class="cherrie-aspect cherrie-aspect--4-3 app-case__photo" id="svc-photo" role="img" aria-label="사무실 사진 자리"><span class="cherrie-aspect__placeholder"><i class="cherrie-icon" data-icon="image"></i><span>사무실 사진 자리</span></span></div>
       </div>
     </div>
   </section>
 
-  <section class="ui-band ui-band--subtle" id="features" aria-labelledby="features-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="features-title">할 수 있는 일</h2></div>
-      <p class="ui-page-header__desc">미리보기부터 운영 반영, 되돌리기까지 같은 화면에서 합니다. 지난 배포 30개를 보관합니다.</p>
+  <section class="cherrie-band cherrie-band--subtle" id="features" aria-labelledby="features-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="features-title">할 수 있는 일</h2></div>
+      <p class="cherrie-page-header__desc">미리보기부터 운영 반영, 되돌리기까지 같은 화면에서 합니다. 지난 배포 30개를 보관합니다.</p>
     </header>
     <ul class="app-feature-list" id="feature-list" data-reveal-group></ul>
   </section>
 
-  <section class="ui-band" id="flow" aria-labelledby="flow-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="flow-title">배포 흐름</h2></div>
-      <p class="ui-page-header__desc">단계를 고르면 그 단계에서 띄움이 하는 일과 남기는 기록이 아래에 나옵니다.</p>
+  <section class="cherrie-band" id="flow" aria-labelledby="flow-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="flow-title">배포 흐름</h2></div>
+      <p class="cherrie-page-header__desc">단계를 고르면 그 단계에서 띄움이 하는 일과 남기는 기록이 아래에 나옵니다.</p>
     </header>
-    <div class="ui-stack ui-stack--block" data-reveal>
-      <ol class="ui-stepper" data-ui="stepper" id="flow-stepper" aria-label="배포 흐름" data-label-done="지나옴" data-label-current="보는 중" data-label-upcoming="뒤 단계"></ol>
-      <div class="ui-card" id="flow-card" aria-live="polite"></div>
-      <div class="ui-cluster ui-cluster--item">
-        <button type="button" class="ui-btn ui-btn--secondary" id="flow-prev">이전 단계</button>
-        <button type="button" class="ui-btn ui-btn--primary" id="flow-next">다음 단계</button>
-        <span class="ui-text ui-text--sm ui-text--subtle" id="flow-pos"></span>
+    <div class="cherrie-stack cherrie-stack--block" data-reveal>
+      <ol class="cherrie-stepper" data-cherrie="stepper" id="flow-stepper" aria-label="배포 흐름" data-label-done="지나옴" data-label-current="보는 중" data-label-upcoming="뒤 단계"></ol>
+      <div class="cherrie-card" id="flow-card" aria-live="polite"></div>
+      <div class="cherrie-cluster cherrie-cluster--item">
+        <button type="button" class="cherrie-btn cherrie-btn--secondary" id="flow-prev">이전 단계</button>
+        <button type="button" class="cherrie-btn cherrie-btn--primary" id="flow-next">다음 단계</button>
+        <span class="cherrie-text cherrie-text--sm cherrie-text--subtle" id="flow-pos"></span>
       </div>
     </div>
   </section>
 
-  <section class="ui-band ui-band--subtle" id="api" aria-labelledby="api-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="api-title">예제</h2></div>
-      <p class="ui-page-header__desc">같은 배포를 CLI, 설정 파일, CI, SDK, API로 하는 방법입니다.</p>
+  <section class="cherrie-band cherrie-band--subtle" id="api" aria-labelledby="api-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="api-title">예제</h2></div>
+      <p class="cherrie-page-header__desc">같은 배포를 CLI, 설정 파일, CI, SDK, API로 하는 방법입니다.</p>
     </header>
     <div id="code-tabs" data-reveal></div>
-    <section class="ui-section" aria-labelledby="steps-title">
-      <div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="steps-title">연동 순서</h3></div></div></div>
+    <section class="cherrie-section" aria-labelledby="steps-title">
+      <div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="steps-title">연동 순서</h3></div></div></div>
       <ol class="app-steps" data-reveal-group>
-        <li><h4 class="ui-heading ui-heading--3">저장소 연결</h4><p class="ui-text ui-text--muted">가입하고 저장소를 고르면 기본 가지가 프로젝트로 연결됩니다.</p></li>
-        <li><h4 class="ui-heading ui-heading--3">첫 미리보기</h4><p class="ui-text ui-text--muted">가지 하나에 푸시해 미리보기 주소가 뜨는지 봅니다. 운영에는 닿지 않습니다.</p></li>
-        <li><h4 class="ui-heading ui-heading--3">비밀값 넣기</h4><p class="ui-text ui-text--muted">데이터베이스 주소와 API 키를 환경마다 관리 화면에 넣습니다.</p></li>
-        <li><h4 class="ui-heading ui-heading--3">도메인 연결</h4><p class="ui-text ui-text--muted">가진 도메인을 연결하면 인증서가 붙고 운영 주소가 바뀝니다.</p></li>
+        <li><h4 class="cherrie-heading cherrie-heading--3">저장소 연결</h4><p class="cherrie-text cherrie-text--muted">가입하고 저장소를 고르면 기본 가지가 프로젝트로 연결됩니다.</p></li>
+        <li><h4 class="cherrie-heading cherrie-heading--3">첫 미리보기</h4><p class="cherrie-text cherrie-text--muted">가지 하나에 푸시해 미리보기 주소가 뜨는지 봅니다. 운영에는 닿지 않습니다.</p></li>
+        <li><h4 class="cherrie-heading cherrie-heading--3">비밀값 넣기</h4><p class="cherrie-text cherrie-text--muted">데이터베이스 주소와 API 키를 환경마다 관리 화면에 넣습니다.</p></li>
+        <li><h4 class="cherrie-heading cherrie-heading--3">도메인 연결</h4><p class="cherrie-text cherrie-text--muted">가진 도메인을 연결하면 인증서가 붙고 운영 주소가 바뀝니다.</p></li>
       </ol>
     </section>
   </section>
 
-  <section class="ui-band" id="related" aria-labelledby="related-title">
-    <header class="ui-page-header" data-reveal>
-      <div class="ui-page-header__row"><h2 class="ui-page-header__title" id="related-title">함께 쓰는 상품</h2></div>
+  <section class="cherrie-band" id="related" aria-labelledby="related-title">
+    <header class="cherrie-page-header" data-reveal>
+      <div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title" id="related-title">함께 쓰는 상품</h2></div>
     </header>
-    <div class="ui-grid ui-grid--3" id="related-grid" data-reveal-group></div>
+    <div class="cherrie-grid cherrie-grid--3" id="related-grid" data-reveal-group></div>
   </section>
 </main>
 

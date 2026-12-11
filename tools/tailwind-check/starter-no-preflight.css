@@ -1,0 +1,9 @@
+/* starter.css 에서 preflight 한 줄만 뺀 것. Tailwind 초기화 CSS 가 Cherrie 부품 모양을 바꾸는지 견주는 기준이다 */
+@layer theme, base, cherrie, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "../../dist/cherrie.css";
+@import "../../dist/tailwind.css";
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+@source "./pages";

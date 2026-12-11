@@ -9,115 +9,115 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-48); }
-  .pv-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-out { margin: 0; padding: var(--space-8) var(--space-12); border-radius: var(--radius-md); background: var(--surface-sunken); font: var(--type-body-sm); font-variant-numeric: tabular-nums; color: var(--text-2); min-height: 36px; overflow-wrap: anywhere; }
-  .pv-title { margin: 0; font: 600 17px/24px var(--font-sans); color: var(--text); }
-  /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 표는 자기 폭(600px 미만)으로 쌓기 모양을 고른다 */
-  .pv-narrow { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--space-16); border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); box-sizing: border-box; }
-  .pv-dcap { margin: 0; font: 500 var(--type-caption-size)/var(--type-caption-line) var(--font-sans); color: var(--text-3); }
-  .pv-dset { display: grid; gap: var(--space-8); min-width: 0; background: var(--bg); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-space-48); }
+  .pv-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cherrie-space-12); }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-out { margin: 0; padding: var(--cherrie-space-8) var(--cherrie-space-12); border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface-sunken); font: var(--cherrie-type-body-sm); font-variant-numeric: tabular-nums; color: var(--cherrie-text-2); min-height: 36px; overflow-wrap: anywhere; }
+  .pv-title { margin: 0; font: 600 17px/24px var(--cherrie-font-sans); color: var(--cherrie-text); }
+  /* 390px 휴대폰 화면 폭을 흉내 내는 틀. 표는 자기 폭(640px 미만)으로 쌓기 모양을 고른다 */
+  .pv-narrow { width: 390px; max-width: 100%; margin-inline: auto; padding: var(--cherrie-space-16); border: 1px dashed var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); box-sizing: border-box; }
+  .pv-dcap { margin: 0; font: 500 var(--cherrie-type-caption-size)/var(--cherrie-type-caption-line) var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-dset { display: grid; gap: var(--cherrie-space-8); min-width: 0; background: var(--cherrie-bg); }
   /* 좁은 틀 견본은 제목·이름표와 함께 틀 폭(390)으로 묶어 가운데에 둔다(한쪽 빈 상자) */
-  @media (min-width: 600px) { .pv-set:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; } }
+  @media (min-width: 640px) { .pv-set:has(> .pv-narrow) { max-width: 390px; margin-inline: auto; } }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/DataTable.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
 
 <!-- 1. 클라이언트 모드 -->
 <section class="pv-set" aria-labelledby="pv-t1" data-example="클라이언트 모드">
   <h2 class="pv-title" id="pv-t1">클라이언트 모드 — 팀원 37명</h2>
   <div class="pv-cap">머리를 눌러 정렬하고, 검색·필터·체크·열 보이기·행 높이·쪽 넘기기를 모두 눌러 볼 수 있다. 행을 누르면 아래 칸에 이벤트가 찍힌다.</div>
-  <div class="ui-datatable" id="dt-client" data-ui="datatable" data-size="10" data-row-open>
-    <div class="ui-datatable__head">
-      <div class="ui-datatable__toolbar">
-        <div class="ui-input-wrap ui-datatable__search">
-          <i class="ui-icon" data-icon="magnifying-glass"></i>
-          <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색">
+  <div class="cherrie-datatable" id="dt-client" data-cherrie="datatable" data-size="10" data-row-open>
+    <div class="cherrie-datatable__head">
+      <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
+        <div class="cherrie-input-wrap cherrie-datatable__search">
+          <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+          <input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색">
         </div>
-        <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기">
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
-          <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="보기 전용">보기 전용</button>
+        <div class="cherrie-datatable__filters" role="group" aria-label="역할로 거르기">
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="보기 전용">보기 전용</button>
         </div>
-        <div class="ui-datatable__tools">
-          <div class="ui-menu-anchor">
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-ui="menu" data-dt-columns aria-controls="dt-cols">
-              <i class="ui-icon" data-icon="columns"></i>열
+        <div class="cherrie-datatable__tools">
+          <div class="cherrie-menu-anchor">
+            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-cherrie="menu" data-dt-columns aria-controls="dt-cols">
+              <i class="cherrie-icon" data-icon="columns"></i>열
             </button>
-            <div class="ui-menu ui-menu--end" id="dt-cols" popover>
-              <div class="ui-menu__label" role="presentation">보이는 열</div>
-              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="role"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">역할</span></button>
-              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="status"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">상태</span></button>
-              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="seen"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">마지막 접속</span></button>
-              <button type="button" class="ui-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="projects"><span class="ui-menu__check"><i class="ui-icon" data-icon="check"></i></span><span class="ui-menu__text">프로젝트</span></button>
+            <div class="cherrie-menu cherrie-menu--end" id="dt-cols" popover>
+              <div class="cherrie-menu__label" role="presentation">보이는 열</div>
+              <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="role"><span class="cherrie-menu__check"><i class="cherrie-icon" data-icon="check"></i></span><span class="cherrie-menu__text">역할</span></button>
+              <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="status"><span class="cherrie-menu__check"><i class="cherrie-icon" data-icon="check"></i></span><span class="cherrie-menu__text">상태</span></button>
+              <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="seen"><span class="cherrie-menu__check"><i class="cherrie-icon" data-icon="check"></i></span><span class="cherrie-menu__text">마지막 접속</span></button>
+              <button type="button" class="cherrie-menu__item" role="menuitemcheckbox" aria-checked="true" data-value="projects"><span class="cherrie-menu__check"><i class="cherrie-icon" data-icon="check"></i></span><span class="cherrie-menu__text">프로젝트</span></button>
             </div>
           </div>
-          <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
-            <div class="ui-tabs__list" role="tablist" aria-label="행 높이">
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
+            <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이">
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
             </div>
           </div>
-          <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" id="dt-invite">팀원 초대</button>
+          <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm" id="dt-invite">팀원 초대</button>
         </div>
       </div>
-      <div class="ui-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
-        <span class="ui-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
-        <div class="ui-datatable__bulk-actions">
-          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="export">내보내기</button>
-          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="role">역할 바꾸기</button>
-          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="remove">삭제</button>
+      <div data-cherrie-part="bulk" class="cherrie-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+        <span class="cherrie-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
+        <div class="cherrie-datatable__bulk-actions">
+          <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-action="export">내보내기</button>
+          <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-action="role">역할 바꾸기</button>
+          <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-action="remove">삭제</button>
         </div>
-        <button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-datatable__bulk-end" data-dt="clear">선택 해제</button>
+        <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-datatable__bulk-end" data-dt="clear">선택 해제</button>
       </div>
     </div>
 
-    <div class="ui-table-wrap ui-table-wrap--scroll" style="--_max:520px">
-      <table class="ui-table">
-        <caption class="ui-sr-only">팀원 목록</caption>
+    <div class="cherrie-table-wrap cherrie-table-wrap--scroll" style="--_max:520px">
+      <table class="cherrie-table">
+        <caption class="cherrie-sr-only">팀원 목록</caption>
         <thead>
           <tr>
-            <th scope="col" class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이 쪽 전체 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
-            <th scope="col" style="width:40px"><span class="ui-sr-only">자세히</span></th>
-            <th scope="col" class="ui-table__primary" data-col="name" data-type="text" aria-sort="none"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
-            <th scope="col" data-col="role" data-type="text" aria-sort="none"><button type="button" class="ui-table__sort">역할 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
-            <th scope="col" data-col="status" data-type="text" aria-sort="none"><button type="button" class="ui-table__sort">상태 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
-            <th scope="col" data-col="seen" data-type="date" aria-sort="none"><button type="button" class="ui-table__sort">마지막 접속 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
-            <th scope="col" class="ui-table__num" data-col="projects" data-type="number" aria-sort="none"><button type="button" class="ui-table__sort">프로젝트 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
-            <th scope="col" class="ui-table__actions"><span class="ui-sr-only">동작</span></th>
+            <th scope="col" class="cherrie-table__select"><label class="cherrie-check"><input type="checkbox" aria-label="이 쪽 전체 선택"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
+            <th scope="col" style="width:40px"><span class="cherrie-sr-only">자세히</span></th>
+            <th scope="col" class="cherrie-table__primary" data-col="name" data-type="text" aria-sort="none"><button type="button" class="cherrie-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" data-col="role" data-type="text" aria-sort="none"><button type="button" class="cherrie-table__sort">역할 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" data-col="status" data-type="text" aria-sort="none"><button type="button" class="cherrie-table__sort">상태 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" data-col="seen" data-type="date" aria-sort="none"><button type="button" class="cherrie-table__sort">마지막 접속 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" class="cherrie-table__num" data-col="projects" data-type="number" aria-sort="none"><button type="button" class="cherrie-table__sort">프로젝트 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" class="cherrie-table__actions"><span class="cherrie-sr-only">동작</span></th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
 
-    <div class="ui-datatable__foot">
-      <span class="ui-datatable__range" data-dt="range"></span>
-      <div class="ui-datatable__foot-end">
-        <label class="ui-datatable__size">쪽당
-          <span class="ui-select-wrap">
-            <select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수">
+    <div class="cherrie-datatable__foot">
+      <span class="cherrie-datatable__range" data-dt="range"></span>
+      <div class="cherrie-datatable__foot-end">
+        <label class="cherrie-datatable__size">쪽당
+          <span class="cherrie-select-wrap" data-cherrie="select">
+            <select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수">
               <option value="10">10개</option>
               <option value="20">20개</option>
               <option value="50">50개</option>
             </select>
-            <i class="ui-icon" data-icon="caret-down"></i>
+            <i class="cherrie-icon" data-icon="caret-down"></i>
           </span>
         </label>
-        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+        <nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
       </div>
     </div>
-    <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+    <div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div>
   </div>
   <p class="pv-out" id="dt-out" role="log" aria-label="이벤트 기록">이벤트가 여기에 찍힙니다.</p>
   <script data-example-script>
@@ -144,35 +144,35 @@
     }
     const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
     function check(label) {
-      return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+      return `<label class="cherrie-check"><input type="checkbox" aria-label="${label} 선택"><span class="cherrie-check__box"><svg class="cherrie-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
     }
     function fullRow(p) {
       const id = `m-${p.key}`;
-      return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td><button type="button" class="ui-table__expand" aria-expanded="false" aria-controls="d-${p.key}" aria-label="${p.name} 자세히 보기"><i class="ui-icon" data-icon="caret-right"></i></button></td><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td class="ui-table__nowrap" data-col="role" data-value="${p.role}"><span class="ui-tag">${p.role}</span></td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td><td class="ui-table__actions"><div class="ui-menu-anchor"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-btn--sm" data-ui="menu" aria-controls="${id}" aria-label="${p.name} 동작"><i class="ui-icon" data-icon="dots-three-vertical"></i></button><div class="ui-menu ui-menu--end" id="${id}" popover><button type="button" class="ui-menu__item" role="menuitem" data-value="edit"><span class="ui-menu__text">역할 바꾸기</span></button><button type="button" class="ui-menu__item" role="menuitem" data-value="resend"><span class="ui-menu__text">초대 다시 보내기</span></button><hr class="ui-menu__sep" role="separator"><button type="button" class="ui-menu__item ui-menu__item--danger" role="menuitem" data-value="remove"><span class="ui-menu__text">팀에서 내보내기</span></button></div></div></td></tr><tr class="ui-table__detail" data-detail-for="${p.key}" id="d-${p.key}"><td colspan="8">${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}</td></tr>`;
+      return `<tr data-key="${p.key}"><td class="cherrie-table__select">${check(p.name)}</td><td><button type="button" class="cherrie-table__expand" aria-expanded="false" aria-controls="d-${p.key}" aria-label="${p.name} 자세히 보기"><i class="cherrie-icon" data-icon="caret-right"></i></button></td><td data-col="name" data-value="${p.name}"><span class="cherrie-table__primary">${p.name}</span><span class="cherrie-table__sub">${p.email}</span></td><td class="cherrie-table__nowrap" data-col="role" data-value="${p.role}"><span class="cherrie-tag">${p.role}</span></td><td data-col="status" data-value="${p.status}"><span class="cherrie-badge cherrie-badge--${BADGE[p.status]}"><span class="cherrie-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="cherrie-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td><td class="cherrie-table__actions"><div class="cherrie-menu-anchor"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm" data-cherrie="menu" aria-controls="${id}" aria-label="${p.name} 동작"><i class="cherrie-icon" data-icon="dots-three-vertical"></i></button><div class="cherrie-menu cherrie-menu--end" id="${id}" popover><button type="button" class="cherrie-menu__item" role="menuitem" data-value="edit"><span class="cherrie-menu__text">역할 바꾸기</span></button><button type="button" class="cherrie-menu__item" role="menuitem" data-value="resend"><span class="cherrie-menu__text">초대 다시 보내기</span></button><hr class="cherrie-menu__sep" role="separator"><button type="button" class="cherrie-menu__item cherrie-menu__item--danger" role="menuitem" data-value="remove"><span class="cherrie-menu__text">팀에서 내보내기</span></button></div></div></td></tr><tr class="cherrie-table__detail" data-detail-for="${p.key}" id="d-${p.key}"><td colspan="8">${p.name}님은 ${p.projects}개 프로젝트에 참여하고 있습니다. 초대 메일: ${p.email}</td></tr>`;
     }
     /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
     function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
     const client = document.getElementById("dt-client");
     let all = build();
-    function load(list) { Armatura.datatable.setRows(client, list.map(fullRow).join("")); }
+    function load(list) { Cherrie.datatable.setRows(client, list.map(fullRow).join("")); }
     load(all);
     ["select", "bulk", "open", "sort", "search", "page"].forEach(n => {
-      client.addEventListener(`ui-datatable:${n}`, e => {
+      client.addEventListener(`cherrie-datatable:${n}`, e => {
         const d = e.detail || {};
         const txt = n === "open" ? d.key : JSON.stringify(d.keys || d);
-        log("dt-out", `ui-datatable:${n} ${txt}`);
+        log("dt-out", `cherrie-datatable:${n} ${txt}`);
       });
     });
-    client.addEventListener("ui-datatable:bulk", e => {
+    client.addEventListener("cherrie-datatable:bulk", e => {
       if (e.detail.action !== "remove") return;
       const gone = {};
       e.detail.keys.forEach(k => { gone[k] = 1; });
       all = all.filter(p => !gone[p.key]);
-      Armatura.datatable.clearSelection(client);
+      Cherrie.datatable.clearSelection(client);
       load(all);
       log("dt-out", `삭제한 뒤 ${all.length}명 남았습니다.`);
     });
-    client.addEventListener("ui-menu:select", e => {
+    client.addEventListener("cherrie-menu:select", e => {
       if (e.target.hasAttribute("data-dt-columns")) return;
       const tr = e.target.closest("tr");
       log("dt-out", `행 동작 ${e.detail.value} — ${tr ? tr.getAttribute("data-key") : ""}`);
@@ -186,52 +186,52 @@
 <section class="pv-set" aria-labelledby="pv-t2" data-example="서버 모드">
   <h2 class="pv-title" id="pv-t2">서버 모드 — 가짜 서버 응답 600ms</h2>
   <div class="pv-cap">정렬·검색·쪽 이동을 표가 직접 하지 않고 이벤트만 낸다. 이 시연은 이벤트마다 600ms 스켈레톤을 보이고 결과를 넣는다.</div>
-  <div class="ui-datatable" id="dt-server" data-ui="datatable" data-mode="server" data-size="5" data-total="37">
-    <div class="ui-datatable__head">
-      <div class="ui-datatable__toolbar">
-        <div class="ui-input-wrap ui-datatable__search">
-          <i class="ui-icon" data-icon="magnifying-glass"></i>
-          <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(서버)">
+  <div class="cherrie-datatable" id="dt-server" data-cherrie="datatable" data-mode="server" data-size="5" data-total="37">
+    <div class="cherrie-datatable__head">
+      <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
+        <div class="cherrie-input-wrap cherrie-datatable__search">
+          <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+          <input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(서버)">
         </div>
       </div>
-      <div class="ui-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
-        <span class="ui-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
-        <div class="ui-datatable__bulk-actions">
-          <button type="button" class="ui-btn ui-btn--text ui-btn--sm" data-action="export">내보내기</button>
+      <div data-cherrie-part="bulk" class="cherrie-datatable__bulk" role="group" aria-label="선택한 팀원 일괄 동작">
+        <span class="cherrie-datatable__count"><span data-dt="count">0</span>개 선택됨</span>
+        <div class="cherrie-datatable__bulk-actions">
+          <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-action="export">내보내기</button>
         </div>
-        <button type="button" class="ui-btn ui-btn--text ui-btn--sm ui-datatable__bulk-end" data-dt="clear">선택 해제</button>
+        <button type="button" class="cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-datatable__bulk-end" data-dt="clear">선택 해제</button>
       </div>
     </div>
-    <div class="ui-table-wrap ui-table-wrap--scroll">
-      <table class="ui-table">
-        <caption class="ui-sr-only">팀원 목록(서버)</caption>
+    <div class="cherrie-table-wrap cherrie-table-wrap--scroll">
+      <table class="cherrie-table">
+        <caption class="cherrie-sr-only">팀원 목록(서버)</caption>
         <thead>
           <tr>
-            <th scope="col" class="ui-table__select"><label class="ui-check"><input type="checkbox" aria-label="이 쪽 전체 선택"><span class="ui-check__box"><svg class="ui-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
-            <th scope="col" class="ui-table__primary" data-col="name" aria-sort="none"><button type="button" class="ui-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" class="cherrie-table__select"><label class="cherrie-check"><input type="checkbox" aria-label="이 쪽 전체 선택"><span class="cherrie-check__box"><svg class="cherrie-check__tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label></th>
+            <th scope="col" class="cherrie-table__primary" data-col="name" aria-sort="none"><button type="button" class="cherrie-table__sort">이름 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
             <th scope="col" data-col="role">역할</th>
-            <th scope="col" class="ui-table__num" data-col="projects" aria-sort="none"><button type="button" class="ui-table__sort">프로젝트 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="ui-table__sort-up" points="7 9 12 4 17 9"/><polyline class="ui-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
+            <th scope="col" class="cherrie-table__num" data-col="projects" aria-sort="none"><button type="button" class="cherrie-table__sort">프로젝트 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline class="cherrie-table__sort-up" points="7 9 12 4 17 9"/><polyline class="cherrie-table__sort-down" points="7 15 12 20 17 15"/></svg></button></th>
           </tr>
         </thead>
         <tbody></tbody>
       </table>
     </div>
-    <div class="ui-datatable__foot">
-      <span class="ui-datatable__range" data-dt="range"></span>
-      <div class="ui-datatable__foot-end">
-        <label class="ui-datatable__size">쪽당
-          <span class="ui-select-wrap">
-            <select class="ui-select ui-select--sm" data-dt="size" aria-label="쪽당 개수">
+    <div class="cherrie-datatable__foot">
+      <span class="cherrie-datatable__range" data-dt="range"></span>
+      <div class="cherrie-datatable__foot-end">
+        <label class="cherrie-datatable__size">쪽당
+          <span class="cherrie-select-wrap" data-cherrie="select">
+            <select class="cherrie-select cherrie-select--sm" data-dt="size" aria-label="쪽당 개수">
               <option value="5">5개</option>
               <option value="10">10개</option>
             </select>
-            <i class="ui-icon" data-icon="caret-down"></i>
+            <i class="cherrie-icon" data-icon="caret-down"></i>
           </span>
         </label>
-        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+        <nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
       </div>
     </div>
-    <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+    <div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div>
   </div>
   <p class="pv-out" id="dt-out-s" role="log" aria-label="서버 요청 기록">요청이 여기에 찍힙니다.</p>
   <script data-example-script>
@@ -258,37 +258,39 @@
     }
     const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
     function check(label) {
-      return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+      return `<label class="cherrie-check"><input type="checkbox" aria-label="${label} 선택"><span class="cherrie-check__box"><svg class="cherrie-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
     }
     function serverRow(p) {
-      return `<tr data-key="${p.key}"><td class="ui-table__select">${check(p.name)}</td><td data-col="name"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td data-col="role"><span class="ui-tag">${p.role}</span></td><td class="ui-table__num" data-col="projects">${p.projects}</td></tr>`;
+      return `<tr data-key="${p.key}"><td class="cherrie-table__select">${check(p.name)}</td><td data-col="name"><span class="cherrie-table__primary">${p.name}</span><span class="cherrie-table__sub">${p.email}</span></td><td data-col="role"><span class="cherrie-tag">${p.role}</span></td><td class="cherrie-table__num" data-col="projects">${p.projects}</td></tr>`;
     }
     /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
     function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
     const server = document.getElementById("dt-server");
     const all = build();
-    /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 600ms 뒤 결과를 돌려준다 */
+    /* 가짜 서버: 정렬·검색·쪽 상태를 들고 있다가 요청 때의 상태로 600ms(window.dtServerDelay 로 바꿀 수 있다) 뒤 결과를 돌려준다.
+       요청 이벤트의 detail.id 를 setRows 에 돌려주면 늦게 온 옛 응답은 표가 버린다 */
     const q = { key: "", dir: "none", q: "", page: 1, size: 5 };
-    function fetchRows() {
-      Armatura.datatable.setLoading(server, true);
-      log("dt-out-s", `요청 ${JSON.stringify(q)}`);
+    function fetchRows(id) {
+      const req = { ...q };
+      Cherrie.datatable.setLoading(server, true);
+      log("dt-out-s", `요청 ${JSON.stringify(req)}`);
       setTimeout(() => {
-        let list = all.filter(p => !q.q || (p.name + p.email).includes(q.q));
-        if (q.key && q.dir !== "none") {
-          const s = q.dir === "asc" ? 1 : -1;
+        let list = all.filter(p => !req.q || (p.name + p.email).includes(req.q));
+        if (req.key && req.dir !== "none") {
+          const s = req.dir === "asc" ? 1 : -1;
           list = list.slice().sort((a, b) => {
-            const r = q.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
+            const r = req.key === "name" ? a.name.localeCompare(b.name, "ko") : a.projects - b.projects;
             return r * s;
           });
         }
-        const rows = list.slice((q.page - 1) * q.size, q.page * q.size);
-        Armatura.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: q.page });
+        const rows = list.slice((req.page - 1) * req.size, req.page * req.size);
+        Cherrie.datatable.setRows(server, rows.map(serverRow).join(""), { total: list.length, page: req.page, id });
         log("dt-out-s", `응답 ${rows.length}행 / 전체 ${list.length}건`);
-      }, 600);
+      }, window.dtServerDelay ?? 600);
     }
-    server.addEventListener("ui-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(); });
-    server.addEventListener("ui-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(); });
-    server.addEventListener("ui-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(); });
+    server.addEventListener("cherrie-datatable:sort", e => { q.key = e.detail.key; q.dir = e.detail.dir; q.page = 1; fetchRows(e.detail.id); });
+    server.addEventListener("cherrie-datatable:search", e => { q.q = e.detail.q; q.page = 1; fetchRows(e.detail.id); });
+    server.addEventListener("cherrie-datatable:page", e => { q.page = e.detail.page; q.size = e.detail.size; fetchRows(e.detail.id); });
     fetchRows();
   })();
   </script>
@@ -299,38 +301,38 @@
   <h2 class="pv-title" id="pv-t3">390px 틀 — 행을 목록 모양으로 쌓는다</h2>
   <div class="pv-cap">1행은 이름(title)과 상태(end), 2행은 역할 · 마지막 접속(meta)다. 행에 초점을 두고 ↑↓ Home End로 옮기고, Enter로 연다. 한 번 열면 ↑↓이 연 행을 따라 바꾼다.</div>
   <div class="pv-narrow">
-    <div class="ui-datatable" id="dt-narrow" data-ui="datatable" data-size="6" data-row-open>
-      <div class="ui-datatable__head">
-        <div class="ui-datatable__toolbar">
-          <div class="ui-input-wrap ui-datatable__search">
-            <i class="ui-icon" data-icon="magnifying-glass"></i>
-            <input class="ui-input ui-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(좁은 폭)">
+    <div class="cherrie-datatable" id="dt-narrow" data-cherrie="datatable" data-size="6" data-row-open>
+      <div class="cherrie-datatable__head">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
+          <div class="cherrie-input-wrap cherrie-datatable__search">
+            <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+            <input class="cherrie-input cherrie-input--sm" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색(좁은 폭)">
           </div>
-          <div class="ui-datatable__tools">
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm"><i class="ui-icon" data-icon="export"></i>내보내기</button>
+          <div class="cherrie-datatable__tools">
+            <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm"><i class="cherrie-icon" data-icon="export"></i>내보내기</button>
           </div>
         </div>
       </div>
-      <div class="ui-table-wrap">
-        <table class="ui-table">
-          <caption class="ui-sr-only">팀원 목록(좁은 폭)</caption>
+      <div class="cherrie-table-wrap">
+        <table class="cherrie-table">
+          <caption class="cherrie-sr-only">팀원 목록(좁은 폭)</caption>
           <thead>
             <tr>
-              <th scope="col" class="ui-table__primary" data-col="name" data-type="text" aria-sort="none">이름</th>
+              <th scope="col" class="cherrie-table__primary" data-col="name" data-type="text" aria-sort="none">이름</th>
               <th scope="col" data-col="role" data-type="text">역할</th>
               <th scope="col" data-col="status" data-type="text" data-narrow="end">상태</th>
               <th scope="col" data-col="seen" data-type="date">마지막 접속</th>
-              <th scope="col" class="ui-table__num" data-col="projects" data-type="number" data-narrow="hide">프로젝트</th>
+              <th scope="col" class="cherrie-table__num" data-col="projects" data-type="number" data-narrow="hide">프로젝트</th>
             </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
-      <div class="ui-datatable__foot">
-        <span class="ui-datatable__range" data-dt="range"></span>
-        <nav class="ui-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
+      <div class="cherrie-datatable__foot">
+        <span class="cherrie-datatable__range" data-dt="range"></span>
+        <nav class="cherrie-pagination" data-dt="pagination" aria-label="쪽 넘김"></nav>
       </div>
-      <div class="ui-sr-only" role="status" aria-live="polite" data-dt="live"></div>
+      <div class="cherrie-sr-only" role="status" aria-live="polite" data-dt="live"></div>
     </div>
     <p class="pv-out" id="dt-out-n" role="log" aria-label="좁은 폭 이벤트 기록">연 행이 여기에 찍힙니다.</p>
   </div>
@@ -358,18 +360,18 @@
     }
     const BADGE = { "활성": "success", "초대 대기": "warning", "정지": "danger" };
     function check(label) {
-      return `<label class="ui-check"><input type="checkbox" aria-label="${label} 선택"><span class="ui-check__box"><svg class="ui-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="ui-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
+      return `<label class="cherrie-check"><input type="checkbox" aria-label="${label} 선택"><span class="cherrie-check__box"><svg class="cherrie-check__tick" ${S}><polyline points="20 6 9 17 4 12"/></svg><svg class="cherrie-check__dash" ${S}><line x1="5" y1="12" x2="19" y2="12"/></svg></span></label>`;
     }
     function narrowRow(p) {
-      return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="ui-table__primary">${p.name}</span><span class="ui-table__sub">${p.email}</span></td><td class="ui-table__nowrap" data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="ui-badge ui-badge--${BADGE[p.status]}"><span class="ui-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="ui-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
+      return `<tr data-key="${p.key}"><td data-col="name" data-value="${p.name}"><span class="cherrie-table__primary">${p.name}</span><span class="cherrie-table__sub">${p.email}</span></td><td class="cherrie-table__nowrap" data-col="role" data-value="${p.role}">${p.role}</td><td data-col="status" data-value="${p.status}"><span class="cherrie-badge cherrie-badge--${BADGE[p.status]}"><span class="cherrie-badge__dot"></span>${p.status}</span></td><td data-col="seen" data-value="${p.ts}">${p.ts ? `<time datetime="${new Date(p.ts).toISOString()}">${when(p.ts)}</time>` : when(p.ts)}</td><td class="cherrie-table__num" data-col="projects" data-value="${p.projects}">${p.projects}</td></tr>`;
     }
     /* 기록 칸(id 로 찾는다)이 있으면 이벤트를 찍는다. 제품 코드에서는 이 자리에 화면 동작을 둔다 */
     function log(id, text) { const out = document.getElementById(id); if (out) out.textContent = text; }
     /* 좁은 폭: 연 행을 setCurrent 로 표시한다. 표시가 있는 동안 ↑↓ 이 연 행을 따라 바꾼다 */
     const narrow = document.getElementById("dt-narrow");
-    Armatura.datatable.setRows(narrow, build().map(narrowRow).join(""));
-    narrow.addEventListener("ui-datatable:open", e => {
-      Armatura.datatable.setCurrent(narrow, e.detail.key);
+    Cherrie.datatable.setRows(narrow, build().map(narrowRow).join(""));
+    narrow.addEventListener("cherrie-datatable:open", e => {
+      Cherrie.datatable.setCurrent(narrow, e.detail.key);
       log("dt-out-n", `연 행: ${e.detail.key}`);
     });
   })();
@@ -379,49 +381,49 @@
 </div>
 <!-- 밀도 세 단계: 상자에 data-density 를 달면 그 안의 부품만 바뀐다. 시연용이라 부품 의존(build_dist --pick)에 넣지 않는다 -->
 <!-- pv-demo -->
-<div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--space-32);margin-top:var(--gap-section);padding:0 0 var(--space-24);min-width:0">
-  <p class="pv-cap pv-dcap">밀도 세 단계 · 표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·600px 미만에서 44px다. 도구 막대 밖의 분할 선택(ui-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다</p>
+<div class="pv-density" data-example="밀도 세 단계" style="display:grid;gap:var(--cherrie-space-32);margin-top:var(--cherrie-gap-section);padding:0 0 var(--cherrie-space-24);min-width:0">
+  <p class="pv-cap pv-dcap">밀도 세 단계 · 표 행이 밀도를 따른다(33 · 45 · 55px). 도구 막대의 찾기 칸·거르기 칩·행 높이 탭·단추는 크기 변형 없이도 세 밀도 모두 32px이고, 손가락 화면·640px 미만에서 44px다. 도구 막대 밖의 분할 선택(cherrie-segmented)은 control-h(32 · 40 · 40)를 따른다. 「한 줄 · 기본 · 넉넉」 탭은 그 탭이 든 표 하나만 바꾼다</p>
   <section data-density="compact" aria-label="데이터 표 compact" class="pv-dset">
     <p class="pv-cap pv-dcap">compact · 촘촘 — 주문 목록·관리 화면</p>
-    <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (compact)" data-pv-seg>
-      <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-compact" value="모두" checked><span>모두</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-compact" value="활성"><span>활성</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-compact" value="초대 대기"><span>초대 대기</span></label>
+    <div class="cherrie-segmented" data-cherrie="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (compact)" data-pv-seg>
+      <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-compact" value="모두" checked><span>모두</span></label>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-compact" value="활성"><span>활성</span></label>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-compact" value="초대 대기"><span>초대 대기</span></label>
     </div>
-    <div class="ui-datatable" data-ui="datatable">
-      <div class="ui-datatable__head">
-        <div class="ui-datatable__toolbar">
-          <div class="ui-input-wrap ui-datatable__search">
-            <i class="ui-icon" data-icon="magnifying-glass"></i>
-            <input class="ui-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (compact)">
+    <div class="cherrie-datatable" data-cherrie="datatable">
+      <div class="cherrie-datatable__head">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
+          <div class="cherrie-input-wrap cherrie-datatable__search">
+            <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+            <input class="cherrie-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (compact)">
           </div>
-          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (compact)">
-            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
-            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          <div class="cherrie-datatable__filters" role="group" aria-label="역할로 거르기 (compact)">
+            <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+            <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
-          <div class="ui-datatable__tools">
-          <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
-            <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (compact)">
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+          <div class="cherrie-datatable__tools">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
+            <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (compact)">
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
             </div>
           </div>
-          <button type="button" class="ui-btn ui-btn--primary">팀원 초대</button>
+          <button type="button" class="cherrie-btn cherrie-btn--primary">팀원 초대</button>
           </div>
         </div>
       </div>
-      <div class="ui-table-wrap">
-        <table class="ui-table">
-          <caption class="ui-sr-only">팀원 목록 (compact)</caption>
-          <thead><tr><th scope="col" class="ui-table__primary" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th><th scope="col" class="ui-table__actions" data-narrow="end"><span class="ui-sr-only">동작</span></th></tr></thead>
+      <div class="cherrie-table-wrap">
+        <table class="cherrie-table">
+          <caption class="cherrie-sr-only">팀원 목록 (compact)</caption>
+          <thead><tr><th scope="col" class="cherrie-table__primary" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="cherrie-table__num" data-col="projects" data-narrow="meta">프로젝트</th><th scope="col" class="cherrie-table__actions" data-narrow="end"><span class="cherrie-sr-only">동작</span></th></tr></thead>
           <tbody>
-        <tr data-key="member-1" data-pv-row="badge"><td class="ui-table__primary">김하늘</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">12</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-2" data-pv-row="button"><td class="ui-table__primary">박서준</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge"><span class="ui-badge__dot"></span>초대 만료</span></td><td class="ui-table__num">3</td><td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td></tr>
-        <tr data-key="member-3" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td class="ui-table__nowrap" data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-4" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td class="ui-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">0</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-5" data-pv-row="badge"><td class="ui-table__primary">최유진</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">5</td><td class="ui-table__actions"></td></tr>
+        <tr data-key="member-1" data-pv-row="badge"><td class="cherrie-table__primary">김하늘</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">12</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-2" data-pv-row="button"><td class="cherrie-table__primary">박서준</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge"><span class="cherrie-badge__dot"></span>초대 만료</span></td><td class="cherrie-table__num">3</td><td class="cherrie-table__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary">초대 다시 보내기</button></td></tr>
+        <tr data-key="member-3" data-pv-row="badge"><td class="cherrie-table__primary">이도윤</td><td class="cherrie-table__nowrap" data-col="role" data-value="관리자">관리자</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>초대 대기</span></td><td class="cherrie-table__num">7</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-4" data-pv-row="sub"><td><span class="cherrie-table__primary">정민호</span><span class="cherrie-table__sub">minho.jung@example.com</span></td><td class="cherrie-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">0</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-5" data-pv-row="badge"><td class="cherrie-table__primary">최유진</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">5</td><td class="cherrie-table__actions"></td></tr>
           </tbody>
         </table>
       </div>
@@ -429,45 +431,45 @@
   </section>
   <section data-density="regular" aria-label="데이터 표 regular" class="pv-dset">
     <p class="pv-cap pv-dcap">regular · 보통 — 속성이 없을 때와 같다</p>
-    <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (regular)" data-pv-seg>
-      <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-regular" value="모두" checked><span>모두</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-regular" value="활성"><span>활성</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-regular" value="초대 대기"><span>초대 대기</span></label>
+    <div class="cherrie-segmented" data-cherrie="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (regular)" data-pv-seg>
+      <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-regular" value="모두" checked><span>모두</span></label>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-regular" value="활성"><span>활성</span></label>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-regular" value="초대 대기"><span>초대 대기</span></label>
     </div>
-    <div class="ui-datatable" data-ui="datatable">
-      <div class="ui-datatable__head">
-        <div class="ui-datatable__toolbar">
-          <div class="ui-input-wrap ui-datatable__search">
-            <i class="ui-icon" data-icon="magnifying-glass"></i>
-            <input class="ui-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (regular)">
+    <div class="cherrie-datatable" data-cherrie="datatable">
+      <div class="cherrie-datatable__head">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
+          <div class="cherrie-input-wrap cherrie-datatable__search">
+            <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+            <input class="cherrie-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (regular)">
           </div>
-          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (regular)">
-            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
-            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          <div class="cherrie-datatable__filters" role="group" aria-label="역할로 거르기 (regular)">
+            <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+            <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
-          <div class="ui-datatable__tools">
-          <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
-            <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (regular)">
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+          <div class="cherrie-datatable__tools">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
+            <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (regular)">
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
             </div>
           </div>
-          <button type="button" class="ui-btn ui-btn--primary">팀원 초대</button>
+          <button type="button" class="cherrie-btn cherrie-btn--primary">팀원 초대</button>
           </div>
         </div>
       </div>
-      <div class="ui-table-wrap">
-        <table class="ui-table">
-          <caption class="ui-sr-only">팀원 목록 (regular)</caption>
-          <thead><tr><th scope="col" class="ui-table__primary" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th><th scope="col" class="ui-table__actions" data-narrow="end"><span class="ui-sr-only">동작</span></th></tr></thead>
+      <div class="cherrie-table-wrap">
+        <table class="cherrie-table">
+          <caption class="cherrie-sr-only">팀원 목록 (regular)</caption>
+          <thead><tr><th scope="col" class="cherrie-table__primary" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="cherrie-table__num" data-col="projects" data-narrow="meta">프로젝트</th><th scope="col" class="cherrie-table__actions" data-narrow="end"><span class="cherrie-sr-only">동작</span></th></tr></thead>
           <tbody>
-        <tr data-key="member-6" data-pv-row="badge"><td class="ui-table__primary">김하늘</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">12</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-7" data-pv-row="button"><td class="ui-table__primary">박서준</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge"><span class="ui-badge__dot"></span>초대 만료</span></td><td class="ui-table__num">3</td><td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td></tr>
-        <tr data-key="member-8" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td class="ui-table__nowrap" data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-9" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td class="ui-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">0</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-10" data-pv-row="badge"><td class="ui-table__primary">최유진</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">5</td><td class="ui-table__actions"></td></tr>
+        <tr data-key="member-6" data-pv-row="badge"><td class="cherrie-table__primary">김하늘</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">12</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-7" data-pv-row="button"><td class="cherrie-table__primary">박서준</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge"><span class="cherrie-badge__dot"></span>초대 만료</span></td><td class="cherrie-table__num">3</td><td class="cherrie-table__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary">초대 다시 보내기</button></td></tr>
+        <tr data-key="member-8" data-pv-row="badge"><td class="cherrie-table__primary">이도윤</td><td class="cherrie-table__nowrap" data-col="role" data-value="관리자">관리자</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>초대 대기</span></td><td class="cherrie-table__num">7</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-9" data-pv-row="sub"><td><span class="cherrie-table__primary">정민호</span><span class="cherrie-table__sub">minho.jung@example.com</span></td><td class="cherrie-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">0</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-10" data-pv-row="badge"><td class="cherrie-table__primary">최유진</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">5</td><td class="cherrie-table__actions"></td></tr>
           </tbody>
         </table>
       </div>
@@ -475,45 +477,45 @@
   </section>
   <section data-density="spacious" aria-label="데이터 표 spacious" class="pv-dset">
     <p class="pv-cap pv-dcap">spacious · 여유 — 블로그·랜딩</p>
-    <div class="ui-segmented" data-ui="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (spacious)" data-pv-seg>
-      <span class="ui-segmented__thumb" aria-hidden="true"></span>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="모두" checked><span>모두</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="활성"><span>활성</span></label>
-      <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dt-status-spacious" value="초대 대기"><span>초대 대기</span></label>
+    <div class="cherrie-segmented" data-cherrie="segmented" style="justify-self:start" role="radiogroup" aria-label="상태로 보기 (spacious)" data-pv-seg>
+      <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-spacious" value="모두" checked><span>모두</span></label>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-spacious" value="활성"><span>활성</span></label>
+      <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dt-status-spacious" value="초대 대기"><span>초대 대기</span></label>
     </div>
-    <div class="ui-datatable" data-ui="datatable">
-      <div class="ui-datatable__head">
-        <div class="ui-datatable__toolbar">
-          <div class="ui-input-wrap ui-datatable__search">
-            <i class="ui-icon" data-icon="magnifying-glass"></i>
-            <input class="ui-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (spacious)">
+    <div class="cherrie-datatable" data-cherrie="datatable">
+      <div class="cherrie-datatable__head">
+        <div data-cherrie-part="toolbar" class="cherrie-datatable__toolbar">
+          <div class="cherrie-input-wrap cherrie-datatable__search">
+            <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+            <input class="cherrie-input" type="search" data-dt="search" placeholder="이름·이메일로 찾기" aria-label="팀원 검색 (spacious)">
           </div>
-          <div class="ui-datatable__filters" role="group" aria-label="역할로 거르기 (spacious)">
-            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
-            <button type="button" class="ui-tag ui-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
+          <div class="cherrie-datatable__filters" role="group" aria-label="역할로 거르기 (spacious)">
+            <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="관리자">관리자</button>
+            <button type="button" class="cherrie-tag cherrie-tag--filter" aria-pressed="false" data-dt-filter data-col="role" data-value="편집자">편집자</button>
           </div>
-          <div class="ui-datatable__tools">
-          <div class="ui-tabs ui-tabs--segmented" data-ui="tabs">
-            <div class="ui-tabs__list" role="tablist" aria-label="행 높이 (spacious)">
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
-              <button type="button" class="ui-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
+          <div class="cherrie-datatable__tools">
+          <div class="cherrie-tabs cherrie-tabs--segmented" data-variant="segmented" data-cherrie="tabs">
+            <div class="cherrie-tabs__list" role="tablist" aria-label="행 높이 (spacious)">
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="single">한 줄</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="true" data-rows="default">기본</button>
+              <button type="button" class="cherrie-tabs__tab" role="tab" aria-selected="false" tabindex="-1" data-rows="comfortable">넉넉</button>
             </div>
           </div>
-          <button type="button" class="ui-btn ui-btn--primary">팀원 초대</button>
+          <button type="button" class="cherrie-btn cherrie-btn--primary">팀원 초대</button>
           </div>
         </div>
       </div>
-      <div class="ui-table-wrap">
-        <table class="ui-table">
-          <caption class="ui-sr-only">팀원 목록 (spacious)</caption>
-          <thead><tr><th scope="col" class="ui-table__primary" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="ui-table__num" data-col="projects" data-narrow="meta">프로젝트</th><th scope="col" class="ui-table__actions" data-narrow="end"><span class="ui-sr-only">동작</span></th></tr></thead>
+      <div class="cherrie-table-wrap">
+        <table class="cherrie-table">
+          <caption class="cherrie-sr-only">팀원 목록 (spacious)</caption>
+          <thead><tr><th scope="col" class="cherrie-table__primary" data-narrow="title">이름</th><th scope="col" data-narrow="meta">역할</th><th scope="col" data-narrow="meta">상태</th><th scope="col" class="cherrie-table__num" data-col="projects" data-narrow="meta">프로젝트</th><th scope="col" class="cherrie-table__actions" data-narrow="end"><span class="cherrie-sr-only">동작</span></th></tr></thead>
           <tbody>
-        <tr data-key="member-11" data-pv-row="badge"><td class="ui-table__primary">김하늘</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">12</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-12" data-pv-row="button"><td class="ui-table__primary">박서준</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge"><span class="ui-badge__dot"></span>초대 만료</span></td><td class="ui-table__num">3</td><td class="ui-table__actions"><button type="button" class="ui-btn ui-btn--secondary">초대 다시 보내기</button></td></tr>
-        <tr data-key="member-13" data-pv-row="badge"><td class="ui-table__primary">이도윤</td><td class="ui-table__nowrap" data-col="role" data-value="관리자">관리자</td><td><span class="ui-badge ui-badge--warning"><span class="ui-badge__dot"></span>초대 대기</span></td><td class="ui-table__num">7</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-14" data-pv-row="sub"><td><span class="ui-table__primary">정민호</span><span class="ui-table__sub">minho.jung@example.com</span></td><td class="ui-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">0</td><td class="ui-table__actions"></td></tr>
-        <tr data-key="member-15" data-pv-row="badge"><td class="ui-table__primary">최유진</td><td class="ui-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="ui-badge ui-badge--success"><span class="ui-badge__dot"></span>활성</span></td><td class="ui-table__num">5</td><td class="ui-table__actions"></td></tr>
+        <tr data-key="member-11" data-pv-row="badge"><td class="cherrie-table__primary">김하늘</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">12</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-12" data-pv-row="button"><td class="cherrie-table__primary">박서준</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge"><span class="cherrie-badge__dot"></span>초대 만료</span></td><td class="cherrie-table__num">3</td><td class="cherrie-table__actions"><button type="button" class="cherrie-btn cherrie-btn--secondary">초대 다시 보내기</button></td></tr>
+        <tr data-key="member-13" data-pv-row="badge"><td class="cherrie-table__primary">이도윤</td><td class="cherrie-table__nowrap" data-col="role" data-value="관리자">관리자</td><td><span class="cherrie-badge cherrie-badge--warning"><span class="cherrie-badge__dot"></span>초대 대기</span></td><td class="cherrie-table__num">7</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-14" data-pv-row="sub"><td><span class="cherrie-table__primary">정민호</span><span class="cherrie-table__sub">minho.jung@example.com</span></td><td class="cherrie-table__nowrap" data-col="role" data-value="보기 전용">보기 전용</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">0</td><td class="cherrie-table__actions"></td></tr>
+        <tr data-key="member-15" data-pv-row="badge"><td class="cherrie-table__primary">최유진</td><td class="cherrie-table__nowrap" data-col="role" data-value="편집자">편집자</td><td><span class="cherrie-badge cherrie-badge--success"><span class="cherrie-badge__dot"></span>활성</span></td><td class="cherrie-table__num">5</td><td class="cherrie-table__actions"></td></tr>
           </tbody>
         </table>
       </div>

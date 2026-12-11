@@ -1,0 +1,69 @@
+{
+  "component": "Checkbox",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "label",
+      "class": "cherrie-check",
+      "note": "안에 <input type=\"checkbox\">를 둔다. 켜짐·섞임은 input 의 checked·indeterminate"
+    },
+    "input": {
+      "name": "Input",
+      "tag": "input",
+      "props": {
+        "type": "checkbox"
+      },
+      "in": "root",
+      "note": "네이티브 체크박스. 섞임은 indeterminate"
+    },
+    "box": {
+      "name": "Box",
+      "tag": "span",
+      "class": "cherrie-check__box",
+      "in": "root"
+    },
+    "tick": {
+      "name": "Tick",
+      "tag": "svg",
+      "class": "cherrie-check__tick",
+      "props": {
+        "viewBox": "0 0 24 24",
+        "fill": "none",
+        "stroke": "currentColor",
+        "stroke-width": "2",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true"
+      },
+      "in": "box"
+    },
+    "dash": {
+      "name": "Dash",
+      "tag": "svg",
+      "class": "cherrie-check__dash",
+      "props": {
+        "viewBox": "0 0 24 24",
+        "fill": "none",
+        "stroke": "currentColor",
+        "stroke-width": "2",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "aria-hidden": "true"
+      },
+      "in": "box"
+    },
+    "text": {
+      "name": "Text",
+      "tag": "span",
+      "class": "cherrie-check__text",
+      "in": "root"
+    },
+    "desc": {
+      "name": "Description",
+      "tag": "span",
+      "class": "cherrie-check__desc",
+      "in": "root"
+    }
+  }
+}

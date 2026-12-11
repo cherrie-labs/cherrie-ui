@@ -1,0 +1,45 @@
+{
+  "component": "Tag",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "span",
+      "class": "cherrie-tag",
+      "variants": {
+        "filter": {
+          "true": "cherrie-tag--filter"
+        }
+      },
+      "states": [
+        "[aria-pressed]"
+      ],
+      "note": "거르개 태그는 as=\"button\" + filter + aria-pressed"
+    },
+    "n": {
+      "name": "Count",
+      "tag": "span",
+      "class": "cherrie-tag__n",
+      "in": "root"
+    },
+    "text": {
+      "name": "Text",
+      "tag": "span",
+      "class": "cherrie-tag__text",
+      "in": "root",
+      "note": "긴 글을 말줄임하는 감싸개"
+    },
+    "remove": {
+      "name": "Remove",
+      "tag": "button",
+      "class": "cherrie-tag__remove",
+      "note": "작성자가 aria-label 을 단다",
+      "in": "root"
+    },
+    "group": {
+      "name": "Group",
+      "tag": "div",
+      "class": "cherrie-tag-group"
+    }
+  }
+}

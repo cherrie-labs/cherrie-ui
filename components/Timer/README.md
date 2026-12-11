@@ -12,15 +12,15 @@
 ## 마크업
 
 ```html
-<div class="ui-timer" data-ui="timer" data-mode="countdown" data-duration="300">
-  <output class="ui-timer__display" role="timer" data-timer-display></output>
-  <div class="ui-timer__actions">
-    <button type="button" class="ui-btn ui-btn--primary ui-btn--sm" data-timer-action="toggle">
+<div class="cherrie-timer" data-cherrie="timer" data-mode="countdown" data-duration="300">
+  <output class="cherrie-timer__display" role="timer" data-timer-display></output>
+  <div class="cherrie-timer__actions">
+    <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm" data-timer-action="toggle">
       <span data-timer-when="idle ended">시작</span>
       <span data-timer-when="running" hidden>멈춤</span>
       <span data-timer-when="paused" hidden>계속</span>
     </button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-timer-action="reset">재설정</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="reset">재설정</button>
   </div>
 </div>
 ```
@@ -29,21 +29,21 @@
 - 동작 단추는 `data-timer-action`: `toggle` · `reset` · `restart`(처음부터 다시 시작, 도는 동안은 꺼진다).
 - `data-timer-when="idle running paused ended"`를 단 요소는 그 상태에서만 보인다. 단추 글자·아이콘을 바꿀 때 쓴다.
 - `data-timer-autostart`, `data-warn-at`(주의로 바뀔 남은 초, 기본 60), `data-end-label`(낭독기 문구).
-- `ui-timer--sm`은 작은 크기다. 상태는 루트의 `data-state`, 색은 `data-tone`(`warning` 1분 남음, `danger` 끝)이다.
+- `cherrie-timer--sm`은 작은 크기다. 상태는 루트의 `data-status`, 색은 `data-tone`(`warning` 1분 남음, `danger` 끝)이다.
 
 ### N초 뒤 다시
 
 ```html
-<div class="ui-timer-resend" data-ui="timer" data-duration="30" data-timer-autostart>
-  <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-timer-action="restart" disabled>인증번호 다시 보내기</button>
-  <span class="ui-timer-resend__count" data-timer-when="running"><span data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
+<div class="cherrie-timer cherrie-timer-resend" data-cherrie="timer" data-duration="30" data-timer-autostart>
+  <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-timer-action="restart" disabled>인증번호 다시 보내기</button>
+  <span class="cherrie-timer-resend__count" data-timer-when="running"><span class="cherrie-timer__display" data-timer-display data-format="seconds"></span>초 뒤 다시 보낼 수 있습니다</span>
 </div>
 ```
 
 ## 행동
 
-- 이벤트(`bubbles`): `ui-timer:start` · `pause` · `reset` · `end`. `detail`은 `{state, elapsed, remaining}`(ms)이다. 다시 보내기 단추의 일은 소비자가 `click`에서 한다.
-- 명령형: `Armatura.timer.start|pause|reset|toggle(idOrEl)`, `Armatura.timer.state(idOrEl)`.
+- 이벤트(`bubbles`): `cherrie-timer:start` · `pause` · `reset` · `end`. `detail`은 `{state, elapsed, remaining}`(ms)이다. 다시 보내기 단추의 일은 소비자가 `click`에서 한다.
+- 명령형: `Cherrie.get(뿌리).start()`·`pause()`·`reset()`·`toggle()`, 상태는 `Cherrie.get(뿌리).state()`(`{ state, elapsed, remaining }`).
 - 끝나면 숨은 `role="status"`가 문구를 읽어 준다. 시간 측정은 `Date.now` 기준이라 탭이 가려져도 어긋나지 않는다.
 
 ## 움직임
@@ -52,7 +52,7 @@
 
 ## 소비자가 주는 것
 
-- 시간(`data-duration`)과 단추 글자, 끝난 뒤 할 일(`ui-timer:end`를 듣는다).
+- 시간(`data-duration`)과 단추 글자, 끝난 뒤 할 일(`cherrie-timer:end`를 듣는다).
 
 ## 해야 할 것
 
@@ -60,9 +60,9 @@
 - 인증 시간은 서버가 최종 판정하고, 화면 시계는 안내일 뿐임을 지킨다.
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <span class="ui-text ui-text--sm ui-text--danger">인증 시간이 끝났습니다</span>
-  <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">다시 보내기</button>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <span class="cherrie-text cherrie-text--sm cherrie-text--danger">인증 시간이 끝났습니다</span>
+  <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">다시 보내기</button>
 </div>
 ```
 
@@ -72,6 +72,6 @@
 - 다시 보내기 제한을 화면 시계에만 맡기지 않는다. 서버도 막는다.
 
 ```html
-<output class="ui-type-numeric" aria-live="polite">02:59</output>
+<output class="cherrie-type-numeric" aria-live="polite">02:59</output>
 ```
 

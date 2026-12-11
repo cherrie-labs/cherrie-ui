@@ -5,54 +5,54 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; gap: var(--gap-section); max-width: var(--bp-md); margin-inline: auto; }
-  .pv-controls { display: flex; flex-wrap: wrap; gap: var(--space-16); }
-  .pv-controls .ui-field { width: 160px; }
-  .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-code { margin: var(--space-12) 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-page { display: grid; gap: var(--cherrie-gap-section); max-width: var(--cherrie-bp-md); margin-inline: auto; }
+  .pv-controls { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-16); }
+  .pv-controls .cherrie-field { width: 160px; }
+  .pv-cap { margin: 0 0 var(--cherrie-space-8); font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-code { margin: var(--cherrie-space-12) 0; font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Grid.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-page">
   <section data-example="열 수와 간격">
     <p class="pv-cap">눌러 보기 — 열 수와 간격을 바꾼다(768px 미만에서는 한 열)</p>
     <div class="pv-controls">
-      <div class="ui-field"><label class="ui-field__label" for="gr-cols">열</label>
-        <div class="ui-select-wrap"><select class="ui-select" id="gr-cols"><option value="2">2열</option><option value="3" selected>3열</option><option value="4">4열</option><option value="6">6열</option><option value="12">12열</option><option value="auto">자동 열</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
-      <div class="ui-field"><label class="ui-field__label" for="gr-gap">간격</label>
-        <div class="ui-select-wrap"><select class="ui-select" id="gr-gap"><option value="8">space-8</option><option value="16" selected>space-16</option><option value="24">space-24</option><option value="32">space-32</option></select><i class="ui-icon" data-icon="caret-down"></i></div></div>
+      <div class="cherrie-field"><label class="cherrie-field__label" for="gr-cols">열</label>
+        <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="gr-cols"><option value="2">2열</option><option value="3" selected>3열</option><option value="4">4열</option><option value="6">6열</option><option value="12">12열</option><option value="auto">자동 열</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+      <div class="cherrie-field"><label class="cherrie-field__label" for="gr-gap">간격</label>
+        <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="gr-gap"><option value="8">space-8</option><option value="16" selected>space-16</option><option value="24">space-24</option><option value="32">space-32</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
     </div>
     <p class="pv-code" id="gr-code"></p>
-    <div class="ui-grid ui-grid--3 ui-grid--gap-16" id="gr-demo">
-      <div class="ui-card ui-card--compact">1</div><div class="ui-card ui-card--compact">2</div><div class="ui-card ui-card--compact">3</div><div class="ui-card ui-card--compact">4</div><div class="ui-card ui-card--compact">5</div><div class="ui-card ui-card--compact">6</div>
+    <div class="cherrie-grid cherrie-grid--3 cherrie-grid--gap-16" id="gr-demo">
+      <div class="cherrie-card cherrie-card--compact">1</div><div class="cherrie-card cherrie-card--compact">2</div><div class="cherrie-card cherrie-card--compact">3</div><div class="cherrie-card cherrie-card--compact">4</div><div class="cherrie-card cherrie-card--compact">5</div><div class="cherrie-card cherrie-card--compact">6</div>
     </div>
   </section>
   <section data-example="칸 걸치기">
     <p class="pv-cap">칸 걸치기 — 12열 위에서 8칸 + 4칸, 4칸 ×3</p>
-    <div class="ui-grid ui-grid--12">
-      <div class="ui-card ui-card--compact ui-grid__span-8">span-8</div><div class="ui-card ui-card--compact ui-grid__span-4">span-4</div>
-      <div class="ui-card ui-card--compact ui-grid__span-4">span-4</div><div class="ui-card ui-card--compact ui-grid__span-4">span-4</div><div class="ui-card ui-card--compact ui-grid__span-4">span-4</div>
-      <div class="ui-card ui-card--compact ui-grid__full">전체 폭</div>
+    <div class="cherrie-grid cherrie-grid--12">
+      <div class="cherrie-card cherrie-card--compact cherrie-grid__span-8">span-8</div><div class="cherrie-card cherrie-card--compact cherrie-grid__span-4">span-4</div>
+      <div class="cherrie-card cherrie-card--compact cherrie-grid__span-4">span-4</div><div class="cherrie-card cherrie-card--compact cherrie-grid__span-4">span-4</div><div class="cherrie-card cherrie-card--compact cherrie-grid__span-4">span-4</div>
+      <div class="cherrie-card cherrie-card--compact cherrie-grid__full">전체 폭</div>
     </div>
   </section>
   <section data-example="자동 열">
     <p class="pv-cap">자동 열 — 칸 너비 최소 160px(<code>--_min</code>), 폭에 맞춰 열 수가 정해진다. 칸 12개는 2·3·4·6열 어디서나 줄이 꽉 찬다</p>
-    <div class="ui-grid ui-grid--auto" style="--_min: 160px">
-      <div class="ui-card ui-card--compact">1</div><div class="ui-card ui-card--compact">2</div><div class="ui-card ui-card--compact">3</div><div class="ui-card ui-card--compact">4</div><div class="ui-card ui-card--compact">5</div><div class="ui-card ui-card--compact">6</div><div class="ui-card ui-card--compact">7</div><div class="ui-card ui-card--compact">8</div><div class="ui-card ui-card--compact">9</div><div class="ui-card ui-card--compact">10</div><div class="ui-card ui-card--compact">11</div><div class="ui-card ui-card--compact">12</div>
+    <div class="cherrie-grid cherrie-grid--auto" style="--_min: 160px">
+      <div class="cherrie-card cherrie-card--compact">1</div><div class="cherrie-card cherrie-card--compact">2</div><div class="cherrie-card cherrie-card--compact">3</div><div class="cherrie-card cherrie-card--compact">4</div><div class="cherrie-card cherrie-card--compact">5</div><div class="cherrie-card cherrie-card--compact">6</div><div class="cherrie-card cherrie-card--compact">7</div><div class="cherrie-card cherrie-card--compact">8</div><div class="cherrie-card cherrie-card--compact">9</div><div class="cherrie-card cherrie-card--compact">10</div><div class="cherrie-card cherrie-card--compact">11</div><div class="cherrie-card cherrie-card--compact">12</div>
     </div>
   </section>
 </div>
 <script>
   (() => {
     const demo = document.getElementById("gr-demo"), cols = document.getElementById("gr-cols"), gap = document.getElementById("gr-gap"), code = document.getElementById("gr-code");
-    function build(n) { demo.textContent = ""; for (let i = 1; i <= n; i++) { const d = document.createElement("div"); d.className = "ui-card ui-card--compact"; d.textContent = i; demo.appendChild(d); } }
+    function build(n) { demo.textContent = ""; for (let i = 1; i <= n; i++) { const d = document.createElement("div"); d.className = "cherrie-card cherrie-card--compact"; d.textContent = i; demo.appendChild(d); } }
     function apply() {
       const auto = cols.value === "auto";
-      demo.className = `ui-grid ${auto ? "ui-grid--auto" : `ui-grid--${cols.value}`} ui-grid--gap-${gap.value}`;
+      demo.className = `cherrie-grid ${auto ? "cherrie-grid--auto" : `cherrie-grid--${cols.value}`} cherrie-grid--gap-${gap.value}`;
       demo.style.setProperty("--_min", "120px");
       build(auto ? 8 : Math.min(12, Math.max(6, +cols.value * 2)));
       code.textContent = `class="${demo.className}"${auto ? ' style="--_min: 120px"' : ""}`;

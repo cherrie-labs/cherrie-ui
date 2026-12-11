@@ -9,51 +9,51 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--gap-section); }
-  .pv-cap { margin: 0 0 var(--space-8); font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-row { display: flex; align-items: center; gap: var(--space-12); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-gap-section); }
+  .pv-cap { margin: 0 0 var(--cherrie-space-8); font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-row { display: flex; align-items: center; gap: var(--cherrie-space-12); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Stat.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack">
-  <div class="pv-row pv-control"><button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-refresh">새로 고침</button></div>
-  <section data-example="지표 묶음" data-example-note="Armatura.stat.set(el, value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다시 그려지며 튀어 오른다">
+  <div class="pv-row pv-control"><button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-refresh">새로 고침</button></div>
+  <section data-example="지표 묶음" data-example-note="Cherrie.get(el).set(value) 로 값을 바꾸면 숫자가 묶음의 꼴로 다시 그려지며 튀어 오른다">
   <div class="pv-cap">지표 묶음 — 「새로 고침」을 누르면 숫자가 묶음의 꼴로 다시 그려진다</div>
-  <div class="ui-stat-group">
-    <div class="ui-stat">
-      <div class="ui-stat__label">방문자</div>
-      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s1">1,284</span><span class="ui-stat__unit">명</span></div>
-      <div class="ui-stat__delta ui-stat__delta--success">
-        <i class="ui-icon" data-icon="arrow-up"></i>
-        <span>12.4%</span><span class="ui-stat__vs">지난주보다</span>
+  <div class="cherrie-stat-group">
+    <div class="cherrie-stat">
+      <div class="cherrie-stat__label">방문자</div>
+      <div class="cherrie-stat__value"><span class="cherrie-stat__number" data-cherrie="stat" id="pv-s1">1,284</span><span class="cherrie-stat__unit">명</span></div>
+      <div class="cherrie-stat__delta cherrie-stat__delta--success">
+        <i class="cherrie-icon" data-icon="arrow-up"></i>
+        <span>12.4%</span><span class="cherrie-stat__vs">지난주보다</span>
       </div>
-      <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+      <div class="cherrie-stat__spark" data-cherrie="chart"><script type="application/json" data-chart-spec>
         {"type":"sparkline","title":"방문자 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"방문자"}],"y":{"format":"number","unit":"명"},
          "data":[{"w":"11주 전","v":980},{"w":"10주 전","v":1010},{"w":"9주 전","v":995},{"w":"8주 전","v":1040},{"w":"7주 전","v":1080},{"w":"6주 전","v":1065},{"w":"5주 전","v":1130},{"w":"4주 전","v":1160},{"w":"3주 전","v":1125},{"w":"2주 전","v":1210},{"w":"지난주","v":1240},{"w":"이번 주","v":1284}]}
       </script></div>
     </div>
-    <div class="ui-stat">
-      <div class="ui-stat__label">결제 금액</div>
-      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s2">3,920,500</span><span class="ui-stat__unit">원</span></div>
-      <div class="ui-stat__delta ui-stat__delta--danger">
-        <i class="ui-icon" data-icon="arrow-down"></i>
-        <span>3.1%</span><span class="ui-stat__vs">지난주보다</span>
+    <div class="cherrie-stat">
+      <div class="cherrie-stat__label">결제 금액</div>
+      <div class="cherrie-stat__value"><span class="cherrie-stat__number" data-cherrie="stat" id="pv-s2">3,920,500</span><span class="cherrie-stat__unit">원</span></div>
+      <div class="cherrie-stat__delta cherrie-stat__delta--danger">
+        <i class="cherrie-icon" data-icon="arrow-down"></i>
+        <span>3.1%</span><span class="cherrie-stat__vs">지난주보다</span>
       </div>
-      <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+      <div class="cherrie-stat__spark" data-cherrie="chart"><script type="application/json" data-chart-spec>
         {"type":"sparkline","title":"결제 금액 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"결제 금액"}],"y":{"format":"currency"},
          "data":[{"w":"11주 전","v":3520000},{"w":"10주 전","v":3610000},{"w":"9주 전","v":3740000},{"w":"8주 전","v":3690000},{"w":"7주 전","v":3810000},{"w":"6주 전","v":3970000},{"w":"5주 전","v":4050000},{"w":"4주 전","v":4120000},{"w":"3주 전","v":4080000},{"w":"2주 전","v":4030000},{"w":"지난주","v":4045000},{"w":"이번 주","v":3920500}]}
       </script></div>
     </div>
-    <div class="ui-stat">
-      <div class="ui-stat__label">처리 대기</div>
-      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-s3">42</span><span class="ui-stat__unit">건</span></div>
-      <div class="ui-stat__delta"><span>변화 없음</span><span class="ui-stat__vs">지난주보다</span></div>
-      <div class="ui-stat__spark" data-ui="chart"><script type="application/json" data-chart-spec>
+    <div class="cherrie-stat">
+      <div class="cherrie-stat__label">처리 대기</div>
+      <div class="cherrie-stat__value"><span class="cherrie-stat__number" data-cherrie="stat" id="pv-s3">42</span><span class="cherrie-stat__unit">건</span></div>
+      <div class="cherrie-stat__delta"><span>변화 없음</span><span class="cherrie-stat__vs">지난주보다</span></div>
+      <div class="cherrie-stat__spark" data-cherrie="chart"><script type="application/json" data-chart-spec>
         {"type":"sparkline","title":"처리 대기 추이(최근 12주)","locale":"ko-KR","x":{"key":"w","type":"category"},"series":[{"key":"v","label":"처리 대기"}],"y":{"format":"number","unit":"건"},
          "data":[{"w":"11주 전","v":38},{"w":"10주 전","v":45},{"w":"9주 전","v":41},{"w":"8주 전","v":52},{"w":"7주 전","v":47},{"w":"6주 전","v":39},{"w":"5주 전","v":44},{"w":"4주 전","v":50},{"w":"3주 전","v":46},{"w":"2주 전","v":43},{"w":"지난주","v":42},{"w":"이번 주","v":42}]}
       </script></div>
@@ -62,29 +62,29 @@
   </section>
   <section data-example="한 면 묶음 · 줄인 숫자" data-example-note="--joined 는 칸을 한 면으로 붙이고, data-format=&quot;compact&quot; 는 묶음의 숫자를 줄인 꼴(301.2만)로 그린다">
   <div class="pv-cap">한 면 묶음(--joined) · 줄인 숫자(data-format="compact")</div>
-  <div class="ui-stat-group ui-stat-group--joined" data-format="compact">
-    <div class="ui-stat">
-      <div class="ui-stat__label">매출</div>
-      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat" id="pv-j1">3,012,345</span><span class="ui-stat__unit">원</span></div>
-      <div class="ui-stat__delta ui-stat__delta--success"><i class="ui-icon" data-icon="arrow-up"></i><span>8.2%</span><span class="ui-stat__vs">지난달 같은 기간보다</span></div>
+  <div class="cherrie-stat-group cherrie-stat-group--joined" data-format="compact">
+    <div class="cherrie-stat">
+      <div class="cherrie-stat__label">매출</div>
+      <div class="cherrie-stat__value"><span class="cherrie-stat__number" data-cherrie="stat" id="pv-j1">3,012,345</span><span class="cherrie-stat__unit">원</span></div>
+      <div class="cherrie-stat__delta cherrie-stat__delta--success"><i class="cherrie-icon" data-icon="arrow-up"></i><span>8.2%</span><span class="cherrie-stat__vs">지난달 같은 기간보다</span></div>
     </div>
-    <div class="ui-stat">
-      <div class="ui-stat__label">주문</div>
-      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat">42,118</span><span class="ui-stat__unit">건</span></div>
+    <div class="cherrie-stat">
+      <div class="cherrie-stat__label">주문</div>
+      <div class="cherrie-stat__value"><span class="cherrie-stat__number" data-cherrie="stat">42,118</span><span class="cherrie-stat__unit">건</span></div>
     </div>
-    <div class="ui-stat">
-      <div class="ui-stat__label">객단가</div>
-      <div class="ui-stat__value"><span class="ui-stat__number" data-ui="stat">71,500</span><span class="ui-stat__unit">원</span></div>
+    <div class="cherrie-stat">
+      <div class="cherrie-stat__label">객단가</div>
+      <div class="cherrie-stat__value"><span class="cherrie-stat__number" data-cherrie="stat">71,500</span><span class="cherrie-stat__unit">원</span></div>
     </div>
   </div>
   </section>
-  <section data-example="600px 미만 끝까지 붙기"><div class="pv-cap">600px 미만 끝까지 붙기 — 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다</div><div class="ui-stat-group ui-stat-group--joined"><div class="ui-stat"><div class="ui-stat__label">오늘 주문</div><div class="ui-stat__value">128</div></div><div class="ui-stat"><div class="ui-stat__label">출고 대기</div><div class="ui-stat__value">18</div></div><div class="ui-stat"><div class="ui-stat__label">반품 요청</div><div class="ui-stat__value">3</div></div></div></section>
+  <section data-example="640px 미만 끝까지 붙기"><div class="pv-cap">640px 미만 끝까지 붙기 — 한 면 묶음(--joined)은 좌우 테두리 없이 화면 끝까지 붙고 칸은 선으로만 나눈다</div><div class="cherrie-stat-group cherrie-stat-group--joined"><div class="cherrie-stat"><div class="cherrie-stat__label">오늘 주문</div><div class="cherrie-stat__value">128</div></div><div class="cherrie-stat"><div class="cherrie-stat__label">출고 대기</div><div class="cherrie-stat__value">18</div></div><div class="cherrie-stat"><div class="cherrie-stat__label">반품 요청</div><div class="cherrie-stat__value">3</div></div></div></section>
 </div>
 <script>
   document.getElementById("pv-refresh").addEventListener("click", () => {
-    Armatura.stat.set("pv-s1", 800 + Math.floor(Math.random() * 9000));
-    Armatura.stat.set("pv-s2", 1000000 + Math.floor(Math.random() * 9000000));
-    Armatura.stat.set("pv-s3", Math.floor(Math.random() * 120));
+    Cherrie.get("pv-s1").set(800 + Math.floor(Math.random() * 9000));
+    Cherrie.get("pv-s2").set(1000000 + Math.floor(Math.random() * 9000000));
+    Cherrie.get("pv-s3").set(Math.floor(Math.random() * 120));
   });
 </script>
 </body>

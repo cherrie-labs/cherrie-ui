@@ -1,6 +1,6 @@
-손으로 자리를 잡아 그리는 편집용 다이어그램이다. 설명하는 글, 발표, 문서의 대표 그림에 쓴다. 인라인 SVG 위에 `ui-diagram__*` 클래스로 색과 글꼴을 입히고, 값은 전부 토큰에서 온다. 밝은 테마와 어두운 테마를 같은 마크업으로 따라간다.
+손으로 자리를 잡아 그리는 편집용 다이어그램이다. 설명하는 글, 발표, 문서의 대표 그림에 쓴다. 인라인 SVG 위에 `cherrie-diagram__*` 클래스로 색과 글꼴을 입히고, 값은 전부 토큰에서 온다. 밝은 테마와 어두운 테마를 같은 마크업으로 따라간다.
 
-디자인 규칙은 [diagram-design](https://github.com/cathrynlavery/diagram-design)(cathrynlavery, MIT)의 철학을 Armatura 토큰에 맞춘 것이다.
+디자인 규칙은 [diagram-design](https://github.com/cathrynlavery/diagram-design)(cathrynlavery, MIT)의 철학을 Cherrie 토큰에 맞춘 것이다.
 
 ## 언제 쓰나
 
@@ -21,7 +21,7 @@
 같은 시스템 안의 그림이 한 모양이 되도록 길을 고른다.
 
 1. **손배치(가장 좋음).** 위 마크업대로 좌표를 직접 잡는다. 발표·문서의 대표 그림은 이 길이다.
-2. **Mermaid 문법 변환(빠른 텍스트 그림, 같은 모양).** `Armatura.diagram.fromMermaid(원문, {caption, slug})`가 Mermaid 문법을 읽어 이 컴포넌트와 같은 클래스로 그린다. Promise 로 `<figure class="ui-diagram">` 를 주고, 지원 밖이면 `null` 이다. `Armatura.diagram.supports(원문)` 은 지원 여부만 동기로 답한다. Mermaid 뷰어(`data-ui="mermaid"`)와 Markdown 의 ```` ```mermaid ```` 블록은 이 길을 먼저 시도한다.
+2. **Mermaid 문법 변환(빠른 텍스트 그림, 같은 모양).** `Cherrie.diagram.fromMermaid(원문, {caption, slug})`가 Mermaid 문법을 읽어 이 컴포넌트와 같은 클래스로 그린다. Promise 로 `<figure class="cherrie-diagram">` 를 주고, 지원 밖이면 `null` 이다. `Cherrie.diagram.supports(원문)` 은 지원 여부만 동기로 답한다. Mermaid 뷰어(`data-cherrie="mermaid"`)와 Markdown 의 ```` ```mermaid ```` 블록은 이 길을 먼저 시도한다.
 3. **Mermaid 원본 렌더(지원 밖 종류).** 간트·파이·ER·클래스·여정·마인드맵·타임라인·깃 그래프, 또는 아래 표 밖의 문법. [Mermaid](../Mermaid/README.md) 컴포넌트가 라이브러리로 그린다. 같은 모양은 아니고 토큰 색만 입는다.
 
 ### 지원하는 문법
@@ -53,34 +53,34 @@
 ## 마크업
 
 ```html
-<figure class="ui-diagram">
-  <div class="ui-diagram__scroll" role="region" aria-labelledby="dg-cap" tabindex="0">
-    <svg class="ui-diagram__svg" style="--_w:480px" viewBox="0 0 480 160"
+<figure class="cherrie-diagram">
+  <div class="cherrie-diagram__scroll" role="region" aria-labelledby="dg-cap" tabindex="0">
+    <svg class="cherrie-diagram__svg" style="--_w:480px" viewBox="0 0 480 160"
          role="img" aria-labelledby="dg-title dg-desc">
       <title id="dg-title">주문 조회 경로</title>
       <desc id="dg-desc">브라우저 요청이 주문 서비스에서 캐시로 간다.</desc>
       <defs>
         <marker id="dg-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
-          <polygon class="ui-diagram__head" points="0 0, 10 4, 0 8"/>
+          <polygon class="cherrie-diagram__head" points="0 0, 10 4, 0 8"/>
         </marker>
       </defs>
       <!-- 화살표를 먼저, 노드를 나중에 그린다 -->
-      <path class="ui-diagram__edge" d="M152,64 H248" marker-end="url(#dg-arrow)"/>
-      <rect class="ui-diagram__label-mask" x="184" y="40" width="32" height="16" rx="2"/>
-      <text class="ui-diagram__label ui-diagram__label--ko" x="200" y="52" text-anchor="middle">요청</text>
-      <rect class="ui-diagram__node-mask" x="24" y="32" width="128" height="64" rx="6"/>
-      <rect class="ui-diagram__node ui-diagram__node--external" x="24" y="32" width="128" height="64" rx="6"/>
-      <text class="ui-diagram__name" x="88" y="70" text-anchor="middle">브라우저</text>
+      <path class="cherrie-diagram__edge" d="M152,64 H248" marker-end="url(#dg-arrow)"/>
+      <rect class="cherrie-diagram__label-mask" x="184" y="40" width="32" height="16" rx="2"/>
+      <text class="cherrie-diagram__label cherrie-diagram__label--ko" x="200" y="52" text-anchor="middle">요청</text>
+      <rect class="cherrie-diagram__node-mask" x="24" y="32" width="128" height="64" rx="6"/>
+      <rect class="cherrie-diagram__node cherrie-diagram__node--external" x="24" y="32" width="128" height="64" rx="6"/>
+      <text class="cherrie-diagram__name" x="88" y="70" text-anchor="middle">브라우저</text>
       <!-- … -->
     </svg>
   </div>
-  <figcaption class="ui-diagram__caption" id="dg-cap">그림이 말하는 주장을 한 문장으로.</figcaption>
+  <figcaption class="cherrie-diagram__caption" id="dg-cap">그림이 말하는 주장을 한 문장으로.</figcaption>
 </figure>
 ```
 
 - 손배치 마크업에는 스크립트가 없다. 좌표는 손으로 잡는다. 자동 배치는 아래 `fromMermaid` 길에서만 쓴다.
 - SVG 안 `fill`·`stroke`·`font`는 속성으로 쓰지 않고 클래스로 칠한다. 리터럴 색은 쓰지 않는다.
-- 가로 스크롤 상자(`ui-diagram__scroll`)가 좁은 화면에서 그림을 스크롤하게 한다. 칸이 viewBox 폭의 90% 이상이면 그만큼 줄여 넣고(글 폭에 맞춰 그린 그림이 안쪽 여백 몇 px 때문에 넘김 안내를 달지 않게), 그보다 좁을 때만 스크롤한다. 이 상자는 `tabindex="0"`이어야 키보드로 옮길 수 있다. `--_w`에는 viewBox 폭을 그대로 적는다. 더 작게 적으면 글자까지 줄어든다.
+- 가로 스크롤 상자(`cherrie-diagram__scroll`)가 좁은 화면에서 그림을 스크롤하게 한다. 칸이 viewBox 폭의 90% 이상이면 그만큼 줄여 넣고(글 폭에 맞춰 그린 그림이 안쪽 여백 몇 px 때문에 넘김 안내를 달지 않게), 그보다 좁을 때만 스크롤한다. 이 상자는 `tabindex="0"`이어야 키보드로 옮길 수 있다. `--_w`에는 viewBox 폭을 그대로 적는다. 더 작게 적으면 글자까지 줄어든다.
 - 마커 `id`는 그림마다 접두를 붙인다(`dg-arch-arrow`). 한 문서에 그림이 둘이면 접두가 겹치지 않아야 한다.
 
 ## 클래스
@@ -154,4 +154,4 @@ diagram-design의 색 역할을 이렇게 옮겼다.
 
 ## 좁은 폭과 넘침
 
-- 그림이 칸보다 넓으면 더 있는 쪽 끝이 흐려지고, 그림 아래에 Mermaid와 같은 안내 「그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).」(`ui-diagram__overflow-hint`)가 보인다. 안내 문단은 스크립트가 붙인다. Mermaid 안의 그림은 Mermaid 의 안내를 쓴다.
+- 그림이 칸보다 넓으면 더 있는 쪽 끝이 흐려지고, 그림 아래에 Mermaid와 같은 안내 「그림이 넓어 옆으로 넘겨 보아야 합니다(가로 스크롤).」(`cherrie-diagram__overflow-hint`)가 보인다. 안내 문단은 스크립트가 붙인다. Mermaid 안의 그림은 Mermaid 의 안내를 쓴다.

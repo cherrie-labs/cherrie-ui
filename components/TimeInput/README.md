@@ -11,10 +11,10 @@
 ## 마크업
 
 ```html
-<div class="ui-field ui-time-input" data-ui="time-input" data-name="meeting_time"
+<div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="meeting_time"
      data-step="30" data-min="09:00" data-max="18:00">
-  <label class="ui-field__label" for="t">회의 시각</label>
-  <input class="ui-input" id="t" placeholder="14:30">
+  <label class="cherrie-field__label" for="t">회의 시각</label>
+  <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="t" placeholder="14:30"></div>
 </div>
 ```
 
@@ -27,7 +27,7 @@
 - `14:30`, `1430`, `14`, `오후 2:30`, `오후 2시 30분`, `2:30 PM`을 읽는다. 목록에 없는 `14:37`도 받는다.
 - 칸을 누르거나 위·아래 화살표로 목록이 열린다. 위·아래로 옮기고 Enter로 고르고 Esc로 닫는다. 포커스는 계속 입력 칸에 있다(`combobox`·`listbox`).
 - 범위 밖이면 「09:00부터 18:00까지 고를 수 있습니다」처럼 말한다.
-- `ui-time-input:change`(`detail.value`)(옛 이름도 함께 오르고, 저장소 안 사용처를 다 옮기면 지운다). 명령형은 `Armatura.timeInput.get(el)`.
+- `cherrie-time-input:change`(`detail.value`). 명령형: `Cherrie.get(뿌리).getValue()`·`setValue("HH:MM")`·`setOptions({ min, max, step, hour12 })`·`open()`·`close()`·`validate()`.
 
 ## 움직임
 
@@ -43,9 +43,9 @@
 - 24시를 `24:00`으로 쓰지 않는다. 하루의 끝은 `23:59`다.
 
 ```html
-<div class="ui-field" style="inline-size: min(100%, 200px)">
-  <label class="ui-field__label" for="dd-tm-a">회의 시각</label>
-  <input class="ui-input" id="dd-tm-a" type="text" value="14:30">
+<div class="cherrie-field" style="inline-size: min(100%, 200px)">
+  <label class="cherrie-field__label" for="dd-tm-a">회의 시각</label>
+  <input class="cherrie-input" id="dd-tm-a" type="text" value="14:30">
 </div>
 ```
 
@@ -55,9 +55,9 @@
 - 목록 간격이 곧 입력 제한인 것처럼 안내하지 않는다.
 
 ```html
-<div class="ui-field" style="inline-size: min(100%, 200px)">
-  <label class="ui-field__label" for="dd-tm-b">회의 시각</label>
-  <input class="ui-input" id="dd-tm-b" type="text" value="14:30 KST">
+<div class="cherrie-field" style="inline-size: min(100%, 200px)">
+  <label class="cherrie-field__label" for="dd-tm-b">회의 시각</label>
+  <input class="cherrie-input" id="dd-tm-b" type="text" value="14:30 KST">
 </div>
 ```
 

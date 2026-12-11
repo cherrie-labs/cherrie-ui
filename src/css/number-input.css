@@ -1,54 +1,54 @@
 /* NumberInput — 숫자 입력 칸과 빼기·더하기 단추 */
 /* 폭은 내용 폭이다: 단추 둘 + 숫자 칸(--_chars, 기본 8ch = 「000,000」) + 단위 글자. 넓은 칸에서도 늘지 않는다.
    놓인 칸이 이 폭보다 좁으면(390px 의 두 열 격자 칸 약 175px) 숫자 칸만 줄어 상자가 칸 안에 든다. 더하기 단추가 칸 밖으로 잘리지 않는다.
-   숫자 칸의 여백(--_chars)은 값보다 넉넉해서 6자리 값(「33,215」)은 줄어도 보인다. 놓인 칸을 다 채우려면 .ui-number-input--block */
-.ui-number-input {
-  --_h: var(--control-h);
+   숫자 칸의 여백(--_chars)은 값보다 넉넉해서 6자리 값(「33,215」)은 줄어도 보인다. 놓인 칸을 다 채우려면 .cherrie-number-input--block */
+.cherrie-number-input {
+  --_h: var(--cherrie-control-h);
   --_chars: 8ch;
   display: flex; align-items: stretch; width: fit-content; max-width: 100%; min-width: 0; height: var(--_h); overflow: hidden;
-  background: var(--surface); color: var(--text);
-  border: 1px solid var(--control-border); border-radius: var(--radius-md);
-  transition: border-color var(--duration-quick) var(--ease-smooth-out);
+  background: var(--cherrie-surface); color: var(--cherrie-text);
+  border: 1px solid var(--cherrie-control-border); border-radius: var(--cherrie-radius-md);
+  transition: border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-.ui-number-input--sm { --_h: var(--control-sm); }
-.ui-number-input--lg { --_h: var(--control-lg); }
+.cherrie-number-input--sm { --_h: var(--cherrie-control-sm); }
+.cherrie-number-input--lg { --_h: var(--cherrie-control-lg); }
 @media (hover: hover) {
-  .ui-number-input:hover { border-color: var(--border-hover); }
+  .cherrie-number-input:hover { border-color: var(--cherrie-border-hover); }
 }
-.ui-number-input:focus-within { border-color: var(--accent); }
-.ui-number-input:has(.ui-number-input__input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.ui-number-input:has(.ui-number-input__input[aria-invalid="true"]) { border-color: var(--danger); }
-.ui-number-input:has(.ui-number-input__input[readonly]) { background: var(--control-disabled); border-color: var(--border); }
-.ui-number-input:has(.ui-number-input__input:disabled) { background: var(--control-disabled); color: var(--text-disabled); border-color: var(--border); cursor: not-allowed; }
+.cherrie-number-input:focus-within { border-color: var(--cherrie-accent); }
+.cherrie-number-input:has(.cherrie-number-input__input:focus-visible) { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
+.cherrie-number-input:has(.cherrie-number-input__input[aria-invalid="true"]) { border-color: var(--cherrie-danger); }
+.cherrie-number-input:has(.cherrie-number-input__input[readonly]) { background: var(--cherrie-control-disabled); border-color: var(--cherrie-border); }
+.cherrie-number-input:has(.cherrie-number-input__input:disabled) { background: var(--cherrie-control-disabled); color: var(--cherrie-text-disabled); border-color: var(--cherrie-border); cursor: not-allowed; }
 
-.ui-number-input__input {
-  flex: 1 1 auto; width: calc(var(--_chars) + var(--space-12) * 2); min-width: 0; margin: 0; padding: 0 var(--space-12); border: 0; outline: 0; background: transparent; color: inherit;
-  font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); font-variant-numeric: tabular-nums; text-align: center;
+.cherrie-number-input__input {
+  flex: 1 1 auto; width: calc(var(--_chars) + var(--cherrie-space-12) * 2); min-width: 0; margin: 0; padding: 0 var(--cherrie-space-12); border: 0; outline: 0; background: transparent; color: inherit;
+  font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); font-variant-numeric: tabular-nums; text-align: center;
 }
-.ui-number-input--sm .ui-number-input__input { font-size: var(--type-body-sm-size); }
-.ui-number-input[data-has-unit] .ui-number-input__input { width: calc(var(--_chars) + var(--space-12) + var(--space-4)); text-align: right; padding-right: var(--space-4); }
-.ui-number-input--block { width: 100%; }
-.ui-number-input__input::placeholder { color: var(--text-3); }
-.ui-number-input__input:disabled { color: var(--text-disabled); cursor: not-allowed; }
-.ui-number-input__unit { flex: none; display: flex; align-items: center; padding-right: var(--space-12); font: 400 var(--type-title-size)/var(--type-title-line) var(--font-sans); color: var(--text-2); }
-.ui-number-input--sm .ui-number-input__unit { font-size: var(--type-body-sm-size); }
-.ui-number-input:has(.ui-number-input__input:disabled) .ui-number-input__unit { color: var(--text-disabled); }
+.cherrie-number-input--sm .cherrie-number-input__input { font-size: var(--cherrie-type-body-sm-size); }
+.cherrie-number-input[data-has-unit] .cherrie-number-input__input { width: calc(var(--_chars) + var(--cherrie-space-12) + var(--cherrie-space-4)); text-align: right; padding-right: var(--cherrie-space-4); }
+.cherrie-number-input--block { width: 100%; }
+.cherrie-number-input__input::placeholder { color: var(--cherrie-text-3); }
+.cherrie-number-input__input:disabled { color: var(--cherrie-text-disabled); cursor: not-allowed; }
+.cherrie-number-input__unit { flex: none; display: flex; align-items: center; padding-right: var(--cherrie-space-12); font: 400 var(--cherrie-type-title-size)/var(--cherrie-type-title-line) var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+.cherrie-number-input--sm .cherrie-number-input__unit { font-size: var(--cherrie-type-body-sm-size); }
+.cherrie-number-input:has(.cherrie-number-input__input:disabled) .cherrie-number-input__unit { color: var(--cherrie-text-disabled); }
 
-.ui-number-input__btn {
+.cherrie-number-input__btn {
   flex: none; display: grid; place-items: center; width: calc(var(--_h) - 2px); padding: 0; margin: 0;
-  border: 0; background: transparent; color: var(--text-2); cursor: pointer;
-  transition: background-color var(--duration-quick) var(--ease-smooth-out);
+  border: 0; background: transparent; color: var(--cherrie-text-2); cursor: pointer;
+  transition: background-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out);
 }
-.ui-number-input__minus { border-right: 1px solid var(--border); }
-.ui-number-input__plus { border-left: 1px solid var(--border); }
-.ui-number-input__btn svg { width: var(--icon-sm); height: var(--icon-sm); }
+.cherrie-number-input__minus { border-right: 1px solid var(--cherrie-border); }
+.cherrie-number-input__plus { border-left: 1px solid var(--cherrie-border); }
+.cherrie-number-input__btn svg { width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); }
 @media (hover: hover) {
-  .ui-number-input__btn:hover { background: var(--surface-hover); color: var(--text); }
+  .cherrie-number-input__btn:hover { background: var(--cherrie-surface-hover); color: var(--cherrie-text); }
 }
-.ui-number-input__btn:active { background: var(--surface-pressed); }
-.ui-number-input__btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
-.ui-number-input__btn:disabled { background: var(--surface-sunken); color: var(--text-disabled); cursor: not-allowed; }
-/* 손가락 화면·좁은 폭(600px 미만): 작은 변형(--sm)도 44px 다. 작은 단추(ui-btn--sm)가 44px 로 커지는 규칙과 같다. 빼기·더하기 단추는 상자 높이를 채운다 */
-@media (pointer: coarse), (max-width: 599.98px) {
-  .ui-number-input--sm { --_h: 44px; }
+.cherrie-number-input__btn:active { background: var(--cherrie-surface-pressed); }
+.cherrie-number-input__btn:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: -2px; }
+.cherrie-number-input__btn:disabled { background: var(--cherrie-surface-sunken); color: var(--cherrie-text-disabled); cursor: not-allowed; }
+/* 손가락 화면·좁은 폭(640px 미만): 작은 변형(--sm)도 44px 다. 작은 단추(cherrie-btn--sm)가 44px 로 커지는 규칙과 같다. 빼기·더하기 단추는 상자 높이를 채운다 */
+@media (pointer: coarse), (max-width: 639.98px) {
+  .cherrie-number-input--sm { --_h: 44px; }
 }

@@ -1,20 +1,20 @@
 /* 배치 조립법 견본의 모양만 둔다(막대 높이 · 그림 자리 · 견본 판의 크기). 배치 규칙(격자 · 칸 · 여백 식 · 붙기 · 폭 조건)은 없다 —
-   배치는 영역 틀(ui-frame) · 폭 선(ui-lines) · 흐름(ui-stack · ui-cluster) · 격자(ui-grid)의 마크업과 속성만으로 짠다 */
-@layer armatura, product;
+   배치는 영역 틀(cherrie-frame) · 폭 선(cherrie-lines) · 흐름(cherrie-stack · cherrie-cluster) · 격자(cherrie-grid)의 마크업과 속성만으로 짠다 */
+@layer cherrie, product;
 @layer product {
-  html, body { margin: 0; background: var(--bg); color: var(--text); }
-  /* 막대 한 줄: 높이는 bar 토큰. 붙는 자리(--inset-top)가 이 높이를 쓴다 */
-  .rc-bar { min-block-size: var(--bar); }
-  .rc-title { margin: 0; font: var(--type-heading-3); font-weight: 600; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+  html, body { margin: 0; background: var(--cherrie-bg); color: var(--cherrie-text); }
+  /* 막대 한 줄: 높이는 bar 토큰. 붙는 자리(--cherrie-inset-top)가 이 높이를 쓴다 */
+  .rc-bar { min-block-size: var(--cherrie-bar); }
+  .rc-title { margin: 0; font: var(--cherrie-type-heading-3); font-weight: 600; letter-spacing: -0.01em; color: var(--cherrie-text); white-space: nowrap; }
   /* 편집기 캔버스의 문서 판: A4 비율 */
-  .rc-canvas { background: var(--surface-sunken); }
-  .rc-sheet { inline-size: min(420px, 100%); aspect-ratio: 210 / 297; margin-inline: auto; background: var(--surface); box-shadow: var(--shadow-md); }
+  .rc-canvas { background: var(--cherrie-surface-sunken); }
+  .rc-sheet { inline-size: min(420px, 100%); aspect-ratio: 210 / 297; margin-inline: auto; background: var(--cherrie-surface); box-shadow: var(--cherrie-shadow-md); }
   /* 차트 자리 */
-  .rc-chart { block-size: 200px; border-radius: var(--radius-md); background: var(--surface-sunken); }
+  .rc-chart { block-size: 200px; border-radius: var(--cherrie-radius-md); background: var(--cherrie-surface-sunken); }
   /* 전체 화면에 가까운 대화상자: 상자 크기만 정하고 안쪽 배치는 영역 틀이 한다 */
   .rc-dialog { inline-size: min(1100px, 100%); block-size: min(760px, 100%); padding: 0; overflow: hidden; }
 }
 @layer product {
   /* 입력 칸 아래 안내 한 줄: 아래 여백만 둔다 */
-  .rc-note { margin: 0; padding-block: var(--space-8) var(--space-12); }
+  .rc-note { margin: 0; padding-block: var(--cherrie-space-8) var(--cherrie-space-12); }
 }

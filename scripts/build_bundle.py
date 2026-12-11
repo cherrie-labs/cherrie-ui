@@ -1,5 +1,5 @@
-"""src/css/*.css → components/bundle.css, src/js/*.js → components/bundle.js.
-파일 이름 순서로 잇는다. 00- 은 맨 앞, zz- 는 맨 뒤다."""
+"""src/css/*.css → components/bundle.css, src/js/*.js 와 헤드리스 조각 → components/bundle.js.
+CSS 와 src/js 는 파일 이름 순서로 잇는다. 00- 은 맨 앞, zz- 는 맨 뒤다. 헤드리스 조각(js_sources.py)은 그 뒤에 의존 차례로 잇는다."""
 import json
 import re
 import sys
@@ -8,11 +8,12 @@ from build_catalog import build as build_catalog, ordered_names
 from build_icons import generate as build_icons
 from build_type_specimen import build as build_type_specimen
 from check_vars import check as check_vars
+from js_sources import js_names, js_text
 from tokens_lib import ROOT
 
 SRC = ROOT / "src"
 OUT = ROOT / "components"
-NAMESPACE = "Armatura"
+NAMESPACE = "Cherrie"
 
 
 def css_text():
@@ -22,11 +23,11 @@ def css_text():
         parts.append(f"/* ── {f.name} ── */\n" + f.read_text().strip())
     body = "\n\n".join(parts)
     head = (
-        "/* Armatura — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.\n"
-        "   값은 전부 tokens.css 의 변수에서 온다. 전부 @layer armatura 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.\n"
-        "   제품 쪽 순서 선언 예: @layer armatura, product; */\n"
+        "/* Cherrie — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.\n"
+        "   값은 전부 tokens.css 의 변수에서 온다. 전부 @layer cherrie 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.\n"
+        "   제품 쪽 순서 선언 예: @layer cherrie, product; */\n"
     )
-    text = head + "@layer armatura {\n\n" + body + "\n\n} /* @layer armatura */\n"
+    text = head + "@layer cherrie {\n\n" + body + "\n\n} /* @layer cherrie */\n"
     if re.search(r"</style", text, re.I):
         sys.exit("bundle.css 에 </style 이 있다")
     return text
@@ -43,10 +44,10 @@ def build_js():
     comps = ordered_names()  # 목록 카드 → 묶음 순 → 이름 순(페이지 표시 순서)
     header = {"format": 4, "namespace": NAMESPACE, "components": [{"name": c} for c in comps]}
     parts = []
-    for f in sorted((SRC / "js").glob("*.js")):
-        parts.append(f"/* ── {f.name} ── */\n" + f.read_text().strip())
+    for name in js_names():  # src/js 다음에 헤드리스 조각(js_sources.py)
+        parts.append(f"/* ── {name} ── */\n" + js_text(name).strip())
     text = "/* @ds-bundle: " + json.dumps(header, ensure_ascii=False) + " */\n" \
-        "/* Armatura — 컴포넌트 행동. src/js 에서 만든다 — 이 파일을 고치지 않는다. */\n" \
+        "/* Cherrie — 컴포넌트 행동. src/js 와 헤드리스 코어(src/headless·src/design·src/classic)에서 만든다 — 이 파일을 고치지 않는다. */\n" \
         + "\n\n".join(parts) + "\n"
     if re.search(r"</script|<!--", text, re.I):
         sys.exit("bundle.js 에 </script 나 <!-- 가 있다")

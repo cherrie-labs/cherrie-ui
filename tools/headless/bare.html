@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Cherrie 헤드리스 — 클래스 없는 맨 쪽</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 디자인 CSS 도, class 속성도 없다. 헤드리스가 role·네이티브 요소·data-cherrie-part 만으로 붙는지 본다.
+     모양은 헤드리스가 내는 상태 속성만 읽는 몇 줄(Tailwind 사용자가 data-open: 등으로 쓰는 자리)뿐이다. -->
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 24px; display: grid; gap: 24px; justify-items: start; }
+  dialog[data-closing] { opacity: .5; }
+  [role="option"][data-highlighted] { background: #ddd; }
+  [role="option"][data-disabled] { color: #999; }
+  [role="listbox"] { margin: 0; padding: 4px; border: 1px solid #888; min-width: 200px; }
+  [role="menu"] { margin: 0; padding: 4px; border: 1px solid #888; }
+  [role="menu"] [data-highlighted] { outline: 2px solid; }
+</style>
+<!-- 디자인 접착(glue.js)도 싣지 않는다: 만들어 넣은 요소에도 클래스가 붙지 않는다 -->
+<script type="module">
+  import { specs } from "../../src/headless/core/index.js";
+  import { start } from "../../src/headless/vanilla/index.js";
+  window.CherrieHeadless = start(specs);
+  document.documentElement.setAttribute("data-headless-ready", "");
+</script>
+</head>
+<body>
+  <section>
+    <button type="button" id="bare-open" data-cherrie-open="bare-dlg">대화상자 열기</button>
+    <dialog id="bare-dlg" data-cherrie="dialog" aria-labelledby="bare-dlg-t">
+      <h2 id="bare-dlg-t">이름 바꾸기</h2>
+      <button type="button" data-cherrie-close data-cherrie-part="close" aria-label="닫기">×</button>
+      <div data-cherrie-part="body"><label>새 이름 <input id="bare-name" value="보고서"></label></div>
+      <div data-cherrie-part="footer"><button type="button" data-cherrie-close>취소</button> <button type="button" data-cherrie-close>저장</button></div>
+    </dialog>
+  </section>
+
+  <section>
+    <button type="button" id="bare-alert-open" data-cherrie-open="bare-alert">삭제</button>
+    <dialog id="bare-alert" data-cherrie="dialog" role="alertdialog" aria-labelledby="bare-alert-t">
+      <h2 id="bare-alert-t">삭제할까요?</h2>
+      <p><a href="#help">도움말</a></p>
+      <div data-cherrie-part="footer"><button type="button" data-cherrie-close id="bare-alert-cancel" data-cherrie-part="cancel">취소</button> <button type="button" data-cherrie-close>삭제</button></div>
+    </dialog>
+  </section>
+
+  <section>
+    <button type="button" id="bare-drawer-open" data-cherrie-open="bare-drawer">서랍 열기</button>
+    <dialog id="bare-drawer" data-cherrie="drawer" aria-labelledby="bare-drawer-t">
+      <section data-cherrie-part="panel">
+        <div><h2 id="bare-drawer-t">설정</h2></div>
+        <div data-cherrie-part="body"><button type="button" data-cherrie-open="bare-drawer-2" id="bare-drawer-2-open">더 열기</button></div>
+      </section>
+    </dialog>
+    <dialog id="bare-drawer-2" data-cherrie="drawer" aria-labelledby="bare-drawer-2-t">
+      <section data-cherrie-part="panel">
+        <div><h2 id="bare-drawer-2-t">권한</h2></div>
+        <div data-cherrie-part="body"><button type="button" data-cherrie-close>완료</button></div>
+      </section>
+    </dialog>
+  </section>
+
+  <section>
+    <button type="button" id="bare-menu-btn" data-cherrie="menu" aria-controls="bare-menu">정렬</button>
+    <div id="bare-menu" popover>
+      <button type="button" role="menuitemradio" name="s" aria-checked="true" data-value="new">새것부터</button>
+      <button type="button" role="menuitemradio" name="s" aria-checked="false" data-value="old">옛것부터</button>
+      <button type="button" role="menuitem" disabled>꺼짐</button>
+      <button type="button" role="menuitemcheckbox" aria-checked="false" data-value="dir">폴더 먼저</button>
+    </div>
+    <output id="bare-menu-out"></output>
+  </section>
+
+  <section>
+    <label for="bare-cb">도시</label>
+    <div data-cherrie="combobox" data-name="city" id="bare-cb-root">
+      <div><input id="bare-cb" type="text"></div>
+      <select hidden>
+        <optgroup label="한국"><option value="seoul">서울</option><option value="busan">부산</option><option value="jeju" disabled>제주</option></optgroup>
+        <optgroup label="일본"><option value="tokyo">도쿄</option></optgroup>
+      </select>
+    </div>
+    <output id="bare-cb-out"></output>
+  </section>
+<script>
+document.addEventListener("cherrie-menu:select", e => { document.getElementById("bare-menu-out").textContent = e.detail.value; });
+document.addEventListener("cherrie-combobox:select", e => { document.getElementById("bare-cb-out").textContent = e.detail.value; });
+</script>
+</body>
+</html>

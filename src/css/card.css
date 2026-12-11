@@ -1,43 +1,43 @@
 /* Card — 안쪽 여백은 pad-box-block · pad-box-inline, 줄 사이는 gap-group 이다. 768px 미만에서는 세 밀도 모두 16 이다 */
 /* 세로 흐름: 같은 줄의 카드가 높이를 맞추면 발(__foot)·끝 줄(__end)이 바닥에 붙어 줄마다 선이 맞는다 */
-.ui-card { display: flex; flex-direction: column; gap: var(--gap-group); padding: var(--pad-box-block) var(--pad-box-inline); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); min-width: 0; }
-.ui-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.cherrie-card { display: flex; flex-direction: column; gap: var(--cherrie-gap-group); padding: var(--cherrie-pad-box-block) var(--cherrie-pad-box-inline); background: var(--cherrie-surface); border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); min-width: 0; }
+.cherrie-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--cherrie-space-12); }
 /* 카드 제목은 밀도 역할 heading-card(compact 14/20 · regular 15/24 · spacious 17/24, 600)다. 절 제목보다 작고 카드 본문보다 작지 않다 */
-.ui-card__title { margin: 0; font: var(--heading-card); color: var(--text); }
-.ui-card__meta { font: var(--type-body-sm); color: var(--text-3); }
-.ui-card__body { font: var(--copy-card); color: var(--text-2); }
+.cherrie-card__title { margin: 0; font: var(--cherrie-heading-card); color: var(--cherrie-text); }
+.cherrie-card__meta { font: var(--cherrie-type-body-sm); color: var(--cherrie-text-3); }
+.cherrie-card__body { font: var(--cherrie-copy-card); color: var(--cherrie-text-2); }
 /* 발 위 선은 카드 안의 선이라 옅은 border-subtle 이다. 바깥 테두리(border)보다 한 단계 옅다 */
-.ui-card__foot { display: flex; flex-wrap: wrap; gap: var(--space-8); justify-content: flex-end; padding-top: var(--space-12); border-top: 1px solid var(--border-subtle); }
-a.ui-card { color: inherit; text-decoration: none; }
+.cherrie-card__foot { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-8); justify-content: flex-end; padding-top: var(--cherrie-space-12); border-top: 1px solid var(--cherrie-border-subtle); }
+a.cherrie-card { color: inherit; text-decoration: none; }
 /* 누르면 동작하는 카드(추천 작업처럼 이동이 아닌 것)는 button 이다. 단추의 기본 글꼴·가운데 정렬을 카드 글로 되돌린다 */
-button.ui-card { inline-size: 100%; font: inherit; text-align: start; }
-.ui-card--interactive { cursor: pointer; text-decoration: none; color: inherit; transition: border-color var(--duration-quick) var(--ease-smooth-out), box-shadow var(--duration-quick) var(--ease-smooth-out); }
-@media (hover: hover) { .ui-card--interactive:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); } }
-.ui-card--interactive:active { scale: 0.99; box-shadow: none; }
-.ui-card--interactive[aria-current="true"], .ui-card--interactive[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
-.ui-card__foot, .ui-card__end { margin-top: auto; }
+button.cherrie-card { inline-size: 100%; font: inherit; text-align: start; }
+.cherrie-card--interactive { cursor: pointer; text-decoration: none; color: inherit; transition: border-color var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out), box-shadow var(--cherrie-duration-quick) var(--cherrie-ease-smooth-out); }
+@media (hover: hover) { .cherrie-card--interactive:hover { border-color: var(--cherrie-border-strong); box-shadow: var(--cherrie-shadow-sm); } }
+.cherrie-card--interactive:active { scale: 0.99; box-shadow: none; }
+.cherrie-card--interactive[aria-current="true"], .cherrie-card--interactive[aria-selected="true"] { border-color: var(--cherrie-accent); background: var(--cherrie-accent-soft); }
+.cherrie-card__foot, .cherrie-card__end { margin-top: auto; }
 /* 촘촘한 카드: 대시보드처럼 작은 카드가 여럿 놓이는 자리. 위아래 여백을 좌우보다 작게, 글자를 한 단계 작게 */
 /* 좌우 여백은 보통 카드와 같은 pad-box-inline 이라 한 열에 쌓아도 글자 시작선이 같다(768px 미만 16) */
-.ui-card--compact { gap: var(--space-8); padding: var(--space-16) var(--pad-box-inline); }
-.ui-card--compact .ui-card__title { font-size: var(--type-title-size); line-height: var(--type-title-line); }
-.ui-card--compact .ui-card__body { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-line); }
-.ui-card--compact .ui-card__foot { padding-top: var(--space-8); }
-.ui-card--sunken { background: var(--surface-sunken); border-color: transparent; }
+.cherrie-card--compact { gap: var(--cherrie-space-8); padding: var(--cherrie-space-16) var(--cherrie-pad-box-inline); }
+.cherrie-card--compact .cherrie-card__title { font-size: var(--cherrie-type-title-size); line-height: var(--cherrie-type-title-line); }
+.cherrie-card--compact .cherrie-card__body { font-size: var(--cherrie-type-body-sm-size); line-height: var(--cherrie-type-body-sm-line); }
+.cherrie-card--compact .cherrie-card__foot { padding-top: var(--cherrie-space-8); }
+.cherrie-card--sunken { background: var(--cherrie-surface-sunken); border-color: transparent; }
 
-/* 상품 카드(.ui-card--product): 테두리·여백 없이 사진이 폭 전체를 쓰는 정사각이고, 아래에 이름·설명·가격이 한 줄씩 온다.
+/* 상품 카드(.cherrie-card--product): 테두리·여백 없이 사진이 폭 전체를 쓰는 정사각이고, 아래에 이름·설명·가격이 한 줄씩 온다.
    열 수는 카드가 아니라 감싸는 격자가 정한다. 390px 2열 격자에서 사진은 약 170px 정사각이다 */
-.ui-card--product { gap: var(--space-8); padding: 0; border: 0; background: none; }
-.ui-card--product > * { margin: 0; }
-/* 사진은 img 를 바로 두거나 AspectRatio(.ui-aspect)로 감싼다. 어느 쪽이든 1:1 로 맞춘다 */
-.ui-card--product > img, .ui-card--product > .ui-aspect {
-  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-lg); background: var(--surface-sunken);
+.cherrie-card--product { gap: var(--cherrie-space-8); padding: 0; border: 0; background: none; }
+.cherrie-card--product > * { margin: 0; }
+/* 사진은 img 를 바로 두거나 AspectRatio(.cherrie-aspect)로 감싼다. 어느 쪽이든 1:1 로 맞춘다 */
+.cherrie-card--product > img, .cherrie-card--product > .cherrie-aspect {
+  display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--cherrie-radius-lg); background: var(--cherrie-surface-sunken);
 }
-.ui-card--product > .ui-aspect { display: grid; --_ratio: 1 / 1; }
-.ui-card--product .ui-card__title { font: var(--type-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ui-card--product .ui-card__body { font: var(--type-body-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ui-card__price { font: var(--type-title); font-variant-numeric: tabular-nums; color: var(--text); }
+.cherrie-card--product > .cherrie-aspect { display: grid; --_ratio: 1 / 1; }
+.cherrie-card--product .cherrie-card__title { font: var(--cherrie-type-title); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cherrie-card--product .cherrie-card__body { font: var(--cherrie-type-body-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cherrie-card__price { font: var(--cherrie-type-title); font-variant-numeric: tabular-nums; color: var(--cherrie-text); }
 /* 눌리는 상품 카드는 테두리·그림자 대신 사진만 살짝 어두워진다 */
 @media (hover: hover) {
-  .ui-card--product.ui-card--interactive:hover { box-shadow: none; }
-  .ui-card--product.ui-card--interactive:hover > :is(img, .ui-aspect) { filter: brightness(0.96); }
+  .cherrie-card--product.cherrie-card--interactive:hover { box-shadow: none; }
+  .cherrie-card--product.cherrie-card--interactive:hover > :is(img, .cherrie-aspect) { filter: brightness(0.96); }
 }

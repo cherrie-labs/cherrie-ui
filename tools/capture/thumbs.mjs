@@ -14,7 +14,7 @@
 // 템플릿(미리보기 1행 group="Templates")은 한 화면 전체다. 1200×750 화면으로 열고, 그 가운데 576×360(16:10) 창만 880×550 JPEG 로 찍는다.
 //    화면 전체를 줄이면 문서 사이트 템플릿 카드(썸네일 폭 292~398px)에서 원래 크기의 0.27배가 되어 글자가 뭉개진다.
 //    576px 창이면 가장 좁은 카드(700px 화면의 292px)에서도 0.5배 이상이다.
-//    창 자리는 글자·그림이 그려진 범위로 정한다. 앱 틀(AppShell) 견본은 본문 칸(ui-app-shell__main)만, 나머지는 쪽 전체를 잰다. 범위가 창보다 좁으면 범위 가운데에, 넓으면 범위 왼쪽 위에 둔다.
+//    창 자리는 글자·그림이 그려진 범위로 정한다. 앱 틀(AppShell) 견본은 본문 칸(cherrie-app-shell__main)만, 나머지는 쪽 전체를 잰다. 범위가 창보다 좁으면 범위 가운데에, 넓으면 범위 왼쪽 위에 둔다.
 //    가운데 덩어리 하나인 견본(로그인·오류·빈 화면)도 빈 면이 아니라 그 덩어리가 찍힌다.
 // --check 는 찍지 않고 결과 폴더의 파일만 본다: 컴포넌트마다 두 장이 있는지, 크기가 맞는지, 빈 썸네일이 없는지.
 // 결과: components/Catalog/thumbs/<이름>-light.jpg · <이름>-dark.jpg
@@ -37,11 +37,11 @@ const TPL = { layout: 1200, viewH: 750, crop: [576, 360], pad: 24, w: 880, h: 55
 // 썸네일을 찍기 전에 할 일: 열리는 것은 연다. 값은 [누를 선택자, 동작]. hover 는 포인터를 올리고, right 는 오른쪽 단추로 누른다
 const OPEN = {
   // Dialog 는 여는 단추가 둘(삭제 확인 · 거의 화면 전체)이라 삭제 확인 단추를 골라 연다
-  Dialog: ['[data-ui-open="dlg"]'], Drawer: ['[data-ui-open]'], BottomSheet: ['[data-ui-open]'],
-  Menu: ['[data-ui="menu"]'], Popover: ['[data-ui="popover"]'], CommandPalette: ['[data-ui-open], [data-command-open], button'],
-  Toast: ['[data-ui-toast]'], Combobox: ['input[role="combobox"]'], DateInput: ['.ui-date-input__toggle, .ui-date-input button:not([hidden]):not(.ui-date-input__clear)'],
-  Tooltip: ['[data-ui="tooltip"]', 'hover'], HoverCard: ['[data-ui="hover-card"]', 'hover'],
-  ContextMenu: ['[data-ui~="context-menu"] [data-context-menu], [data-ui~="context-menu"]', 'right'],
+  Dialog: ['[data-cherrie-open="dlg"]'], Drawer: ['[data-cherrie-open]'], BottomSheet: ['[data-cherrie-open]'],
+  Menu: ['[data-cherrie="menu"]'], Popover: ['[data-cherrie="popover"]'], CommandPalette: ['[data-cherrie-open], [data-command-open], button'],
+  Toast: ['[data-cherrie-toast]'], Combobox: ['input[role="combobox"]'], DateInput: ['.cherrie-date-input__toggle, .cherrie-date-input button:not([hidden]):not(.cherrie-date-input__clear)'],
+  Tooltip: ['[data-cherrie="tooltip"]', 'hover'], HoverCard: ['[data-cherrie="hover-card"]', 'hover'],
+  ContextMenu: ['[data-cherrie~="context-menu"] [data-context-menu], [data-cherrie~="context-menu"]', 'right'],
 };
 // 자동으로 잰 영역이 카드에서 읽히지 않는 부품은 찍을 영역을 손으로 정한다(예외 표).
 //   sel: 영역으로 삼을 요소들(합친 범위). maxW·maxH: 폭·높이를 이만큼으로 자른다(왼쪽·위를 남긴다).
@@ -53,20 +53,20 @@ const REGION = {
   // 아이콘 타일 다섯 열·네 줄만 찍어 타일 글자가 읽히게 한다(여백 4px 로 여섯째 열이 끝에 걸리지 않게)
   Icon: { sel: '[data-example="들인 아이콘"]', maxW: 560, maxH: 272, pad: 4 },
   // 오른쪽 아래에 뜬 대화창의 머리와 첫 안내만 찍는다(왼쪽 빈 쪽을 뺀다)
-  ChatPanel: { sel: '.ui-chat-panel__head, .ui-chat__intro' },
+  ChatPanel: { sel: '.cherrie-chat-panel__head, .cherrie-chat__intro' },
   // 사이드를 빼고 상단 막대 · 작업 기록 · 문서 칸의 위쪽을 찍는다(1280px 폭에서 셋이 나란하다). 여백 0 — 여백을 두면 영역 왼쪽 끝이 사이드 글자에 걸려 사이드까지 넓어진다
-  TemplateAgentWork: { sel: '.ui-app-shell__top, .ui-app-shell__main, .ui-app-shell__detail', maxH: 600, pad: 0 },
+  TemplateAgentWork: { sel: '.cherrie-app-shell__top, .cherrie-app-shell__main, .cherrie-app-shell__detail', maxH: 600, pad: 0 },
   // 휴대폰 틀 바닥에 붙은 단추 줄과 그 위 몇 줄을 찍는다
-  ActionBar: { sel: '[data-example^="390px"] .ui-app-shell', maxH: 250, bottom: true },
+  ActionBar: { sel: '[data-example^="390px"] .cherrie-app-shell', maxH: 250, bottom: true },
   // 단계 이름표 열과 함께 큰 단계 세 개를 견주어 찍는다
   Typography: { sel: '[data-example="display"], [data-example="heading-1"], [data-example="heading-2"]' },
   // 첫 예시(그림 두 틀과 캡션)만 찍는다. 자동 영역은 아래 예시까지 넣으려고 폭을 줄여 그림 틀의 오른쪽 끝을 잘랐다
-  DoDont: { sel: '[data-example="예시와 설명"] .ui-do-dont' },
+  DoDont: { sel: '[data-example="예시와 설명"] .cherrie-do-dont' },
 };
 // 찍기 전에 누를 단추(겹침 층을 여는 것이 아닌 준비 동작). AspectRatio 는 키가 낮은 21:9 로 바꿔 상자가 영역에 다 들어오게 한다
 const PLAIN = new Set(['Dialog']);
 const PREP = { AspectRatio: '[data-ratio="21-9"]' };
-// 화면 견본(템플릿)은 화면 위쪽이 읽히게 찍는다. 처음 열 때 대화 바닥으로 내려가는 견본은 대화 목록([data-ui="chat"])을 맨 위로 올린다
+// 화면 견본(템플릿)은 화면 위쪽이 읽히게 찍는다. 처음 열 때 대화 바닥으로 내려가는 견본은 대화 목록([data-cherrie="chat"])을 맨 위로 올린다
 const TOP = new Set(['TemplateChat', 'TemplateAgentWork']);
 // 820px 이 아닌 폭으로 찍을 부품. TemplateAgentWork 는 앱 틀이 1024px 이상일 때만 문서 칸이 기록 옆에 열린다(이 견본의 핵심 구성)
 const LAYOUT_W = { TemplateAgentWork: 1280 };
@@ -166,7 +166,7 @@ async function load(page, name, theme) {
   await loadImages(page);
   if (WAIT[name]) await page.waitForTimeout(WAIT[name]);
   if (TOP.has(name)) {
-    await page.evaluate(() => { for (const el of document.querySelectorAll('[data-ui="chat"]')) { el.style.scrollBehavior = 'auto'; el.scrollTop = 0; } });
+    await page.evaluate(() => { for (const el of document.querySelectorAll('[data-cherrie="chat"]')) { el.style.scrollBehavior = 'auto'; el.scrollTop = 0; } });
     await page.waitForTimeout(100);
   }
   if (PREP[name]) {
@@ -196,7 +196,7 @@ async function load(page, name, theme) {
 function contentBox(region) {
   const vis = (el) => { const s = getComputedStyle(el); const r = el.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0 && r.width > 4 && r.height > 4; };
   // 열린 층: <dialog open> 안의 패널, 떠 있는 층(:popover-open), 토스트, 보이는 말풍선. 닫힌 dialog·popover 는 display:none 이라 vis() 가 거른다
-  const SEL = '.ui-dialog, .ui-drawer, .ui-bottom-sheet__panel, .ui-command-palette__panel, .ui-mobile-menu__panel, .ui-menu, .ui-popover, .ui-hover-card, .ui-toast, .ui-listbox, .ui-calendar, .ui-tooltip';
+  const SEL = '.cherrie-dialog, .cherrie-drawer, .cherrie-bottom-sheet__panel, .cherrie-command-palette__panel, .cherrie-mobile-menu__panel, .cherrie-menu, .cherrie-popover, .cherrie-hover-card, .cherrie-toast, .cherrie-listbox, .cherrie-calendar, .cherrie-tooltip';
   const shown = (el) => { const host = el.closest('dialog, [popover]'); return !host || host.matches('dialog[open], :popover-open'); };
   const overlay = [...document.querySelectorAll(SEL)].find((el) => vis(el) && shown(el) && !el.closest('[hidden]'));
   const union = (rects) => {
@@ -206,7 +206,7 @@ function contentBox(region) {
   };
   if (overlay && !region) {
     // 말풍선·호버 카드는 띄운 요소(앵커)와 함께 찍는다
-    const anchor = overlay.matches('.ui-tooltip, .ui-hover-card') ? overlay.parentElement : null;
+    const anchor = overlay.matches('.cherrie-tooltip, .cherrie-hover-card') ? overlay.parentElement : null;
     return Object.assign(union([overlay, anchor].filter(Boolean).map((e) => e.getBoundingClientRect())), { overlay: true });
   }
   // 그려진 것: 글자 줄, 그림·입력 요소, 바탕·테두리·그림자가 있는 상자
@@ -235,10 +235,10 @@ function contentBox(region) {
     walk(top);
     return rects;
   };
-  // 맨 바깥 ui- 요소들(다른 ui- 요소 안에 들어 있지 않은 것). sr-only 는 뺀다
-  const tops = [...document.body.querySelectorAll('[class*="ui-"]')].filter((el) => {
-    if (el.classList.contains('ui-sr-only') || !vis(el)) return false;
-    const p = el.parentElement && el.parentElement.closest('[class*="ui-"]');
+  // 맨 바깥 cherrie- 요소들(다른 cherrie- 요소 안에 들어 있지 않은 것). sr-only 는 뺀다
+  const tops = [...document.body.querySelectorAll('[class*="cherrie-"]')].filter((el) => {
+    if (el.classList.contains('cherrie-sr-only') || !vis(el)) return false;
+    const p = el.parentElement && el.parentElement.closest('[class*="cherrie-"]');
     return !p || p === document.body;
   });
   if (region) {
@@ -307,17 +307,17 @@ function settleEdges({ crop, layout, ratio, hide, overlay, page }) {
   // 아래 끝: 숨길 수 없는 것(키 40px 넘는 요소의 글자 줄, 그림·조작 요소, 타일)이 걸리면 영역 높이를 그 위에서 끊는다.
   // 끊을 줄 바로 위에 이름표·예시 제목만 남으면 그 위로 한 번 더 올린다. 높이가 60% 밑으로 줄면 끊지 않고 잘림으로 센다
   const hideable = (p) => p.text && p.el.getBoundingClientRect().height <= 40;
-  // 아래 끝에 걸린 입력 칸 묶음(.ui-field, 키 160px 이하)은 이름표·도움말까지 통째로 숨긴다(이름표만 남지 않게)
+  // 아래 끝에 걸린 입력 칸 묶음(.cherrie-field, 키 160px 이하)은 이름표·도움말까지 통째로 숨긴다(이름표만 남지 않게)
   const fieldCut = () => {
     const h = w / ratio, set = new Set();
-    for (const f of document.querySelectorAll('.ui-field')) {
+    for (const f of document.querySelectorAll('.cherrie-field')) {
       const r = f.getBoundingClientRect(), top = r.top + scrollY, bottom = r.bottom + scrollY;
       if (r.height > 0 && r.height <= 160 && top > y && top < y + h && bottom > y + h + 0.5 && r.right > x && r.left < x + w) set.add(f);
     }
     return set;
   };
   const inCut = (p, set) => [...set].some((f) => f.contains(p.el));
-  const LABEL = 'label, legend, .ui-field__label, .pv-cap, .pv-group';
+  const LABEL = 'label, legend, .cherrie-field__label, .pv-cap, .pv-group';
   const h0 = w / ratio;
   // 열린 겹침 층은 층 전체가 들어오게 잡았으므로 높이를 끊지 않는다.
   // 화면 한 장짜리 미리보기(@dsCard … page, 템플릿)도 끊지 않는다: 화면 위쪽을 찍으면 아래 끝은 늘 내용 중간이고,
@@ -382,7 +382,7 @@ function settleEdges({ crop, layout, ratio, hide, overlay, page }) {
 
 // 템플릿 썸네일 창: 글자·그림·입력 칸이 그려진 범위(화면 안만)를 재서 창 자리를 고른다. 앱 틀 견본은 옆 탐색이 아니라 본문 칸을 찍는다
 function templateWindow({ layout, viewH, crop: [cw, ch], pad }) {
-  const scope = document.querySelector('.ui-app-shell__main') || document.body;
+  const scope = document.querySelector('.cherrie-app-shell__main') || document.body;
   const box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
   const take = (r) => {
     if (r.width < 1 || r.height < 1 || r.right <= 0 || r.bottom <= 0 || r.left >= layout || r.top >= viewH) return;
@@ -396,7 +396,7 @@ function templateWindow({ layout, viewH, crop: [cw, ch], pad }) {
     range.selectNodeContents(n);
     for (const r of range.getClientRects()) take(r);
   }
-  scope.querySelectorAll('img, svg, canvas, input, select, textarea, button, .ui-icon').forEach((el) => take(el.getBoundingClientRect()));
+  scope.querySelectorAll('img, svg, canvas, input, select, textarea, button, .cherrie-icon').forEach((el) => take(el.getBoundingClientRect()));
   if (box.l === Infinity) return { x: 0, y: 0, width: cw, height: ch };
   const place = (lo, hi, size, limit) => {
     const at = hi - lo <= size - 2 * pad ? (lo + hi) / 2 - size / 2 : lo - pad;

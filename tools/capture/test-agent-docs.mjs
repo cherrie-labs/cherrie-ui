@@ -4,7 +4,7 @@
 // 규칙과 파일이 어긋나면 에이전트가 없는 파일을 열거나 다른 부품의 문서를 읽는다. 본다:
 // - 짝 문서 수 = 문서 사이트 쪽 수(탐색의 쪽 + 컴포넌트 상세 + 템플릿 상세 + 샘플 사이트 설명). 남는 파일도 모자란 파일도 없다.
 // - 쪽마다 주소 규칙(아래 pairOf, agents.py 와 따로 쓴 것)으로 구한 짝 문서가 있다.
-// - 짝 문서 · llms.txt · AGENTS.md · SKILL.md 의 공개 주소(https://yjun1806.github.io/armatura/…) 링크가 모두 저장소의 실제 파일을 가리킨다. 짝 문서끼리는 절대 주소다(상대 링크 0).
+// - 짝 문서 · llms.txt · AGENTS.md · SKILL.md 의 공개 주소(https://cherrie-labs.github.io/cherrie-ui/…) 링크가 모두 저장소의 실제 파일을 가리킨다. 짝 문서끼리는 절대 주소다(상대 링크 0).
 // - 쪽 HTML <head> 의 rel="alternate" type="text/markdown" 링크가 그 쪽의 짝 문서이고, file:// 로 연 쪽 머리의 「에이전트용 문서」가 실제 파일로 간다.
 // - 문서 사이트 폴더의 HTML 파일마다(theme-preview.html 처럼 탐색에 없는 쪽 포함) 주소 규칙이 가리키는 짝 문서가 있다.
 // - 부품 미리보기(components/<이름>/preview.html) · 샘플 사이트의 쪽 · 저장소 첫 주소 · 샘플 묶음 첫 주소의 <head> 링크가 주소 규칙과 같은 짝 문서다.
@@ -21,14 +21,14 @@ import { launchBrowser } from './browser.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const SYS = 'examples/sample-site/system';
 const site = path.join(root, SYS);
-const PUBLIC = 'https://yjun1806.github.io/armatura/';
+const PUBLIC = 'https://cherrie-labs.github.io/cherrie-ui/';
 let checks = 0;
 
 const ctx = { window: {} };
 vm.runInNewContext(await fs.readFile(path.join(site, 'assets/data.js'), 'utf8'), ctx);
 const data = ctx.window.SystemData;
 
-// 주소 규칙(AGENTS.md 표): 받은 주소(system 기준 상대 주소, 또는 공개 주소 https://yjun1806.github.io/armatura/…) → 짝 문서(system 기준)
+// 주소 규칙(AGENTS.md 표): 받은 주소(system 기준 상대 주소, 또는 공개 주소 https://cherrie-labs.github.io/cherrie-ui/…) → 짝 문서(system 기준)
 const tpl = name => name.startsWith('Template') && name.length > 8 ? `agents/templates/${name.slice(8)}.md` : `agents/components/${name}.md`;
 function pairOf(url) {
   const u = new URL(url, PUBLIC + SYS + '/');
@@ -89,9 +89,9 @@ function repoPath(url) {
   const rel = decodeURIComponent(url.slice(PUBLIC.length).split(/[?#]/)[0]);
   return path.join(root, rel);
 }
-const URL_RE = /https:\/\/yjun1806\.github\.io\/armatura\/[^\s)"'`<>|,]*/g;
+const URL_RE = /https:\/\/cherrie-labs\.github\.io\/cherrie-ui\/[^\s)"'`<>|,]*/g;
 // 주소 바로 뒤에 한글 조사가 붙으면(「…md를」) 에이전트가 조사까지 주소로 읽는다. 글 속 주소는 <…>·[…](…)·띄어쓰기로 끊는다
-const GLUED = /https:\/\/yjun1806\.github\.io\/armatura\/[^\s)"'`<>|,]*[가-힣]/g;
+const GLUED = /https:\/\/cherrie-labs\.github\.io\/cherrie-ui\/[^\s)"'`<>|,]*[가-힣]/g;
 function brokenLinks(text) {
   const bad = [];
   for (const m of text.matchAll(URL_RE)) {
@@ -107,7 +107,7 @@ function brokenLinks(text) {
 }
 // 음성 · 양성: 없는 파일은 잡고, 있는 파일은 넘긴다
 assert.deepEqual(brokenLinks(`[x](${PUBLIC}components/NoSuchPart/README.md)`), [`${PUBLIC}components/NoSuchPart/README.md`], '링크 검사가 없는 파일을 잡는다');
-assert.deepEqual(brokenLinks(`[x](${PUBLIC}components/Button/README.md) ${PUBLIC}dist/armatura.css.`), [], '링크 검사가 있는 파일을 넘긴다');
+assert.deepEqual(brokenLinks(`[x](${PUBLIC}components/Button/README.md) ${PUBLIC}dist/cherrie.css.`), [], '링크 검사가 있는 파일을 넘긴다');
 assert.deepEqual(brokenLinks(`<${PUBLIC}components/>`), [`${PUBLIC}components/`], '링크 검사가 index.html 없는 폴더 주소를 잡는다');
 assert.deepEqual(brokenLinks(`<${PUBLIC}${SYS}/> <${PUBLIC}>`), [], '링크 검사가 index.html 있는 폴더 주소를 넘긴다');
 checks += 4;
@@ -133,7 +133,7 @@ const llms = await fs.readFile(path.join(root, 'llms.txt'), 'utf8');
 assert.equal(await fs.readFile(path.join(site, 'llms.txt'), 'utf8'), llms, '문서 사이트 폴더의 llms.txt 가 루트와 같다');
 const listed = llms.split('\n').filter(l => l.startsWith('- [')).map(l => (l.match(/\]\(([^)]+)\)/) || [])[1]);
 for (const f of files) assert.equal(listed.filter(u => u === `${PUBLIC}${SYS}/${f}`).length, 1, `llms.txt 목록이 ${f} 를 한 번 싣는다`);
-for (const f of ['llms.txt', 'AGENTS.md', 'skills/armatura/SKILL.md', 'README.md']) {
+for (const f of ['llms.txt', 'AGENTS.md', 'skills/cherrie/SKILL.md', 'README.md']) {
   const text = await fs.readFile(path.join(root, f), 'utf8');
   assert.deepEqual(brokenLinks(text), [], `${f}: 공개 주소 링크가 모두 실제 파일`);
   if (f !== 'README.md' && f !== 'llms.txt') assert.ok(text.includes('`…/system/agents/templates/<이름>.md`'), `${f}: 주소 규칙 표`);
@@ -155,7 +155,7 @@ for (const f of htmls) {
   }
   if (f !== 'component.html') assert.equal(alts.find(a => !a[2])[1], pairOf(f), `${f}: 기본 짝 문서`);
   assert.ok(/<link rel="alternate" type="text\/plain" href="\.\.\/\.\.\/\.\.\/llms\.txt"/.test(head) && existsSync(path.join(site, '../../../llms.txt')), `${f}: llms.txt 링크`);
-  assert.ok(/<noscript><p class="ui-page-header__meta">이 쪽은 스크립트로 그린다/.test(text), `${f}: 스크립트 없이 읽는 도구를 위한 안내`);
+  assert.ok(/<noscript><p class="cherrie-page-header__meta">이 쪽은 스크립트로 그린다/.test(text), `${f}: 스크립트 없이 읽는 도구를 위한 안내`);
   if (f === 'component.html') assert.equal(alts.filter(a => a[2]).length, data.components.length + data.templates.length, 'component.html: 이름마다 한 줄');
   if (f === 'templates.html') assert.equal(alts.filter(a => a[2]).length, data.templates.length, 'templates.html: 보기 창이 쓸 템플릿마다 한 줄');
   checks += 4;
@@ -208,9 +208,9 @@ try {
     const page = await c.newPage();
     const [file, q] = url.split('?');
     await page.goto(pathToFileURL(path.join(site, file)).href + (q ? `?${q}` : ''), { waitUntil: 'load' });
-    await page.waitForFunction(() => !document.querySelector('#view .ui-skeleton'), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForFunction(() => !document.querySelector('#view .cherrie-skeleton'), null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(300);
-    const got = await page.evaluate(() => [...document.querySelectorAll('.ui-page-header .app-agent-link')].map(a => ({ href: a.href, text: a.textContent })));
+    const got = await page.evaluate(() => [...document.querySelectorAll('.cherrie-page-header .app-agent-link')].map(a => ({ href: a.href, text: a.textContent })));
     if (!want) assert.deepEqual(got, [], `${url}: 없는 컴포넌트에는 링크가 없다`);
     else {
       assert.equal(got.length, 1, `${url}: 쪽 머리에 「에이전트용 문서」 하나`);

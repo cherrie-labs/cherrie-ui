@@ -9,76 +9,76 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-body { margin: 0; padding: var(--space-16); background: var(--bg); }
-.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-.pv-set { display: grid; gap: var(--space-8); }
-.pv-col { display: grid; gap: var(--space-24); }
+body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+.pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
+.pv-set { display: grid; gap: var(--cherrie-space-8); }
+.pv-col { display: grid; gap: var(--cherrie-space-24); }
 /* 열린 모양: 막과 상자를 틀 안에 그대로 그린다(실제로는 showModal 로 화면 전체를 덮는다) */
-.pv-stage { position: relative; isolation: isolate; height: 320px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.pv-static .ui-overlay { position: absolute; animation: none; }
-.pv-static .ui-dialog { animation: none; }
+.pv-stage { position: relative; isolation: isolate; height: 320px; overflow: hidden; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); }
+.pv-static .cherrie-overlay { position: absolute; animation: none; }
+.pv-static .cherrie-dialog { animation: none; }
 /* 거의 화면 전체 대화상자의 몸: 큰 그림이 남는 높이를 다 채운다 */
 .pv-img { display: block; width: 100%; height: 100%; object-fit: contain; }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Dialog.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-col">
-  <div class="pv-set" data-example="삭제 확인" data-example-note="단추의 data-ui-open 이 같은 id 의 대화상자를 연다. Esc · 바깥 · 취소로 닫는다">
+  <div class="pv-set" data-example="삭제 확인" data-example-note="단추의 data-cherrie-open 이 같은 id 의 대화상자를 연다. Esc · 바깥 · 취소로 닫는다">
     <div class="pv-cap">눌러 보기 — 단추를 누르면 열린다. Esc · 바깥 · 취소로 닫는다.</div>
-    <div class="pv-row"><button type="button" class="ui-btn ui-btn--danger" data-ui-open="dlg">프로젝트 삭제</button></div>
-    <dialog class="ui-overlay" id="dlg" data-ui="dialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
-      <div class="ui-dialog">
-        <div class="ui-dialog__head">
-          <h2 class="ui-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
-          <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+    <div class="pv-row"><button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-open="dlg">프로젝트 삭제</button></div>
+    <dialog class="cherrie-overlay" id="dlg" data-cherrie="dialog" role="alertdialog" aria-labelledby="dlg-title" aria-describedby="dlg-desc">
+      <div class="cherrie-dialog">
+        <div class="cherrie-dialog__head">
+          <h2 class="cherrie-dialog__title" id="dlg-title">프로젝트를 삭제할까요?</h2>
+          <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
         </div>
-        <div class="ui-dialog__body" id="dlg-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
-        <div class="ui-dialog__foot">
-          <button type="button" class="ui-btn ui-btn--secondary" data-ui-close data-autofocus>취소</button>
-          <button type="button" class="ui-btn ui-btn--danger" data-ui-close>프로젝트 삭제</button>
+        <div class="cherrie-dialog__body" id="dlg-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
+        <div class="cherrie-dialog__foot">
+          <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close data-autofocus data-cherrie-part="cancel">취소</button>
+          <button type="button" class="cherrie-btn cherrie-btn--danger" data-cherrie-close>프로젝트 삭제</button>
         </div>
       </div>
     </dialog>
   </div>
-  <div class="pv-set" data-example="열린 모양" data-example-figure inert aria-hidden="true" data-example-note="열린 대화상자를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「삭제 확인」 예시다(`dialog` 요소와 `data-ui` 가 Esc 닫기와 포커스 가두기를 맡는다)">
+  <div class="pv-set" data-example="열린 모양" data-example-figure inert aria-hidden="true" data-example-note="열린 대화상자를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「삭제 확인」 예시다(`dialog` 요소와 `data-cherrie` 가 Esc 닫기와 포커스 가두기를 맡는다)">
     <div class="pv-cap">열린 모양 — 삭제 확인</div>
     <div class="pv-stage pv-static">
-      <div class="ui-overlay">
-        <div class="ui-dialog" role="dialog" aria-labelledby="dlg-s-title" aria-describedby="dlg-s-desc">
-          <div class="ui-dialog__head">
-            <h2 class="ui-dialog__title" id="dlg-s-title">프로젝트를 삭제할까요?</h2>
-            <button type="button" class="ui-dialog__close" aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+      <div class="cherrie-overlay">
+        <div class="cherrie-dialog" role="dialog" aria-labelledby="dlg-s-title" aria-describedby="dlg-s-desc">
+          <div class="cherrie-dialog__head">
+            <h2 class="cherrie-dialog__title" id="dlg-s-title">프로젝트를 삭제할까요?</h2>
+            <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
           </div>
-          <div class="ui-dialog__body" id="dlg-s-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
-          <div class="ui-dialog__foot">
-            <button type="button" class="ui-btn ui-btn--secondary">취소</button>
-            <button type="button" class="ui-btn ui-btn--danger">프로젝트 삭제</button>
+          <div class="cherrie-dialog__body" id="dlg-s-desc">삭제하면 프로젝트와 안에 있는 파일 42개가 모두 사라지고 되돌릴 수 없습니다.</div>
+          <div class="cherrie-dialog__foot">
+            <button type="button" class="cherrie-btn cherrie-btn--secondary">취소</button>
+            <button type="button" class="cherrie-btn cherrie-btn--danger">프로젝트 삭제</button>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="pv-set" data-example="거의 화면 전체" data-example-note="ui-dialog--full 은 막의 안쪽 여백(상하좌우 24px)만 남기고 화면을 채운다. 몸이 남는 높이를 다 받는다. 600px 미만에서는 여백 없이 화면 전체다. 머리 도구(__tools)는 제목과 닫기 사이에 놓이고, 대화상자 폭이 880px 미만이면 아래 줄로 내려간다">
+  <div class="pv-set" data-example="거의 화면 전체" data-example-note="cherrie-dialog--full 은 막의 안쪽 여백(상하좌우 24px)만 남기고 화면을 채운다. 몸이 남는 높이를 다 받는다. 640px 미만에서는 여백 없이 화면 전체다. 머리 도구(__tools)는 제목과 닫기 사이에 놓이고, 대화상자 폭이 880px 미만이면 아래 줄로 내려간다">
     <div class="pv-cap">눌러 보기 — 미리보기처럼 화면을 넓게 쓰는 내용을 연다.</div>
-    <div class="pv-row"><button type="button" class="ui-btn ui-btn--secondary" data-ui-open="dlg-full">크게 열기</button></div>
-    <dialog class="ui-overlay" id="dlg-full" data-ui="dialog" aria-labelledby="dlg-full-title">
-      <div class="ui-dialog ui-dialog--full">
-        <div class="ui-dialog__head">
-          <h2 class="ui-dialog__title" id="dlg-full-title">대시보드 미리보기</h2>
-          <div class="ui-dialog__tools">
-            <div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="미리보기 폭"><span class="ui-segmented__thumb" aria-hidden="true"></span><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dlg-full-w" value="wide" checked><span>넓게</span></label><label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="dlg-full-w" value="390"><span>390</span></label></div>
-            <a class="ui-btn ui-btn--text ui-btn--sm" href="preview.html" target="_blank" rel="noopener">새 탭에서 열기</a>
+    <div class="pv-row"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-open="dlg-full">크게 열기</button></div>
+    <dialog class="cherrie-overlay" id="dlg-full" data-cherrie="dialog" aria-labelledby="dlg-full-title">
+      <div class="cherrie-dialog cherrie-dialog--full">
+        <div class="cherrie-dialog__head">
+          <h2 class="cherrie-dialog__title" id="dlg-full-title">대시보드 미리보기</h2>
+          <div class="cherrie-dialog__tools">
+            <div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="미리보기 폭"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dlg-full-w" value="wide" checked><span>넓게</span></label><label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="dlg-full-w" value="390"><span>390</span></label></div>
+            <a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" href="preview.html" target="_blank" rel="noopener">새 탭에서 열기</a>
           </div>
-          <button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>
+          <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
         </div>
-        <div class="ui-dialog__body"><img class="pv-img" src="../Catalog/thumbs/TemplateDashboard-light.jpg" alt="대시보드 템플릿 화면의 위쪽" width="880" height="550"></div>
+        <div class="cherrie-dialog__body"><img class="pv-img" src="../Catalog/thumbs/TemplateDashboard-light.jpg" alt="대시보드 템플릿 화면의 위쪽" width="880" height="550"></div>
       </div>
     </dialog>
   </div>

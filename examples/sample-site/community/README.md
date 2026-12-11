@@ -14,7 +14,7 @@
 | 파일 | 화면 | 쓰는 컴포넌트 |
 | --- | --- | --- |
 | `index.html` | 게시판. 게시판 고르기(탭), 공지 고정 글, 글 목록(말머리·제목·상태·글쓴이(이름에 올리면 프로필 미리보기)·시각·조회·댓글·추천·사진 수), 최신·인기 정렬, 검색, 쪽 넘김, 글쓰기 단추, 옆 칸의 다가오는 모임 | TopNav, MobileNav, Heading, Tabs, Badge(개수·상태), TextField(검색), SegmentedControl, List, Avatar, HoverCard(글쓴이), Tag, Timestamp(마크업만), Pagination, Section, EmptyState, Skeleton |
-| `thread.html?id=…` | 글 보기. 경로, 말머리와 상태, 글쓴이(이름에 올리면 프로필 미리보기), 모임 정보, 본문과 사진, 추천, 공유·신고 메뉴, 댓글과 답글(깊이 2), 지운 댓글 자리, 글쓴이 표시, 20개씩 더 보기, 댓글 쓰기(검증·보내는 중·실패), 답글 폼, 내 댓글 지우기, 같은 게시판의 다른 글 | Breadcrumb, Heading, MetadataList, Prose(`ui-prose`), AspectRatio, ToggleButton, Menu, Dialog(시트), Select, TextField, FormLayout, Spinner, Toast, Tag, Avatar, HoverCard(글쓴이·댓글 쓴 사람), List, EmptyState |
+| `thread.html?id=…` | 글 보기. 경로, 말머리와 상태, 글쓴이(이름에 올리면 프로필 미리보기), 모임 정보, 본문과 사진, 추천, 공유·신고 메뉴, 댓글과 답글(깊이 2), 지운 댓글 자리, 글쓴이 표시, 20개씩 더 보기, 댓글 쓰기(검증·보내는 중·실패), 답글 폼, 내 댓글 지우기, 같은 게시판의 다른 글 | Breadcrumb, Heading, MetadataList, Prose(`cherrie-prose`), AspectRatio, ToggleButton, Menu, Dialog(시트), Select, TextField, FormLayout, Spinner, Toast, Tag, Avatar, HoverCard(글쓴이·댓글 쓴 사람), List, EmptyState |
 | `write.html` | 글쓰기. 임시 저장한 글 알림, 게시판 고르기, 말머리, 말머리가 「모임」일 때만 나오는 모임 일시(지난 시각 오류), 제목·본문 글자 수, 본문 서식 도구 줄(굵게·기울임·목록·인용·링크·사진), 사진 올리기, 태그, 임시 저장 알림, 나가기 전 확인 | Container(prose), Alert, FormLayout(오류 요약), Select, SegmentedControl, DateTimeInput, Toolbar(+Tooltip), TextField, FileUpload, TagInput(제안·검증), Dialog(단추 셋), Toast, Spinner, EmptyState |
 | `profile.html?u=…` | 프로필. 아바타, 별명, 소개, 가입일과 활동 수, 활동 모임, 쓴 글·댓글 탭, 활동 기록, 차단과 신고, 차단한 사람 알림 | Avatar(xl), Heading, Tag, Badge, Menu, Tabs, List, Timeline, Dialog, Select, Alert, Toast, EmptyState |
 
@@ -92,16 +92,16 @@ faker 한국어판은 문장을 영어나 뜻 없는 말로 내서, 글과 댓�
 
 | 어디서 보이나 | 무엇 | 원인 |
 | --- | --- | --- |
-| `profile.html?u=u19` 390px, `?act=report` | 띄어쓰기 없는 26자 별명이 제목(`ui-heading`)과 대화상자 제목에서 줄을 바꾸지 않아 쪽이 560px로 넘친다. 신고 시트는 단추와 입력 칸까지 화면 밖으로 밀린다 | `.ui-root`가 `word-break: keep-all`만 걸고 `overflow-wrap`을 주지 않는다. List·MetadataList·Table은 자기 칸에 `overflow-wrap`이 있어 괜찮지만 Heading·Text·Dialog 제목에는 없다. `.ui-dialog__title`은 `flex: 1`에 `min-width: 0`도 없다 |
-| `thread.html?id=p18` 본문 사진 | 문단 바로 뒤 그림(`figure`)이 문단에 붙는다(간격 0px, 문단끼리는 16px) | `.ui-prose figure:not(.ui-code-block, .ui-mermaid) { margin: 0 }`의 선택자 세기가 흐름 간격 `.ui-prose > * + * { margin-top }`보다 높아 위 간격을 지운다 |
-| `profile.html?u=u02` → … → 차단·신고, `thread.html` → 공유·신고 → 신고 | 메뉴 항목에서 연 대화상자에 포커스가 들어가지 않는다. 포커스가 메뉴 단추에 남고, Tab이 대화상자 뒤 탭으로 간다 | `menu.js`가 `ui-menu:select`를 올린 뒤 `close(true)`로 트리거에 포커스를 돌려, 핸들러 안에서 연 대화상자의 첫 포커스를 빼앗는다 |
-| `thread.html?id=p36`, `p07`의 탈퇴한 사용자 | 사진·글자 대신 아이콘을 넣은 아바타에서 아이콘이 크기를 따르지 않는다. 24px 아바타 안에 20px 아이콘이 꽉 찬다 | Avatar에 아이콘(익명·탈퇴) 모양이 없다. 글자는 아바타 크기의 40%로 줄지만 `ui-icon`은 늘 `icon-md`다 |
-| `index.html?scenario=empty` | 글이 없을 때 숨긴 검색·정렬 줄이 그대로 보인다 | 줄에 `hidden` 속성을 달았지만 `.ui-cluster { display: flex }`가 브라우저 기본 `[hidden] { display: none }`을 이긴다. 배치 틀(Cluster·Stack·Grid)에 `[hidden]` 규칙이 없다 |
-| `write.html` 사진 칸 | 올린 파일이 없어도 끌어 놓기 상자 아래 빈 목록이 12px를 차지해, 다음 칸까지 간격이 다른 칸보다 넓다 | `.ui-upload`가 `gap: 12px` 격자이고 빈 `.ui-upload__list`를 숨기지 않는다 |
-| 모든 쪽의 시각 | Timestamp의 상대 시각을 기준 시각(12-04 14:00)으로 셀 수 없어 `data-ui="timestamp"`를 달지 못했다. 마크업만 쓰고 글자는 `Armatura.format.relative(t, NOW)`로 채운다 | `timestamp.js`가 늘 실제 지금(`new Date()`)을 기준으로 센다. 기준 시각을 넘길 속성(`data-now` 같은 것)이 없다 |
-| `write.html` 모임 일시(DateTimeInput) | 필수인데 날짜와 시각을 모두 비워 두고 올려도 칸이 아무 말을 하지 않는다(하나만 채우면 알린다). 올리기를 눌렀을 때 오류 요약에도 나오지 않아, 샘플이 제출 때 직접 검사해 `dateUtil.showError`로 오류를 붙였다 | 숨은 입력이 하나라 `field-validate`가 못 보고, `data-required`는 칸을 벗어날 때 「한쪽만 빔」만 확인한다. 날짜·시각 오류가 호스트에 붙어 오류 요약이 쓰는 `closest(".ui-field")` 찾기로는 문장을 못 읽는다(샘플이 따로 읽는다) |
+| `profile.html?u=u19` 390px, `?act=report` | 띄어쓰기 없는 26자 별명이 제목(`cherrie-heading`)과 대화상자 제목에서 줄을 바꾸지 않아 쪽이 560px로 넘친다. 신고 시트는 단추와 입력 칸까지 화면 밖으로 밀린다 | `.cherrie-root`가 `word-break: keep-all`만 걸고 `overflow-wrap`을 주지 않는다. List·MetadataList·Table은 자기 칸에 `overflow-wrap`이 있어 괜찮지만 Heading·Text·Dialog 제목에는 없다. `.cherrie-dialog__title`은 `flex: 1`에 `min-width: 0`도 없다 |
+| `thread.html?id=p18` 본문 사진 | 문단 바로 뒤 그림(`figure`)이 문단에 붙는다(간격 0px, 문단끼리는 16px) | `.cherrie-prose figure:not(.cherrie-code-block, .cherrie-mermaid) { margin: 0 }`의 선택자 세기가 흐름 간격 `.cherrie-prose > * + * { margin-top }`보다 높아 위 간격을 지운다 |
+| `profile.html?u=u02` → … → 차단·신고, `thread.html` → 공유·신고 → 신고 | 메뉴 항목에서 연 대화상자에 포커스가 들어가지 않는다. 포커스가 메뉴 단추에 남고, Tab이 대화상자 뒤 탭으로 간다 | `menu.js`가 `cherrie-menu:select`를 올린 뒤 `close(true)`로 트리거에 포커스를 돌려, 핸들러 안에서 연 대화상자의 첫 포커스를 빼앗는다 |
+| `thread.html?id=p36`, `p07`의 탈퇴한 사용자 | 사진·글자 대신 아이콘을 넣은 아바타에서 아이콘이 크기를 따르지 않는다. 24px 아바타 안에 20px 아이콘이 꽉 찬다 | Avatar에 아이콘(익명·탈퇴) 모양이 없다. 글자는 아바타 크기의 40%로 줄지만 `cherrie-icon`은 늘 `icon-md`다 |
+| `index.html?scenario=empty` | 글이 없을 때 숨긴 검색·정렬 줄이 그대로 보인다 | 줄에 `hidden` 속성을 달았지만 `.cherrie-cluster { display: flex }`가 브라우저 기본 `[hidden] { display: none }`을 이긴다. 배치 틀(Cluster·Stack·Grid)에 `[hidden]` 규칙이 없다 |
+| `write.html` 사진 칸 | 올린 파일이 없어도 끌어 놓기 상자 아래 빈 목록이 12px를 차지해, 다음 칸까지 간격이 다른 칸보다 넓다 | `.cherrie-upload`가 `gap: 12px` 격자이고 빈 `.cherrie-upload__list`를 숨기지 않는다 |
+| 모든 쪽의 시각 | Timestamp의 상대 시각을 기준 시각(12-04 14:00)으로 셀 수 없어 `data-cherrie="timestamp"`를 달지 못했다. 마크업만 쓰고 글자는 `Cherrie.format.relative(t, NOW)`로 채운다 | `timestamp.js`가 늘 실제 지금(`new Date()`)을 기준으로 센다. 기준 시각을 넘길 속성(`data-now` 같은 것)이 없다 |
+| `write.html` 모임 일시(DateTimeInput) | 필수인데 날짜와 시각을 모두 비워 두고 올려도 칸이 아무 말을 하지 않는다(하나만 채우면 알린다). 올리기를 눌렀을 때 오류 요약에도 나오지 않아, 샘플이 제출 때 직접 검사해 `dateUtil.showError`로 오류를 붙였다 | 숨은 입력이 하나라 `field-validate`가 못 보고, `data-required`는 칸을 벗어날 때 「한쪽만 빔」만 확인한다. 날짜·시각 오류가 호스트에 붙어 오류 요약이 쓰는 `closest(".cherrie-field")` 찾기로는 문장을 못 읽는다(샘플이 따로 읽는다) |
 
-고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시하고 본문을 쪽 틀(`<main class="ui-page">`, 글쓰기 쪽은 읽는 쪽 틀)로 바꿨다. `app-main`의 위아래 여백을 지우고 숫자 변형과 `--space-16` 이상 직접 값을 역할로 바꿨다. 없는 클래스 `ui-type-heading-3`(말풍선 이름)·`ui-btn__label`(공유·신고 단추)을 지웠다. 댓글 동작 줄의 추천·답글 단추를 세로 가운데로 맞췄다. 바닥글의 글자 링크 줄만 `ui-cluster--16`을 남긴다. 여백 없는 글자 링크 사이는 부품 바닥의 글자 단추 사이처럼 밀도와 관계없이 16이다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 바닥글 바깥 줄, 게시판 검색·정렬 줄, 프로필 불러오는 중 자리는 `ui-cluster--block`이다.
+고친 기록(2026-12-07, 밀도 적용): 네 쪽에 `regular` 밀도를 명시하고 본문을 쪽 틀(`<main class="cherrie-page">`, 글쓰기 쪽은 읽는 쪽 틀)로 바꿨다. `app-main`의 위아래 여백을 지우고 숫자 변형과 `--cherrie-space-16` 이상 직접 값을 역할로 바꿨다. 없는 클래스 `cherrie-type-heading-3`(말풍선 이름)·`cherrie-btn__label`(공유·신고 단추)을 지웠다. 댓글 동작 줄의 추천·답글 단추를 세로 가운데로 맞췄다. 바닥글의 글자 링크 줄만 `cherrie-cluster--16`을 남긴다. 여백 없는 글자 링크 사이는 부품 바닥의 글자 단추 사이처럼 밀도와 관계없이 16이다(CHANGELOG 「글자 단추와 아이콘 도구 단추를 나눴다」). 바닥글 바깥 줄, 게시판 검색·정렬 줄, 프로필 불러오는 중 자리는 `cherrie-cluster--block`이다.
 
 고친 기록(2026-12-06, 샘플 화면 검토): 글 목록 제목을 한 덩어리로 두고 말머리·상태 태그를 제목 줄 안에 맞췄다. 메타 줄의 「·」를 앞 항목 끝에 붙여, 줄이 바뀌어도 「·」가 줄 머리에 혼자 남지 않는다. 긴 별명은 메타 줄에서 말줄임으로 끊는다(전체는 별명을 누르면 열리는 프로필에 있다). 글 쪽 제목은 말머리·제목·상태를 h1 한 줄에 둔다. 작성자 호버 카드는 아바타를 lg로 줄이고 이름을 제목 단계로 올렸다. 프로필 390px에서 단추 줄을 소개 글과 같은 들여쓰기로 맞췄다.
 

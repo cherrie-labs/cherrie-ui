@@ -5,78 +5,78 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); } /* spacing: 견본 틀 바깥 여백 */
-  .pv-device { height: calc(100vh - 2 * var(--space-16)); min-height: 560px; border: 1px solid var(--border-strong); border-radius: var(--radius-lg); overflow: hidden; }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); } /* spacing: 견본 틀 바깥 여백 */
+  .pv-device { height: calc(100vh - 2 * var(--cherrie-space-16)); min-height: 560px; border: 1px solid var(--cherrie-border-strong); border-radius: var(--cherrie-radius-lg); overflow: hidden; }
   /* 화면 배치: 본문은 작업 기록(스크롤) 위, 입력 칸 아래 두 줄이다. 만든 문서는 앱 틀의 넓은 상세 칸(480)에 열린다.
      기록 줄과 입력 칸은 같은 폭(얼굴 칸 28 + 간격 10 + measure)으로 가운데에 서고, 상세가 열려 본문이 좁아지면 쪽 여백까지 줄어든다.
      이 폭을 앱 틀의 본문 폭(--_content)으로 걸어, 상단 막대 제목도 같은 공식으로 기록 열과 한 세로선에서 시작한다(문서 칸을 닫아도) */
-  .aw-shell.ui-app-shell { --_content: calc(var(--measure) + 28px + var(--space-10)); }
-  .aw-main.ui-app-shell__main { --aw-side: max(var(--page-gutter), calc((100% - var(--_content)) / 2)); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; overflow: hidden; }
-  .aw-main > .ui-chat { padding: var(--page-pad-top) var(--aw-side) var(--gap-block); }
-  .aw-foot { display: grid; gap: var(--gap-tight); padding: 0 var(--aw-side) var(--gap-block); }
+  .aw-shell.cherrie-app-shell { --_content: calc(var(--cherrie-measure) + 28px + var(--cherrie-space-10)); }
+  .aw-main.cherrie-app-shell__main { --aw-side: max(var(--cherrie-page-gutter), calc((100% - var(--_content)) / 2)); display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 0; overflow: hidden; }
+  .aw-main > .cherrie-chat { padding: var(--cherrie-page-pad-top) var(--aw-side) var(--cherrie-gap-block); }
+  .aw-foot { display: grid; gap: var(--cherrie-gap-tight); padding: 0 var(--aw-side) var(--cherrie-gap-block); }
   .aw-foot > p { text-align: center; }
   /* 기록 속 문서 카드: 카드 폭을 내용에 맞춘다(한쪽만 비지 않게). 아이콘 · 제목과 메타 두 줄 */
-  .aw-doc.ui-card { inline-size: fit-content; max-inline-size: 100%; text-decoration: none; }
-  .aw-doc .ui-card__head { justify-content: flex-start; align-items: center; }
-  .aw-doc .ui-card__head > .ui-icon { flex: none; }
+  .aw-doc.cherrie-card { inline-size: fit-content; max-inline-size: 100%; text-decoration: none; }
+  .aw-doc .cherrie-card__head { justify-content: flex-start; align-items: center; }
+  .aw-doc .cherrie-card__head > .cherrie-icon { flex: none; }
   .aw-detail-meta { margin: 0; }
-  /* 600px 미만: AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다(Chat 부품의 기본 배치는 그대로) */
-  @media (max-width: 599.98px) {
-    .aw-main .ui-chat__msg:not(.ui-chat__msg--mine):has(> .ui-chat__head) > :is(.ui-chat__text, .ui-chat__cites, .ui-chat__foot) { grid-column: 1 / -1; }
-    .aw-main .ui-chat__msg:has(> .ui-chat__head) > .ui-chat__avatar { grid-row: auto; align-self: center; }
+  /* 640px 미만: AI 기록의 글·발이 얼굴 칸 아래로 내려와 쪽 시작선에서 시작한다. 얼굴은 이름 줄 앞에 남는다(Chat 부품의 기본 배치는 그대로) */
+  @media (max-width: 639.98px) {
+    .aw-main .cherrie-chat__msg:not(.cherrie-chat__msg--mine):has(> .cherrie-chat__head) > :is(.cherrie-chat__text, .cherrie-chat__cites, .cherrie-chat__foot) { grid-column: 1 / -1; }
+    .aw-main .cherrie-chat__msg:has(> .cherrie-chat__head) > .cherrie-chat__avatar { grid-row: auto; align-self: center; }
   }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/AgentWork.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-device">
-<div class="ui-app-shell ui-app-shell--wide-detail aw-shell" data-ui="app-shell">
-  <a class="ui-app-shell__skip" href="#aw-main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side">
-      <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="작업 목록">
-        <p class="ui-sidebar__brand">AI 도우미</p>
-        <div class="ui-sidebar__group">
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="../TemplateAiStart/preview.html"><i class="ui-icon" data-icon="pencil-simple"></i><span class="ui-sidebar__label">새 작업</span></a></li>
+<div class="cherrie-app-shell cherrie-app-shell--wide-detail aw-shell" data-cherrie="app-shell">
+  <a class="cherrie-app-shell__skip" href="#aw-main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side">
+      <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="작업 목록">
+        <p class="cherrie-sidebar__brand">AI 도우미</p>
+        <div class="cherrie-sidebar__group">
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="../TemplateAiStart/preview.html"><i class="cherrie-icon" data-icon="pencil-simple"></i><span class="cherrie-sidebar__label">새 작업</span></a></li>
           </ul>
         </div>
-        <div class="ui-sidebar__group">
-          <p class="ui-sidebar__group-title">진행 중</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><span class="ui-sidebar__label">예약 취소 수수료 계산 고치기</span></a></li>
+        <div class="cherrie-sidebar__group">
+          <p class="cherrie-sidebar__group-title">진행 중</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><span class="cherrie-sidebar__label">예약 취소 수수료 계산 고치기</span></a></li>
           </ul>
         </div>
-        <div class="ui-sidebar__group">
-          <p class="ui-sidebar__group-title">끝난 작업</p>
-          <ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">주문 내보내기 열 순서 맞추기</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">가입 메일 다시 보내기</span></a></li>
+        <div class="cherrie-sidebar__group">
+          <p class="cherrie-sidebar__group-title">끝난 작업</p>
+          <ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">주문 내보내기 열 순서 맞추기</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">가입 메일 다시 보내기</span></a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <header class="ui-app-shell__top">
-      <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-app-shell__menu" data-ui-open="aw-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-      <h1 class="ui-app-shell__title">예약 취소 수수료 계산 고치기</h1>
-      <div class="ui-app-shell__spacer"></div>
-      <div class="ui-app-shell__actions">
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" id="aw-toggle" data-ui-toggle="aw-doc" aria-controls="aw-doc" aria-expanded="false" aria-label="만든 문서 보기"><i class="ui-icon" data-icon="sidebar-simple"></i></button>
+    <header class="cherrie-app-shell__top">
+      <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-app-shell__menu" data-cherrie-open="aw-nav" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+      <h1 class="cherrie-app-shell__title">예약 취소 수수료 계산 고치기</h1>
+      <div class="cherrie-app-shell__spacer"></div>
+      <div class="cherrie-app-shell__actions">
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" id="aw-toggle" data-cherrie-toggle="aw-doc" aria-controls="aw-doc" aria-expanded="false" aria-label="만든 문서 보기"><i class="cherrie-icon" data-icon="sidebar-simple"></i></button>
       </div>
     </header>
-    <main class="ui-app-shell__main aw-main" id="aw-main" tabindex="-1">
-      <div class="ui-chat" id="aw-log" data-ui="chat" role="log" aria-live="polite" aria-label="작업 기록">
-        <div class="ui-chat__msg ui-chat__msg--mine">
-          <div class="ui-chat__text">예약 시작 24시간 안에 취소해도 수수료가 0원으로 나오는 경우가 있어. 고치고, 바꾼 내용을 팀이 읽을 설계 문서로 정리해 줘.</div>
-          <div class="ui-chat__foot"><time class="ui-chat__time">10:12</time></div>
+    <main class="cherrie-app-shell__main aw-main" id="aw-main" tabindex="-1">
+      <div class="cherrie-chat" id="aw-log" data-cherrie="chat" role="log" aria-live="polite" aria-label="작업 기록">
+        <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div data-cherrie-part="text" class="cherrie-chat__text">예약 시작 24시간 안에 취소해도 수수료가 0원으로 나오는 경우가 있어. 고치고, 바꾼 내용을 팀이 읽을 설계 문서로 정리해 줘.</div>
+          <div class="cherrie-chat__foot"><time class="cherrie-chat__time">10:12</time></div>
         </div>
 
-        <div class="ui-chat__msg">
-          <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="AI 도우미"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
-          <div class="ui-chat__head"><span class="ui-chat__author">AI 도우미</span><time class="ui-chat__time">10:14</time></div>
-          <div class="ui-chat__text ui-prose ui-prose--sm">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
+          <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
+          <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">10:14</time></div>
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <details>
               <summary>파일 세 개를 읽었습니다</summary>
               <ul>
@@ -86,19 +86,19 @@
               </ul>
             </details>
             <p>원인을 찾았습니다. 남은 시간을 시간 단위로 반올림한 뒤 24와 견줘서, 23시간 30분 이상 24시간 미만 남은 취소가 24시간으로 계산되어 수수료가 붙지 않았습니다.</p>
-            <figure class="ui-code-block" data-ui="code-block" data-file="src/booking/cancel.js" data-lang="javascript" data-diff><pre><code>-  const hours = Math.round((startsAt - now) / HOUR);
+            <figure class="cherrie-code-block" data-cherrie="code-block" data-file="src/booking/cancel.js" data-lang="javascript" data-diff><pre><code>-  const hours = Math.round((startsAt - now) / HOUR);
 -  const late = hours &lt; 24;
 +  const late = startsAt - now &lt; 24 * HOUR;</code></pre></figure>
           </div>
-          <div class="ui-chat__foot">
-            <span class="ui-chat__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-chat-copy aria-label="기록 복사"><i class="ui-icon" data-icon="copy"></i></button></span>
+          <div class="cherrie-chat__foot">
+            <span class="cherrie-chat__actions"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-chat-copy aria-label="기록 복사"><i class="cherrie-icon" data-icon="copy"></i></button></span>
           </div>
         </div>
 
-        <div class="ui-chat__msg">
-          <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="AI 도우미"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
-          <div class="ui-chat__head"><span class="ui-chat__author">AI 도우미</span><time class="ui-chat__time">10:21</time></div>
-          <div class="ui-chat__text ui-prose ui-prose--sm">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
+          <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
+          <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">10:21</time></div>
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <details>
               <summary>시험 두 개를 더하고 돌렸습니다</summary>
               <ul>
@@ -107,60 +107,60 @@
               </ul>
             </details>
             <p>설계 문서 초안을 만들었습니다. 원인, 고친 내용, 시험한 경우를 담았습니다.</p>
-            <a class="ui-card ui-card--interactive aw-doc" href="#aw-doc" data-open-doc>
-              <div class="ui-card__head"><i class="ui-icon" data-icon="file-text"></i><div><div class="ui-card__title">예약 취소 수수료: 원인과 고친 내용</div><div class="ui-card__meta">문서 · 10:21 만듦</div></div></div>
+            <a class="cherrie-card cherrie-card--interactive aw-doc" href="#aw-doc" data-open-doc>
+              <div class="cherrie-card__head"><i class="cherrie-icon" data-icon="file-text"></i><div><div class="cherrie-card__title">예약 취소 수수료: 원인과 고친 내용</div><div class="cherrie-card__meta">문서 · 10:21 만듦</div></div></div>
             </a>
           </div>
-          <div class="ui-chat__foot">
-            <span class="ui-chat__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-chat-copy aria-label="기록 복사"><i class="ui-icon" data-icon="copy"></i></button></span>
+          <div class="cherrie-chat__foot">
+            <span class="cherrie-chat__actions"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-chat-copy aria-label="기록 복사"><i class="cherrie-icon" data-icon="copy"></i></button></span>
           </div>
         </div>
 
-        <div class="ui-chat__msg ui-chat__msg--mine">
-          <div class="ui-chat__text">배포 순서도 문서에 넣어 줘.</div>
-          <div class="ui-chat__foot"><time class="ui-chat__time">10:24</time></div>
+        <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+          <div data-cherrie-part="text" class="cherrie-chat__text">배포 순서도 문서에 넣어 줘.</div>
+          <div class="cherrie-chat__foot"><time class="cherrie-chat__time">10:24</time></div>
         </div>
 
-        <div class="ui-chat__msg">
-          <div class="ui-chat__avatar"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="AI 도우미"><i class="ui-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
-          <div class="ui-chat__head"><span class="ui-chat__author">AI 도우미</span><time class="ui-chat__time">10:26</time></div>
-          <div class="ui-chat__text ui-prose ui-prose--sm">
+        <div data-cherrie-part="message" class="cherrie-chat__msg">
+          <div class="cherrie-chat__avatar"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="AI 도우미"><i class="cherrie-icon" data-icon="sparkle" data-weight="fill"></i></span></div>
+          <div class="cherrie-chat__head"><span class="cherrie-chat__author">AI 도우미</span><time class="cherrie-chat__time">10:26</time></div>
+          <div data-cherrie-part="text" class="cherrie-chat__text cherrie-prose cherrie-prose--sm">
             <p>문서 끝에 「배포」 절을 더했습니다. 고친 계산은 한 번에 내보내고, 첫 주 동안 수수료가 붙은 취소 건수를 따로 봅니다.</p>
-            <a class="ui-card ui-card--interactive aw-doc" href="#aw-doc" data-open-doc>
-              <div class="ui-card__head"><i class="ui-icon" data-icon="file-text"></i><div><div class="ui-card__title">예약 취소 수수료: 원인과 고친 내용</div><div class="ui-card__meta">문서 · 10:26 고침</div></div></div>
+            <a class="cherrie-card cherrie-card--interactive aw-doc" href="#aw-doc" data-open-doc>
+              <div class="cherrie-card__head"><i class="cherrie-icon" data-icon="file-text"></i><div><div class="cherrie-card__title">예약 취소 수수료: 원인과 고친 내용</div><div class="cherrie-card__meta">문서 · 10:26 고침</div></div></div>
             </a>
           </div>
-          <div class="ui-chat__foot">
-            <span class="ui-chat__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-chat-copy aria-label="기록 복사"><i class="ui-icon" data-icon="copy"></i></button></span>
+          <div class="cherrie-chat__foot">
+            <span class="cherrie-chat__actions"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-chat-copy aria-label="기록 복사"><i class="cherrie-icon" data-icon="copy"></i></button></span>
           </div>
         </div>
       </div>
 
       <div class="aw-foot">
-        <form class="ui-composer" id="aw-composer" data-ui="composer">
-          <textarea class="ui-composer__input" rows="1" placeholder="이어서 시킬 일을 적으세요" aria-label="메시지"></textarea>
-          <div class="ui-composer__bar">
-            <div class="ui-composer__tools">
-              <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" aria-label="파일 붙이기"><i class="ui-icon" data-icon="paperclip"></i></button>
+        <form class="cherrie-composer" id="aw-composer" data-cherrie="composer">
+          <textarea class="cherrie-composer__input" rows="1" placeholder="이어서 시킬 일을 적으세요" aria-label="메시지"></textarea>
+          <div class="cherrie-composer__bar">
+            <div class="cherrie-composer__tools">
+              <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" aria-label="파일 붙이기"><i class="cherrie-icon" data-icon="paperclip"></i></button>
             </div>
-            <span class="ui-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
-            <button type="submit" class="ui-btn ui-btn--primary ui-btn--sm ui-btn--icon ui-composer__send" aria-label="보내기"><i class="ui-icon" data-icon="arrow-up"></i></button>
-            <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm ui-composer__stop">멈추기</button>
+            <span class="cherrie-composer__hint">Enter 보내기 · Shift+Enter 줄바꿈</span>
+            <button type="submit" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" aria-label="보내기"><i class="cherrie-icon" data-icon="arrow-up"></i></button>
+            <button type="button" data-cherrie-part="stop" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop">멈추기</button>
           </div>
         </form>
-        <p class="ui-text ui-text--sm ui-text--muted">바꾼 코드는 합치기 전에 사람이 검토합니다.</p>
+        <p class="cherrie-text cherrie-text--sm cherrie-text--muted">바꾼 코드는 합치기 전에 사람이 검토합니다.</p>
       </div>
     </main>
 
-    <aside class="ui-app-shell__detail" id="aw-doc" aria-labelledby="aw-doc-title" hidden>
-      <div class="ui-app-shell__detail-head">
-        <h2 class="ui-app-shell__detail-title" id="aw-doc-title" tabindex="-1">예약 취소 수수료: 원인과 고친 내용</h2>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" id="aw-copy" aria-label="문서 복사"><i class="ui-icon" data-icon="copy"></i></button>
-        <button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-ui-close aria-label="문서 닫기"><i class="ui-icon" data-icon="x"></i></button>
+    <aside class="cherrie-app-shell__detail" id="aw-doc" aria-labelledby="aw-doc-title" hidden>
+      <div class="cherrie-app-shell__detail-head">
+        <h2 class="cherrie-app-shell__detail-title" id="aw-doc-title" tabindex="-1">예약 취소 수수료: 원인과 고친 내용</h2>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" id="aw-copy" aria-label="문서 복사"><i class="cherrie-icon" data-icon="copy"></i></button>
+        <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" data-cherrie-close aria-label="문서 닫기"><i class="cherrie-icon" data-icon="x"></i></button>
       </div>
-      <div class="ui-app-shell__detail-body">
-        <p class="ui-text ui-text--sm ui-text--muted aw-detail-meta">문서 · 10:26 고침 · AI 도우미가 씀</p>
-        <article class="ui-prose ui-prose--sm" id="aw-doc-body">
+      <div class="cherrie-app-shell__detail-body">
+        <p class="cherrie-text cherrie-text--sm cherrie-text--muted aw-detail-meta">문서 · 10:26 고침 · AI 도우미가 씀</p>
+        <article class="cherrie-prose cherrie-prose--sm" id="aw-doc-body">
           <h3>개요</h3>
           <p>예약 시작 24시간 안에 취소하면 결제 금액의 10%를 수수료로 받는다(<code>docs/policy/refund.md</code>). 남은 시간이 23시간 30분 이상 24시간 미만인 취소에서 이 수수료가 빠졌다.</p>
           <h3>원인</h3>
@@ -171,7 +171,7 @@
             <li>경계는 그대로다. 정확히 24시간 남은 취소는 수수료가 없다.</li>
           </ul>
           <h3>시험</h3>
-          <div class="ui-prose__scroll">
+          <div class="cherrie-prose__scroll">
             <table>
               <thead><tr><th>남은 시간</th><th>고치기 전</th><th>고친 뒤</th></tr></thead>
               <tbody>
@@ -193,20 +193,20 @@
     </aside>
   </div>
 
-  <dialog class="ui-overlay ui-overlay--drawer ui-app-shell__drawer" id="aw-nav" data-ui="drawer" aria-label="작업 목록">
-    <section class="ui-drawer ui-drawer--left">
-      <div class="ui-drawer__head"><h2 class="ui-drawer__title">AI 도우미</h2><button type="button" class="ui-drawer__close" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-      <div class="ui-drawer__body">
-        <nav class="ui-sidebar" data-ui="sidebar" data-select aria-label="작업 목록">
-          <div class="ui-sidebar__group"><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="../TemplateAiStart/preview.html"><i class="ui-icon" data-icon="pencil-simple"></i><span class="ui-sidebar__label">새 작업</span></a></li>
+  <dialog class="cherrie-overlay cherrie-overlay--drawer cherrie-app-shell__drawer" id="aw-nav" data-cherrie="drawer" aria-label="작업 목록">
+    <section class="cherrie-drawer cherrie-drawer--left" data-cherrie-part="panel">
+      <div class="cherrie-drawer__head"><h2 class="cherrie-drawer__title">AI 도우미</h2><button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+      <div class="cherrie-drawer__body" data-cherrie-part="body">
+        <nav class="cherrie-sidebar" data-cherrie="sidebar" data-select aria-label="작업 목록">
+          <div class="cherrie-sidebar__group"><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="../TemplateAiStart/preview.html"><i class="cherrie-icon" data-icon="pencil-simple"></i><span class="cherrie-sidebar__label">새 작업</span></a></li>
           </ul></div>
-          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">진행 중</p><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#" aria-current="page"><span class="ui-sidebar__label">예약 취소 수수료 계산 고치기</span></a></li>
+          <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">진행 중</p><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><span class="cherrie-sidebar__label">예약 취소 수수료 계산 고치기</span></a></li>
           </ul></div>
-          <div class="ui-sidebar__group"><p class="ui-sidebar__group-title">끝난 작업</p><ul class="ui-sidebar__list">
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">주문 내보내기 열 순서 맞추기</span></a></li>
-            <li><a class="ui-sidebar__item" href="#"><span class="ui-sidebar__label">가입 메일 다시 보내기</span></a></li>
+          <div class="cherrie-sidebar__group"><p class="cherrie-sidebar__group-title">끝난 작업</p><ul class="cherrie-sidebar__list">
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">주문 내보내기 열 순서 맞추기</span></a></li>
+            <li><a class="cherrie-sidebar__item" href="#"><span class="cherrie-sidebar__label">가입 메일 다시 보내기</span></a></li>
           </ul></div>
         </nav>
       </div>
@@ -215,61 +215,62 @@
 </div>
 </div>
 
+<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>
 <script>
 (() => {
   function hhmm(d) { return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; }
   // Chat 이 만든 메시지의 얼굴(이름 첫 글자)을 마크업의 AI 얼굴(sparkle)로 바꾼다
   function face(msg) {
-    const av = msg && msg.querySelector(".ui-chat__avatar");
+    const av = msg && msg.querySelector(".cherrie-chat__avatar");
     if (!av) return msg;
     const span = document.createElement("span");
-    span.className = "ui-avatar ui-avatar--sm"; span.setAttribute("role", "img"); span.setAttribute("aria-label", "AI 도우미");
-    span.appendChild(Armatura.icon("sparkle", { weight: "fill" }));
+    span.className = "cherrie-avatar cherrie-avatar--sm"; span.setAttribute("role", "img"); span.setAttribute("aria-label", "AI 도우미");
+    span.appendChild(Cherrie.icon("sparkle", { weight: "fill" }));
     av.replaceChildren(span);
     return msg;
   }
   function start() {
-    const shell = document.querySelector(".ui-app-shell");
+    const shell = document.querySelector(".cherrie-app-shell");
     const log = document.getElementById("aw-log");
     const doc = document.getElementById("aw-doc");
     const toggle = document.getElementById("aw-toggle");
     const composer = document.getElementById("aw-composer");
     // 앱 틀이 1024px 이상이면 문서 칸을 처음부터 열어 둔다. 좁으면 본문 위에 뜨므로 닫아 두고, 기록 속 문서 카드나 위 단추로 연다
     if (shell.getBoundingClientRect().width >= 1024) { doc.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
-    Armatura.chat.scrollToEnd(log, false);
+    Cherrie.get(log).scrollToEnd(false);
     log.addEventListener("click", e => {
       const card = e.target.closest("[data-open-doc]");
       if (!card) return;
       e.preventDefault();
-      Armatura.appShell.openDetail("aw-doc", card);
+      Cherrie.get(shell).openDetail("aw-doc", card);
       toggle.setAttribute("aria-expanded", "true");
     });
-    doc.addEventListener("click", e => { if (e.target.closest("[data-ui-close]")) toggle.setAttribute("aria-expanded", "false"); });
+    doc.addEventListener("click", e => { if (e.target.closest("[data-cherrie-close]")) toggle.setAttribute("aria-expanded", "false"); });
     document.getElementById("aw-copy").addEventListener("click", () => {
       const text = document.getElementById("aw-doc-body").innerText;
-      navigator.clipboard.writeText(text).then(() => Armatura.toast.show({ tone: "success", title: "문서를 복사했습니다" }), () => Armatura.toast.show({ tone: "danger", title: "복사하지 못했습니다" }));
+      navigator.clipboard.writeText(text).then(() => Cherrie.get("toast-region").show({ tone: "success", title: "문서를 복사했습니다" }), () => Cherrie.get("toast-region").show({ tone: "danger", title: "복사하지 못했습니다" }));
     });
     // 이 견본에는 일을 하는 모델이 없다. 보낸 글을 기록에 넣고 그 사실을 알린다
     // 답을 기다리는 동안 입력 칸은 「멈추기」를 보이고 다시 보내지 않는다(TemplateChat 과 같다). 타이머는 하나만 둔다
     let timer = null;
     function stopReply() {
       clearTimeout(timer); timer = null;
-      Armatura.chat.typing(log, false);
-      Armatura.composer.setStreaming(composer, false);
+      Cherrie.chat.typing(log, false);
+      Cherrie.get(composer).setStreaming(false);
     }
-    composer.addEventListener("ui-composer:stop", stopReply);
-    composer.addEventListener("ui-composer:send", e => {
+    composer.addEventListener("cherrie-composer:stop", stopReply);
+    composer.addEventListener("cherrie-composer:send", e => {
       if (timer) { e.preventDefault(); return; }
-      Armatura.chat.append(log, { mine: true, text: e.detail.text, time: hhmm(new Date()) });
-      Armatura.composer.setStreaming(composer, true);
-      face(Armatura.chat.typing(log, true, { author: "AI 도우미" }));
+      Cherrie.chat.append(log, { mine: true, text: e.detail.text, time: hhmm(new Date()) });
+      Cherrie.get(composer).setStreaming(true);
+      face(Cherrie.chat.typing(log, true, { author: "AI 도우미" }));
       timer = setTimeout(() => {
         stopReply();
-        Armatura.chat.append(log, face(Armatura.chat.message({ author: "AI 도우미", time: hhmm(new Date()), text: "이 견본에는 작업을 하는 모델이 연결되어 있지 않습니다. 보낸 글은 기록에 남습니다." })));
+        Cherrie.chat.append(log, face(Cherrie.chat.message({ author: "AI 도우미", time: hhmm(new Date()), text: "이 견본에는 작업을 하는 모델이 연결되어 있지 않습니다. 보낸 글은 기록에 남습니다." })));
       }, 900);
     });
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

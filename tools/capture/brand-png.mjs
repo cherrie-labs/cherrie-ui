@@ -1,12 +1,12 @@
-// Armatura 상징(docs/brand/*.svg)을 PNG 로 굽는다. SVG 를 고친 뒤 다시 돌려 함께 커밋한다.
+// Cherrie 상징(docs/brand/*.svg)을 PNG 로 굽는다. SVG 를 고친 뒤 다시 돌려 함께 커밋한다.
 //   node tools/capture/brand-png.mjs
 // 만드는 파일(docs/brand/png/):
-//   favicon-16.png · favicon-32.png   파비콘 PNG 대체(SVG 를 못 읽는 브라우저). 흰 둥근 네모 바탕(모서리 한 변의 3/16), ㄱ 잉크색.
-//                                      투명 바탕이면 어두운 탭에서 잉크색 ㄱ이 묻히므로 바탕을 깐다(밝은 탭·어두운 탭 모두 보인다)
+//   favicon-16.png · favicon-32.png   파비콘 PNG 대체(SVG 를 못 읽는 브라우저). 흰 둥근 네모 바탕(모서리 한 변의 3/16).
+//                                      투명 바탕이면 어두운 탭에서 잎이 묻히므로 바탕을 깐다(밝은 탭·어두운 탭 모두 보인다)
 //   apple-touch-icon.png               180px 흰 바탕. iOS 가 모서리를 둥글게 깎으므로 상징을 144px 로 줄여 가운데 둔다
-//   mark-512.png                       투명 바탕, ㄱ 잉크색(밝은 바탕용)
-//   mark-512-white.png                 흰 바탕, ㄱ 잉크색
-//   mark-dark-512.png                  투명 바탕, ㄱ 흰색(어두운 바탕용)
+//   mark-512.png                       투명 바탕, 잎 잉크색(밝은 바탕용)
+//   mark-512-white.png                 흰 바탕, 잎 잉크색
+//   mark-dark-512.png                  투명 바탕, 잎 밝은색(어두운 바탕용)
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

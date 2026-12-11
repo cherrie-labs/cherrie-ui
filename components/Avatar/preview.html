@@ -8,30 +8,30 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-body { margin: 0; padding: var(--space-16); background: var(--bg); }
-.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.pv-col { display: grid; gap: var(--space-16); }
-.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
-.pv-set { display: grid; gap: var(--space-8); }
+body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+.pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.pv-col { display: grid; gap: var(--cherrie-space-16); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
+.pv-set { display: grid; gap: var(--cherrie-space-8); }
 
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Avatar.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-col">
   <div class="pv-set" data-example="크기"><div class="pv-cap">크기 24 · 32 · 40 · 64</div>
-    <div class="pv-row"><span class="ui-avatar ui-avatar--sm" role="img" aria-label="김">김</span><span class="ui-avatar" role="img" aria-label="이">이</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="박">박</span><span class="ui-avatar ui-avatar--xl" role="img" aria-label="최">최</span></div></div>
+    <div class="pv-row"><span class="cherrie-avatar cherrie-avatar--sm" role="img" aria-label="김">김</span><span class="cherrie-avatar" role="img" aria-label="이">이</span><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="박">박</span><span class="cherrie-avatar cherrie-avatar--xl" role="img" aria-label="최">최</span></div></div>
   <div class="pv-set" data-example="머리글자"><div class="pv-cap">머리글자</div>
-    <div class="pv-row"><span class="ui-avatar ui-avatar--lg" role="img" aria-label="정">정</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="JK">JK</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="AM">AM</span></div></div>
+    <div class="pv-row"><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="정">정</span><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="JK">JK</span><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="AM">AM</span></div></div>
   <div class="pv-set" data-example="상태 점"><div class="pv-cap">상태 점</div>
-    <div class="pv-row"><span class="ui-avatar ui-avatar--lg" role="img" aria-label="김">김<span class="ui-avatar__status ui-avatar__status--online" role="img" aria-label="접속 중"></span></span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="이">이<span class="ui-avatar__status ui-avatar__status--away" role="img" aria-label="자리 비움"></span></span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="박">박<span class="ui-avatar__status ui-avatar__status--busy" role="img" aria-label="다른 용무 중"></span></span></div></div>
+    <div class="pv-row"><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="김">김<span class="cherrie-avatar__status cherrie-avatar__status--online" role="img" aria-label="접속 중"></span></span><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="이">이<span class="cherrie-avatar__status cherrie-avatar__status--away" role="img" aria-label="자리 비움"></span></span><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="박">박<span class="cherrie-avatar__status cherrie-avatar__status--busy" role="img" aria-label="다른 용무 중"></span></span></div></div>
   <div class="pv-set" data-example="겹친 묶음"><div class="pv-cap">겹친 묶음</div>
-    <div class="ui-avatar-stack" role="group" aria-label="참여자 6명"><span class="ui-avatar ui-avatar--lg" role="img" aria-label="김">김</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="이">이</span><span class="ui-avatar ui-avatar--lg" role="img" aria-label="박">박</span><span class="ui-avatar ui-avatar--lg ui-avatar--more" role="img" aria-label="외 3명">+3</span></div></div>
+    <div class="cherrie-avatar-stack" role="group" aria-label="참여자 6명"><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="김">김</span><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="이">이</span><span class="cherrie-avatar cherrie-avatar--lg" role="img" aria-label="박">박</span><span class="cherrie-avatar cherrie-avatar--lg cherrie-avatar--more" role="img" aria-label="외 3명">+3</span></div></div>
 </div>
 
 </body>

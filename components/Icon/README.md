@@ -12,15 +12,15 @@ Phosphor 아이콘 한 벌. 이름으로 고르고, 글자색을 따라 칠해�
 ## 마크업
 
 ```html
-<i class="ui-icon" data-icon="trash"></i>
-<i class="ui-icon ui-icon--lg" data-icon="bell" data-weight="fill"></i>
-<i class="ui-icon" data-icon="warning-circle" aria-label="오류"></i>
+<i class="cherrie-icon" data-icon="trash"></i>
+<i class="cherrie-icon cherrie-icon--lg" data-icon="bell" data-weight="fill"></i>
+<i class="cherrie-icon" data-icon="warning-circle" aria-label="오류"></i>
 ```
 
 `bundle.js`가 `<i>`를 `viewBox 0 0 256 256`, `fill="currentColor"`인 svg로 바꾼다. 원래 클래스는 svg에 그대로 남는다. 스크립트에서는 이렇게 만든다.
 
 ```js
-const svg = Armatura.icon("trash", { weight: "bold", label: "삭제", className: "ui-icon--sm" });
+const svg = Cherrie.icon("trash", { weight: "bold", label: "삭제", className: "cherrie-icon--sm" });
 ```
 
 HTML 문자열에 `<i>`를 넣어도 된다. 문서에 들어온 뒤 자동으로 바뀐다.
@@ -33,7 +33,7 @@ HTML 문자열에 `<i>`를 넣어도 된다. 문서에 들어온 뒤 자동으�
 
 ## 크기
 
-`ui-icon`은 `icon-md`(20px)다. `ui-icon--sm`은 16px, `ui-icon--lg`는 24px이다. 단추·알림·메뉴 같은 컴포넌트는 안쪽 svg 크기를 스스로 정하니 따로 쓰지 않는다. 색은 `color`를 따르고, 흐린 색은 `ui-icon--muted`다.
+`cherrie-icon`은 `icon-md`(20px)다. `cherrie-icon--sm`은 16px, `cherrie-icon--lg`는 24px이다. 단추·알림·메뉴 같은 컴포넌트는 안쪽 svg 크기를 스스로 정하니 따로 쓰지 않는다. 색은 `color`를 따르고, 흐린 색은 `cherrie-icon--muted`다.
 
 ## 접근성
 
@@ -43,7 +43,7 @@ HTML 문자열에 `<i>`를 넣어도 된다. 문서에 들어온 뒤 자동으�
 
 ## 묶음에 없는 아이콘
 
-`data-icon`과 `Armatura.icon()`은 Armatura 합본에 든 아이콘만 그린다. 든 이름은 기초 「아이콘」 쪽에 있다. 제품에 그 밖의 아이콘이 필요하면 phosphoricons.com에서 같은 2.x 계열의 SVG를 받아 `class="ui-icon"`을 붙여 그대로 넣는다. `viewBox="0 0 256 256"`과 `fill="currentColor"`는 지우지 않는다. 그래야 크기 클래스와 글자색을 따른다. 장식이면 `aria-hidden="true"`를 직접 단다.
+`data-icon`과 `Cherrie.icon()`은 Cherrie 합본에 든 아이콘만 그린다. 든 이름은 기초 「아이콘」 쪽에 있다. 제품에 그 밖의 아이콘이 필요하면 phosphoricons.com에서 같은 2.x 계열의 SVG를 받아 `class="cherrie-icon"`을 붙여 그대로 넣는다. `viewBox="0 0 256 256"`과 `fill="currentColor"`는 지우지 않는다. 그래야 크기 클래스와 글자색을 따른다. 장식이면 `aria-hidden="true"`를 직접 단다.
 
 ## 새 아이콘 들이기
 
@@ -69,9 +69,9 @@ python3 scripts/build_bundle.py
 - 아이콘을 손으로 그리지 않는다. 없으면 Phosphor의 SVG를 가져다 쓴다(「묶음에 없는 아이콘」 절).
 
 ```html
-<div class="ui-cluster ui-cluster--8">
-  <button type="button" class="ui-btn ui-btn--secondary">🗑️ 삭제</button>
-  <button type="button" class="ui-btn ui-btn--secondary">🔔 알림</button>
+<div class="cherrie-cluster cherrie-cluster--8">
+  <button type="button" class="cherrie-btn cherrie-btn--secondary">🗑️ 삭제</button>
+  <button type="button" class="cherrie-btn cherrie-btn--secondary">🔔 알림</button>
 </div>
 ```
 

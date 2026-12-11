@@ -61,7 +61,7 @@ def generate():
 
 
 TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts/build_icons.py 가 만든다. 고치지 않는다.
-   <i class="ui-icon" data-icon="trash"></i> 를 실제 svg 로 바꾼다. 굵기는 data-weight="regular|bold|fill".
+   <i class="cherrie-icon" data-icon="trash"></i> 를 실제 svg 로 바꾼다. 굵기는 data-weight="regular|bold|fill".
    이름(aria-label)이 있으면 role="img", 없으면 장식으로 aria-hidden 이다. */
 (function () {
   const ICONS = __DATA__;
@@ -71,12 +71,12 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
     opts ??= {};
     const set = ICONS[name];
     /* 묶음 주소(dist/parts)로 받으면 부품 미리보기에 나온 아이콘만 든다. 빠진 아이콘을 더하는 길을 경고에 적는다 */
-    if (!set) { console.warn(`Armatura: 없는 아이콘 ${name} — 묶음 주소로 받았으면 JS 묶음의 01-icons 앞에 icons/${name}.min.js 를 더한다`); return null; }
+    if (!set) { console.warn(`Cherrie: 없는 아이콘 ${name} — 묶음 주소로 받았으면 JS 묶음의 01-icons 앞에 icons/${name}.min.js 를 더한다`); return null; }
     const weight = set[opts.weight] ? opts.weight : "regular";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 256 256");
     svg.setAttribute("fill", "currentColor");
-    svg.setAttribute("class", `ui-icon${opts.className ? ` ${opts.className}` : ""}`);
+    svg.setAttribute("class", `cherrie-icon${opts.className ? ` ${opts.className}` : ""}`);
     svg.setAttribute("data-icon", name);
     svg.setAttribute("data-weight", weight);
     svg.innerHTML = set[weight];
@@ -85,20 +85,22 @@ TEMPLATE = """/* Phosphor 아이콘(MIT, @phosphor-icons/core 2.1.1) — scripts
     return svg;
   }
 
-  Armatura.register("icon", el => {
+  Cherrie.register("icon", el => {
     if (el.namespaceURI === NS) return;
-    const cls = (el.getAttribute("class") || "").split(/\\s+/).filter(c => c && c !== "ui-icon").join(" ");
+    const cls = (el.getAttribute("class") || "").split(/\\s+/).filter(c => c && c !== "cherrie-icon").join(" ");
     const svg = icon(el.getAttribute("data-icon"), {
       weight: el.getAttribute("data-weight"),
       label: el.getAttribute("aria-label"),
       className: cls
     });
     if (svg && el.hasAttribute("data-fill-on")) svg.setAttribute("data-fill-on", el.getAttribute("data-fill-on")); // ToggleButton 이 켤 때 채울지
+    // 헤드리스가 부위를 찾는 표시(data-cherrie-part="caret" 등)는 그림으로 바꿔도 남긴다
+    if (svg && el.hasAttribute("data-cherrie-part")) svg.setAttribute("data-cherrie-part", el.getAttribute("data-cherrie-part"));
     if (svg) el.replaceWith(svg);
   }, { selector: "i[data-icon], span[data-icon]" });
 
-  Armatura.icon = icon;
-  Armatura.icons = Object.keys(ICONS);
+  Cherrie.icon = icon;
+  Cherrie.icons = Object.keys(ICONS);
 })();
 """
 

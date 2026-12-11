@@ -1,14 +1,14 @@
 /* Combobox — 검색되는 선택 상자. 입력 상자 틀과 목록은 listbox.css 가 준다 */
-.ui-combobox__source { display: none; }
-.ui-combobox[data-loading] .ui-combobox__toggle { visibility: hidden; }
+.cherrie-combobox__source { display: none; }
+.cherrie-combobox[aria-busy="true"] .cherrie-combobox__toggle { visibility: hidden; }
 
 /* 꺼짐(disabled): 값이 있으면 빈 칸(자리 표시)처럼 보이지 않게 값은 text-3 으로 읽히고, 자리 표시는 text-disabled 로 더 옅다.
    ▾ 는 숨기지 않고 흐리게 남겨 고르는 칸임을 보인다(누를 수는 없다). listbox.css 의 「단추 숨김」보다 세게 쓴다 */
-.ui-combobox .ui-combobox__input:disabled:not(:placeholder-shown) { color: var(--text-3); }
-.ui-combobox .ui-combobox__input:disabled::placeholder { color: var(--text-disabled); }
-.ui-combobox .ui-combobox__control:has(.ui-combobox__input:disabled) > .ui-combobox__toggle { display: grid; color: var(--text-disabled); pointer-events: none; }
+.cherrie-combobox .cherrie-combobox__input:disabled:not(:placeholder-shown) { color: var(--cherrie-text-3); }
+.cherrie-combobox .cherrie-combobox__input:disabled::placeholder { color: var(--cherrie-text-disabled); }
+.cherrie-combobox .cherrie-combobox__control:has(.cherrie-combobox__input:disabled) > .cherrie-combobox__toggle { display: grid; color: var(--cherrie-text-disabled); pointer-events: none; }
 
-/* 읽기 전용(readonly): 값이 정해져 바꿀 수 없음. 글자는 text-2, ▾ 대신 자물쇠 자리(.ui-combobox__lock)를 보인다 */
-.ui-combobox .ui-combobox__lock { display: none; flex: none; align-self: center; width: var(--icon-sm); height: var(--icon-sm); color: var(--text-3); }
-.ui-combobox .ui-combobox__input[readonly] { color: var(--text-2); }
-.ui-combobox .ui-combobox__control:has(.ui-combobox__input[readonly]) > .ui-combobox__lock { display: grid; order: 1; }
+/* 읽기 전용(readonly): 값이 정해져 바꿀 수 없음. 글자는 text-2, ▾ 대신 자물쇠 자리(.cherrie-combobox__lock)를 보인다 */
+.cherrie-combobox .cherrie-combobox__lock { display: none; flex: none; align-self: center; width: var(--cherrie-icon-sm); height: var(--cherrie-icon-sm); color: var(--cherrie-text-3); }
+.cherrie-combobox .cherrie-combobox__input[readonly] { color: var(--cherrie-text-2); }
+.cherrie-combobox .cherrie-combobox__control:has(.cherrie-combobox__input[readonly]) > .cherrie-combobox__lock { display: grid; order: 1; }

@@ -1,0 +1,72 @@
+{
+  "component": "Section",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "section",
+      "class": "cherrie-section",
+      "variants": {
+        "divided": {
+          "true": "cherrie-section--divided"
+        }
+      },
+      "note": "작성자가 aria-labelledby 로 제목과 잇는다"
+    },
+    "header": {
+      "name": "Header",
+      "tag": "div",
+      "class": "cherrie-section__header",
+      "in": "root"
+    },
+    "heading": {
+      "name": "Heading",
+      "tag": "div",
+      "class": "cherrie-section__heading",
+      "in": "header"
+    },
+    "eyebrow": {
+      "name": "Eyebrow",
+      "tag": "p",
+      "class": "cherrie-section__eyebrow",
+      "in": "heading"
+    },
+    "titleline": {
+      "name": "Titleline",
+      "tag": "div",
+      "class": "cherrie-section__titleline",
+      "in": "heading"
+    },
+    "title": {
+      "name": "Title",
+      "tag": "h2",
+      "class": "cherrie-section__title",
+      "in": "titleline"
+    },
+    "count": {
+      "name": "Count",
+      "tag": "span",
+      "class": "cherrie-section__count",
+      "in": "titleline"
+    },
+    "desc": {
+      "name": "Description",
+      "tag": "p",
+      "class": "cherrie-section__desc",
+      "in": "heading"
+    },
+    "actions": {
+      "name": "Actions",
+      "tag": "div",
+      "class": "cherrie-section__actions",
+      "in": "header"
+    },
+    "none": {
+      "name": "None",
+      "tag": "p",
+      "class": "cherrie-section__none",
+      "in": "root",
+      "note": "내용이 없을 때의 한 줄"
+    }
+  }
+}

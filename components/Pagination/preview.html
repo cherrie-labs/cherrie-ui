@@ -9,61 +9,61 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-stack { display: grid; gap: var(--gap-section); }
-  .pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); margin-bottom: var(--space-8); }
-  .pv-out { font: 400 13px/20px var(--font-sans); color: var(--text-3); margin-top: var(--space-8); text-align: center; }
-  .pv-box { max-width: var(--bp-md); margin-inline: auto; }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-stack { display: grid; gap: var(--cherrie-gap-section); }
+  .pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-bottom: var(--cherrie-space-8); }
+  .pv-out { font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-3); margin-top: var(--cherrie-space-8); text-align: center; }
+  .pv-box { max-width: var(--cherrie-bp-md); margin-inline: auto; }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Pagination.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-stack pv-box">
   <div data-example="쪽 번호">
     <div class="pv-cap">쪽 번호 — 누르면 그 쪽으로 넘어간다 (12쪽 중)</div>
-    <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="5" aria-label="쪽 넘김" id="pg-main"></nav>
+    <nav class="cherrie-pagination" data-cherrie="pagination" data-total="12" data-page="5" aria-label="쪽 넘김" id="pg-main"></nav>
     <div class="pv-out" id="pg-out" aria-live="polite">5쪽을 보고 있습니다.</div>
   </div>
   <div data-example="첫 쪽">
     <div class="pv-cap">첫 쪽 — 「이전」이 꺼진다</div>
-    <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="1" aria-label="쪽 넘김"></nav>
+    <nav class="cherrie-pagination" data-cherrie="pagination" data-total="12" data-page="1" aria-label="쪽 넘김"></nav>
   </div>
   <div data-example="작은 변형">
     <div class="pv-cap">작은 변형 — 건수 글자와 이전·다음만</div>
-    <nav class="ui-pagination ui-pagination--compact" data-ui="pagination" data-count="1284" data-size="20" aria-label="쪽 넘김"></nav>
+    <nav class="cherrie-pagination cherrie-pagination--compact" data-cherrie="pagination" data-count="1284" data-size="20" aria-label="쪽 넘김"></nav>
   </div>
   <div data-example="고정 마크업">
     <div class="pv-cap">고정 마크업(스크립트 없이)</div>
-    <nav class="ui-pagination" aria-label="쪽 넘김">
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" disabled><i class="ui-icon" data-icon="caret-left"></i>이전</button>
-      <ul class="ui-pagination__list">
-        <li><button type="button" class="ui-pagination__page" aria-current="page" aria-label="1쪽">1</button></li>
-        <li><button type="button" class="ui-pagination__page" aria-label="2쪽">2</button></li>
-        <li><button type="button" class="ui-pagination__page" aria-label="3쪽">3</button></li>
+    <nav class="cherrie-pagination" aria-label="쪽 넘김">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" disabled><i class="cherrie-icon" data-icon="caret-left"></i>이전</button>
+      <ul class="cherrie-pagination__list">
+        <li><button type="button" class="cherrie-pagination__page" aria-current="page" aria-label="1쪽">1</button></li>
+        <li><button type="button" class="cherrie-pagination__page" aria-label="2쪽">2</button></li>
+        <li><button type="button" class="cherrie-pagination__page" aria-label="3쪽">3</button></li>
       </ul>
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">다음<i class="ui-icon" data-icon="caret-right"></i></button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">다음<i class="cherrie-icon" data-icon="caret-right"></i></button>
     </nav>
   </div>
   <div data-example="전체 쪽 수 바꾸기">
   <div class="pv-cap">전체 쪽 수 바꾸기 — 거르기로 12쪽이 3쪽이 되면 현재 5쪽이 마지막 쪽으로 당겨진다</div>
-  <div class="ui-stack ui-stack--12">
-    <nav class="ui-pagination" data-ui="pagination" data-total="12" data-page="5" aria-label="쪽 넘김(거르기)" id="pg-filtered"></nav>
-    <div class="ui-cluster ui-cluster--8 ui-cluster--center">
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-filter">거르기 적용(3쪽)</button>
-      <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pg-reset">되돌리기(12쪽)</button>
+  <div class="cherrie-stack cherrie-stack--12">
+    <nav class="cherrie-pagination" data-cherrie="pagination" data-total="12" data-page="5" aria-label="쪽 넘김(거르기)" id="pg-filtered"></nav>
+    <div class="cherrie-cluster cherrie-cluster--8 cherrie-cluster--center">
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pg-filter">거르기 적용(3쪽)</button>
+      <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pg-reset">되돌리기(12쪽)</button>
     </div>
   </div>
   <script data-example-script>
-  document.getElementById("pg-filter").addEventListener("click", () => Armatura.pagination.set("pg-filtered", { total: 3 }));
-  document.getElementById("pg-reset").addEventListener("click", () => Armatura.pagination.set("pg-filtered", { total: 12 }));
+  document.getElementById("pg-filter").addEventListener("click", () => Cherrie.get("pg-filtered").set({ total: 3 }));
+  document.getElementById("pg-reset").addEventListener("click", () => Cherrie.get("pg-filtered").set({ total: 12 }));
   </script>
   </div>
 </div>
 <script>
-  document.getElementById('pg-main').addEventListener('ui-pagination:change', e => {
+  document.getElementById('pg-main').addEventListener('cherrie-pagination:change', e => {
     document.getElementById('pg-out').textContent = `${e.detail.page}쪽을 보고 있습니다.`;
   });
 </script>

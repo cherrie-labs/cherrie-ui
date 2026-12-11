@@ -1,0 +1,69 @@
+{
+  "component": "Stepper",
+  "headless": "stepper",
+  "parts": {
+    "root": {
+      "name": "Root",
+      "class": "cherrie-stepper",
+      "variants": {
+        "orientation": {
+          "vertical": "cherrie-stepper--vertical"
+        }
+      }
+    },
+    "step": {
+      "name": "Step",
+      "class": "cherrie-stepper__step",
+      "in": "root",
+      "states": [
+        "aria-current",
+        "data-status"
+      ]
+    },
+    "marker": {
+      "name": "Marker",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-stepper__marker",
+      "in": "step"
+    },
+    "num": {
+      "name": "Number",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-stepper__num",
+      "in": "marker",
+      "props": {
+        "aria-hidden": "true"
+      }
+    },
+    "body": {
+      "name": "Body",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-stepper__body",
+      "in": "step"
+    },
+    "title": {
+      "name": "Title",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-stepper__title",
+      "in": "body"
+    },
+    "status": {
+      "name": "Status",
+      "class": "cherrie-sr-only cherrie-stepper__status",
+      "in": "title",
+      "note": "화면 낭독기용 상태 글자. 헤드리스가 채운다"
+    },
+    "desc": {
+      "name": "Description",
+      "design": true,
+      "tag": "span",
+      "class": "cherrie-stepper__desc",
+      "in": "body"
+    }
+  },
+  "iconSlots": []
+}

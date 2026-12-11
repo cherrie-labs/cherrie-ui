@@ -1,0 +1,6 @@
+{
+  "//": "소비자 시험에서 아직 실패하는 것이 맞는 경우(이름에 이 글자가 든 경우)와 까닭. 줄어들기만 한다. 통과하면 check-consumer.mjs 가 빼라고 실패한다",
+  "gaps": {
+    "vue-tsc": "@cherrie-labs/ui/vue 진입점이 없다. src/vue/index.js 는 있지만 package.json exports 에 없고 타입(d.ts)도 없다. 생성기(scripts/gen/vue.mjs)가 d.ts 를 함께 내고 exports 에 ./vue 를 더하면 풀린다"
+  }
+}

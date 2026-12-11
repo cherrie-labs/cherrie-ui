@@ -1,0 +1,33 @@
+{
+  "component": "Stack",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "div",
+      "class": "cherrie-stack",
+      "variants": {
+        "gap": {
+          "2": "cherrie-stack--2",
+          "4": "cherrie-stack--4",
+          "8": "cherrie-stack--8",
+          "12": "cherrie-stack--12",
+          "16": "cherrie-stack--16",
+          "24": "cherrie-stack--24",
+          "32": "cherrie-stack--32",
+          "tight": "cherrie-stack--tight",
+          "item": "cherrie-stack--item",
+          "group": "cherrie-stack--group",
+          "block": "cherrie-stack--block",
+          "section": "cherrie-stack--section"
+        },
+        "align": {
+          "start": "cherrie-stack--start",
+          "center": "cherrie-stack--center",
+          "end": "cherrie-stack--end",
+          "stretch": "cherrie-stack--stretch"
+        }
+      }
+    }
+  }
+}

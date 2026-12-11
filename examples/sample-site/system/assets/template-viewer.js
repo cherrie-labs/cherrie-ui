@@ -1,5 +1,5 @@
 /* 템플릿 크게 보기 — 템플릿 쪽(templates.html) 카드와 템플릿 상세(component.html?name=Template*)의 「크게 열기」.
-   쪽을 옮기지 않고 거의 화면 전체의 대화상자(Dialog 의 ui-dialog--full)를 열어 그 안에 preview.html 을 iframe 으로 띄운다.
+   쪽을 옮기지 않고 거의 화면 전체의 대화상자(Dialog 의 cherrie-dialog--full)를 열어 그 안에 preview.html 을 iframe 으로 띄운다.
    - 여는 단추: data-tpl-view="<폴더 이름>"(TemplateDashboard). 화면에 보이는 이름은 data.templates 의 label(Dashboard)이다.
    - 머리 줄: 이름 · 폭(넓게·태블릿·390) · 테마(밝음·어두움) · 새 탭에서 열기 · 놀이터에서 열기 · 닫기.
      이름 아래 설명 줄 끝에 그 템플릿의 「에이전트용 문서」(agents/templates/<이름>.md) 링크가 있다. 보기 창 주소를 받은 에이전트가 갈 곳이다.
@@ -14,7 +14,7 @@
 (() => {
   const D = window.SystemData || {};
   const S = window.SystemApp;
-  if (!S || !window.Armatura) return;
+  if (!S || !window.Cherrie) return;
   const esc = S.esc;
   const ROOT = "../../../components/";
   const TEMPLATES = D.templates || [];
@@ -31,7 +31,7 @@
   const labelOf = t => t.label || t.name;
 
   function segmented(name, label, options) {
-    return `<div class="ui-segmented ui-segmented--sm" data-ui="segmented" role="radiogroup" aria-label="${esc(label)}" data-tv="${name}"><span class="ui-segmented__thumb" aria-hidden="true"></span>${options.map(o => `<label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="tv-${name}" value="${o.v}"><span>${o.label}</span></label>`).join("")}</div>`;
+    return `<div class="cherrie-segmented cherrie-segmented--sm" data-cherrie="segmented" role="radiogroup" aria-label="${esc(label)}" data-tv="${name}"><span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>${options.map(o => `<label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="tv-${name}" value="${o.v}"><span>${o.label}</span></label>`).join("")}</div>`;
   }
 
   let dlg = null, title, desc, stage, screen, frame, newTab, playLink, agentLink;
@@ -46,20 +46,20 @@
   function build() {
     if (dlg) return;
     document.body.insertAdjacentHTML("beforeend",
-      `<dialog class="ui-overlay" id="${ID}" data-ui="dialog" aria-labelledby="${ID}-title" aria-describedby="${ID}-desc">`
-      + `<div class="ui-dialog ui-dialog--full app-tpl-view">`
-      + `<div class="ui-dialog__head">`
-      + `<div class="app-tpl-view__heading"><h2 class="ui-dialog__title" id="${ID}-title"></h2>`
-      + `<p class="app-tpl-view__meta"><span class="app-tpl-view__desc" id="${ID}-desc"></span><a class="ui-link app-tpl-view__agent" type="text/markdown" data-tv-agent hidden>에이전트용 문서</a></p></div>`
-      + `<div class="ui-dialog__tools">${segmented("width", "미리보기 폭", WIDTHS)}${segmented("theme", "미리보기 테마", MODES)}`
-      + `<a class="ui-btn ui-btn--text ui-btn--sm" data-tv-newtab target="_blank" rel="noopener"><i class="ui-icon" data-icon="export"></i><span>새 탭<span class="app-tpl-view__more">에서 열기</span></span></a>`
-      + `<a class="ui-btn ui-btn--text ui-btn--sm" data-tv-play><i class="ui-icon" data-icon="play"></i><span>놀이터<span class="app-tpl-view__more">에서 열기</span></span></a></div>`
-      + `<button type="button" class="ui-dialog__close" aria-label="닫기" data-ui-close><i class="ui-icon" data-icon="x"></i></button>`
+      `<dialog class="cherrie-overlay" id="${ID}" data-cherrie="dialog" aria-labelledby="${ID}-title" aria-describedby="${ID}-desc">`
+      + `<div class="cherrie-dialog cherrie-dialog--full app-tpl-view">`
+      + `<div class="cherrie-dialog__head">`
+      + `<div class="app-tpl-view__heading"><h2 class="cherrie-dialog__title" id="${ID}-title"></h2>`
+      + `<p class="app-tpl-view__meta"><span class="app-tpl-view__desc" id="${ID}-desc"></span><a class="cherrie-link app-tpl-view__agent" type="text/markdown" data-tv-agent hidden>에이전트용 문서</a></p></div>`
+      + `<div class="cherrie-dialog__tools">${segmented("width", "미리보기 폭", WIDTHS)}${segmented("theme", "미리보기 테마", MODES)}`
+      + `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-tv-newtab target="_blank" rel="noopener"><i class="cherrie-icon" data-icon="export"></i><span>새 탭<span class="app-tpl-view__more">에서 열기</span></span></a>`
+      + `<a class="cherrie-btn cherrie-btn--text cherrie-btn--sm" data-tv-play><i class="cherrie-icon" data-icon="play"></i><span>놀이터<span class="app-tpl-view__more">에서 열기</span></span></a></div>`
+      + `<button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button>`
       + `</div>`
-      + `<div class="ui-dialog__body app-tpl-view__stage"><div class="app-tpl-view__screen"></div></div>`
+      + `<div class="cherrie-dialog__body app-tpl-view__stage"><div class="app-tpl-view__screen"></div></div>`
       + `</div></dialog>`);
     dlg = document.getElementById(ID);
-    title = dlg.querySelector(".ui-dialog__title");
+    title = dlg.querySelector(".cherrie-dialog__title");
     desc = dlg.querySelector(".app-tpl-view__desc");
     stage = dlg.querySelector(".app-tpl-view__stage");
     screen = dlg.querySelector(".app-tpl-view__screen");
@@ -145,7 +145,7 @@
       let inner = !!doc.querySelector("dialog[open]");
       try { inner = inner || !!doc.querySelector(":popover-open"); } catch (err) { /* :popover-open 을 모르는 브라우저 */ }
       if (inner) return;
-      Armatura.dialog.close(dlg);
+      Cherrie.get(dlg)?.close();
     });
   }
 
@@ -191,11 +191,11 @@
   const base = () => location.pathname + location.search;
   function syncHash() { if (st.name) history.replaceState(history.state, "", base() + hashOf()); }
 
-  /* 무대 폭은 열어야 잴 수 있다. 화면 폭에서 막·대화상자 여백(600px 이상에서 좌우 24 + 24)을 뺀 값으로 미리 고른다.
-     600px 미만에서는 무대가 화면 끝까지 닿는다(app.css) */
+  /* 무대 폭은 열어야 잴 수 있다. 화면 폭에서 막·대화상자 여백(640px 이상에서 좌우 24 + 24)을 뺀 값으로 미리 고른다.
+     640px 미만에서는 무대가 화면 끝까지 닿는다(app.css) */
   function defaultWidth() {
     const vw = document.documentElement.clientWidth;
-    const stageW = vw >= 600 ? vw - 96 : vw;
+    const stageW = vw >= 640 ? vw - 96 : vw;
     return stageW < NARROW_STAGE ? "390" : stageW < TABLET_STAGE ? "tablet" : "wide";
   }
 
@@ -210,7 +210,7 @@
     st.width = st.pinnedWidth ? fromHash.width : defaultWidth();
     /* 첫 포커스(고른 폭)를 정한 뒤에 연다. 무대 폭은 열린 뒤에 재므로 fit 을 한 번 더 부른다 */
     render(name);
-    if (!dlg.open) Armatura.dialog.open(dlg);
+    if (!dlg.open) Cherrie.get(dlg)?.open();
     fit();
     if (how && how.push) {
       history.pushState({ tplView: name }, "", base() + hashOf());
@@ -254,7 +254,7 @@
     /* 앞으로 가기로 돌아온 기록은 단추로 열며 더한 것이다(state.tplView). 닫을 때 다시 뒤로 가야 같은 주소가 둘 남지 않는다 */
     const ours = !!(history.state && history.state.tplView);
     if (want && (!dlg || !dlg.open || st.name !== want.name)) { pushed = ours; open(want.name, { hash: want }); }
-    else if (!want && dlg && dlg.open) { pushed = false; closingByHistory = true; Armatura.dialog.close(dlg); }
+    else if (!want && dlg && dlg.open) { pushed = false; closingByHistory = true; Cherrie.get(dlg)?.close(); }
   });
 
   document.addEventListener("click", e => {
@@ -269,8 +269,12 @@
     applyTheme();
   });
 
-  /* 여는 단추가 대화상자를 연다는 것을 화면 낭독기에 알린다(Dialog 의 data-ui-open 단추와 같다) */
-  Armatura.register("tpl-view-opener", b => { b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", ID); }, { selector: "[data-tpl-view]" });
+  /* 여는 단추가 대화상자를 연다는 것을 화면 낭독기에 알린다(Dialog 의 data-cherrie-open 단추와 같다) */
+  function markOpeners(root) {
+    root.querySelectorAll("[data-tpl-view]:not([aria-controls])").forEach(b => { b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", ID); });
+  }
+  markOpeners(document);
+  new MutationObserver(() => markOpeners(document)).observe(document.body, { childList: true, subtree: true });
 
   /* 주소에 #preview= 가 있으면 열린 채 시작한다 */
   function start() {
@@ -282,5 +286,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 
-  window.SystemTemplateViewer = { open: name => open(name, { push: true }), close: () => dlg && dlg.open && Armatura.dialog.close(dlg) };
+  window.SystemTemplateViewer = { open: name => open(name, { push: true }), close: () => dlg && dlg.open && Cherrie.get(dlg)?.close() };
 })();

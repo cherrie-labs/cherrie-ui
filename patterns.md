@@ -35,7 +35,7 @@
 - 행이 아닌 조각(소제목의 개수, 필터 칩, 「확인 10-15 16:46」 같은 시각)도 안쪽 마크업이 바뀌었을 때만 고친다(`setIfChanged`).
 - 비었음은 행이 0개가 될 때 한 번만 `EmptyState`를 넣고, 행이 생기면 치운다.
 - 갱신은 그 화면이 열려 있는 동안만 돈다. 다른 화면으로 가면 타이머를 끄고, 탭이 숨겨진 동안(`document.hidden`)에는 받지 않으며, 탭이 다시 보이면 한 번 바로 받는다. 간격은 20초가 예다.
-- 받지 못했을 때는 마지막으로 받은 목록을 그대로 두고 머리 옆에 「새로 받지 못했습니다」만 보인다. `Badge`(`ui-badge--warning`)나 `Text`의 `--danger` 한 줄이다. 화면을 오류 상태로 바꾸지 않는다. 앞서 받은 값이 아직 유효하기 때문이다. 처음부터 받지 못했다면 `EmptyState`의 오류 변형(`ui-empty--danger`)에 「다시 시도」 단추를 준다.
+- 받지 못했을 때는 마지막으로 받은 목록을 그대로 두고 머리 옆에 「새로 받지 못했습니다」만 보인다. `Badge`(`cherrie-badge--warning`)나 `Text`의 `--danger` 한 줄이다. 화면을 오류 상태로 바꾸지 않는다. 앞서 받은 값이 아직 유효하기 때문이다. 처음부터 받지 못했다면 `EmptyState`의 오류 변형(`cherrie-empty--danger`)에 「다시 시도」 단추를 준다.
 - 열려 있는 서랍이나 상세는 그 항목의 데이터가 바뀌었을 때만 다시 그린다.
 
 ### 코드
@@ -97,7 +97,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 - 목록은 조각별 마크업을 만드는 함수 하나(`parts()`)가 돌려준다: 머리·필터·행 배열·비었음.
 - 갱신은 받은 값이 이전과 달라졌는지(`JSON.stringify` 비교)를 먼저 보고, 달라졌을 때만 열린 서랍을 다시 그린다.
 - 주기는 `setInterval`이 돌리고 화면을 떠날 때 `clearInterval`이다. 같은 요청이 겹치지 않게 진행 중 표시(`busy`)가 있으면 건너뛴다.
-- `DataTable`을 쓰면 `Armatura.datatable.setRows`가 같은 일을 한다. 선택이 `data-key`로 남고 포커스가 같은 컨트롤에 남는다.
+- `DataTable`을 쓰면 `Cherrie.datatable.setRows`가 같은 일을 한다. 선택이 `data-key`로 남고 포커스가 같은 컨트롤에 남는다.
 
 ### 하지 말 것
 
@@ -117,6 +117,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) refr
 - 되돌릴 수 있는 동작이면 성공 토스트에 「되돌리기」를 단다. 시간은 기본 5초이고 눌러도 같은 요청 경로로 반대 동작을 보낸다.
 - 이전 값은 요청을 보내기 전에 지역 변수에 복사해 둔다. 요청이 여럿 겹치면 마지막 요청의 결과만 화면에 반영한다.
 - 되돌아가는 일이 생기면 되돌아간 사실이 눈에 보여야 한다. 조용히 원래 값으로 돌아가면 사용자는 자기가 잘못 눌렀다고 생각한다.
+- 아래 코드의 `Cherrie.get("toast-region")`은 쪽에 둔 알림 영역(`<div class="cherrie-toast-region" data-cherrie="toast" id="toast-region"></div>`)이다. 영역은 쪽마다 하나 둔다.
 
 ```js
 async function toggle(el, id) {          // change 이벤트에서 부른다. el.checked 는 이미 바뀐 값이다
@@ -125,19 +126,19 @@ async function toggle(el, id) {          // change 이벤트에서 부른다. el
     await api.setEnabled(id, next);
   } catch (e) {
     el.checked = !next;                  // 이전 값으로 되돌린다
-    Armatura.toast.show({ tone: "danger", title: "설정을 바꾸지 못했습니다", text: "연결을 확인한 뒤 다시 시도해 주세요." });
+    Cherrie.get("toast-region").show({ tone: "danger", title: "설정을 바꾸지 못했습니다", text: "연결을 확인한 뒤 다시 시도해 주세요." });
   }
 }
 
 function archive(item) {
   removeRow(item.id);                     // 먼저 화면에서 치운다
-  Armatura.toast.show({
+  Cherrie.get("toast-region").show({
     tone: "success", title: "보관했습니다", duration: 6000,
     action: { label: "되돌리기", onClick: () => { restoreRow(item); api.unarchive(item.id); } }
   });
   api.archive(item.id).catch(() => {
     restoreRow(item);
-    Armatura.toast.show({ tone: "danger", title: "보관하지 못했습니다", text: "목록을 원래대로 되돌렸습니다." });
+    Cherrie.get("toast-region").show({ tone: "danger", title: "보관하지 못했습니다", text: "목록을 원래대로 되돌렸습니다." });
   });
 }
 ```
@@ -179,9 +180,9 @@ function archive(item) {
 
 | 상태 | 언제 | 보이는 것 | 사용자가 할 일 |
 | --- | --- | --- | --- |
-| 불러오는 중 | 요청을 보냈고 답이 아직 없다 | 자리 모양을 아는 곳은 `Skeleton`, 단추 안은 `ui-spinner` | 기다린다. 진행률을 모르면 숫자를 지어내지 않는다 |
+| 불러오는 중 | 요청을 보냈고 답이 아직 없다 | 자리 모양을 아는 곳은 `Skeleton`, 단추 안은 `cherrie-spinner` | 기다린다. 진행률을 모르면 숫자를 지어내지 않는다 |
 | 빈 | 답이 왔고 항목이 0개다 | `EmptyState`: 무엇이 비었는지 + 첫 동작 단추 | 만들거나 가져온다 |
-| 오류 | 답을 받지 못했다 | `EmptyState`(`ui-empty--danger`) 또는 `Alert`: 무엇이·왜·어떻게 + 「다시 시도」 | 다시 시도한다 |
+| 오류 | 답을 받지 못했다 | `EmptyState`(`cherrie-empty--danger`) 또는 `Alert`: 무엇이·왜·어떻게 + 「다시 시도」 | 다시 시도한다 |
 
 - 세 상태는 겹치지 않는다. 불러오는 중에 「항목이 없습니다」를 먼저 보이지 않는다. 답이 오기 전에는 빈 상태가 아니다.
 - 필터·검색 결과가 0개인 것은 빈 상태와 다르다. 「조건에 맞는 항목이 없습니다」와 「조건 지우기」를 준다(`copy.md`).
@@ -211,10 +212,10 @@ function archive(item) {
 - 진행 중 이탈은 막지 않는다. 막아야 할 만큼 중요한 작업이면 시작 전에 말한다.
 
 ```js
-const t = Armatura.toast.show({ tone: "info", title: "내보내는 중입니다", text: "끝나면 알려 드립니다.", duration: 0 });
+const t = Cherrie.get("toast-region").show({ tone: "info", title: "내보내는 중입니다", text: "끝나면 알려 드립니다.", duration: 0 });
 const result = await exportAll(onProgress);
 t.close();
-Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { label: "열기", onClick: () => open(result) } });
+Cherrie.get("toast-region").show({ tone: "success", title: "내보냈습니다", action: { label: "열기", onClick: () => open(result) } });
 ```
 
 ## 폼 검증 시점
@@ -240,11 +241,11 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 
 | 화면 폭 | 상세 | 목록 |
 | --- | --- | --- |
-| 1024px 이상 | `AppShell` 상세 칸(`ui-app-shell__detail`, 넓게는 `ui-app-shell--wide-detail` 480px). 막이 없다 | 계속 눌린다. 다른 행을 누르면 상세만 바뀐다. 덜 중요한 열(`data-collapse`)은 접힌다 |
+| 1024px 이상 | `AppShell` 상세 칸(`cherrie-app-shell__detail`, 넓게는 `cherrie-app-shell--wide-detail` 480px). 막이 없다 | 계속 눌린다. 다른 행을 누르면 상세만 바뀐다. 덜 중요한 열(`data-collapse`)은 접힌다 |
 | 1024px 미만 | 같은 칸이 본문 위에 뜬다 | 상세를 닫아야 보인다 |
 
-- 행을 누르면 `Armatura.appShell.openDetail(id, 행)`이다. 고른 행은 `aria-selected="true"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다.
-- 목록이 `DataTable`이면 연 행 표시는 `aria-selected`가 아니라 `aria-current="true"`다. `DataTable`은 렌더할 때마다 `aria-selected`를 선택 체크 상태로 덮어쓰기 때문이다. 화면 코드가 상세를 열 때 `Armatura.datatable.setCurrent(표, 키)`를, 닫을 때 `setCurrent(표, null)`을 부른다. 표시가 있는 동안 ↑↓가 옆 행으로 옮기며 `ui-datatable:open`을 다시 낸다. 그래서 1024px 이상에서는 상세 칸을 연 채로 키보드만으로 행을 차례로 훑는다.
+- 행을 누르면 `Cherrie.get(셸).openDetail(상세 id, 행)`이다(`셸`은 `data-cherrie="app-shell"` 뿌리 요소나 그 id). 고른 행은 `aria-selected="true"`, 상세 머리로 포커스가 가고 Esc·닫기로 그 행에 돌아온다.
+- 목록이 `DataTable`이면 연 행 표시는 `aria-selected`가 아니라 `aria-current="true"`다. `DataTable`은 렌더할 때마다 `aria-selected`를 선택 체크 상태로 덮어쓰기 때문이다. 화면 코드가 상세를 열 때 `Cherrie.datatable.setCurrent(표, 키)`를, 닫을 때 `setCurrent(표, null)`을 부른다. 표시가 있는 동안 ↑↓가 옆 행으로 옮기며 `cherrie-datatable:open`을 다시 낸다. 그래서 1024px 이상에서는 상세 칸을 연 채로 키보드만으로 행을 차례로 훑는다.
 - 1024px 이상의 상세 칸은 비모달이다. 막(`::backdrop`)이 없고, 포커스를 가두지 않으며, 목록 스크롤이 그대로 돈다. 상세가 본문 위에 떠서 목록을 가리는 것은 1024px 미만에서뿐이다.
 - 상세는 상단 막대 아래 56px 머리(`__detail-head`: 제목·닫기)와 본문(`__detail-body`, 절 사이 32)이다.
 - 상세 안에서 관련 항목(연결된 결정·근거)을 열면 `Drawer`가 그 위에 쌓인다(최대 3단). 둘째 단부터 머리에 「← 아래 단 제목」이 생기고 Esc는 한 단만 닫는다.
@@ -260,14 +261,14 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 두 규칙이 짝이다. 목록은 훑기 위해 줄이고, 상세는 견주기 위해 같은 틀을 지킨다.
 
 - **목록: 값이 있는 열만 만든다.** 모든 행에서 비는 열은 아예 그리지 않는다. 상태에 따라 갈리는 값(열린 일의 우선순위 ↔ 끝난 일의 완료일)은 「진행 정보」 한 칸이 맡는다. 같은 데이터를 자리마다 다른 표로 다시 만들지 않는다.
-- **상세: 같은 종류는 같은 절 순서.** 값이 없는 절도 빼지 않고 제목 아래 「— 없음」(`ui-section__none`)으로 남긴다. 두 항목을 번갈아 열었을 때 같은 자리에 같은 절이 있어야 빈 곳이 보인다.
+- **상세: 같은 종류는 같은 절 순서.** 값이 없는 절도 빼지 않고 제목 아래 「— 없음」(`cherrie-section__none`)으로 남긴다. 두 항목을 번갈아 열었을 때 같은 자리에 같은 절이 있어야 빈 곳이 보인다.
 - 목록의 칸 하나에 다 담기지 않는 값은 상세가 갖는다. 상세가 열려 목록이 좁아질 때 접히는 열(`data-collapse`)의 값도 상세에 있어야 한다.
 
 ## 저장 전 토글 — 표의 행에서 고르고 한 번에 저장
 
 역할 지정처럼 행마다 여러 값을 켜고 끈 뒤 확정하는 표.
 
-- 행 안의 선택지는 `ui-tag--filter`(`aria-pressed`)다. 누르는 것은 **아직 저장되지 않은 값**을 바꿀 뿐이다.
+- 행 안의 선택지는 `cherrie-tag--filter`(`aria-pressed`)다. 누르는 것은 **아직 저장되지 않은 값**을 바꿀 뿐이다.
 - 행 끝의 「저장」은 칩 값이 저장된 값과 같으면 꺼져 있다. 다르면 켜지고, 칩 줄 옆에 「저장하지 않음」(`text-3`)을 둔다.
 - 저장하는 동안에는 그 행의 칩과 저장을 잠근다. 다른 행은 계속 고칠 수 있다.
 - 실패하면 칩 값을 되돌리지 않는다. 행 아래에 오류 문장을 두고 다시 저장하게 한다.
@@ -279,8 +280,8 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 
 ## 거르기 건수 다시 세기와 주의 띠
 
-- 칩 안의 건수(`ui-tag__n`)는 **다른 줄에서 고른 조건 안에서** 센 값이다. 상태를 「닫힌 것」으로 바꾸면 아래 「태그」 줄의 건수가 그 안에서 다시 세어진다. 0인 칩은 꺼지지 않고 0을 보인다.
-- 목록에 따로 봐야 할 것(분류되지 않은 항목, 확인 대기)이 있으면 목록 위에 **주의 띠**(`ui-attention`)를 둔다: 「분류 대기 7」, 한 문장 안내, 그것만 보는 칩 하나. 칩을 누르면 글자가 「분류 대기만 보는 중」으로 바뀌고 다시 누르면 풀린다.
+- 칩 안의 건수(`cherrie-tag__n`)는 **다른 줄에서 고른 조건 안에서** 센 값이다. 상태를 「닫힌 것」으로 바꾸면 아래 「태그」 줄의 건수가 그 안에서 다시 세어진다. 0인 칩은 꺼지지 않고 0을 보인다.
+- 목록에 따로 봐야 할 것(분류되지 않은 항목, 확인 대기)이 있으면 목록 위에 **주의 띠**(`cherrie-attention`)를 둔다: 「분류 대기 7」, 한 문장 안내, 그것만 보는 칩 하나. 칩을 누르면 글자가 「분류 대기만 보는 중」으로 바뀌고 다시 누르면 풀린다.
 - 주의 띠는 0이면 그리지 않는다. 띠는 화면에 하나다.
 
 ## 상태 낱말을 색에 놓는 대응표
@@ -289,22 +290,22 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 
 | 뜻 | 배지 | 낱말 예 | 고르는 기준 |
 | --- | --- | --- | --- |
-| 지금 우리가 할 일이 있다 | `ui-badge--warning` | 확인 필요·답변 대기·검토 요청·결제 실패 재시도 | 이 화면을 보는 사람이 움직여야 풀린다 |
-| 바깥을 기다린다 | `ui-badge`(중립) 또는 `ui-badge--subtle`에 상태 수식어 | 배송 중(택배사)·고객 답 대기·외부 승인 대기 | 우리가 할 일은 없고 기다리기만 한다. 주황으로 칠하지 않는다 |
-| 진행 중 | `ui-badge--info` | 처리 중·만드는 중·올리는 중 | 시스템이나 담당자가 지금 하고 있다 |
-| 끝났다 | `ui-badge--success` | 완료·반영됨·배송 완료·승인 | 더 할 일이 없다 |
-| 막혔다 | `ui-badge--danger` | 실패·반려·취소됨(오류로)·연결 끊김 | 누군가 손대지 않으면 앞으로 가지 않는다 |
+| 지금 우리가 할 일이 있다 | `cherrie-badge--warning` | 확인 필요·답변 대기·검토 요청·결제 실패 재시도 | 이 화면을 보는 사람이 움직여야 풀린다 |
+| 바깥을 기다린다 | `cherrie-badge`(중립) 또는 `cherrie-badge--subtle`에 상태 수식어 | 배송 중(택배사)·고객 답 대기·외부 승인 대기 | 우리가 할 일은 없고 기다리기만 한다. 주황으로 칠하지 않는다 |
+| 진행 중 | `cherrie-badge--info` | 처리 중·만드는 중·올리는 중 | 시스템이나 담당자가 지금 하고 있다 |
+| 끝났다 | `cherrie-badge--success` | 완료·반영됨·배송 완료·승인 | 더 할 일이 없다 |
+| 막혔다 | `cherrie-badge--danger` | 실패·반려·취소됨(오류로)·연결 끊김 | 누군가 손대지 않으면 앞으로 가지 않는다 |
 
 - 「조치 필요」와 「바깥 대기」를 같은 주황으로 칠하지 않는다. 둘을 섞으면 주황이 화면의 절반을 덮고, 정작 손댈 행이 묻힌다.
-- 시작 전·꺼짐·보관은 중립(`ui-badge`)이다. 이번 범위 밖은 `ui-badge--later`(빗금 점)다.
-- 상태 배지가 한 화면에 많아 색이 시끄러우면 `ui-badge--subtle`(회색 바탕, 점만 상태색)로 바꾼다. 색의 뜻은 점이 그대로 갖는다.
+- 시작 전·꺼짐·보관은 중립(`cherrie-badge`)이다. 이번 범위 밖은 `cherrie-badge--later`(빗금 점)다.
+- 상태 배지가 한 화면에 많아 색이 시끄러우면 `cherrie-badge--subtle`(회색 바탕, 점만 상태색)로 바꾼다. 색의 뜻은 점이 그대로 갖는다.
 
 ## 쪽 머리
 
 쪽 머리는 화면 제목(h1)과 설명, 그 화면의 주 동작 단추를 담는 맨 위 덩어리다. 상단 막대와 쪽 머리가 같은 말을 되풀이하지 않게 짠다.
 
-- **상단 막대 제목과 h1은 같은 말을 쓰지 않는다.** 상단 막대(`ui-app-shell__title`)에는 상위 맥락(가게 이름, 작업 공간 이름)을 두거나 비운다. h1은 이 화면이 무엇인지(「주문」) 또는 답 숫자(「오늘 출고할 주문 9건」)를 담는다. 두 곳에 「주문」을 적으면 390px에서 같은 낱말이 81px 간격으로 두 번 나온다.
-- **제목 위 여백은 앱 틀이 정한다.** `AppShell` 본문 위 여백은 넓은 화면 32px, 767px 이하 24px다. 쪽 머리와 첫 덩어리 사이는 32px(좁은 폭 24px)다. 띠·알림이 나중에 들어올 빈 자리표시 칸은 `hidden`을 달아 접어 둔다. 빈 칸이 세로 쌓기(`ui-stack`)의 첫 자식이면 간격 하나가 더 붙어 제목이 화면마다 다른 높이에서 시작한다.
+- **상단 막대 제목과 h1은 같은 말을 쓰지 않는다.** 상단 막대(`cherrie-app-shell__title`)에는 상위 맥락(가게 이름, 작업 공간 이름)을 두거나 비운다. h1은 이 화면이 무엇인지(「주문」) 또는 답 숫자(「오늘 출고할 주문 9건」)를 담는다. 두 곳에 「주문」을 적으면 390px에서 같은 낱말이 81px 간격으로 두 번 나온다.
+- **제목 위 여백은 앱 틀이 정한다.** `AppShell` 본문 위 여백은 넓은 화면 32px, 767px 이하 24px다. 쪽 머리와 첫 덩어리 사이는 32px(좁은 폭 24px)다. 띠·알림이 나중에 들어올 빈 자리표시 칸은 `hidden`을 달아 접어 둔다. 빈 칸이 세로 쌓기(`cherrie-stack`)의 첫 자식이면 간격 하나가 더 붙어 제목이 화면마다 다른 높이에서 시작한다.
 - **휴대폰 주 동작은 화면 종류로 자리를 고른다.**
 
   | 화면 | 주 동작 자리 |
@@ -319,10 +320,10 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 
 목록 위 도구 줄은 찾기·거르기·정렬·동작 컨트롤을 한 줄에 놓는다(`FilterBar`, DataTable 도구 줄).
 
-- **한 줄 안의 컨트롤은 높이와 글자가 같다.** 입력 칸·선택 상자·단추·분할 선택·칩이 모두 `control-sm`(32px) 높이에 `body-sm`(13px) 글자다. 손가락 화면과 600px 미만에서는 모두 44px로 함께 커진다. 예외는 600px 미만의 검색 칸 하나다. 검색 칸 글자만 `body`(16px)다. 16px보다 작은 입력 칸에 초점이 가면 휴대폰이 화면을 확대하기 때문이다. 이 차이를 다른 컨트롤에 맞춰 줄이지 않는다. 높이가 다른 컨트롤(슬라이더, 두 줄짜리 입력)은 줄에 끼우지 않고 단추 뒤 팝오버나 시트로 뺀다.
+- **한 줄 안의 컨트롤은 높이와 글자가 같다.** 입력 칸·선택 상자·단추·분할 선택·칩이 모두 `control-sm`(32px) 높이에 `body-sm`(13px) 글자다. 손가락 화면과 640px 미만에서는 모두 44px로 함께 커진다. 예외는 640px 미만의 검색 칸 하나다. 검색 칸 글자만 `body`(16px)다. 16px보다 작은 입력 칸에 초점이 가면 휴대폰이 화면을 확대하기 때문이다. 이 차이를 다른 컨트롤에 맞춰 줄이지 않는다. 높이가 다른 컨트롤(슬라이더, 두 줄짜리 입력)은 줄에 끼우지 않고 단추 뒤 팝오버나 시트로 뺀다.
 - **검색 칸은 맨 앞이다.** 찾기 → 거르기 → 정렬 → 동작 순서이고 동작은 오른쪽 끝이다.
 - **쪽 안 거르기는 분할 선택, 쪽 사이 이동은 밑줄 탭이다.** 같은 목록을 상태별로 거르면 분할 선택(`SegmentedControl`)을 쓰고 폭은 내용 폭이다. 세로 쌓기 바로 안의 분할 선택은 줄 폭으로 늘어나지 않는다. 밑줄 탭(`Tabs`)은 다른 쪽으로 옮길 때만 쓴다. 쪽 안 거르기를 밑줄 탭으로 그리면 사이드 메뉴 아이콘과 탭 밑줄, 지금 위치 표시가 둘이 된다.
-- **가로로 넘치는 줄은 끝을 흐린다.** 분할 선택·칩 줄이 넘치면 더 있는 쪽 끝 24px를 흐리고, 지금 고른 항목을 보이는 자리로 스크롤한다. 600px 미만에서 쪽 안 분할 선택은 화면 끝까지 밀린다. 글자가 잘린 채(「끝난 주문 1,13」) 끝나 보이지 않게 한다.
+- **가로로 넘치는 줄은 끝을 흐린다.** 분할 선택·칩 줄이 넘치면 더 있는 쪽 끝 24px를 흐리고, 지금 고른 항목을 보이는 자리로 스크롤한다. 640px 미만에서 쪽 안 분할 선택은 화면 끝까지 밀린다. 글자가 잘린 채(「끝난 주문 1,13」) 끝나 보이지 않게 한다.
 - 거르기 칩에 색 점을 달지 않는다. 상태 색은 목록 행의 배지가 갖는다.
 
 ## 390px 목록 화면
@@ -334,16 +335,16 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 | 목록 위 도구 줄 | `FilterBar` | 첫 줄에 검색 칸·「필터 N」 단추·동작 아이콘만 남는다. `data-narrow="sheet"`를 단 칩 묶음은 「필터 N」을 누르면 아래에서 올라오는 시트(`BottomSheet`)로 옮겨 간다. N은 고른 조건 수다 |
 | 목록 | `DataTable` | 열 머리를 숨기고 행을 두 줄 목록으로 쌓는다. 1행은 제목(`data-narrow="title"`)과 끝 칸(`end`: 상태·금액·동작), 2행은 나머지(`meta`)를 「 · 」로 잇는다. 행 최소 높이 44px. 표는 바깥 상자 없이 화면 끝까지 붙고 행 글자가 쪽 제목과 같은 선(16px)에서 시작한다 |
 | 화면의 주 동작 | 쪽 머리 단추 또는 `ActionBar` | `MobileNav`가 있으면 쪽 머리 안 단추(44px)다. `MobileNav`가 없는 상세·흐름 화면은 `ActionBar`이고, 스크롤 상자 바닥에 붙어 단추 1~2개가 폭을 나눈다(48px). 「쪽 머리」 |
-| 화면 사이 이동 | `MobileNav` | 아래 탭 막대(`ui-mobile-nav--fixed`)에 목적지 3~5개. 그 밖은 위쪽 메뉴 단추의 전체 화면 메뉴로 보낸다 |
+| 화면 사이 이동 | `MobileNav` | 아래 탭 막대(`cherrie-mobile-nav--fixed`)에 목적지 3~5개. 그 밖은 위쪽 메뉴 단추의 전체 화면 메뉴로 보낸다 |
 
 - **열마다 좁은 폭 자리를 정한다.** `DataTable`의 `th`에 `data-narrow="title|end|meta|hide"`를 단다. 달지 않으면 첫 글자 열이 `title`, 숫자·동작 열이 `end`, 나머지가 `meta`가 된다. 상태 열은 대개 `end`로 올린다. 달지 않으면 상태가 2행 끝으로 밀려 행이 3~4줄이 된다.
 - **2행 meta는 두세 개로 줄인다.** 넓은 화면의 열을 모두 meta로 보내지 않는다. 휴대폰에서 볼 필요가 없는 열은 `hide`다. 그 값은 상세에서 본다.
-- **가로 스크롤이 맞는 표도 있다.** 열끼리 견줘야 하는 표(월별 금액, 비교표)는 쌓지 않고 바깥 요소에 `data-narrow-layout="scroll"`을 달아 가로 스크롤을 남긴다. 마크업 표 `Table`은 기본이 가로 스크롤이고, 쌓으려면 `ui-table-wrap--stack`·`ui-table--stack`을 단다.
+- **가로 스크롤이 맞는 표도 있다.** 열끼리 견줘야 하는 표(월별 금액, 비교표)는 쌓지 않고 바깥 요소에 `data-narrow-layout="scroll"`을 달아 가로 스크롤을 남긴다. 마크업 표 `Table`은 기본이 가로 스크롤이고, 쌓으려면 `cherrie-table-wrap--stack`·`cherrie-table--stack`을 단다.
 - **칩이 많은 거르기는 시트로 보낸다.** 상태 칩 열몇 개를 휴대폰에서 줄바꿈으로 늘어놓으면 목록 위 네 줄을 먹는다. 자주 쓰는 칩 두세 개만 바에 남기고 나머지 묶음에 `data-narrow="sheet"`를 단다.
-- **탭 막대는 다섯 개까지다.** 여섯째 목적지부터는 메뉴로 보낸다. 장바구니처럼 개수가 있는 목적지는 아이콘에 개수 배지(`ui-badge--count`)를 단다.
+- **탭 막대는 다섯 개까지다.** 여섯째 목적지부터는 메뉴로 보낸다. 장바구니처럼 개수가 있는 목적지는 아이콘에 개수 배지(`cherrie-badge--count`)를 단다.
 - **쌓인 행은 두 줄이 기본이고 세 줄까지다.** 행 높이는 76px 이하다. 값 하나가 혼자 한 줄을 쓰지 않는다(「3개」만 남은 줄). 메타 줄의 구분자는 가운뎃점(「 · 」) 하나로 통일한다. 메타 줄 글자는 `body-sm`(좁은 폭 14/20)이다. 예: 주문은 세 줄(번호와 금액 / 이름·상품·수량 / 배지와 시각), 이슈는 두 줄(제목과 배지 / 번호·프로젝트·우선순위·마감)이다.
 - **같은 줄의 요약 타일은 같은 구조다.** 스파크라인은 모든 타일에 두거나 하나도 두지 않는다. 한 타일에만 있으면 나머지 타일 아래가 빈다. 값이 아닌 보조 문구(「지난달과 같음」)는 굵게 쓰지 않는다.
-- **ActionBar를 `ui-mobile-nav--fixed` 탭 막대와 함께 쓰면** ActionBar가 탭 막대 위(56px + 선 1px)에 선다. 바닥 자리는 하나뿐이므로 한 화면에 ActionBar는 하나다. 이 조합은 긴 폼처럼 예외일 때만 쓴다(「쪽 머리」).
+- **ActionBar를 `cherrie-mobile-nav--fixed` 탭 막대와 함께 쓰면** ActionBar가 탭 막대 위(56px + 선 1px)에 선다. 바닥 자리는 하나뿐이므로 한 화면에 ActionBar는 하나다. 이 조합은 긴 폼처럼 예외일 때만 쓴다(「쪽 머리」).
 - 상세는 1024px 미만에서 본문 위에 뜬다(「목록을 떠나지 않는 상세」).
 
 ### 하지 말 것
@@ -359,10 +360,10 @@ Armatura.toast.show({ tone: "success", title: "내보냈습니다", action: { la
 | --- | --- | --- |
 | 데이터 화면(주문 관리, 업무 목록, 거래 내역처럼 행 수십~수백 개를 훑는 화면) | `<html data-density="compact">`. 표 행 33px, 조작 요소 32px | 한 화면에 행이 더 많이 보여야 견주고 고른다 |
 | 그 밖(설정, 대시보드의 짧은 표, 고객 화면) | `regular`(속성 없음과 같다). 표 행 45px | 행이 열 개 안팎이면 촘촘할 이유가 없다 |
-| `regular` 쪽에 긴 데이터 표 하나 | 그 표에만 `ui-table--compact` | 사이트 밀도를 바꾸지 않고 표 하나만 촘촘하게 한다 |
+| `regular` 쪽에 긴 데이터 표 하나 | 그 표에만 `cherrie-table--compact` | 사이트 밀도를 바꾸지 않고 표 하나만 촘촘하게 한다 |
 
-- `TemplateListDetail` 견본은 `compact` 사이트다. 표에 `ui-table--compact`를 따로 달지 않는다. `compact` 사이트에서 `ui-btn--sm`·`ui-table--compact`를 적으면 `scripts/check_spacing.py`가 경고한다.
-- 샘플 사이트의 주문 관리(`commerce`)·업무(`workspace`)는 `compact` 사이트다. 쪽마다 `<html data-density="compact">`를 달고, 표에 `ui-table--compact`를 따로 달지 않는다.
-- 열이 7개 이상인 업무 목록 쪽은 `.ui-page[data-width="full"]`로 그 쪽만 본문 폭 제한(1200)을 푼다.
-- 촘촘한 화면에서도 손가락 화면과 600px 미만에서는 조작 요소와 행이 44px이다. 행 높이를 줄이려고 글자 크기를 낮추지 않는다.
+- `TemplateListDetail` 견본은 `compact` 사이트다. 표에 `cherrie-table--compact`를 따로 달지 않는다. `compact` 사이트에서 `cherrie-btn--sm`·`cherrie-table--compact`를 적으면 `scripts/check_spacing.py`가 경고한다.
+- 샘플 사이트의 주문 관리(`commerce`)·업무(`workspace`)는 `compact` 사이트다. 쪽마다 `<html data-density="compact">`를 달고, 표에 `cherrie-table--compact`를 따로 달지 않는다.
+- 열이 7개 이상인 업무 목록 쪽은 `.cherrie-page[data-width="full"]`로 그 쪽만 본문 폭 제한(1200)을 푼다.
+- 촘촘한 화면에서도 손가락 화면과 640px 미만에서는 조작 요소와 행이 44px이다. 행 높이를 줄이려고 글자 크기를 낮추지 않는다.
 - 한 화면에 촘촘한 표와 기본 표를 섞지 않는다.

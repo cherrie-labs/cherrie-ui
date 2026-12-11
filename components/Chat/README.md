@@ -11,48 +11,49 @@
 ## 마크업
 
 ```html
-<div class="ui-chat" data-ui="chat" role="log" aria-live="polite" aria-label="대화">
-  <div class="ui-chat__day">10-19 월요일</div>
+<div class="cherrie-chat" data-cherrie="chat" role="log" aria-live="polite" aria-label="대화">
+  <div class="cherrie-chat__day">10-19 월요일</div>
 
-  <div class="ui-chat__msg ui-chat__msg--mine">
-    <div class="ui-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
-    <div class="ui-chat__foot"><time class="ui-chat__time">14:20</time></div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">막힌 요구 중에 기획 결정이 필요한 건 몇 개야?</div>
+    <div class="cherrie-chat__foot"><time class="cherrie-chat__time">14:20</time></div>
   </div>
 
-  <div class="ui-chat__msg">
-    <div class="ui-chat__avatar"><img src="bot.svg" alt=""></div>
-    <div class="ui-chat__head"><span class="ui-chat__author">HQ Board</span><time class="ui-chat__time">14:20</time></div>
-    <div class="ui-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, …</div>
-    <div class="ui-chat__cites">
-      <button type="button" class="ui-chat__cite" data-cite="req:212"><b>요구</b><span>인증 알림 보내기</span></button>
+  <div data-cherrie-part="message" class="cherrie-chat__msg">
+    <div class="cherrie-chat__avatar"><img src="bot.svg" alt=""></div>
+    <div class="cherrie-chat__head"><span class="cherrie-chat__author">HQ Board</span><time class="cherrie-chat__time">14:20</time></div>
+    <div data-cherrie-part="text" class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, …</div>
+    <div class="cherrie-chat__cites">
+      <button type="button" class="cherrie-chat__cite" data-cite="req:212"><b>요구</b><span>인증 알림 보내기</span></button>
     </div>
-    <div class="ui-chat__foot">
-      <span class="ui-chat__actions"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-chat-copy aria-label="답 복사"><i class="ui-icon" data-icon="copy"></i></button></span>
+    <div class="cherrie-chat__foot">
+      <span class="cherrie-chat__actions"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-chat-copy aria-label="답 복사"><i class="cherrie-icon" data-icon="copy"></i></button></span>
     </div>
   </div>
 
-  <p class="ui-chat__note">김하늘 님이 대화에 들어왔습니다</p>
+  <p class="cherrie-chat__note">김하늘 님이 대화에 들어왔습니다</p>
 </div>
 ```
 
-- 메시지는 `ui-chat__msg`, 내 말은 `--mine`이다. 상대 메시지는 얼굴(`__avatar`) · 머리(`__author`·`__time`) · 글(`__text`) · 근거(`__cites`) · 발(`__foot`) 순서다.
+- 손으로 쓴 메시지에는 부위 이름표를 단다. 메시지 `data-cherrie-part="message"`, 글 `data-cherrie-part="text"`, 다시 보내기 단추 `data-cherrie-part="retry"`다. 복사 단추가 이 이름표로 자기 메시지와 글을 찾는다(`Cherrie.chat.append`로 지은 메시지에는 저절로 달린다).
+- 메시지는 `cherrie-chat__msg`, 내 말은 `--mine`이다. 상대 메시지는 얼굴(`__avatar`) · 머리(`__author`·`__time`) · 글(`__text`) · 근거(`__cites`) · 발(`__foot`) 순서다.
 - 내 말에는 얼굴과 이름을 두지 않는다. 시각은 말풍선 아래 발에 둔다.
-- 날짜 구분은 `ui-chat__day`, 들어옴·나감 같은 안내는 `ui-chat__note`다.
-- 근거는 `ui-chat__cite` 단추다. 종류(`<b>`)와 이름을 함께 쓰고, 누르면 `ui-chat:cite`(`detail.cite`)가 난다.
+- 날짜 구분은 `cherrie-chat__day`, 들어옴·나감 같은 안내는 `cherrie-chat__note`다.
+- 근거는 `cherrie-chat__cite` 단추다. 종류(`<b>`)와 이름을 함께 쓰고, 누르면 `cherrie-chat:cite`(`detail.cite`)가 난다.
 
 ## 행동
 
-- `data-ui="chat"`: 바닥을 보고 있으면 새 메시지를 따라 내려간다. 위를 읽고 있으면 내려가지 않고 「새 메시지」 단추(`ui-chat__jump`)만 띄운다.
-- `Armatura.chat.append(list, { mine, author, avatar, time, text, status, cites })`가 메시지를 만든다. 글은 `textContent`로 들어간다. 서식이 있는 답은 소비자가 만든 노드를 그대로 넘긴다.
-- 서식이 있는 답(문단·목록·코드 상자·접힌 도구 호출)은 `ui-chat__text`에 `ui-prose ui-prose--sm`을 함께 단다. 이 글은 줄바꿈 글자를 그대로 그리지 않고(`white-space: normal`), 덩어리 사이를 글 스타일(`gap-block`)이 정한다. 견본: `TemplateChat`·`TemplateAgentWork`.
-- `Armatura.chat.setStatus(msg, "sending" | "failed" | null)`: 「보내는 중…」, 「보내지 못했습니다 · 다시 보내기」. 다시 보내기는 `ui-chat:retry`를 낸다.
-- `Armatura.chat.typing(list, true, { author, avatar })`: 상대가 쓰는 중이면 점 셋을 끝에 둔다. 답이 오면 `false`로 지운다.
-- 답이 흘러나오는 동안 글 끝에 `<span class="ui-chat__caret"></span>`을 둔다. 다 오면 지운다.
+- `data-cherrie="chat"`: 바닥을 보고 있으면 새 메시지를 따라 내려간다. 위를 읽고 있으면 내려가지 않고 「새 메시지」 단추(`cherrie-chat__jump`)만 띄운다.
+- `Cherrie.chat.append(list, { mine, author, avatar, time, text, status, cites })`가 메시지를 만든다. 글은 `textContent`로 들어간다. 서식이 있는 답은 소비자가 만든 노드를 그대로 넘긴다.
+- 서식이 있는 답(문단·목록·코드 상자·접힌 도구 호출)은 `cherrie-chat__text`에 `cherrie-prose cherrie-prose--sm`을 함께 단다. 이 글은 줄바꿈 글자를 그대로 그리지 않고(`white-space: normal`), 덩어리 사이를 글 스타일(`gap-block`)이 정한다. 견본: `TemplateChat`·`TemplateAgentWork`.
+- `Cherrie.chat.setStatus(msg, "sending" | "failed" | null)`: 「보내는 중…」, 「보내지 못했습니다 · 다시 보내기」. 다시 보내기는 `cherrie-chat:retry`를 낸다.
+- `Cherrie.chat.typing(list, true, { author, avatar })`: 상대가 쓰는 중이면 점 셋을 끝에 둔다. 답이 오면 `false`로 지운다.
+- 답이 흘러나오는 동안 글 끝에 `<span class="cherrie-chat__caret"></span>`을 둔다. 다 오면 지운다.
 - `data-chat-copy` 단추는 그 메시지의 글을 복사하고 1.5초 동안 체크 아이콘을 보인다.
 
 ## 좁은 폭
 
-- 손가락 화면과 600px 미만에서 근거 단추는 보이는 높이 24를 두고 누를 영역을 단추 사이 간격(4)의 절반씩 넓혀 28로 맞춘다. 근거가 두 줄로 접혀도 위아래 단추의 누를 영역이 겹치지 않는다.
+- 손가락 화면과 640px 미만에서 근거 단추는 보이는 높이 24를 두고 누를 영역을 단추 사이 간격(4)의 절반씩 넓혀 28로 맞춘다. 근거가 두 줄로 접혀도 위아래 단추의 누를 영역이 겹치지 않는다.
 
 ## 움직임
 
@@ -62,7 +63,7 @@
 ## 소비자가 주는 것
 
 - 메시지 데이터와 보내기·다시 보내기·근거 열기 처리. 이 컴포넌트는 모양과 스크롤만 맡는다.
-- 시각은 제품의 한 꼴(`14:20`, 날이 바뀌면 `ui-chat__day`)로 준다.
+- 시각은 제품의 한 꼴(`14:20`, 날이 바뀌면 `cherrie-chat__day`)로 준다.
 - AI 답에 근거가 없으면 근거가 없다고 글로 말한다. 빈 근거 줄을 두지 않는다.
 
 ## 하지 말 것
@@ -73,12 +74,12 @@
 - 오류를 토스트로만 알리지 않는다. 보내지 못한 메시지 아래에 그 자리에서 알린다.
 
 ```html
-<div class="ui-chat" role="log" aria-label="대화">
-  <div class="ui-chat__msg ui-chat__msg--mine">
-    <div class="ui-chat__text">막힌 요구는 몇 개야?</div>
+<div class="cherrie-chat" role="log" aria-label="대화">
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">막힌 요구는 몇 개야?</div>
   </div>
-  <div class="ui-chat__msg ui-chat__msg--mine">
-    <div class="ui-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, 반려 사유 문구, 재신청 기한입니다.</div>
+  <div data-cherrie-part="message" class="cherrie-chat__msg cherrie-chat__msg--mine">
+    <div data-cherrie-part="text" class="cherrie-chat__text">4개입니다. 인증 알림 보내기, 서류 인증 취소 위치, 반려 사유 문구, 재신청 기한입니다.</div>
   </div>
 </div>
 ```

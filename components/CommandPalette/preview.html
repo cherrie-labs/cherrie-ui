@@ -9,51 +9,51 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-body { margin: 0; padding: var(--space-16); background: var(--bg); }
-.pv-cap { font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-.pv-col { display: grid; gap: var(--space-24); }
-.pv-set { display: grid; gap: var(--space-8); }
-.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); }
+body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+.pv-cap { font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+.pv-col { display: grid; gap: var(--cherrie-space-24); }
+.pv-set { display: grid; gap: var(--cherrie-space-8); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cherrie-space-12); }
 /* 열린 모양: 막과 판을 틀 안에 그대로 그린다(실제로는 showModal 로 화면 전체를 덮는다). 틀 높이는 판에 맞추고 위아래를 32px 로 같게 둔다 */
-.pv-stage { isolation: isolate; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-lg); }
-.pv-stage .ui-command-palette { position: relative; padding: var(--space-32) var(--space-16); animation: none; }
-.pv-stage .ui-command-palette__panel { animation: none; }
-.pv-out { min-height: 20px; font: 400 14px/20px var(--font-sans); color: var(--text-2); }
-.pv-out b { font-weight: 600; color: var(--text); }
+.pv-stage { isolation: isolate; overflow: hidden; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); }
+.pv-stage .cherrie-command-palette { position: relative; padding: var(--cherrie-space-32) var(--cherrie-space-16); animation: none; }
+.pv-stage .cherrie-command-palette__panel { animation: none; }
+.pv-out { min-height: 20px; font: 400 14px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+.pv-out b { font-weight: 600; color: var(--cherrie-text); }
   /* 견본 묶음 사이는 gap-section 하나다(쪽 바로 아래 견본 틀) */
-  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--gap-section); }
+  body > :is(.pv-stack, .pv-col, .pv-page, .pv-grid) { row-gap: var(--cherrie-gap-section); }
 </style>
 <!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/CommandPalette.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-col">
 <div class="pv-set" data-example="단추와 ⌘K로 열기">
   <div class="pv-cap">눌러 보기 — 단추를 누르거나, 이 프레임을 한 번 누른 뒤 ⌘K (Ctrl+K)를 누르면 열린다.</div>
   <div class="pv-row">
-    <button type="button" class="ui-btn ui-btn--secondary" data-ui-open="command-palette"><i class="ui-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="ui-kbd">⌘K</kbd></button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-open="command-palette"><i class="cherrie-icon" data-icon="magnifying-glass"></i>명령 검색 <kbd class="cherrie-kbd">⌘K</kbd></button>
     <div class="pv-out" id="pv-out" aria-live="polite">실행한 명령이 여기에 표시됩니다.</div>
   </div>
-  <dialog class="ui-command-palette" id="command-palette" data-ui="command-palette" aria-label="명령 팔레트">
-    <div class="ui-command-palette__panel">
-      <div class="ui-command-palette__search">
-        <i class="ui-icon" data-icon="magnifying-glass"></i>
-        <span class="ui-command-palette__crumb" hidden></span>
-        <input class="ui-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
+  <dialog class="cherrie-command-palette" id="command-palette" data-cherrie="command-palette" aria-label="명령 팔레트">
+    <div class="cherrie-command-palette__panel" data-cherrie-part="panel">
+      <div class="cherrie-command-palette__search">
+        <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+        <span class="cherrie-command-palette__crumb" data-cherrie-part="crumb" hidden></span>
+        <input class="cherrie-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
       </div>
-      <div class="ui-command-palette__list"></div>
-      <div class="ui-command-palette__empty" hidden>
-        <div class="ui-command-palette__empty-actions">
-          <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" id="pv-cp-clear">검색어 지우기</button>
+      <div class="cherrie-command-palette__list" data-cherrie-part="list"></div>
+      <div class="cherrie-command-palette__empty cherrie-empty" data-cherrie-part="empty" hidden>
+        <div class="cherrie-command-palette__empty-actions cherrie-empty__actions">
+          <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" id="pv-cp-clear">검색어 지우기</button>
         </div>
       </div>
-      <div class="ui-command-palette__foot">
-        <span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span>
-        <span><kbd class="ui-kbd">↵</kbd> 실행</span>
-        <span><kbd class="ui-kbd">⌫</kbd> 뒤로</span>
-        <span><kbd class="ui-kbd">esc</kbd> 닫기</span>
+      <div class="cherrie-command-palette__foot">
+        <span><kbd class="cherrie-kbd">↑</kbd><kbd class="cherrie-kbd">↓</kbd> 이동</span>
+        <span><kbd class="cherrie-kbd">↵</kbd> 실행</span>
+        <span><kbd class="cherrie-kbd">⌫</kbd> 뒤로</span>
+        <span><kbd class="cherrie-kbd">esc</kbd> 닫기</span>
       </div>
     </div>
   </dialog>
@@ -61,43 +61,43 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
 <div class="pv-set" data-example="열린 모양" data-example-figure inert aria-hidden="true" data-example-note="열린 팔레트를 멈춘 채 그린 그림이다. 따라 쓸 마크업은 「단추와 ⌘K로 열기」 예시다">
   <div class="pv-cap">열린 모양 — 검색어를 넣기 전 첫 목록</div>
   <div class="pv-stage">
-    <div class="ui-command-palette">
-      <div class="ui-command-palette__panel" role="dialog" aria-label="명령 팔레트">
-        <div class="ui-command-palette__search">
-          <i class="ui-icon" data-icon="magnifying-glass"></i>
-          <input class="ui-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
+    <div class="cherrie-command-palette">
+      <div class="cherrie-command-palette__panel" data-cherrie-part="panel" role="dialog" aria-label="명령 팔레트">
+        <div class="cherrie-command-palette__search">
+          <i class="cherrie-icon" data-icon="magnifying-glass"></i>
+          <input class="cherrie-command-palette__input" type="text" placeholder="명령이나 페이지 검색" aria-label="명령이나 페이지 검색">
         </div>
-        <div class="ui-command-palette__list" role="listbox" aria-label="명령">
-          <div class="ui-command-palette__group" role="group" aria-labelledby="cp-s-g1">
-            <div class="ui-command-palette__group-label" id="cp-s-g1" role="presentation">최근</div>
-            <div class="ui-command-palette__item" role="option" aria-selected="true"><i class="ui-icon ui-command-palette__icon" data-icon="gear"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">프로젝트 설정</span><span class="ui-command-palette__hint">설정</span></span></div>
-            <div class="ui-command-palette__item" role="option" aria-selected="false"><i class="ui-icon ui-command-palette__icon" data-icon="file-text"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">지난주 보고서</span><span class="ui-command-palette__hint">문서</span></span></div>
+        <div class="cherrie-command-palette__list" data-cherrie-part="list" role="listbox" aria-label="명령">
+          <div class="cherrie-command-palette__group" role="group" aria-labelledby="cp-s-g1">
+            <div class="cherrie-command-palette__group-label" id="cp-s-g1" role="presentation">최근</div>
+            <div class="cherrie-command-palette__item" role="option" aria-selected="true"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="gear"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">프로젝트 설정</span><span class="cherrie-command-palette__hint">설정</span></span></div>
+            <div class="cherrie-command-palette__item" role="option" aria-selected="false"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="file-text"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">지난주 보고서</span><span class="cherrie-command-palette__hint">문서</span></span></div>
           </div>
-          <div class="ui-command-palette__group" role="group" aria-labelledby="cp-s-g2">
-            <div class="ui-command-palette__group-label" id="cp-s-g2" role="presentation">페이지</div>
-            <div class="ui-command-palette__item" role="option" aria-selected="false"><i class="ui-icon ui-command-palette__icon" data-icon="house"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">홈</span><span class="ui-command-palette__hint">대시보드</span></span><span class="ui-command-palette__keys"><kbd class="ui-kbd">G</kbd><kbd class="ui-kbd">H</kbd></span></div>
-            <div class="ui-command-palette__item" role="option" aria-selected="false"><i class="ui-icon ui-command-palette__icon" data-icon="users"></i><span class="ui-command-palette__text"><span class="ui-command-palette__name">팀원</span><span class="ui-command-palette__hint">멤버 관리</span></span><span class="ui-command-palette__keys"><kbd class="ui-kbd">G</kbd><kbd class="ui-kbd">M</kbd></span></div>
+          <div class="cherrie-command-palette__group" role="group" aria-labelledby="cp-s-g2">
+            <div class="cherrie-command-palette__group-label" id="cp-s-g2" role="presentation">페이지</div>
+            <div class="cherrie-command-palette__item" role="option" aria-selected="false"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="house"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">홈</span><span class="cherrie-command-palette__hint">대시보드</span></span><span class="cherrie-command-palette__keys"><kbd class="cherrie-kbd">G</kbd><kbd class="cherrie-kbd">H</kbd></span></div>
+            <div class="cherrie-command-palette__item" role="option" aria-selected="false"><i class="cherrie-icon cherrie-command-palette__icon" data-icon="users"></i><span class="cherrie-command-palette__text"><span class="cherrie-command-palette__name">팀원</span><span class="cherrie-command-palette__hint">멤버 관리</span></span><span class="cherrie-command-palette__keys"><kbd class="cherrie-kbd">G</kbd><kbd class="cherrie-kbd">M</kbd></span></div>
           </div>
         </div>
-        <div class="ui-command-palette__foot">
-          <span><kbd class="ui-kbd">↑</kbd><kbd class="ui-kbd">↓</kbd> 이동</span>
-          <span><kbd class="ui-kbd">↵</kbd> 실행</span>
-          <span><kbd class="ui-kbd">⌫</kbd> 뒤로</span>
-          <span><kbd class="ui-kbd">esc</kbd> 닫기</span>
+        <div class="cherrie-command-palette__foot">
+          <span><kbd class="cherrie-kbd">↑</kbd><kbd class="cherrie-kbd">↓</kbd> 이동</span>
+          <span><kbd class="cherrie-kbd">↵</kbd> 실행</span>
+          <span><kbd class="cherrie-kbd">⌫</kbd> 뒤로</span>
+          <span><kbd class="cherrie-kbd">esc</kbd> 닫기</span>
         </div>
       </div>
     </div>
   </div>
 </div>
 </div>
-<script>
+<script type="module">
 (() => {
   const cp = document.getElementById("command-palette"), out = document.getElementById("pv-out");
   document.getElementById("pv-cp-clear").addEventListener("click", () => {
-    const inp = cp.querySelector(".ui-command-palette__input");
+    const inp = cp.querySelector(".cherrie-command-palette__input");
     inp.value = ""; inp.dispatchEvent(new Event("input")); inp.focus();
   });
-  Armatura.commandPalette.setItems(cp, [
+  Cherrie.get(cp).setItems([
     { id: "recent-settings", group: "최근", name: "프로젝트 설정", hint: "설정", icon: "gear" },
     { id: "recent-report", group: "최근", name: "지난주 보고서", hint: "문서", icon: "file-text" },
     { id: "page-home", group: "페이지", name: "홈", hint: "대시보드", icon: "house", kbd: "G H" },
@@ -112,7 +112,7 @@ body { margin: 0; padding: var(--space-16); background: var(--bg); }
     ] },
     { id: "act-logout", group: "동작", name: "로그아웃", icon: "sign-out" }
   ]);
-  cp.addEventListener("ui-command:run", e => {
+  cp.addEventListener("cherrie-command-palette:run", e => {
     out.textContent = "";
     out.appendChild(document.createTextNode("실행: "));
     const b = document.createElement("b"); b.textContent = e.detail.item.name; out.appendChild(b);

@@ -1,43 +1,43 @@
 /* Grid */
-.ui-grid { --_cols: 1; --_gap: var(--gap-block); --_min: 240px; display: grid; grid-template-columns: repeat(var(--_cols), minmax(0, 1fr)); gap: var(--_gap); min-width: 0; }
-.ui-grid--2 { --_cols: 2; }
-.ui-grid--3 { --_cols: 3; }
-.ui-grid--4 { --_cols: 4; }
-.ui-grid--6 { --_cols: 6; }
-.ui-grid--12 { --_cols: 12; }
-.ui-grid--auto { grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr)); }
-.ui-grid--gap-8 { --_gap: var(--space-8); }
-.ui-grid--gap-12 { --_gap: var(--space-12); }
-.ui-grid--gap-16 { --_gap: var(--space-16); }
-.ui-grid--gap-24 { --_gap: var(--space-24); }
-.ui-grid--gap-32 { --_gap: var(--space-32); }
+.cherrie-grid { --_cols: 1; --_gap: var(--cherrie-gap-block); --_min: 240px; display: grid; grid-template-columns: repeat(var(--_cols), minmax(0, 1fr)); gap: var(--_gap); min-width: 0; }
+.cherrie-grid--2 { --_cols: 2; }
+.cherrie-grid--3 { --_cols: 3; }
+.cherrie-grid--4 { --_cols: 4; }
+.cherrie-grid--6 { --_cols: 6; }
+.cherrie-grid--12 { --_cols: 12; }
+.cherrie-grid--auto { grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr)); }
+.cherrie-grid--gap-8 { --_gap: var(--cherrie-space-8); }
+.cherrie-grid--gap-12 { --_gap: var(--cherrie-space-12); }
+.cherrie-grid--gap-16 { --_gap: var(--cherrie-space-16); }
+.cherrie-grid--gap-24 { --_gap: var(--cherrie-space-24); }
+.cherrie-grid--gap-32 { --_gap: var(--cherrie-space-32); }
 /* 큰 열 사이(쪽 안 덩어리): 기본(절 안 덩어리 gap-block)의 두 배. 값은 밀도를 따른다 */
-.ui-grid--gap-section { --_gap: var(--gap-section); }
-.ui-grid--top { align-items: start; }
-.ui-grid > * { min-width: 0; }
-.ui-grid__span-2 { grid-column: span 2; }
-.ui-grid__span-3 { grid-column: span 3; }
-.ui-grid__span-4 { grid-column: span 4; }
-.ui-grid__span-5 { grid-column: span 5; }
-.ui-grid__span-6 { grid-column: span 6; }
-.ui-grid__span-7 { grid-column: span 7; }
-.ui-grid__span-8 { grid-column: span 8; }
-.ui-grid__span-9 { grid-column: span 9; }
-.ui-grid__span-10 { grid-column: span 10; }
-.ui-grid__span-12 { grid-column: 1 / -1; }
-.ui-grid__full { grid-column: 1 / -1; }
-/* 나란한 절의 본문 윗선 맞추기(--align-heads): 같은 줄의 절(ui-section)이 머리 행·본문 행을 함께 쓴다(subgrid).
+.cherrie-grid--gap-section { --_gap: var(--cherrie-gap-section); }
+.cherrie-grid--top { align-items: start; }
+.cherrie-grid > * { min-width: 0; }
+.cherrie-grid__span-2 { grid-column: span 2; }
+.cherrie-grid__span-3 { grid-column: span 3; }
+.cherrie-grid__span-4 { grid-column: span 4; }
+.cherrie-grid__span-5 { grid-column: span 5; }
+.cherrie-grid__span-6 { grid-column: span 6; }
+.cherrie-grid__span-7 { grid-column: span 7; }
+.cherrie-grid__span-8 { grid-column: span 8; }
+.cherrie-grid__span-9 { grid-column: span 9; }
+.cherrie-grid__span-10 { grid-column: span 10; }
+.cherrie-grid__span-12 { grid-column: 1 / -1; }
+.cherrie-grid__full { grid-column: 1 / -1; }
+/* 나란한 절의 본문 윗선 맞추기(--align-heads): 같은 줄의 절(cherrie-section)이 머리 행·본문 행을 함께 쓴다(subgrid).
    한쪽 머리에만 단추·두 줄 설명이 있어도 두 절의 목록·표 상자가 같은 높이에서 시작한다. 절의 자식은 머리와 본문 둘이다.
    본문 상자는 제 내용 높이에서 끝난다(짧은 쪽이 긴 쪽 높이로 늘어나지 않는다).
    한 열로 접히는 768px 미만에서는 걸지 않는다(접히면 절이 위아래로 쌓여 맞출 윗선이 없다) */
 @media (min-width: 768px) {
-  .ui-grid--align-heads > .ui-section { grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--gap-block); }
+  .cherrie-grid--align-heads > .cherrie-section { grid-row: span 2; grid-template-rows: subgrid; row-gap: var(--cherrie-gap-block); }
   /* 본문 행 높이는 두 절 가운데 긴 쪽이 정한다. 짧은 쪽 목록·표 상자가 그 높이까지 늘어나 상자 아래가 비지 않게 본문을 위에 붙인다.
      머리는 머리 행을 채운 채 둔다(머리 아래 ~ 본문 간격이 gap-block 하나로 읽힌다) */
-  .ui-grid--align-heads > .ui-section > * + * { align-self: start; }
+  .cherrie-grid--align-heads > .cherrie-section > * + * { align-self: start; }
 }
 /* 휴대폰(768px 미만)에서는 고정 열이 모두 한 열이 되고, 칸 걸치기는 풀린다 */
-@media (max-width: 767px) {
-  .ui-grid--2, .ui-grid--3, .ui-grid--4, .ui-grid--6, .ui-grid--12 { --_cols: 1; }
-  .ui-grid > [class*="ui-grid__span-"], .ui-grid > .ui-grid__full { grid-column: auto; }
+@media (max-width: 767.98px) {
+  .cherrie-grid--2, .cherrie-grid--3, .cherrie-grid--4, .cherrie-grid--6, .cherrie-grid--12 { --_cols: 1; }
+  .cherrie-grid > [class*="cherrie-grid__span-"], .cherrie-grid > .cherrie-grid__full { grid-column: auto; }
 }

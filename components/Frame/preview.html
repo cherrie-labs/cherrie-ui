@@ -5,66 +5,66 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; padding: var(--space-16); background: var(--bg); }
-  .pv-page { display: grid; gap: var(--gap-section); }
-  .pv-page .pv-page { gap: var(--space-12); }
-  .pv-bar { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; }
-  .pv-cap { margin: 0; font: 500 12px/16px var(--font-sans); color: var(--text-3); }
-  .pv-code { margin: 0; font: 400 13px/20px var(--font-sans); color: var(--text-2); }
-  .pv-bar .ui-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
-  .pv-stage { inline-size: 100%; max-inline-size: 100%; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg); transition: inline-size var(--duration-medium) var(--ease-smooth-out); }
+  body { margin: 0; padding: var(--cherrie-space-16); background: var(--cherrie-bg); }
+  .pv-page { display: grid; gap: var(--cherrie-gap-section); }
+  .pv-page .pv-page { gap: var(--cherrie-space-12); }
+  .pv-bar { display: flex; flex-wrap: wrap; gap: var(--cherrie-space-8); align-items: center; }
+  .pv-cap { margin: 0; font: 500 12px/16px var(--cherrie-font-sans); color: var(--cherrie-text-3); }
+  .pv-code { margin: 0; font: 400 13px/20px var(--cherrie-font-sans); color: var(--cherrie-text-2); }
+  .pv-bar .cherrie-btn[aria-pressed="true"] { background: var(--cherrie-accent-soft); color: var(--cherrie-accent-text); border-color: var(--cherrie-accent); }
+  .pv-stage { inline-size: 100%; max-inline-size: 100%; border: 1px solid var(--cherrie-border); border-radius: var(--cherrie-radius-lg); overflow: hidden; background: var(--cherrie-bg); transition: inline-size var(--cherrie-duration-medium) var(--cherrie-ease-smooth-out); }
   .pv-stage--app { block-size: 380px; }
   .pv-stage--panel { block-size: 340px; }
-  .pv-scroll { overflow-x: auto; border-radius: var(--radius-lg); }
+  .pv-scroll { overflow-x: auto; border-radius: var(--cherrie-radius-lg); }
   .pv-scroll > .pv-stage { max-inline-size: none; }
-  .pv-scroll:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .pv-scroll:focus-visible { outline: 2px solid var(--cherrie-focus-ring); outline-offset: 2px; }
   .pv-stage--mail { block-size: 340px; }
-  .pv-bar-row { min-block-size: var(--bar); }
-  .pv-title { margin: 0; font: var(--type-title); color: var(--text); }
-  .pv-flush { margin-inline-start: calc((var(--icon-sm) - var(--control-md)) / 2); }
+  .pv-bar-row { min-block-size: var(--cherrie-bar); }
+  .pv-title { margin: 0; font: var(--cherrie-type-title); color: var(--cherrie-text); }
+  .pv-flush { margin-inline-start: calc((var(--cherrie-icon-sm) - var(--cherrie-control-md)) / 2); }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/components/Frame.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
+<body class="cherrie-root">
 <div class="pv-page">
 <section data-example="틀 폭으로 접기" data-example-note="틀 상자의 폭을 바꾼다. 768px 미만이면 탐색 칸이 숨고 막대의 메뉴 단추가 나온다. 메뉴 단추는 같은 탐색 요소를 서랍으로 연다">
   <div class="pv-page">
   <div class="pv-bar pv-control">
     <p class="pv-cap">눌러 보기 — 틀 폭</p>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="100%" aria-pressed="true">넓게</button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="720px" aria-pressed="false">720px</button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="420px" aria-pressed="false">420px</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="100%" aria-pressed="true">넓게</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="720px" aria-pressed="false">720px</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="420px" aria-pressed="false">420px</button>
   </div>
   <p class="pv-code">틀 폭 <span data-width>넓게</span> · <code>data-arrange="app" data-scroll="regions"</code></p>
   <div class="pv-stage pv-stage--app">
-    <div class="ui-frame" data-arrange="app" data-scroll="regions">
+    <div class="cherrie-frame" data-cherrie="frame" data-arrange="app" data-scroll="regions">
         <header data-region="head" data-line="bottom">
-          <div class="ui-lines" data-pad="0">
-            <div class="ui-cluster ui-cluster--between ui-cluster--nowrap pv-bar-row">
-              <div class="ui-cluster ui-cluster--nowrap"><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon pv-flush" data-frame-open popovertarget="frame-demo-nav" aria-label="메뉴 열기"><i class="ui-icon" data-icon="list"></i></button><p class="pv-title">제품팀</p></div>
-              <button type="button" class="ui-btn ui-btn--primary ui-btn--sm">새 이슈</button>
+          <div class="cherrie-lines" data-pad="0">
+            <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap pv-bar-row">
+              <div class="cherrie-cluster cherrie-cluster--nowrap"><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon pv-flush" data-frame-open popovertarget="frame-demo-nav" aria-label="메뉴 열기"><i class="cherrie-icon" data-icon="list"></i></button><p class="pv-title">제품팀</p></div>
+              <button type="button" class="cherrie-btn cherrie-btn--primary cherrie-btn--sm">새 이슈</button>
             </div>
           </div>
         </header>
         <nav data-region="nav" id="frame-demo-nav" popover data-surface="side" aria-label="한마당 메뉴">
-          <div class="ui-sidebar">
-            <p class="ui-sidebar__brand">한마당</p>
-            <ul class="ui-sidebar__list">
-              <li><a class="ui-sidebar__item" href="#" aria-current="page"><i class="ui-icon" data-icon="house" data-weight="fill"></i><span class="ui-sidebar__label">홈</span></a></li>
-              <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="check-square"></i><span class="ui-sidebar__label">내 이슈</span></a></li>
-              <li><a class="ui-sidebar__item" href="#"><i class="ui-icon" data-icon="calendar-blank"></i><span class="ui-sidebar__label">일정</span></a></li>
+          <div class="cherrie-sidebar">
+            <p class="cherrie-sidebar__brand">한마당</p>
+            <ul class="cherrie-sidebar__list">
+              <li><a class="cherrie-sidebar__item" href="#" aria-current="page"><i class="cherrie-icon" data-icon="house" data-weight="fill"></i><span class="cherrie-sidebar__label">홈</span></a></li>
+              <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="check-square"></i><span class="cherrie-sidebar__label">내 이슈</span></a></li>
+              <li><a class="cherrie-sidebar__item" href="#"><i class="cherrie-icon" data-icon="calendar-blank"></i><span class="cherrie-sidebar__label">일정</span></a></li>
             </ul>
           </div>
         </nav>
         <div data-region="main">
-          <div class="ui-lines">
-            <header class="ui-page-header"><div class="ui-page-header__row"><h2 class="ui-page-header__title">이번 주 진척</h2></div><p class="ui-page-header__desc">12월 1일부터 7일까지 닫은 이슈와 남은 일</p></header>
-            <div class="ui-grid ui-grid--3">
-              <div class="ui-stat"><div class="ui-stat__label">닫은 이슈</div><div class="ui-stat__value"><span class="ui-stat__number">48</span><span class="ui-stat__unit">건</span></div></div>
-              <div class="ui-stat"><div class="ui-stat__label">새 이슈</div><div class="ui-stat__value"><span class="ui-stat__number">31</span><span class="ui-stat__unit">건</span></div></div>
-              <div class="ui-stat"><div class="ui-stat__label">마감 지남</div><div class="ui-stat__value"><span class="ui-stat__number">5</span><span class="ui-stat__unit">건</span></div></div>
+          <div class="cherrie-lines">
+            <header class="cherrie-page-header"><div class="cherrie-page-header__row"><h2 class="cherrie-page-header__title">이번 주 진척</h2></div><p class="cherrie-page-header__desc">12월 1일부터 7일까지 닫은 이슈와 남은 일</p></header>
+            <div class="cherrie-grid cherrie-grid--3">
+              <div class="cherrie-stat"><div class="cherrie-stat__label">닫은 이슈</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">48</span><span class="cherrie-stat__unit">건</span></div></div>
+              <div class="cherrie-stat"><div class="cherrie-stat__label">새 이슈</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">31</span><span class="cherrie-stat__unit">건</span></div></div>
+              <div class="cherrie-stat"><div class="cherrie-stat__label">마감 지남</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">5</span><span class="cherrie-stat__unit">건</span></div></div>
             </div>
           </div>
         </div>
@@ -76,32 +76,32 @@
   <div class="pv-page">
   <div class="pv-bar pv-control">
     <p class="pv-cap">눌러 보기 — 틀 폭</p>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="1040px" aria-pressed="true">1040px</button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="860px" aria-pressed="false">860px</button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="520px" aria-pressed="false">520px</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="1040px" aria-pressed="true">1040px</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="860px" aria-pressed="false">860px</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="520px" aria-pressed="false">520px</button>
   </div>
   <p class="pv-code">틀 폭 <span data-width>1040px</span> · <code>&lt;aside data-region="aside" data-fold="over"&gt;</code></p>
   <!-- 펼친 모양은 틀 폭 1024 이상에서만 보인다. 놓인 칸이 그보다 좁으면(문서 사이트 본문 칸) 무대를 가로로 밀어 본다 -->
   <div class="pv-scroll" tabindex="0" role="region" aria-label="옆 칸 예시 무대(가로로 밀어 보기)">
   <div class="pv-stage pv-stage--panel" style="inline-size: 1040px">
-    <div class="ui-frame" data-scroll="regions">
+    <div class="cherrie-frame" data-cherrie="frame" data-scroll="regions">
         <header data-region="head" data-line="bottom">
-          <div class="ui-lines" data-pad="0">
-            <div class="ui-cluster ui-cluster--between ui-cluster--nowrap pv-bar-row">
-              <div class="ui-cluster ui-cluster--nowrap"><p class="pv-title">주문</p></div>
-              <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm">내보내기</button>
+          <div class="cherrie-lines" data-pad="0">
+            <div class="cherrie-cluster cherrie-cluster--between cherrie-cluster--nowrap pv-bar-row">
+              <div class="cherrie-cluster cherrie-cluster--nowrap"><p class="pv-title">주문</p></div>
+              <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm">내보내기</button>
             </div>
           </div>
         </header>
         <div data-region="main">
-          <div class="ui-lines" data-max="none">
-            <div class="ui-table-wrap"><table class="ui-table"><thead><tr><th scope="col">주문 번호</th><th scope="col">주문자</th><th scope="col" class="ui-table__num">금액</th></tr></thead><tbody><tr><td>ORD-20481</td><td>김서연</td><td class="ui-table__num">12,000원</td></tr><tr><td>ORD-20482</td><td>박지후</td><td class="ui-table__num">19,900원</td></tr><tr><td>ORD-20483</td><td>이하은</td><td class="ui-table__num">27,800원</td></tr><tr><td>ORD-20484</td><td>최도윤</td><td class="ui-table__num">35,700원</td></tr></tbody></table></div>
+          <div class="cherrie-lines" data-max="none">
+            <div class="cherrie-table-wrap"><table class="cherrie-table"><thead><tr><th scope="col">주문 번호</th><th scope="col">주문자</th><th scope="col" class="cherrie-table__num">금액</th></tr></thead><tbody><tr><td>ORD-20481</td><td>김서연</td><td class="cherrie-table__num">12,000원</td></tr><tr><td>ORD-20482</td><td>박지후</td><td class="cherrie-table__num">19,900원</td></tr><tr><td>ORD-20483</td><td>이하은</td><td class="cherrie-table__num">27,800원</td></tr><tr><td>ORD-20484</td><td>최도윤</td><td class="cherrie-table__num">35,700원</td></tr></tbody></table></div>
           </div>
         </div>
         <aside data-region="aside" data-fold="over" data-line="start" data-surface="base" aria-label="주문 상세">
-          <div class="ui-lines" data-max="none" data-gap="group">
-            <h3 class="ui-heading ui-heading--3">ORD-20481</h3>
-            <dl class="ui-stack ui-stack--tight" style="margin: 0"><dt class="ui-text ui-text--sm ui-text--muted">배송지</dt><dd style="margin: 0">서울특별시 성동구 성수이로 100</dd></dl>
+          <div class="cherrie-lines" data-max="none" data-gap="group">
+            <h3 class="cherrie-heading cherrie-heading--3">ORD-20481</h3>
+            <dl class="cherrie-stack cherrie-stack--tight" style="margin: 0"><dt class="cherrie-text cherrie-text--sm cherrie-text--muted">배송지</dt><dd style="margin: 0">서울특별시 성동구 성수이로 100</dd></dl>
           </div>
         </aside>
     </div>
@@ -113,26 +113,26 @@
   <div class="pv-page">
   <div class="pv-bar pv-control">
     <p class="pv-cap">눌러 보기 — 틀 폭</p>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="100%" aria-pressed="true">넓게</button>
-    <button type="button" class="ui-btn ui-btn--secondary ui-btn--sm" data-stage-width="420px" aria-pressed="false">420px</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="100%" aria-pressed="true">넓게</button>
+    <button type="button" class="cherrie-btn cherrie-btn--secondary cherrie-btn--sm" data-stage-width="420px" aria-pressed="false">420px</button>
   </div>
   <p class="pv-code">틀 폭 <span data-width>넓게</span> · <code>&lt;section data-region="sub" data-fold="swap"&gt;</code></p>
   <div class="pv-stage pv-stage--mail">
-    <div class="ui-frame" data-scroll="regions" style="--sub-size: 240px">
+    <div class="cherrie-frame" data-cherrie="frame" data-scroll="regions" style="--cherrie-sub-size: 240px">
         <section data-region="sub" data-fold="swap" data-line="end" aria-label="편지 목록">
-          <div class="ui-lines" data-max="none">
-            <ul class="ui-list ui-list--divided">
-              <li><button type="button" class="ui-list__row" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">김서연</span><span class="ui-list__description">다음 주 배송 일정 공유</span></span></button></li>
-              <li><button type="button" class="ui-list__row" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">박지후</span><span class="ui-list__description">12월 정산 확인 부탁드립니다</span></span></button></li>
-              <li><button type="button" class="ui-list__row" data-frame-view="main"><span class="ui-list__body"><span class="ui-list__title">이하은</span><span class="ui-list__description">분청 접시 재입고 문의</span></span></button></li>
+          <div class="cherrie-lines" data-max="none">
+            <ul class="cherrie-list cherrie-list--divided">
+              <li><button type="button" class="cherrie-list__row" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">김서연</span><span class="cherrie-list__description">다음 주 배송 일정 공유</span></span></button></li>
+              <li><button type="button" class="cherrie-list__row" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">박지후</span><span class="cherrie-list__description">12월 정산 확인 부탁드립니다</span></span></button></li>
+              <li><button type="button" class="cherrie-list__row" data-frame-view="main"><span class="cherrie-list__body"><span class="cherrie-list__title">이하은</span><span class="cherrie-list__description">분청 접시 재입고 문의</span></span></button></li>
             </ul>
           </div>
         </section>
         <div data-region="main">
-          <div class="ui-lines" data-max="text" data-gap="group">
-            <div><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm" data-frame-view="sub"><i class="ui-icon" data-icon="arrow-left"></i>목록</button></div>
-            <h3 class="ui-heading ui-heading--2">다음 주 배송 일정 공유</h3>
-            <p class="ui-text">월요일 오전에 출고 목록을 확정하고, 화요일부터 목요일까지 하루 두 번 나눠 보냅니다.</p>
+          <div class="cherrie-lines" data-max="text" data-gap="group">
+            <div><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--sm" data-frame-view="sub"><i class="cherrie-icon" data-icon="arrow-left"></i>목록</button></div>
+            <h3 class="cherrie-heading cherrie-heading--2">다음 주 배송 일정 공유</h3>
+            <p class="cherrie-text">월요일 오전에 출고 목록을 확정하고, 화요일부터 목요일까지 하루 두 번 나눠 보냅니다.</p>
           </div>
         </div>
     </div>

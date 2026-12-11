@@ -12,13 +12,13 @@
 ## 마크업
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="country">나라</label>
-  <div class="ui-combobox" data-ui="combobox" data-name="country">
-    <div class="ui-combobox__control">
-      <input class="ui-combobox__input" id="country" type="text" placeholder="나라 이름을 검색합니다">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="country">나라</label>
+  <div class="cherrie-combobox" data-cherrie="combobox" data-name="country">
+    <div class="cherrie-combobox__control">
+      <input class="cherrie-combobox__input" id="country" type="text" placeholder="나라 이름을 검색합니다">
     </div>
-    <select class="ui-combobox__source" hidden>
+    <select class="cherrie-combobox__source" hidden>
       <option value="kr" selected>대한민국</option>
       <optgroup label="유럽"><option value="fr" data-meta="프랑스어">프랑스</option></optgroup>
     </select>
@@ -31,14 +31,14 @@
 
 ## 행동
 
-- `data-async`: 거르지 않고 `ui-combobox:query`(`detail.q`)를 보낸다. 받은 쪽이 결과를 구해 `Armatura.combobox.setOptions(el, options)`를 부르면 목록이 바뀐다. 그동안 목록에 스피너 행이 뜬다. 입력 뒤 150ms(`data-debounce`)를 기다린다.
-- `data-creatable`: 일치하는 항목이 없으면 「“검색어” 새로 만들기」 행이 붙는다. `ui-combobox:create`(취소 가능)를 거쳐 새 항목이 선택된다.
-- 선택하면 `ui-combobox:select`(`detail.value·label·option·created`)가 나가고, 숨은 칸에서 `change`가 난다.
+- `data-async`: 거르지 않고 `cherrie-combobox:query`(`detail.q`)를 보낸다. 받은 쪽이 결과를 구해 `Cherrie.get(콤보박스).setOptions(options)`를 부르면 목록이 바뀐다. 그동안 목록에 스피너 행이 뜬다. 입력 뒤 150ms(`data-debounce`)를 기다린다.
+- `data-creatable`: 일치하는 항목이 없으면 「“검색어” 새로 만들기」 행이 붙는다. `cherrie-combobox:create`(취소 가능)를 거쳐 새 항목이 선택된다.
+- 선택하면 `cherrie-combobox:select`(`detail.value·label·option·created`)가 나가고, 숨은 칸에서 `change`가 난다.
 - 명령형: `setOptions`·`setLoading`·`setValue(el, value, label)`·`getValue`·`open`·`close`·`clear`.
 - 키보드: ↓·↑ 열고 옮김, Enter 고름, Esc 닫음(한 번 더 누르면 친 글자를 되돌림), Home·End는 목록이 열려 활성 항목이 있을 때 처음·끝으로(그 밖에는 글자 칸 커서). 활성 항목은 `aria-activedescendant`로 알린다. 포커스는 늘 입력 칸에 있다.
 - 칸을 비우면 선택이 풀린다. 칸을 떠날 때 목록에서 고르지 않은 글자는 마지막 선택으로 되돌아간다.
 - 검색은 포함 검색이다. 한글 초성 검색은 하지 않는다.
-- **꺼짐과 읽기 전용은 뜻이 다르다(2026-12-06).** `disabled`는 「지금은 고를 수 없음」(다른 설정에 묶였을 때, 예: 거래를 나누면 분류는 나눈 줄에서 정한다)이다. 값은 `text-3`으로 읽히고 자리 표시는 `text-disabled`로 더 옅으며, ▾는 흐리게 남는다. 이유는 도움말에 쓴다. `readonly`는 「값이 정해져 바꿀 수 없음」(권한·확정된 기록)이다. 글자는 `text-2`이고 ▾ 대신 자물쇠가 보인다: 컨트롤 안에 `<i class="ui-icon ui-combobox__lock" data-icon="lock-simple" aria-hidden="true"></i>`를 두면 읽기 전용일 때만 나타난다.
+- **꺼짐과 읽기 전용은 뜻이 다르다(2026-12-06).** `disabled`는 「지금은 고를 수 없음」(다른 설정에 묶였을 때, 예: 거래를 나누면 분류는 나눈 줄에서 정한다)이다. 값은 `text-3`으로 읽히고 자리 표시는 `text-disabled`로 더 옅으며, ▾는 흐리게 남는다. 이유는 도움말에 쓴다. `readonly`는 「값이 정해져 바꿀 수 없음」(권한·확정된 기록)이다. 글자는 `text-2`이고 ▾ 대신 자물쇠가 보인다: 컨트롤 안에 `<i class="cherrie-icon cherrie-combobox__lock" data-icon="lock-simple" aria-hidden="true"></i>`를 두면 읽기 전용일 때만 나타난다.
 
 ## 움직임
 
@@ -57,11 +57,11 @@
 - 목록에 없는 값을 받으려면 `data-creatable`을 켜고 새 항목의 저장은 소비자가 맡는다.
 
 ```html
-<div class="ui-combobox" data-ui="combobox" data-name="country">
-  <div class="ui-combobox__control">
-    <input class="ui-combobox__input" type="text" aria-label="나라" placeholder="나라 이름을 검색합니다">
+<div class="cherrie-combobox" data-cherrie="combobox" data-name="country">
+  <div class="cherrie-combobox__control">
+    <input class="cherrie-combobox__input" type="text" aria-label="나라" placeholder="나라 이름을 검색합니다">
   </div>
-  <select class="ui-combobox__source" hidden>
+  <select class="cherrie-combobox__source" hidden>
     <option value="kr" selected>대한민국</option>
     <option value="fr" data-meta="프랑스어">프랑스</option>
     <option value="de" data-meta="독일어">독일</option>
@@ -76,9 +76,9 @@
 - 비동기에서 로딩 중에 옛 목록을 계속 보이지 않는다. 스피너 행으로 바꾼다.
 
 ```html
-<div class="ui-field">
-  <label class="ui-field__label" for="dd-f4">성별</label>
-  <input class="ui-input" id="dd-f4" type="text" placeholder="검색해서 고르세요">
+<div class="cherrie-field">
+  <label class="cherrie-field__label" for="dd-f4">성별</label>
+  <input class="cherrie-input" id="dd-f4" type="text" placeholder="검색해서 고르세요">
 </div>
 ```
 

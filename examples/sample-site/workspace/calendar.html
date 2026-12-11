@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-density="compact" data-ui-now="2026-12-04T14:00:00+09:00">
+<html lang="ko" data-density="compact" data-cherrie-now="2026-12-04T14:00:00+09:00">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,32 +15,32 @@
 <link rel="alternate" type="text/plain" href="../../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<div class="ui-app-shell ui-app-shell--rail" data-ui="app-shell" data-page="calendar" data-title="일정">
-  <a class="ui-app-shell__skip" href="#main">본문으로 건너뛰기</a>
-  <div class="ui-app-shell__grid">
-    <div class="ui-app-shell__side" data-shell="side"></div>
-    <header class="ui-app-shell__top" data-shell="top"></header>
-    <main class="ui-app-shell__main" id="main" tabindex="-1">
-      <div id="view" class="ui-page">
-        <div class="ui-stack ui-stack--block" aria-hidden="true">
-          <span class="ui-skeleton ui-skeleton--title"></span>
-          <div class="ui-grid ui-grid--2"><span class="ui-skeleton ui-skeleton--block"></span><span class="ui-skeleton ui-skeleton--block"></span></div>
+<body class="cherrie-root">
+<div class="cherrie-app-shell cherrie-app-shell--rail" data-cherrie="app-shell" data-page="calendar" data-title="일정">
+  <a class="cherrie-app-shell__skip" href="#main">본문으로 건너뛰기</a>
+  <div class="cherrie-app-shell__grid">
+    <div class="cherrie-app-shell__side" data-shell="side"></div>
+    <header class="cherrie-app-shell__top" data-shell="top"></header>
+    <main class="cherrie-app-shell__main" id="main" tabindex="-1">
+      <div id="view" class="cherrie-page">
+        <div class="cherrie-stack cherrie-stack--block" aria-hidden="true">
+          <span class="cherrie-skeleton cherrie-skeleton--title"></span>
+          <div class="cherrie-grid cherrie-grid--2"><span class="cherrie-skeleton cherrie-skeleton--block"></span><span class="cherrie-skeleton cherrie-skeleton--block"></span></div>
         </div>
-        <span class="ui-sr-only">불러오는 중</span>
+        <span class="cherrie-sr-only">불러오는 중</span>
       </div>
     </main>
   </div>
 </div>
 
-<dialog class="ui-overlay ui-overlay--drawer" id="detail" data-ui="drawer" aria-labelledby="detail-title">
-  <section class="ui-drawer" style="--_w: 560px">
-    <div class="ui-drawer__head">
-      <h2 class="ui-drawer__title" id="detail-title">이슈</h2>
-      <button type="button" class="ui-drawer__close" data-ui-close aria-label="닫기"><i class="ui-icon" data-icon="x"></i></button>
+<dialog class="cherrie-overlay cherrie-overlay--drawer" id="detail" data-cherrie="drawer" aria-labelledby="detail-title">
+  <section class="cherrie-drawer" data-cherrie-part="panel" style="--_w: 560px">
+    <div class="cherrie-drawer__head">
+      <h2 class="cherrie-drawer__title" id="detail-title">이슈</h2>
+      <button type="button" class="cherrie-drawer__close" data-cherrie-close aria-label="닫기"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
-    <div class="ui-drawer__body" id="detail-body"></div>
-    <div class="ui-drawer__foot"><button type="button" class="ui-btn ui-btn--secondary" data-ui-close>닫기</button></div>
+    <div class="cherrie-drawer__body" data-cherrie-part="body" id="detail-body"></div>
+    <div class="cherrie-drawer__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>닫기</button></div>
   </section>
 </dialog>
 
@@ -57,7 +57,7 @@
 <script src="assets/issue-detail.js"></script>
 <script>
 App.boot((data, view) => {
-  const F = Armatura.format, esc = App.esc, today = data.today;
+  const F = Cherrie.format, esc = App.esc, today = data.today;
   let issues = data.issues.slice();
   let picked = App.params.get("date") || today;
   let month = picked.slice(0, 7);
@@ -68,12 +68,12 @@ App.boot((data, view) => {
   function weekdayOf(iso) { return App.WEEK[new Date(`${iso}T12:00:00+09:00`).getUTCDay()]; }
   function longDay(iso) { return `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8))}일(${weekdayOf(iso)})`; }
 
-  view.innerHTML = '<div class="ui-stack ui-stack--block">' +
-    '<div class="ui-heading-group"><h2 class="ui-heading ui-heading--1">일정</h2><p class="ui-heading__desc" id="summary"></p></div>' +
+  view.innerHTML = '<div class="cherrie-stack cherrie-stack--block">' +
+    '<div class="cherrie-heading-group"><h2 class="cherrie-heading cherrie-heading--1">일정</h2><p class="cherrie-heading__desc" id="summary"></p></div>' +
     '<div class="app-cal">' +
-      '<div class="ui-stack ui-stack--group"><article class="ui-card" data-audit-skip="상자 안 글자 시작: 달력 머리의 달 이름은 앞뒤 넘김 단추 사이 가운데에 선다"><div class="ui-card__body"><div id="cal" aria-label="마감일 달력"></div></div></article>' +
-        '<p class="ui-text ui-text--sm ui-text--muted" id="cal-note"></p></div>' +
-      '<section class="ui-section" aria-labelledby="t-day"><div class="ui-section__header"><div class="ui-section__heading"><div class="ui-section__titleline"><h3 class="ui-section__title" id="t-day"></h3><span class="ui-section__count" id="day-count"></span></div><p class="ui-section__desc" id="day-desc"></p></div></div><div id="day-list"></div></section>' +
+      '<div class="cherrie-stack cherrie-stack--group"><article class="cherrie-card" data-audit-skip="상자 안 글자 시작: 달력 머리의 달 이름은 앞뒤 넘김 단추 사이 가운데에 선다"><div class="cherrie-card__body"><div class="cherrie-calendar" id="cal" data-cherrie="calendar" data-week-start="0" data-value="' + picked + '" data-mark-label="열린 이슈 {n}건 마감" aria-label="마감일 달력"></div></div></article>' +
+        '<p class="cherrie-text cherrie-text--sm cherrie-text--muted" id="cal-note"></p></div>' +
+      '<section class="cherrie-section" aria-labelledby="t-day"><div class="cherrie-section__header"><div class="cherrie-section__heading"><div class="cherrie-section__titleline"><h3 class="cherrie-section__title" id="t-day"></h3><span class="cherrie-section__count" id="day-count"></span></div><p class="cherrie-section__desc" id="day-desc"></p></div></div><div id="day-list"></div></section>' +
     "</div></div>";
 
   /* 마감이 있는 날: 그날 마감인 열린 이슈 수를 점(셋까지)으로 그린다. 정확한 수는 낭독 문구가 말한다 */
@@ -82,15 +82,21 @@ App.boot((data, view) => {
     withDue().filter(App.isOpen).forEach(i => { map[i.due] = (map[i.due] || 0) + 1; });
     return map;
   }
-  const cal = Armatura.calendar.mount(document.getElementById("cal"), {
-    value: picked, weekStart: 0, marks: marks(), markLabel: "열린 이슈 {n}건 마감",
-    onChange(d) { picked = d.value; month = picked.slice(0, 7); draw(); },
-    onView(v) { month = `${v.year}-${String(v.month).padStart(2, "0")}`; drawMonth(); }
+  const cal = Cherrie.get("cal");
+  cal.setMarks(marks());
+  document.getElementById("cal").addEventListener("cherrie-calendar:change", e => {
+    picked = e.detail.value; month = picked.slice(0, 7); draw();
   });
+  /* 달력에는 보이는 달이 바뀐 사건이 없어, 그려진 칸에서 보이는 달을 읽는다 */
+  new MutationObserver(() => {
+    const c = document.querySelector('#cal td[data-cherrie-part="cell"]:not([data-outside])');
+    const shown = c ? c.getAttribute("data-date").slice(0, 7) : "";
+    if (shown && shown !== month) { month = shown; drawMonth(); }
+  }).observe(document.getElementById("cal"), { childList: true, subtree: true });
 
   function row(i) {
     const m = App.member(data, i.assignee);
-    return `<li><button type="button" class="ui-list__row" data-open="${i.key}"><span class="ui-list__leading">${App.avatar(m, "sm")}</span><span class="ui-list__body"><span class="ui-list__title">${esc(i.title)}</span><span class="ui-list__description">${i.key} · ${m ? esc(m.name) : "담당자 없음"} · ${esc(App.project(data, i.project).name)}</span></span><span class="ui-list__meta">${App.badge(i.status)}</span></button></li>`;
+    return `<li><button type="button" class="cherrie-list__row" data-open="${i.key}"><span class="cherrie-list__leading">${App.avatar(m, "sm")}</span><span class="cherrie-list__body"><span class="cherrie-list__title">${esc(i.title)}</span><span class="cherrie-list__description">${i.key} · ${m ? esc(m.name) : "담당자 없음"} · ${esc(App.project(data, i.project).name)}</span></span><span class="cherrie-list__meta">${App.badge(i.status)}</span></button></li>`;
   }
 
   function drawDay() {
@@ -99,7 +105,7 @@ App.boot((data, view) => {
     document.getElementById("t-day").textContent = `${longDay(picked)} 마감${picked === today ? " · 오늘" : ""}`;
     document.getElementById("day-count").textContent = list.length;
     document.getElementById("day-desc").textContent = list.length ? `열린 이슈 ${open.length}건, 끝낸 이슈 ${list.length - open.length}건${picked < today && open.length ? ". 마감일이 지났는데 열려 있습니다." : ""}` : "";
-    document.getElementById("day-list").innerHTML = list.length ? `<ul class="ui-list ui-list--divided ui-list--card">${list.map(row).join("")}</ul>`
+    document.getElementById("day-list").innerHTML = list.length ? `<ul class="cherrie-list cherrie-list--divided cherrie-list--card">${list.map(row).join("")}</ul>`
       : App.emptyState({ compact: true, icon: "calendar-blank", title: "이날 마감인 이슈가 없습니다", text: "달력에서 점이 있는 날을 고르세요." });
   }
 

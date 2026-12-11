@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>헤드리스 React: 입력 부품 제어 값 경계 장면</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<script>
+  // ?react=18 이면 React 18 묶음
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = new URLSearchParams(location.search).get("react") === "18" ? ".build/edge-input-18.js" : ".build/edge-input.js";
+  document.body.append(s);
+</script>
+</body>
+</html>

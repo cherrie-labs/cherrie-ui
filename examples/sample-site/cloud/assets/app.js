@@ -1,5 +1,5 @@
 /* 세 쪽(index, service, pricing)이 함께 쓰는 조각: 시나리오, 글자 지우개, 숫자, 공용 사진, 시나리오 잇기, 가짜 요청.
-   숫자 꼴은 Armatura.format 에서만 만든다. 이 파일은 bundle.js 보다 먼저 불러와도 된다(Armatura 를 부를 때만 읽는다). */
+   숫자 꼴은 Cherrie.format 에서만 만든다. 이 파일은 bundle.js 보다 먼저 불러와도 된다(Cherrie 를 부를 때만 읽는다). */
 (() => {
   const params = new URLSearchParams(location.search);
   const scenario = params.get("scenario") || "default";
@@ -12,11 +12,11 @@
       '"': "&quot;"
     })[c]);
   }
-  function F() { return window.Armatura.format; }
+  function F() { return window.Cherrie.format; }
   function won(n) { return `${F().number(n)}원`; }
 
   function ready(fn) {
-    if (window.Armatura && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
+    if (window.Cherrie && document.readyState !== "loading") fn(); else window.addEventListener("DOMContentLoaded", fn);
   }
 
   /* 화면 안 링크가 시나리오를 잃지 않게 한다(샘플 모음으로 가는 링크는 빼고) */

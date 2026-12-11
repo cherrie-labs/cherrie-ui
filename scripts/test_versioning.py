@@ -78,7 +78,7 @@ def test_next():
         check(run_next(repo)[0] == 1, "VERSION 없음을 받아들였다")
 
 
-STAMP_FILES = ["dist/armatura.css", "dist/armatura.js", "dist/armatura.min.css", "dist/armatura.min.js", "llms.txt", "examples/sample-site/system/llms.txt",
+STAMP_FILES = ["dist/cherrie.css", "dist/cherrie.js", "dist/cherrie.min.css", "dist/cherrie.min.js", "llms.txt", "examples/sample-site/system/llms.txt",
                "examples/sample-site/system/agents/index.md", "examples/sample-site/system/assets/app.js", "install.sh"]
 
 
@@ -99,11 +99,13 @@ def test_committed_placeholders():
         check((ROOT / rel).read_text().count(v.DEV_LINE) == 1, f"{rel} 에 판 줄(DEV_LINE)이 하나가 아니다")
     framed = [f for f in (ROOT / "examples/sample-site/system").glob("*.html") if 'data-shell="frame"' in f.read_text()]
     check(framed and all(v.DEV_HTML in f.read_text() for f in framed), "겉 틀이 있는 쪽 가운데 위 막대 판 자리가 없는 쪽이 있다")
-    for rel in ("dist/armatura.css", "dist/armatura.js", "dist/armatura.min.css", "dist/armatura.min.js"):
-        check("/* Armatura @v" not in (ROOT / rel).read_text()[:500], f"{rel} 에 판 머리가 커밋돼 있다")
+    for rel in ("dist/cherrie.css", "dist/cherrie.js", "dist/cherrie.min.css", "dist/cherrie.min.js"):
+        check("/* Cherrie @v" not in (ROOT / rel).read_text()[:500], f"{rel} 에 판 머리가 커밋돼 있다")
     # app.js 의 판 링크 마크업이 versioning.version_link 와 같다(정적 뼈대와 그린 뒤가 같은 자리에 선다)
-    m = re.search(r"\? `(<a class=\"ui-btn ui-btn--text ui-btn--sm app-top-version\".*?</a>)`", app)
-    check(m and m.group(1).replace("${SITE_VERSION}", "v0.1.7") == v.version_link("v0.1.7"), "app.js 판 링크와 version_link 가 다르다")
+    m = re.search(r"\? `(<a class=\"cherrie-btn cherrie-btn--text cherrie-btn--sm app-top-version\".*?</a>)`", app)
+    # 저장소 주소는 app.js 가 data.js 의 repo.url(= https://github.com/<REPO>)에서 읽는다
+    check(m and m.group(1).replace("${REPO_URL}", f"https://github.com/{v.REPO}").replace("${SITE_VERSION}", "v0.1.7") == v.version_link("v0.1.7"),
+          "app.js 판 링크와 version_link 가 다르다")
 
 
 def test_stamp():
@@ -114,13 +116,13 @@ def test_stamp():
         done = v.stamp(site, "v0.1.12", sha)
         check('DEFAULT_TAG="v0.1.12"' in (site / "install.sh").read_text(), "install.sh 기본 판")
         check(done["app.js"] == 1 and done["install.sh"] == 1 and done["md"] == 3 and done["html"] >= 20, f"바꾼 곳 수: {done}")
-        css = (site / "dist/armatura.css").read_text()
-        check(css.startswith("/* Armatura @v0.1.12 (e2f1db7e09b3) — https://github.com/yjun1806/armatura/releases/tag/v0.1.12 */\n"), "CSS 첫 줄 판 머리")
-        js = (site / "dist/armatura.js").read_text().split("\n")
-        check(js[0].startswith("/* @ds-bundle") and js[1].startswith("/* Armatura @v0.1.12 "), "JS 는 @ds-bundle 다음 줄에 판 머리")
-        for rel in ("dist/armatura.min.css", "dist/armatura.min.js"):
+        css = (site / "dist/cherrie.css").read_text()
+        check(css.startswith("/* Cherrie @v0.1.12 (e2f1db7e09b3) — https://github.com/cherrie-labs/cherrie-ui/releases/tag/v0.1.12 */\n"), "CSS 첫 줄 판 머리")
+        js = (site / "dist/cherrie.js").read_text().split("\n")
+        check(js[0].startswith("/* @ds-bundle") and js[1].startswith("/* Cherrie @v0.1.12 "), "JS 는 @ds-bundle 다음 줄에 판 머리")
+        for rel in ("dist/cherrie.min.css", "dist/cherrie.min.js"):
             t = (site / rel).read_text()
-            check(t.startswith("/* Armatura @v0.1.12 (e2f1db7e09b3) ") and t.split("\n", 1)[1] == (ROOT / rel).read_text(), f"{rel}: 첫 줄 판 머리, 나머지는 그대로")
+            check(t.startswith("/* Cherrie @v0.1.12 (e2f1db7e09b3) ") and t.split("\n", 1)[1] == (ROOT / rel).read_text(), f"{rel}: 첫 줄 판 머리, 나머지는 그대로")
         # check_spacing.py 가 판을 찍은 배포본도 복사해 온 Armatura 파일로 알아본다
         import check_spacing as cs
         check(bool(cs.ARMATURA_MARK.match(css.split("\n")[0])), "check_spacing 이 판 머리를 Armatura 파일로 못 알아본다")
@@ -134,7 +136,7 @@ def test_stamp():
         for rel in ("llms.txt", "examples/sample-site/system/agents/index.md"):
             t = (site / rel).read_text()
             check(v.DEV_LINE not in t and "판: v0.1.12(커밋 `e2f1db7e09b3`)" in t
-                  and "https://cdn.jsdelivr.net/gh/yjun1806/armatura@v0.1.12/dist/armatura.css" in t, f"{rel}: 판 줄")
+                  and "https://cdn.jsdelivr.net/gh/cherrie-labs/cherrie-ui@v0.1.12/dist/cherrie.css" in t, f"{rel}: 판 줄")
         # 두 번 찍으면 멈춘다(자리표시가 이미 없다)
         try:
             v.stamp(site, "v0.1.13", sha)
@@ -163,11 +165,49 @@ def test_stamp():
             pass
 
 
+def run_npm_version(root, tag):
+    """워크플로와 같이 CLI 로 부른다. (종료 코드, 출력 dict)"""
+    p = subprocess.run([sys.executable, str(ROOT / "scripts/versioning.py"), "npm-version", tag, "--root", str(root)], capture_output=True, text=True)
+    return p.returncode, dict(line.split("=", 1) for line in p.stdout.split())
+
+
+def test_npm_version():
+    """npm 게시 여부: VERSION 0.2 미만이면 막고, 0.2 이상이면 태그에서 v 를 뗀 판으로 게시한다"""
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        for line, tag, want in (
+            ("0.1", "v0.1.12", (0, {"publish": "false", "version": "0.1.12"})),
+            ("0.2", "v0.2.0", (0, {"publish": "true", "version": "0.2.0"})),
+            ("0.2", "v0.2.17", (0, {"publish": "true", "version": "0.2.17"})),
+            ("0.10", "v0.10.3", (0, {"publish": "true", "version": "0.10.3"})),
+            ("1.0", "v1.0.0", (0, {"publish": "true", "version": "1.0.0"})),
+        ):
+            (root / "VERSION").write_text(line + "\n")
+            got = run_npm_version(root, tag)
+            check(got == want, f"VERSION {line} 태그 {tag}: {got}")
+        # 태그의 주·부 판이 VERSION 과 다르면 멈춘다(0.1 커밋에서 0.2 태그를 받아 온 경우)
+        (root / "VERSION").write_text("0.1\n")
+        check(run_npm_version(root, "v0.2.0")[0] == 1, "VERSION 0.1 에서 v0.2.0 태그를 받아들였다")
+        # 태그 꼴이 아니거나 VERSION 이 없으면 멈춘다
+        for bad in ("0.2.0", "v0.2", "v0.2.0-beta", ""):
+            (root / "VERSION").write_text("0.2\n")
+            check(run_npm_version(root, bad)[0] == 1, f"태그 {bad!r} 를 받아들였다")
+        (root / "VERSION").unlink()
+        check(run_npm_version(root, "v0.2.0")[0] == 1, "VERSION 없음을 받아들였다")
+    # 이 저장소의 VERSION 으로도 돌아간다(지금 판이 0.2 이상이면 게시, 아니면 막힘)
+    got = run_npm_version(ROOT, "v" + v.read_version(ROOT) + ".0")
+    check(got[0] == 0 and got[1]["publish"] == ("true" if tuple(map(int, v.read_version(ROOT).split("."))) >= v.NPM_MIN_LINE else "false"), f"저장소 VERSION: {got}")
+    # git 태그 ↔ npm 판 대응은 CLI 가 받는 태그 꼴(cli/source.mjs 의 TAG_RE)과 같은 꼴이다
+    src = (ROOT / "cli/source.mjs").read_text(encoding="utf-8")
+    check("export const TAG_RE = /^v\\d+\\.\\d+\\.\\d+$/;" in src, "cli/source.mjs 의 TAG_RE 가 v<주>.<부>.<N> 꼴이 아니다")
+
+
 if __name__ == "__main__":
     test_next()
+    test_npm_version()
     test_committed_placeholders()
     test_stamp()
     if failures:
         print("test_versioning: 실패\n- " + "\n- ".join(failures))
         sys.exit(1)
-    print("test_versioning: 판 셈(태그 0개·v0.1.0~2·같은 커밋 재실행·숫자 비교·0.2 로 바꿈·잘못된 VERSION)과 판 찍기 통과")
+    print("test_versioning: npm 게시 여부와 판 셈(태그 0개·v0.1.0~2·같은 커밋 재실행·숫자 비교·0.2 로 바꿈·잘못된 VERSION)과 판 찍기 통과")

@@ -5,160 +5,160 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
-  body { margin: 0; background: var(--bg); }
+  body { margin: 0; background: var(--cherrie-bg); }
   /* 배치만: 요금제 카드의 포함 목록은 글머리 표 없는 세로 묶음, 비교표는 좁으면 옆으로 민다(첫 열은 제자리) */
   .pv-points { margin: 0; padding: 0; list-style: none; }
-  .pv-points .ui-icon { flex: none; }
+  .pv-points .cherrie-icon { flex: none; }
   .pv-compare { min-width: 640px; }
   .pv-compare__label { width: 34%; }
   /* 요금제 세 열은 값을 칸 가운데에 둔다. 위 카드 격자(세 칸)와 열 수가 달라 왼쪽 시작선을 맞출 수 없으므로, 「무료」 열이 「팀」 카드 아래에서 시작하는 것처럼 읽히지 않게 한다 */
   .pv-compare :is(thead th, td):not(:first-child) { text-align: center; }
   /* 묶음 이름은 표를 옆으로 밀어도 첫 열 자리에 남는다 */
-  .pv-sticky-name { position: sticky; left: var(--space-16); width: fit-content; }
+  .pv-sticky-name { position: sticky; left: var(--cherrie-space-16); width: fit-content; }
   /* 세 칸이 한 줄일 때(768px 이상) 카드 다섯 줄(머리·설명·요금·단추·목록)을 카드끼리 맞춘다. 설명이 한 줄인 카드도 요금이 같은 높이에 선다 */
   @media (min-width: 768px) {
-    #pr-plans > .ui-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--gap-group); align-content: start; }
+    #pr-plans > .cherrie-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--cherrie-gap-group); align-content: start; }
   }
 </style><!-- 에이전트용 짝 문서 -->
 <link rel="alternate" type="text/markdown" href="../../examples/sample-site/system/agents/templates/Pricing.md" title="에이전트용 문서">
 <link rel="alternate" type="text/plain" href="../../llms.txt" title="llms.txt — 짝 문서 전체 목록">
 <!-- /에이전트용 짝 문서 -->
 </head>
-<body class="ui-root">
-<a class="ui-app-shell__skip" href="#pr-main">본문으로 건너뛰기</a>
+<body class="cherrie-root">
+<a class="cherrie-app-shell__skip" href="#pr-main">본문으로 건너뛰기</a>
 
-<header class="ui-top-nav" data-ui="top-nav">
-  <div class="ui-top-nav__inner">
-    <button type="button" class="ui-btn ui-btn--ghost ui-btn--icon ui-top-nav__toggle" data-ui-open="pr-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="ui-icon" data-icon="list"></i></button>
-    <a class="ui-top-nav__brand" href="#">서비스 이름</a>
-    <nav class="ui-top-nav__links" aria-label="주요 메뉴">
-      <a class="ui-top-nav__link" href="#">기능</a>
-      <a class="ui-top-nav__link" href="#" aria-current="page">요금</a>
-      <a class="ui-top-nav__link" href="#">도움말</a>
+<header class="cherrie-top-nav" data-cherrie="top-nav">
+  <div class="cherrie-top-nav__inner">
+    <button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-top-nav__toggle" data-cherrie-open="pr-menu" aria-label="메뉴 열기" aria-haspopup="dialog"><i class="cherrie-icon" data-icon="list"></i></button>
+    <a class="cherrie-top-nav__brand" href="#">서비스 이름</a>
+    <nav class="cherrie-top-nav__links" aria-label="주요 메뉴">
+      <a class="cherrie-top-nav__link" href="#">기능</a>
+      <a class="cherrie-top-nav__link" href="#" aria-current="page">요금</a>
+      <a class="cherrie-top-nav__link" href="#">도움말</a>
     </nav>
-    <div class="ui-top-nav__actions">
-      <a class="ui-btn ui-btn--text" href="#">로그인</a>
-      <a class="ui-btn ui-btn--primary" href="#">무료로 시작</a>
+    <div class="cherrie-top-nav__actions">
+      <a class="cherrie-btn cherrie-btn--text" href="#">로그인</a>
+      <a class="cherrie-btn cherrie-btn--primary" href="#">무료로 시작</a>
     </div>
   </div>
 </header>
 
-<dialog class="ui-mobile-menu" id="pr-menu" data-ui="mobile-menu" aria-label="메뉴">
-  <div class="ui-mobile-menu__panel">
-    <div class="ui-mobile-menu__head"><p class="ui-mobile-menu__title">서비스 이름</p><button type="button" class="ui-btn ui-btn--ghost ui-btn--icon" data-ui-close aria-label="메뉴 닫기"><i class="ui-icon" data-icon="x"></i></button></div>
-    <nav class="ui-mobile-menu__body" aria-label="전체 메뉴">
-      <ul class="ui-mobile-menu__list">
-        <li><a class="ui-mobile-menu__link" href="#">기능<i class="ui-icon" data-icon="caret-right"></i></a></li>
-        <li><a class="ui-mobile-menu__link" href="#" aria-current="page">요금<i class="ui-icon" data-icon="caret-right"></i></a></li>
-        <li><a class="ui-mobile-menu__link" href="#">도움말<i class="ui-icon" data-icon="caret-right"></i></a></li>
-        <li><a class="ui-mobile-menu__link" href="#">로그인<i class="ui-icon" data-icon="caret-right"></i></a></li>
+<dialog class="cherrie-mobile-menu" id="pr-menu" data-cherrie="mobile-menu" aria-label="메뉴">
+  <div class="cherrie-mobile-menu__panel">
+    <div class="cherrie-mobile-menu__head"><p class="cherrie-mobile-menu__title">서비스 이름</p><button type="button" class="cherrie-btn cherrie-btn--ghost cherrie-btn--icon" data-cherrie-close aria-label="메뉴 닫기"><i class="cherrie-icon" data-icon="x"></i></button></div>
+    <nav class="cherrie-mobile-menu__body" aria-label="전체 메뉴">
+      <ul class="cherrie-mobile-menu__list">
+        <li><a class="cherrie-mobile-menu__link" href="#">기능<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="cherrie-mobile-menu__link" href="#" aria-current="page">요금<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="cherrie-mobile-menu__link" href="#">도움말<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
+        <li><a class="cherrie-mobile-menu__link" href="#">로그인<i class="cherrie-icon" data-icon="caret-right"></i></a></li>
       </ul>
     </nav>
-    <div class="ui-mobile-menu__foot"><a class="ui-btn ui-btn--primary ui-btn--lg" href="#">무료로 시작</a></div>
+    <div class="cherrie-mobile-menu__foot"><a class="cherrie-btn cherrie-btn--primary cherrie-btn--lg" href="#">무료로 시작</a></div>
   </div>
 </dialog>
 
-<main class="ui-page" data-frame="bands" id="pr-main" tabindex="-1">
+<main class="cherrie-page" data-frame="bands" id="pr-main" tabindex="-1">
   <!-- 1. 세 칸: 결제 주기를 바꾸면 요금과 아래 설명이 바뀐다 -->
-  <section class="ui-band" aria-labelledby="pr-title">
-    <header class="ui-page-header">
-      <div class="ui-page-header__row"><h1 class="ui-page-header__title" id="pr-title">요금제</h1></div>
-      <p class="ui-page-header__desc">무료로 시작해 팀이 늘면 바꿉니다. 연간으로 내면 두 달 치 요금을 뺍니다. 표시한 요금은 부가세를 포함합니다.</p>
-      <div class="ui-page-header__actions">
-        <div class="ui-segmented" data-ui="segmented" role="radiogroup" aria-label="결제 주기" id="pr-billing">
-          <span class="ui-segmented__thumb" aria-hidden="true"></span>
-          <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pr-billing" value="month" checked><span>월간 결제</span></label>
-          <label class="ui-segmented__item"><input class="ui-segmented__input" type="radio" name="pr-billing" value="year"><span>연간 결제</span></label>
+  <section class="cherrie-band" aria-labelledby="pr-title">
+    <header class="cherrie-page-header">
+      <div class="cherrie-page-header__row"><h1 class="cherrie-page-header__title" id="pr-title">요금제</h1></div>
+      <p class="cherrie-page-header__desc">무료로 시작해 팀이 늘면 바꿉니다. 연간으로 내면 두 달 치 요금을 뺍니다. 표시한 요금은 부가세를 포함합니다.</p>
+      <div class="cherrie-page-header__actions">
+        <div class="cherrie-segmented" data-cherrie="segmented" role="radiogroup" aria-label="결제 주기" id="pr-billing">
+          <span class="cherrie-segmented__thumb" data-cherrie-part="thumb" aria-hidden="true"></span>
+          <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="pr-billing" value="month" checked><span>월간 결제</span></label>
+          <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="pr-billing" value="year"><span>연간 결제</span></label>
         </div>
       </div>
     </header>
     <!-- 카드 제목(h3) 위 단계: 세 칸은 눈으로는 쪽 머리 아래 바로 오지만, 제목 단계는 h1 → h2 → h3 로 잇는다 -->
-    <h2 class="ui-sr-only" id="pr-plans-title">요금제 세 가지</h2>
-    <p class="ui-sr-only" id="pr-billing-live" aria-live="polite"></p>
-    <div class="ui-grid ui-grid--3" id="pr-plans">
-      <article class="ui-card" aria-labelledby="pr-free">
-        <div class="ui-card__head"><h3 class="ui-card__title" id="pr-free">무료</h3></div>
-        <div class="ui-card__body">세 사람까지 문서 공간 하나를 써 보는 요금제입니다.</div>
-        <div class="ui-stack ui-stack--tight">
-          <p class="ui-cluster ui-cluster--baseline ui-cluster--tight"><span class="ui-heading ui-heading--1">0원</span></p>
-          <p class="ui-text ui-text--sm ui-text--subtle">카드를 등록하지 않습니다.</p>
+    <h2 class="cherrie-sr-only" id="pr-plans-title">요금제 세 가지</h2>
+    <p class="cherrie-sr-only" id="pr-billing-live" aria-live="polite"></p>
+    <div class="cherrie-grid cherrie-grid--3" id="pr-plans">
+      <article class="cherrie-card" aria-labelledby="pr-free">
+        <div class="cherrie-card__head"><h3 class="cherrie-card__title" id="pr-free">무료</h3></div>
+        <div class="cherrie-card__body">세 사람까지 문서 공간 하나를 써 보는 요금제입니다.</div>
+        <div class="cherrie-stack cherrie-stack--tight">
+          <p class="cherrie-cluster cherrie-cluster--baseline cherrie-cluster--tight"><span class="cherrie-heading cherrie-heading--1">0원</span></p>
+          <p class="cherrie-text cherrie-text--sm cherrie-text--subtle">카드를 등록하지 않습니다.</p>
         </div>
-        <a class="ui-btn ui-btn--secondary ui-btn--lg ui-btn--block" href="#" aria-describedby="pr-free">무료로 시작</a>
-        <ul class="ui-stack ui-stack--item pv-points" aria-label="무료 요금제에 드는 것"><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">멤버 3명까지</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">저장 공간 1GB</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">변경 기록 7일 보관</span></li></ul>
+        <a class="cherrie-btn cherrie-btn--secondary cherrie-btn--lg cherrie-btn--block" href="#" aria-describedby="pr-free">무료로 시작</a>
+        <ul class="cherrie-stack cherrie-stack--item pv-points" aria-label="무료 요금제에 드는 것"><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">멤버 3명까지</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">저장 공간 1GB</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">변경 기록 7일 보관</span></li></ul>
       </article>
-      <article class="ui-card" aria-labelledby="pr-team">
-        <div class="ui-card__head"><h3 class="ui-card__title" id="pr-team">팀</h3><span class="ui-badge ui-badge--accent">추천</span></div>
-        <div class="ui-card__body">팀 전체가 문서를 쓰고 공간마다 권한을 나누는 요금제입니다.</div>
-        <div class="ui-stack ui-stack--tight">
-          <p class="ui-cluster ui-cluster--baseline ui-cluster--tight"><span class="ui-heading ui-heading--1 ui-text--tabular" data-month="9,600원" data-year="8,000원">9,600원</span><span class="ui-text ui-text--muted">사람당 · 월</span></p>
-          <p class="ui-text ui-text--sm ui-text--subtle" data-note-month="매달 쓴 사람 수만큼 냅니다." data-note-year="1년 치 96,000원을 한 번에 냅니다.">매달 쓴 사람 수만큼 냅니다.</p>
+      <article class="cherrie-card" aria-labelledby="pr-team">
+        <div class="cherrie-card__head"><h3 class="cherrie-card__title" id="pr-team">팀</h3><span class="cherrie-badge cherrie-badge--accent">추천</span></div>
+        <div class="cherrie-card__body">팀 전체가 문서를 쓰고 공간마다 권한을 나누는 요금제입니다.</div>
+        <div class="cherrie-stack cherrie-stack--tight">
+          <p class="cherrie-cluster cherrie-cluster--baseline cherrie-cluster--tight"><span class="cherrie-heading cherrie-heading--1 cherrie-text--tabular" data-month="9,600원" data-year="8,000원">9,600원</span><span class="cherrie-text cherrie-text--muted">사람당 · 월</span></p>
+          <p class="cherrie-text cherrie-text--sm cherrie-text--subtle" data-note-month="매달 쓴 사람 수만큼 냅니다." data-note-year="1년 치 96,000원을 한 번에 냅니다.">매달 쓴 사람 수만큼 냅니다.</p>
         </div>
-        <a class="ui-btn ui-btn--primary ui-btn--lg ui-btn--block" href="#" aria-describedby="pr-team">팀 요금제로 시작</a>
-        <ul class="ui-stack ui-stack--item pv-points" aria-label="팀 요금제에 드는 것"><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">멤버 수 제한 없음</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">사람당 저장 공간 10GB</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">변경 기록 1년 보관</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">공간별 권한 관리</span></li></ul>
+        <a class="cherrie-btn cherrie-btn--primary cherrie-btn--lg cherrie-btn--block" href="#" aria-describedby="pr-team">팀 요금제로 시작</a>
+        <ul class="cherrie-stack cherrie-stack--item pv-points" aria-label="팀 요금제에 드는 것"><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">멤버 수 제한 없음</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">사람당 저장 공간 10GB</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">변경 기록 1년 보관</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">공간별 권한 관리</span></li></ul>
       </article>
-      <article class="ui-card" aria-labelledby="pr-biz">
-        <div class="ui-card__head"><h3 class="ui-card__title" id="pr-biz">기업</h3></div>
-        <div class="ui-card__body">통합 로그인과 감사 기록이 필요한 회사를 위한 요금제입니다.</div>
-        <div class="ui-stack ui-stack--tight">
-          <p class="ui-cluster ui-cluster--baseline ui-cluster--tight"><span class="ui-heading ui-heading--1">따로 정함</span></p>
-          <p class="ui-text ui-text--sm ui-text--subtle" data-note-month="쓰는 사람 수와 계약 기간으로 정합니다." data-note-year="쓰는 사람 수와 계약 기간으로 정합니다.">쓰는 사람 수와 계약 기간으로 정합니다.</p>
+      <article class="cherrie-card" aria-labelledby="pr-biz">
+        <div class="cherrie-card__head"><h3 class="cherrie-card__title" id="pr-biz">기업</h3></div>
+        <div class="cherrie-card__body">통합 로그인과 감사 기록이 필요한 회사를 위한 요금제입니다.</div>
+        <div class="cherrie-stack cherrie-stack--tight">
+          <p class="cherrie-cluster cherrie-cluster--baseline cherrie-cluster--tight"><span class="cherrie-heading cherrie-heading--1">따로 정함</span></p>
+          <p class="cherrie-text cherrie-text--sm cherrie-text--subtle" data-note-month="쓰는 사람 수와 계약 기간으로 정합니다." data-note-year="쓰는 사람 수와 계약 기간으로 정합니다.">쓰는 사람 수와 계약 기간으로 정합니다.</p>
         </div>
-        <a class="ui-btn ui-btn--secondary ui-btn--lg ui-btn--block" href="#" aria-describedby="pr-biz">도입 문의</a>
-        <ul class="ui-stack ui-stack--item pv-points" aria-label="기업 요금제에 드는 것"><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">팀 요금제의 모든 기능</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">사람당 저장 공간 100GB</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">통합 로그인(SSO)</span></li><li class="ui-cluster ui-cluster--tight ui-cluster--nowrap ui-cluster--top"><i class="ui-icon" data-icon="check" aria-hidden="true"></i><span class="ui-text">감사 기록 내려받기</span></li></ul>
+        <a class="cherrie-btn cherrie-btn--secondary cherrie-btn--lg cherrie-btn--block" href="#" aria-describedby="pr-biz">도입 문의</a>
+        <ul class="cherrie-stack cherrie-stack--item pv-points" aria-label="기업 요금제에 드는 것"><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">팀 요금제의 모든 기능</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">사람당 저장 공간 100GB</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">통합 로그인(SSO)</span></li><li class="cherrie-cluster cherrie-cluster--tight cherrie-cluster--nowrap cherrie-cluster--top"><i class="cherrie-icon" data-icon="check" aria-hidden="true"></i><span class="cherrie-text">감사 기록 내려받기</span></li></ul>
       </article>
     </div>
   </section>
 
   <!-- 2. 기능 표: 요금제 열은 같은 폭, 기능 이름 열이 남는 폭을 갖는다 -->
-  <section class="ui-band" aria-labelledby="pr-compare-title">
-    <section class="ui-section" aria-labelledby="pr-compare-title">
-      <div class="ui-section__header"><div class="ui-section__heading">
-        <div class="ui-section__titleline"><h2 class="ui-section__title" id="pr-compare-title">요금제별 기능 비교</h2></div>
-        <p class="ui-section__desc" id="pr-compare-hint" hidden>표를 옆으로 밀어 봅니다. 첫 열은 제자리에 남습니다.</p>
+  <section class="cherrie-band" aria-labelledby="pr-compare-title">
+    <section class="cherrie-section" aria-labelledby="pr-compare-title">
+      <div class="cherrie-section__header"><div class="cherrie-section__heading">
+        <div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="pr-compare-title">요금제별 기능 비교</h2></div>
+        <p class="cherrie-section__desc" id="pr-compare-hint" hidden>표를 옆으로 밀어 봅니다. 첫 열은 제자리에 남습니다.</p>
       </div></div>
-      <div class="ui-table-wrap" id="pr-compare" data-density="regular" tabindex="0" role="region" aria-labelledby="pr-compare-title">
-        <table class="ui-table ui-table--fixed pv-compare">
-          <caption class="ui-sr-only">요금제별 기능 비교</caption>
+      <div class="cherrie-table-wrap" id="pr-compare" data-density="regular" tabindex="0" role="region" aria-labelledby="pr-compare-title">
+        <table class="cherrie-table cherrie-table--fixed pv-compare">
+          <caption class="cherrie-sr-only">요금제별 기능 비교</caption>
           <colgroup><col class="pv-compare__label"><col><col><col></colgroup>
-          <thead><tr><th scope="col" class="ui-table__sticky">기능</th><th scope="col">무료</th><th scope="col">팀</th><th scope="col">기업</th></tr></thead>
-          <tbody><tr class="ui-table__group"><td colspan="4"><span class="ui-table__group-name pv-sticky-name">사람과 공간</span></td></tr><tr><th scope="row" class="ui-table__sticky">멤버 수</th><td>3명까지</td><td>제한 없음</td><td>제한 없음</td></tr><tr><th scope="row" class="ui-table__sticky">문서 공간</th><td>1개</td><td>제한 없음</td><td>제한 없음</td></tr><tr><th scope="row" class="ui-table__sticky">저장 공간</th><td>1GB</td><td>사람당 10GB</td><td>사람당 100GB</td></tr></tbody>
-          <tbody><tr class="ui-table__group"><td colspan="4"><span class="ui-table__group-name pv-sticky-name">기록</span></td></tr><tr><th scope="row" class="ui-table__sticky">변경 기록 보관</th><td>7일</td><td>1년</td><td>제한 없음</td></tr><tr><th scope="row" class="ui-table__sticky">문서 내려받기(PDF·마크다운)</th><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td></tr><tr><th scope="row" class="ui-table__sticky">감사 기록</th><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td></tr></tbody>
-          <tbody><tr class="ui-table__group"><td colspan="4"><span class="ui-table__group-name pv-sticky-name">관리와 보안</span></td></tr><tr><th scope="row" class="ui-table__sticky">공간별 권한</th><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td></tr><tr><th scope="row" class="ui-table__sticky">외부 공유 링크</th><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td></tr><tr><th scope="row" class="ui-table__sticky">통합 로그인(SSO)</th><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td></tr></tbody>
-          <tbody><tr class="ui-table__group"><td colspan="4"><span class="ui-table__group-name pv-sticky-name">지원</span></td></tr><tr><th scope="row" class="ui-table__sticky">도움말 문서</th><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td></tr><tr><th scope="row" class="ui-table__sticky">메일 문의</th><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td>영업일 하루 안 답</td><td>영업일 하루 안 답</td></tr><tr><th scope="row" class="ui-table__sticky">전담 담당자</th><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td><span aria-hidden="true">—</span><span class="ui-sr-only">없음</span></td><td><i class="ui-icon ui-icon--sm" data-icon="check"></i><span class="ui-sr-only">포함</span></td></tr></tbody>
+          <thead><tr><th scope="col" class="cherrie-table__sticky">기능</th><th scope="col">무료</th><th scope="col">팀</th><th scope="col">기업</th></tr></thead>
+          <tbody><tr class="cherrie-table__group"><td colspan="4"><span class="cherrie-table__group-name pv-sticky-name">사람과 공간</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">멤버 수</th><td>3명까지</td><td>제한 없음</td><td>제한 없음</td></tr><tr><th scope="row" class="cherrie-table__sticky">문서 공간</th><td>1개</td><td>제한 없음</td><td>제한 없음</td></tr><tr><th scope="row" class="cherrie-table__sticky">저장 공간</th><td>1GB</td><td>사람당 10GB</td><td>사람당 100GB</td></tr></tbody>
+          <tbody><tr class="cherrie-table__group"><td colspan="4"><span class="cherrie-table__group-name pv-sticky-name">기록</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">변경 기록 보관</th><td>7일</td><td>1년</td><td>제한 없음</td></tr><tr><th scope="row" class="cherrie-table__sticky">문서 내려받기(PDF·마크다운)</th><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">감사 기록</th><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td></tr></tbody>
+          <tbody><tr class="cherrie-table__group"><td colspan="4"><span class="cherrie-table__group-name pv-sticky-name">관리와 보안</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">공간별 권한</th><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">외부 공유 링크</th><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">통합 로그인(SSO)</th><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td></tr></tbody>
+          <tbody><tr class="cherrie-table__group"><td colspan="4"><span class="cherrie-table__group-name pv-sticky-name">지원</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">도움말 문서</th><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td></tr><tr><th scope="row" class="cherrie-table__sticky">메일 문의</th><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td>영업일 하루 안 답</td><td>영업일 하루 안 답</td></tr><tr><th scope="row" class="cherrie-table__sticky">전담 담당자</th><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td><span aria-hidden="true">—</span><span class="cherrie-sr-only">없음</span></td><td><i class="cherrie-icon cherrie-icon--sm" data-icon="check"></i><span class="cherrie-sr-only">포함</span></td></tr></tbody>
         </table>
       </div>
     </section>
   </section>
 
   <!-- 3. 자주 묻는 질문: 왼쪽 4칸 제목, 오른쪽 8칸 아코디언 -->
-  <section class="ui-band ui-band--subtle" aria-labelledby="pr-faq-title">
-    <div class="ui-grid ui-grid--12 ui-grid--gap-section ui-grid--top">
+  <section class="cherrie-band cherrie-band--subtle" aria-labelledby="pr-faq-title">
+    <div class="cherrie-grid cherrie-grid--12 cherrie-grid--gap-section cherrie-grid--top">
       <!-- 띠 제목은 비교표 띠와 같은 절 제목(Section)이다. 쪽 제목(h1)만 쪽 머리 크기다 -->
-      <header class="ui-grid__span-4 ui-section__heading">
-        <div class="ui-section__titleline"><h2 class="ui-section__title" id="pr-faq-title">자주 묻는 질문</h2></div>
-        <p class="ui-section__desc">여기 없는 질문은 도움말의 문의하기로 남겨 주세요.</p>
+      <header class="cherrie-grid__span-4 cherrie-section__heading">
+        <div class="cherrie-section__titleline"><h2 class="cherrie-section__title" id="pr-faq-title">자주 묻는 질문</h2></div>
+        <p class="cherrie-section__desc">여기 없는 질문은 도움말의 문의하기로 남겨 주세요.</p>
       </header>
-      <div class="ui-grid__span-8">
-        <div class="ui-accordion">
-          <details class="ui-accordion__item" open>
-            <summary class="ui-accordion__trigger"><span class="ui-accordion__title">요금제를 중간에 바꿀 수 있나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
-            <div class="ui-accordion__inner"><div class="ui-accordion__content">언제든 바꿉니다. 올리면 남은 날짜만큼의 차액을 그날 결제하고, 내리면 다음 결제일부터 낮은 요금을 냅니다.</div></div>
+      <div class="cherrie-grid__span-8">
+        <div class="cherrie-accordion" data-cherrie="accordion">
+          <details class="cherrie-accordion__item" open>
+            <summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">요금제를 중간에 바꿀 수 있나요?</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary>
+            <div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">언제든 바꿉니다. 올리면 남은 날짜만큼의 차액을 그날 결제하고, 내리면 다음 결제일부터 낮은 요금을 냅니다.</div></div>
           </details>
-          <details class="ui-accordion__item">
-            <summary class="ui-accordion__trigger"><span class="ui-accordion__title">사람 수는 어떻게 세나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
-            <div class="ui-accordion__inner"><div class="ui-accordion__content">결제일 전 한 달 동안 한 번이라도 로그인한 멤버를 셉니다. 초대만 받고 들어오지 않은 사람은 세지 않습니다.</div></div>
+          <details class="cherrie-accordion__item">
+            <summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">사람 수는 어떻게 세나요?</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary>
+            <div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">결제일 전 한 달 동안 한 번이라도 로그인한 멤버를 셉니다. 초대만 받고 들어오지 않은 사람은 세지 않습니다.</div></div>
           </details>
-          <details class="ui-accordion__item">
-            <summary class="ui-accordion__trigger"><span class="ui-accordion__title">연간 결제를 중간에 그만두면 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
-            <div class="ui-accordion__inner"><div class="ui-accordion__content">남은 달의 요금을 돌려 드리지 않고, 계약한 기간이 끝날 때까지 그대로 씁니다. 다음 해부터 월간 결제로 바뀝니다.</div></div>
+          <details class="cherrie-accordion__item">
+            <summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">연간 결제를 중간에 그만두면 어떻게 되나요?</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary>
+            <div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">남은 달의 요금을 돌려 드리지 않고, 계약한 기간이 끝날 때까지 그대로 씁니다. 다음 해부터 월간 결제로 바뀝니다.</div></div>
           </details>
-          <details class="ui-accordion__item">
-            <summary class="ui-accordion__trigger"><span class="ui-accordion__title">무료 요금제에서 멤버가 3명을 넘으면 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
-            <div class="ui-accordion__inner"><div class="ui-accordion__content">네 번째 사람은 초대를 받아도 들어오지 못합니다. 팀 요금제로 바꾸면 그 자리에서 들어옵니다.</div></div>
+          <details class="cherrie-accordion__item">
+            <summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">무료 요금제에서 멤버가 3명을 넘으면 어떻게 되나요?</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary>
+            <div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">네 번째 사람은 초대를 받아도 들어오지 못합니다. 팀 요금제로 바꾸면 그 자리에서 들어옵니다.</div></div>
           </details>
-          <details class="ui-accordion__item">
-            <summary class="ui-accordion__trigger"><span class="ui-accordion__title">해지하면 문서는 어떻게 되나요?</span><i class="ui-icon ui-accordion__icon" data-icon="caret-down"></i></summary>
-            <div class="ui-accordion__inner"><div class="ui-accordion__content">해지한 날부터 30일 동안 모든 문서를 마크다운 파일로 내려받을 수 있습니다. 30일이 지나면 지웁니다.</div></div>
+          <details class="cherrie-accordion__item">
+            <summary class="cherrie-accordion__trigger"><span class="cherrie-accordion__title">해지하면 문서는 어떻게 되나요?</span><i class="cherrie-icon cherrie-accordion__icon" data-icon="caret-down"></i></summary>
+            <div class="cherrie-accordion__inner"><div class="cherrie-accordion__content">해지한 날부터 30일 동안 모든 문서를 마크다운 파일로 내려받을 수 있습니다. 30일이 지나면 지웁니다.</div></div>
           </details>
         </div>
       </div>
@@ -173,16 +173,16 @@
     /* 결제 주기: 요금 숫자와 그 아래 설명을 data-month·data-year 값으로 바꾼다.
        눈으로는 숫자만 바뀌므로, 낭독기에는 바뀐 요금을 「연간 결제: 팀 8,000원(사람당 · 월). 1년 치 …」로 알린다 */
     const live = document.getElementById("pr-billing-live");
-    billing.addEventListener("ui-segmented:change", e => {
+    billing.addEventListener("cherrie-segmented:change", e => {
       const key = e.detail.value === "year" ? "year" : "month";
       document.querySelectorAll("#pr-plans [data-month]").forEach(el => { el.textContent = el.dataset[key]; });
       document.querySelectorAll("#pr-plans [data-note-month]").forEach(el => { el.textContent = el.dataset[key === "year" ? "noteYear" : "noteMonth"]; });
-      const label = billing.querySelector(".ui-segmented__input:checked + span").textContent;
+      const label = billing.querySelector(".cherrie-segmented__input:checked + span").textContent;
       const changed = [...document.querySelectorAll("#pr-plans [data-month]")].map(price => {
-        const card = price.closest(".ui-card");
+        const card = price.closest(".cherrie-card");
         const unit = price.nextElementSibling ? `(${price.nextElementSibling.textContent})` : "";
         const note = card.querySelector("[data-note-month]");
-        return `${card.querySelector(".ui-card__title").textContent} ${price.textContent}${unit}.${note ? " " + note.textContent : ""}`;
+        return `${card.querySelector(".cherrie-card__title").textContent} ${price.textContent}${unit}.${note ? " " + note.textContent : ""}`;
       });
       live.textContent = `${label}: ${changed.join(" ")}`;
     });
@@ -192,7 +192,7 @@
     check();
     new ResizeObserver(check).observe(wrap);
   }
-  if (window.Armatura && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
+  if (window.Cherrie && document.readyState !== "loading") start(); else window.addEventListener("DOMContentLoaded", start);
 })();
 </script>
 </body></html>

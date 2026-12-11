@@ -1,0 +1,67 @@
+{
+  "component": "Text",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "p",
+      "class": "cherrie-text",
+      "variants": {
+        "size": {
+          "sm": "cherrie-text--sm",
+          "lg": "cherrie-text--lg",
+          "caption": "cherrie-text--caption"
+        },
+        "tone": {
+          "muted": "cherrie-text--muted",
+          "subtle": "cherrie-text--subtle",
+          "danger": "cherrie-text--danger",
+          "success": "cherrie-text--success"
+        },
+        "weight": {
+          "medium": "cherrie-text--medium",
+          "strong": "cherrie-text--strong"
+        },
+        "meta": {
+          "true": "cherrie-text--meta"
+        },
+        "truncate": {
+          "true": "cherrie-text--truncate"
+        },
+        "tabular": {
+          "true": "cherrie-text--tabular"
+        },
+        "prose": {
+          "true": "cherrie-text--prose"
+        },
+        "clamp": {
+          "2": "cherrie-text--clamp-2",
+          "3": "cherrie-text--clamp-3"
+        }
+      }
+    },
+    "style": {
+      "name": "Style",
+      "tag": "span",
+      "variants": {
+        "tone": {
+          "muted": "cherrie-text--muted",
+          "subtle": "cherrie-text--subtle",
+          "danger": "cherrie-text--danger",
+          "success": "cherrie-text--success"
+        },
+        "weight": {
+          "medium": "cherrie-text--medium",
+          "strong": "cherrie-text--strong"
+        },
+        "meta": {
+          "true": "cherrie-text--meta"
+        },
+        "tabular": {
+          "true": "cherrie-text--tabular"
+        }
+      },
+      "note": "기본 글꼴 클래스 없이 글자 꾸밈만 입힌다(다른 부품 요소에 얹는 용도)"
+    }
+  }
+}

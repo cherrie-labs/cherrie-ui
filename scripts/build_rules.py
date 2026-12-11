@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""규칙 요약 파일 AGENTS.armatura.md 를 만든다 — 가져다 쓰는 프로젝트의 루트에 두는 파일이다.
+"""규칙 요약 파일 dist/AGENTS.cherrie.md 를 만든다. CLI(cherrie init·add)가 이 파일을 제품의 cherrie/AGENTS.cherrie.md 로 넣는다.
 
 원천은 USING.md 와 docs/ 의 규칙 파일(docs/principles.md, docs/foundations/*.md)의 절이다(SOURCES). 옮기는 법은 둘이다.
   verbatim  절 본문을 그대로 옮긴다. USING.md 의 절 전부와 「간격 — 그릇이 정한다」(space.md)「상태 색」(color.md)
   first     목록 항목마다 첫 문장만 옮긴다. 첫 문장이 30자 이하로 짧거나 다음 문장이 예외·대신을 말하면 둘째 문장까지,
             항목 안에 들여 쓴 표가 있으면 표도 옮긴다. 「글자」(type.md)와 원칙 절(principles.md 의 내용·조립·사람이 짠 화면처럼, 접근성·아이콘)
 이 파일은 가져다 쓰는 프로젝트의 루트에 놓이므로, 글 속 `docs/principles.md`·`components/…` 같은 원본 경로(원본에 실제로 있는 것)는
-`<Armatura 원본>/docs/principles.md` 처럼 앞에 원본 표시를 붙인다. 코드 블록 안은 건드리지 않는다.
+`<Cherrie 원본>/docs/principles.md` 처럼 앞에 원본 표시를 붙인다. 코드 블록 안은 건드리지 않는다.
 글을 손으로 다시 쓰지 않으니 원천을 고치면 이 파일도 다시 만들어야 한다. 원천 절의 제목이 바뀌어 못 찾으면 종료 코드 1이다.
 
-  python3 scripts/build_rules.py            # dist/AGENTS.armatura.md 를 쓴다(build_dist.py 도 함께 쓴다)
+  python3 scripts/build_rules.py            # dist/AGENTS.cherrie.md 를 쓴다(build_dist.py 도 함께 쓴다)
   python3 scripts/build_rules.py --check    # 쓰지 않고, dist/ 의 파일이 원천과 다르면 종료 코드 1
   python3 scripts/build_rules.py -o <폴더>  # 다른 폴더에 쓴다
 """
@@ -21,11 +21,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from versioning import REPO  # noqa: E402  저장소 주소는 scripts/versioning.py 한 곳에 있다
 DIST = ROOT / "dist"
-NAME = "AGENTS.armatura.md"
+NAME = "AGENTS.cherrie.md"
 GENERATED = "손으로 고치지 않는다"
 
-ORIGIN = "<Armatura 원본>"
+ORIGIN = "<Cherrie 원본>"
+# 제품 폴더에 놓이는 이름(CLI 가 이 이름으로 넣는다). 글 속에서 제품 쪽 파일을 부를 때 쓴다
+PRODUCT_NAME = "AGENTS.cherrie.md"
 
 # (원천, 절 제목, 절 단계, 이 파일의 절 제목, 옮기는 법)
 SOURCES = [
@@ -154,7 +158,7 @@ def repo_path(code: str) -> bool:
 
 
 def origin_paths(body: str) -> str:
-    """코드 블록 밖의 인라인 코드 가운데 원본 경로 앞에 「<Armatura 원본>/」을 붙인다"""
+    """코드 블록 밖의 인라인 코드 가운데 원본 경로 앞에 「<Cherrie 원본>/」을 붙인다"""
     out, fence = [], False
     for line in body.split("\n"):
         if line.lstrip().startswith("```"):
@@ -189,15 +193,15 @@ def render() -> str:
         raise SystemExit("CHANGELOG.md 에 날짜 절(## YYYY-MM-DD)이 없다")
     date = latest.group(1)
     out = [
-        "# Armatura 규칙 요약",
+        "# Cherrie 규칙 요약",
         "",
-        f"<!-- {GENERATED}. Armatura 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md {date} 절까지. -->",
+        f"<!-- {GENERATED}. Cherrie 원본의 USING.md·docs/ 에서 만든 요약이다. 원본 CHANGELOG.md {date} 절까지. -->",
         "",
-        "이 프로젝트의 화면은 Armatura의 토큰과 `ui-` 부품으로 짠다. "
+        "이 프로젝트의 화면은 Cherrie의 토큰과 `cherrie-` 부품으로 짠다. "
         "아래는 원본의 `USING.md` 절과 「간격」「상태 색」 절은 그대로, 나머지 `docs/` 규칙 절은 항목마다 첫 문장(짧거나 예외를 말하면 둘째 문장까지)만 옮긴 것이다.",
         "",
-        f"`{ORIGIN}/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Armatura 원본 저장소를 가리킨다. "
-        "규칙 전문과 부품마다의 마크업은 원본에서 읽는다.",
+        f"`{ORIGIN}/`로 시작하는 경로와 글 속의 `docs/foundations/type.md` 「글자」 같은 문서 이름은 이 프로젝트가 아니라 Cherrie 원본 저장소(<https://github.com/{REPO}>)를 가리킨다. "
+        "부품마다의 마크업과 React 쓰는 법은 `npx @cherrie-labs/ui docs <부품>`으로 읽는다.",
     ]
     for source, title, level, label, how in SOURCES:
         body = section(texts[source], title, level, source)

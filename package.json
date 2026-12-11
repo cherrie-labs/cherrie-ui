@@ -1,0 +1,98 @@
+{
+  "name": "@cherrie-labs/ui",
+  "version": "0.2.0",
+  "description": "Cherrie UI 디자인 시스템: 토큰과 부품 CSS, 헤드리스 코어, React 부품, 쓰는 부품만 받는 CLI",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "YJun",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cherrie-labs/cherrie-ui.git"
+  },
+  "homepage": "https://cherrie-labs.github.io/cherrie-ui/",
+  "keywords": ["design-system", "css", "tokens", "headless", "tailwind"],
+  "bin": {
+    "cherrie": "bin/cherrie.mjs"
+  },
+  "types": "./dist/headless/index.d.ts",
+  "exports": {
+    "./headless": {
+      "types": "./dist/headless/index.d.ts",
+      "default": "./dist/headless/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./code-lines": {
+      "types": "./dist/design/code-lines.d.ts",
+      "default": "./dist/design/code-lines.js"
+    },
+    "./css": {
+      "types": "./types/side-effect.d.ts",
+      "default": "./dist/cherrie.css"
+    },
+    "./js": {
+      "types": "./types/side-effect.d.ts",
+      "default": "./dist/cherrie.js"
+    },
+    "./tailwind.css": {
+      "types": "./types/side-effect.d.ts",
+      "default": "./dist/tailwind.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "headless": ["./dist/headless/index.d.ts"],
+      "react": ["./dist/react/index.d.ts"],
+      "code-lines": ["./dist/design/code-lines.d.ts"],
+      "css": ["./types/side-effect.d.ts"],
+      "js": ["./types/side-effect.d.ts"],
+      "tailwind.css": ["./types/side-effect.d.ts"]
+    }
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./dist/cherrie.js",
+    "./dist/cherrie.min.js"
+  ],
+  "files": [
+    "bin/",
+    "cli/*.mjs",
+    "scripts/migrate/rules.json",
+    "dist/cherrie.css",
+    "dist/cherrie.min.css",
+    "dist/cherrie.js",
+    "dist/cherrie.min.js",
+    "dist/AGENTS.cherrie.md",
+    "dist/components.json",
+    "dist/tailwind.css",
+    "dist/headless/",
+    "dist/react/",
+    "dist/design/",
+    "types/",
+    "examples/sample-site/system/agents/components/",
+    "examples/sample-site/system/agents/templates/",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "scripts": {
+    "test": "node --test cli/test/*.test.mjs",
+    "check:package": "node cli/check-package.mjs",
+    "prepublishOnly": "node scripts/build_packages.mjs --check && node cli/check-package.mjs --strict && node --test cli/test/*.test.mjs"
+  }
+}

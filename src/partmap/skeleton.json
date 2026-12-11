@@ -1,0 +1,19 @@
+{
+  "component": "Skeleton",
+  "static": true,
+  "parts": {
+    "root": {
+      "main": true,
+      "tag": "span",
+      "class": "cherrie-skeleton",
+      "variants": {
+        "shape": {
+          "circle": "cherrie-skeleton--circle",
+          "title": "cherrie-skeleton--title",
+          "text": "cherrie-skeleton--text",
+          "block": "cherrie-skeleton--block"
+        }
+      }
+    }
+  }
+}
