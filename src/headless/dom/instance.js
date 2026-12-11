@@ -33,6 +33,13 @@ export const pascal = s => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUppe
 export { sameValue };
 
 /**
+ * on<이름>Change 로 넘기는 값. 배열은 사본을 넘긴다: 타입이 고칠 수 있는 배열(string[])을 약속하므로
+ * 앱이 받은 배열을 고쳐도(push·sort) 코어 상태가 바뀌지 않아야 한다
+ * @param {unknown} value
+ */
+const handOut = value => (Array.isArray(value) ? value.slice() : value);
+
+/**
  * 요소 없이 읽는 곳(React·Vue 가 그리는 중의 작성자 prop). 읽기 명세를 DOM 과 같은 뜻으로 푼다
  * @typedef {{ attr(name: string): unknown, prop(name: string): unknown, text(): string | undefined, elements(): number | undefined }} PropSource
  */
@@ -372,7 +379,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     // 바깥이 제어하는 값을 사용자가 바꾸려 했다: 부모에게 요청만 한다. 부모가 prop 을 바꾸면 syncControls 가 그 값으로 바꾼다
     inst.machine.takeRequests().forEach((/** @type {{ name: string, value: unknown }} */ r) => {
       const onChange = inst.props[changeProp(r.name)];
-      if (typeof onChange === "function") onChange(r.value);
+      if (typeof onChange === "function") onChange(handOut(r.value));
     });
     // 뿌리가 없으면(조건부·Suspense 뒤) 효과는 기다리게 두고 뿌리가 붙을 때(register → sync) 실행한다.
     // 다만 끝을 코어에 알리는 효과(then 이 있는 exit·timer)는 바로 실행한다. 요소가 없으면 곧바로 끝을 알린다(닫는 중에 뿌리가 사라져도 닫힘으로 끝난다)
@@ -517,7 +524,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
         if (sameValue(now, norm(want))) { delete inst.fixed[k]; return; }
         if (!isCtl || (k in inst.fixed && sameValue(inst.fixed[k], want))) return;
         inst.fixed[k] = want;
-        if (typeof onChange === "function") onChange(now);
+        if (typeof onChange === "function") onChange(handOut(now));
       };
       if (!inst.started) {
         // 처음 붙을 때: 제어 값이나 기본값(default<이름>)이 지금과 다르면 맞춘다. 알리지 않는다(제어 값을 코어가 바로잡은 때만 요청)
@@ -529,7 +536,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (!isCtl) {
         if (!sameValue(cur, inst.reported[k])) {
           inst.reported[k] = cur;
-          if (typeof onChange === "function") onChange(cur);
+          if (typeof onChange === "function") onChange(handOut(cur));
         }
         return;
       }
@@ -540,7 +547,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (!sameValue(cur, inst.reported[k])) {
         // 브라우저가 이미 바꿨다. 알리고, 부모가 받아들이지 않으면(prop 이 그대로면) 다음 마이크로태스크에 부모 값으로 되돌린다
         inst.reported[k] = cur;
-        if (typeof onChange === "function") onChange(cur);
+        if (typeof onChange === "function") onChange(handOut(cur));
         queueMicrotask(() => {
           if (inst.dead || inst.machine !== m) return;
           const w = inst.props[k];

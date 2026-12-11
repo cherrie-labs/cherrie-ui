@@ -22,7 +22,7 @@
 - TypeScript 타입이 부품마다 정확해졌다(실행 동작은 같다). `on<사건>` 처리 함수의 `detail`이 추론되고(`<DataTable onView={(d) => d.page} />`), 명령형 API 메서드 186개에 인자와 돌려주는 값의 타입이 있다. 없는 사건·없는 prop·없는 부위·틀린 인자는 타입 오류다. 값이 정해진 옵션은 합집합 타입이다(Tabs `variant`는 `"line" | "segmented"`).
 - 부위의 `as`가 타입을 고른다. `as`가 없으면 기본 태그의 속성과 ref, 태그 이름이면 그 태그의 속성과 ref(`<Dialog.Headless.Opener as="a" href="/x" ref={anchorRef} />`), 컴포넌트면 그 컴포넌트의 props(`<Dialog.Trigger as={Link} to="/x" />`)를 받는다. 헤드리스 부위, 스타일 부위(`Dialog.Trigger`), 코어 없는 부품(`Button`)이 같다. `React.ComponentProps<typeof Button>`은 `as` 없는 기본 꼴이다.
 - 선택 prop은 `undefined`도 받는다. `exactOptionalPropertyTypes`를 켠 앱이 `<Dialog onOpen={props.onOpen} />`처럼 선택 prop을 그대로 넘길 수 있다.
-- 배열: 제어 값 prop(`selected`·`value`)과 API가 받는 배열은 `readonly` 배열도 받고, 알리는 값(`onSelectedChange`, 사건의 `detail`, `getSelection()`)은 고칠 수 있는 배열이라 `setState`에 바로 넣는다.
+- 배열: 제어 값 prop(`selected`·`value`)과 API가 받는 배열은 `readonly` 배열도 받고, 알리는 값(`onSelectedChange`, 사건의 `detail`, `getSelection()`)은 고칠 수 있는 배열이라 `setState`에 바로 넣는다. `on<이름>Change`는 배열의 사본을 넘긴다(전에는 부품 안쪽 상태의 배열 그대로였다). 받은 배열을 고쳐도 부품 상태가 바뀌지 않는다.
 - Upload의 `onFiles`·`onRemove`가 주는 파일은 `File`이다(`formData.append("file", file)`).
 - `DateTimeInput`의 `setValue`가 `null`을 받는다(지우기). `DateInput`·`TimeInput`과 같다. 동작은 전부터 그랬고 타입만 맞췄다.
 - 직접 쓴 명세의 API·사건 표는 `type`으로도 `interface`로도 적는다(`ComponentSpec<MyApi, MyEvents>`). 타입을 가리지 않고 명세를 받는 자리의 타입은 `AnySpec`이다(바닐라 `start`의 목록, `nested`).

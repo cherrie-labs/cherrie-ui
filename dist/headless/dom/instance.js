@@ -10,6 +10,7 @@ import { listenRequests } from "./request.js";
 const BASELINE = "first";
 export const pascal = (s) => s.replace(/(^|[-_:])([a-z])/g, (_, __, c) => c.toUpperCase());
 export { sameValue };
+const handOut = (value) => Array.isArray(value) ? value.slice() : value;
 export function readFromSource(rs, src) {
   if (rs.any) {
     let last;
@@ -226,7 +227,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
     if (inst.dead || inst.connecting || typeof document === "undefined") return;
     inst.machine.takeRequests().forEach((r) => {
       const onChange = inst.props[changeProp(r.name)];
-      if (typeof onChange === "function") onChange(r.value);
+      if (typeof onChange === "function") onChange(handOut(r.value));
     });
     const all = inst.waiting.concat(inst.machine.takeEffects());
     inst.waiting = [];
@@ -363,7 +364,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
         }
         if (!isCtl || k in inst.fixed && sameValue(inst.fixed[k], want2)) return;
         inst.fixed[k] = want2;
-        if (typeof onChange === "function") onChange(now);
+        if (typeof onChange === "function") onChange(handOut(now));
       };
       if (!inst.started) {
         const first = isCtl ? inst.props[k] : inst.props[`default${pascal(k)}`];
@@ -374,7 +375,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (!isCtl) {
         if (!sameValue(cur, inst.reported[k])) {
           inst.reported[k] = cur;
-          if (typeof onChange === "function") onChange(cur);
+          if (typeof onChange === "function") onChange(handOut(cur));
         }
         return;
       }
@@ -386,7 +387,7 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       if (k in inst.fixed && sameValue(inst.fixed[k], want) && sameValue(cur, inst.reported[k])) return;
       if (!sameValue(cur, inst.reported[k])) {
         inst.reported[k] = cur;
-        if (typeof onChange === "function") onChange(cur);
+        if (typeof onChange === "function") onChange(handOut(cur));
         queueMicrotask(() => {
           if (inst.dead || inst.machine !== m) return;
           const w = inst.props[k];
