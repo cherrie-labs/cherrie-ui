@@ -1,4 +1,4 @@
-/* Armatura — generated from tokens.json */
+/* Cherrie — generated from tokens.json */
 
 /* 배치 블록 매개변수 — 블록 하나에만 준다. 물려주면 바깥 블록의 값이 안쪽 블록까지 내려간다(tokens.json layout.params) */
 @property --cherrie-lines-max { syntax: "*"; inherits: false; }
@@ -927,7 +927,7 @@ html[data-density="spacious"],
   .cherrie-type-code { font-family: var(--cherrie-font-mono); font-size: var(--cherrie-type-code-size); line-height: var(--cherrie-type-code-line); font-weight: var(--cherrie-type-code-weight); }
 }
 
-/* Armatura — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.
+/* Cherrie — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.
    값은 전부 tokens.css 의 변수에서 온다. 전부 @layer cherrie 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.
    제품 쪽 순서 선언 예: @layer cherrie, product; */
 @layer cherrie {

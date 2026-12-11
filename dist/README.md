@@ -40,7 +40,7 @@ npx @cherrie-labs/ui add Button Dialog
 2. JS는 `js/00-core.min.js`, 아이콘 자료 `icons/…`, 아이콘 실행 `js/01-icons.min.js`, 나머지 디자인 층 스크립트 `js/…`, 실행 조각 `js/h-runtime.min.js`, 그 부품이 쓰는 코어 조각 `js/h-<모듈>.min.js`(의존하는 조각이 먼저), 시작 조각 `js/h-start.min.js` 순이다. 아이콘 자료가 실행 파일보다 먼저 와야 `defer`로 불러도 아이콘이 빠지지 않는다. 조각은 서로를 전역 `Cherrie`의 등록부로 읽으므로 실행 조각이 코어 조각 앞에 오고, 시작 조각이 맨 뒤에서 등록된 부품을 문서에 붙인다.
 3. 한 주소가 8,000자를 넘으면 차례를 지킨 채 다음 주소로 나눈다. jsDelivr는 8,192자 안팎에서 414를 돌려준다. CSS와 JS를 한 주소에 섞으면 400이다(2026-12-08 확인).
 
-묶음에 드는 아이콘은 고른 부품의 미리보기에 나온 것뿐이다(`parts.json`의 `components.<이름>.icons`). 제품이 다른 아이콘을 쓰면 `icons/<이름>.min.js`를 2번 차례대로 더한다. 시작하기 쪽의 「더 쓸 아이콘」 칸과 `python3 scripts/parts.py <부품> --icons <이름,…>`가 이를 해 준다. 더하지 않은 아이콘은 빈 `<i>`로 남고, 아이콘 실행 파일이 콘솔에 경고(`Armatura: 없는 아이콘 <이름> — … icons/<이름>.min.js 를 더한다`)를 남긴다.
+묶음에 드는 아이콘은 고른 부품의 미리보기에 나온 것뿐이다(`parts.json`의 `components.<이름>.icons`). 제품이 다른 아이콘을 쓰면 `icons/<이름>.min.js`를 2번 차례대로 더한다. 시작하기 쪽의 「더 쓸 아이콘」 칸과 `python3 scripts/parts.py <부품> --icons <이름,…>`가 이를 해 준다. 더하지 않은 아이콘은 빈 `<i>`로 남고, 아이콘 실행 파일이 콘솔에 경고(`Cherrie: 없는 아이콘 <이름> — … icons/<이름>.min.js 를 더한다`)를 남긴다.
 
 판이 없는 문서 사이트(로컬 사본)는 묶음 주소 대신 Pages의 전체 압축판 주소를 보인다. 같은 규칙을 파이썬(`scripts/parts.py`)과 문서 사이트(`examples/sample-site/system/assets/parts-url.js`)가 함께 쓴다.
 

@@ -32,7 +32,8 @@ Cherrie 설치 — 쓰는 부품만 제품 폴더에 넣는다
   add      부품을 더한다. 처음이면 폴더를 만든다. 템플릿은 폴더 이름(TemplateTable)으로 쓴다
   remove   부품이나 아이콘(--icons)을 빼고 다시 만든다
   update   같은 부품을 새 판(또는 --tag 판)으로 다시 받는다
-           --from-armatura 는 0.1 판 기록(armatura/armatura.json)의 부품 목록으로 새 폴더에 받고 옛 파일에 .bak 을 붙인다
+           --from-armatura 는 0.1 판 기록(armatura/armatura.json)의 부품 목록으로 새 폴더에 받고 옛 파일에 .bak 을 붙인다.
+           제품 AGENTS.md·CLAUDE.md 의 armatura/AGENTS.armatura.md 줄도 cherrie/AGENTS.cherrie.md 로 고친다
   list     받을 수 있는 부품 이름
 
   --icons  부품 미리보기 밖에서 더 쓰는 아이콘(data-icon 값), 쉼표로 가른다
@@ -258,6 +259,25 @@ json_list() { out=""; for x in $1; do out="$out${out:+, }\"$x\""; done; printf '
 
 mkdir -p "$DIR"
 for f in cherrie.css cherrie.js AGENTS.cherrie.md cherrie.json; do mv "$TMP/$f" "$DIR/$f"; done
+# 제품 루트(현재 폴더)의 AGENTS.md·CLAUDE.md 에 적힌 <옛 폴더>/AGENTS.armatura.md 를 <새 폴더>/AGENTS.cherrie.md 로 고친다.
+# 앞이 이름 글자·.·/ 면 다른 경로의 일부라 두고, ./ 로 시작하는 꼴은 고친다(CLI 의 relinkAgents 와 같은 규칙). sed -E 만 쓴다
+slash_dir() { printf '%s' "$1" | sed 's#^\(\./\)*##; s#/*$##'; }
+ere() { printf '%s' "$1" | sed 's/[][\\.*^$+?(){}|]/\\&/g'; }
+repl() { printf '%s' "$1" | sed 's/[\\&#]/\\&/g'; }
+AG_FIXED=""
+relink_agents() {
+  from="$(slash_dir "$LEGACY_DIR")/AGENTS.armatura.md"
+  to="$(slash_dir "$DIR")/AGENTS.cherrie.md"
+  pat="(^|[^A-Za-z0-9_./-]|\./)$(ere "$from")"
+  for f in AGENTS.md CLAUDE.md; do
+    [ -f "$f" ] && grep -Eq "$pat" "$f" || continue
+    sed -E "s#$(printf '%s' "$pat" | sed 's/#/\\#/g')#\1$(repl "$to")#g" "$f" > "$TMP/agents" || die "$f 을(를) 고치지 못했다"
+    cat "$TMP/agents" > "$f"
+    AG_FIXED="true"
+    say "$f: $from 을(를) $to 로 고쳤다"
+  done
+}
+
 # 0.1 판 파일은 지우지 않고 .bak 을 붙여 남긴다(같은 .bak 이 있으면 .bak.1, .bak.2 …)
 if [ -n "$LEGACY" ]; then
   for f in armatura.css armatura.js armatura.json AGENTS.armatura.md; do
@@ -267,6 +287,7 @@ if [ -n "$LEGACY" ]; then
     mv "$LEGACY_DIR/$f" "$to"
   done
   say "0.1 판 파일은 $LEGACY_DIR/ 에 .bak 으로 남겼다. 화면의 <link>·<script> 경로를 $DIR/cherrie.css·$DIR/cherrie.js 로 바꾼다"
+  relink_agents
 fi
 
 kb() { wc -c < "$1" | awk '{ printf "%.1fKB", $1 / 1024 }'; }
@@ -282,7 +303,8 @@ if [ -z "$OLD_TAG" ]; then
   <link rel="stylesheet" href="$DIR/cherrie.css">
   <script src="$DIR/cherrie.js" defer></script>
 
-에이전트에게 맡기면 제품의 AGENTS.md(없으면 CLAUDE.md)에 「화면 규칙은 $DIR/AGENTS.cherrie.md 를 따른다」를 더한다.
-마크업은 문서 사이트 부품 쪽에서 옮긴다: $DOCS
 EOF
+  # 옮기면서 AGENTS.md·CLAUDE.md 의 줄을 고쳤으면 더할 줄이 없다
+  [ -n "$AG_FIXED" ] || say "에이전트에게 맡기면 제품의 AGENTS.md(없으면 CLAUDE.md)에 「화면 규칙은 $DIR/AGENTS.cherrie.md 를 따른다」를 더한다."
+  say "마크업은 문서 사이트 부품 쪽에서 옮긴다: $DOCS"
 fi

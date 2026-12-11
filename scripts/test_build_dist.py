@@ -50,6 +50,23 @@ class PickTest(unittest.TestCase):
         _, _, js = self.pick("TemplateError")
         self.assertIn("/* ── h-toast.js ── */", js)
 
+    def test_toast_shortcuts_pull_the_toast_chunk(self):
+        # 알림 영역 없이 Cherrie.toast(…) 나 data-cherrie-toast 단추만 쓴 마크업도 알림 조각을 부른다
+        self.assertIn("h-toast.js", bd.api_index()["toast"])
+        self.assertIn("h-toast.js", bd.attr_index()["data-cherrie-toast"])
+        self.assertIn("h-toast.js", bd.union(bd.api_index(), bd.API_USE.findall('<script>Cherrie.toast({ title: "저장" })</script>')))
+        self.assertIn("h-toast.js", bd.union(bd.attr_index(), bd.DATA_UI_ATTR.findall("<button data-cherrie-toast='{}'>")))
+
+    def test_script_made_parts_and_icons_are_dependencies(self):
+        # 스크립트가 실행 중에 붙이는 중첩 부품(setAttribute("data-cherrie", …))과 Cherrie.icon("…") 아이콘
+        man = bd.manifest()
+        self.assertIn("h-tooltip.js", man["Mermaid"]["js"])
+        self.assertIn("magnifying-glass-minus", man["Mermaid"]["icons"])
+        self.assertIn("h-segmented.js", man["Chart"]["js"])
+        # 미리보기 스크립트가 자료 배열의 이름으로 그리는 아이콘(data-icon="${…}")
+        self.assertEqual(bd.data_icons('<script>const F = [["a", "export"]]; x = `<i data-icon="${f[1]}">`</script>'), {"export"})
+        self.assertEqual(bd.data_icons('<script>const F = [["a", "export"]];</script>'), set())
+
     def test_context_selector_is_not_ownership(self):
         # chat.css 의 `.cherrie-chat__actions .cherrie-btn` 처럼 다른 부품 안에서 단추를 꾸미는 규칙은 Button 의 의존이 아니다.
         # 고치기 전에는 Button 의 css 가 27개 파일이었다. spinner.css 는 미리보기의 불러오는 단추(.cherrie-spinner)가 쓴다.

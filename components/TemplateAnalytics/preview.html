@@ -155,7 +155,7 @@
       const up = r >= 0;
       const tone = (up === good) ? "success" : "danger";
       const text = points ? `${F.number(Math.abs(r) * 100, { decimals: 2 })}%p` : F.percent(Math.abs(r), { decimals: 1 });
-      return `<div class="cherrie-stat__delta cherrie-stat__delta--${tone}"><i class="cherrie-icon" data-icon="arrow-${up ? "up" : "down"}"></i><span>${text}</span><span class="cherrie-stat__vs">${label}</span></div>`;
+      return `<div class="cherrie-stat__delta cherrie-stat__delta--${tone}"><i class="cherrie-icon" data-icon="${up ? "arrow-up" : "arrow-down"}"></i><span>${text}</span><span class="cherrie-stat__vs">${label}</span></div>`;
     }
     function tile(label, number, unit, d) {
       return `<div class="cherrie-stat"><div class="cherrie-stat__label">${label}</div><div class="cherrie-stat__value"><span class="cherrie-stat__number">${number}</span>${unit ? `<span class="cherrie-stat__unit">${unit}</span>` : ""}</div>${d}</div>`;

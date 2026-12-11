@@ -1,4 +1,4 @@
-/* Armatura — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.
+/* Cherrie — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.
    값은 전부 tokens.css 의 변수에서 온다. 전부 @layer cherrie 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.
    제품 쪽 순서 선언 예: @layer cherrie, product; */
 @layer cherrie {

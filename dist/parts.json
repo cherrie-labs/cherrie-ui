@@ -207,7 +207,7 @@
  },
  "size": {
   "dist/cherrie.min.css": 43377,
-  "dist/cherrie.min.js": 171596,
+  "dist/cherrie.min.js": 171888,
   "dist/parts/tokens.min.css": 4266,
   "dist/parts/css/00-base.min.css": 1415,
   "dist/parts/css/accordion.min.css": 550,
@@ -309,8 +309,8 @@
   "dist/parts/css/tree-list.min.css": 761,
   "dist/parts/css/upload.min.css": 870,
   "dist/parts/css/zz-reduced-motion.min.css": 323,
-  "dist/parts/js/00-core.min.js": 2038,
-  "dist/parts/js/01-icons.min.js": 565,
+  "dist/parts/js/00-core.min.js": 2118,
+  "dist/parts/js/01-icons.min.js": 562,
   "dist/parts/js/02-format.min.js": 1589,
   "dist/parts/js/chart.min.js": 10101,
   "dist/parts/js/chat.min.js": 891,
@@ -319,11 +319,11 @@
   "dist/parts/js/diagram-render.min.js": 12303,
   "dist/parts/js/example.min.js": 2884,
   "dist/parts/js/markdown.min.js": 1288,
-  "dist/parts/js/mermaid.min.js": 5140,
-  "dist/parts/js/h-runtime.min.js": 21449,
+  "dist/parts/js/mermaid.min.js": 5160,
+  "dist/parts/js/h-runtime.min.js": 21669,
   "dist/parts/js/h-accordion.min.js": 969,
   "dist/parts/js/h-stack.min.js": 353,
-  "dist/parts/js/h-app-shell.min.js": 1455,
+  "dist/parts/js/h-app-shell.min.js": 1520,
   "dist/parts/js/h-banner.min.js": 713,
   "dist/parts/js/h-dialog.min.js": 2550,
   "dist/parts/js/h-bottom-sheet.min.js": 2479,
@@ -373,7 +373,7 @@
   "dist/parts/js/h-stat.min.js": 1091,
   "dist/parts/js/h-stepper.min.js": 1148,
   "dist/parts/js/h-table-of-contents.min.js": 2803,
-  "dist/parts/js/h-tabs.min.js": 2080,
+  "dist/parts/js/h-tabs.min.js": 2095,
   "dist/parts/js/h-tag-input.min.js": 4606,
   "dist/parts/js/h-time-input.min.js": 3560,
   "dist/parts/js/h-timer.min.js": 1924,
@@ -799,6 +799,7 @@
     "chart.js",
     "h-chart.js",
     "h-runtime.js",
+    "h-segmented.js",
     "h-start.js"
    ],
    "icons": [
@@ -1311,6 +1312,7 @@
     "icon.css",
     "kbd.css",
     "page.css",
+    "prose.css",
     "segmented.css",
     "stack.css",
     "table.css",
@@ -1318,18 +1320,24 @@
     "zz-reduced-motion.css"
    ],
    "js": [
+    "01-icons.js",
     "02-format.js",
     "chart.js",
+    "code-block.js",
     "example.js",
     "h-chart.js",
+    "h-code-block.js",
     "h-copy-button.js",
     "h-float.js",
+    "h-overflow.js",
     "h-runtime.js",
     "h-segmented.js",
     "h-start.js"
    ],
    "icons": [
     "caret-down",
+    "check",
+    "copy",
     "trash"
    ]
   },
@@ -1664,6 +1672,12 @@
     "02-format.js",
     "code-block.js",
     "diagram-render.js",
+    "h-code-block.js",
+    "h-mermaid.js",
+    "h-overflow.js",
+    "h-runtime.js",
+    "h-start.js",
+    "h-tooltip.js",
     "markdown.js",
     "mermaid.js"
    ],
@@ -1671,6 +1685,9 @@
     "caret-down",
     "check",
     "copy",
+    "corners-in",
+    "magnifying-glass-minus",
+    "magnifying-glass-plus",
     "trash",
     "warning-circle"
    ]
@@ -1724,9 +1741,14 @@
     "h-mermaid.js",
     "h-runtime.js",
     "h-start.js",
+    "h-tooltip.js",
     "mermaid.js"
    ],
    "icons": [
+    "copy",
+    "corners-in",
+    "magnifying-glass-minus",
+    "magnifying-glass-plus",
     "trash",
     "warning-circle"
    ]
@@ -2203,6 +2225,7 @@
     "chart.js",
     "h-chart.js",
     "h-runtime.js",
+    "h-segmented.js",
     "h-start.js",
     "h-stat.js"
    ],
@@ -2468,6 +2491,7 @@
     "diagram.css",
     "dialog.css",
     "drawer.css",
+    "field.css",
     "icon.css",
     "mermaid.css",
     "mobile-nav.css",
@@ -2494,6 +2518,8 @@
     "h-start.js"
    ],
    "icons": [
+    "arrow-down",
+    "arrow-up",
     "bell",
     "chart-bar",
     "funnel",
@@ -2627,6 +2653,7 @@
     "h-filter-bar.js",
     "h-runtime.js",
     "h-scroll-area.js",
+    "h-segmented.js",
     "h-sidebar.js",
     "h-stack.js",
     "h-start.js",
@@ -2705,6 +2732,7 @@
     "h-filter-bar.js",
     "h-listbox.js",
     "h-runtime.js",
+    "h-segmented.js",
     "h-select.js",
     "h-sidebar.js",
     "h-stack.js",
@@ -2818,6 +2846,7 @@
     "h-composer.js",
     "h-dialog.js",
     "h-runtime.js",
+    "h-segmented.js",
     "h-sidebar.js",
     "h-stack.js",
     "h-start.js"
@@ -3089,6 +3118,7 @@
     "h-dialog.js",
     "h-mobile-nav.js",
     "h-runtime.js",
+    "h-segmented.js",
     "h-stack.js",
     "h-start.js",
     "h-top-nav.js"
@@ -3166,8 +3196,10 @@
     "check",
     "copy",
     "download-simple",
+    "export",
     "eye-slash",
     "file",
+    "file-text",
     "folder",
     "list",
     "magnifying-glass",
@@ -3432,6 +3464,7 @@
     "h-listbox.js",
     "h-menu.js",
     "h-runtime.js",
+    "h-segmented.js",
     "h-select.js",
     "h-sidebar.js",
     "h-stack.js",

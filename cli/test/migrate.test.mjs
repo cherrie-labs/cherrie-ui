@@ -369,6 +369,22 @@ describe("migrate 파일 처리", () => {
     assert.ok(a.lines.some((l) => l.includes("2MB") && l.includes("big.css")));
   });
 
+  it("설치 폴더 armatura·cherrie 는 건너뛰고 알린다. 경로로 직접 주면 안을 본다", async () => {
+    const d = tmp();
+    for (const n of ["armatura", "cherrie", path.join("web", "armatura")]) {
+      fs.mkdirSync(path.join(d, n), { recursive: true });
+      fs.writeFileSync(path.join(d, n, "x.css"), ".ui-btn{}");
+    }
+    fs.writeFileSync(path.join(d, "ok.css"), ".ui-btn{}");
+    const a = sink();
+    assert.equal(await main(["migrate", d, "--yes"], a.io), 0);
+    assert.equal(fs.readFileSync(path.join(d, "ok.css"), "utf8"), ".cherrie-btn{}");
+    for (const n of ["armatura", "cherrie", path.join("web", "armatura")]) assert.equal(fs.readFileSync(path.join(d, n, "x.css"), "utf8"), ".ui-btn{}", n);
+    assert.ok(a.lines.some((l) => l.includes("설치 폴더라 건너뛴 폴더 3개")), a.lines.join("\n"));
+    assert.equal(await main(["migrate", path.join(d, "armatura"), "--yes"], sink().io), 0);
+    assert.equal(fs.readFileSync(path.join(d, "armatura", "x.css"), "utf8"), ".cherrie-btn{}");
+  });
+
   it("경로를 주지 않으면 실패한다(. 로 돌지 않는다)", async () => {
     const a = sink();
     assert.equal(await main(["migrate"], a.io), 1);
@@ -520,6 +536,101 @@ describe("스크립트 호출(실제 규칙 call)", () => {
 });
 
 // test_migrate.py 의 test_repo_dry_run_changes_nothing 과 같다. 상태 속성 규칙까지 켠 채로, 이미 새 이름인 이 저장소에는 바꿀 파일이 없다
+// 검토에서 나온 꼴(주석·정규식·문자열 안 호출·구조 분해·대상 없을 때 반환). Python 시험(test_migrate.py ScriptCallShapes)과 같은 사례다
+describe("스크립트 호출의 까다로운 꼴(실제 규칙 call)", () => {
+  const real = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));
+  const CALL_NOTES = ["스크립트 호출(rules.json call 참고): ", "사건 이름(rules.json call.eventNotify 참고): "];
+  const conv = (text) => {
+    const r = convert(text, real);
+    const calls = {};
+    for (const [kind, items] of r.notes) {
+      if (!CALL_NOTES.some((p) => kind.startsWith(p))) continue;
+      for (const [what, n] of items) calls[what] = (calls[what] ?? 0) + n;
+    }
+    return { text: r.text, counts: r.counts, calls };
+  };
+  const SAFE_CONVERT = {
+    "Cherrie.dialog.open(a /* ) */)": "Cherrie.get(a /* ) */)?.open()",
+    "Cherrie.dialog.open(a // x, y\n, c)": "Cherrie.get(a // x, y\n)?.open(c)",
+    "Cherrie.dialog.open(a, b /* , */)": "Cherrie.get(a)?.open(b /* , */)",
+    "Cherrie.dialog.open(a / 2, b)": "Cherrie.get(a / 2)?.open(b)",
+    "<button onclick=\"Armatura.dialog.open('d')\">": "<button onclick=\"Cherrie.get('d')?.open()\">",
+    "/*\n * x\n */ Cherrie.dialog.open(y)": "/*\n * x\n */ Cherrie.get(y)?.open()",
+    "f(\"a\"); Cherrie.dialog.open(`${a}`)": "f(\"a\"); Cherrie.get(`${a}`)?.open()",
+  };
+  const LEFT_WITH_NOTE = [
+    "Cherrie.dialog.open(/\\)/.test(s) ? a : b)",
+    "Cherrie.dialog.open(a, /x/)",
+    "Cherrie.dialog.open(a /* )",
+    "x = \"Cherrie.dialog.open(x)\"",
+    "x = 'Cherrie.dialog.open(x)'",
+    "`Cherrie.dialog.open(x)`",
+    "// Cherrie.dialog.open(x)",
+    "/* Cherrie.dialog.open(x) */",
+    "/**\n * Cherrie.dialog.open(x)\n */",
+  ];
+  const SHAPES = {
+    "const { dialog } = Cherrie;": ["const { dialog } = Cherrie;", "{ dialog } = Cherrie"],
+    "const {\n  dialog,\n  toast: T\n} = window.Armatura;": ["const {\n  dialog,\n  toast: T\n} = window.Cherrie;", "{ dialog, toast: T } = window.Cherrie"],
+    "Cherrie?.dialog.open(x)": ["Cherrie?.dialog.open(x)", "Cherrie?.dialog"],
+    "Cherrie['dialog'].open(x)": ["Cherrie['dialog'].open(x)", "Cherrie['dialog']"],
+    "Armatura['dialog'].open(x)": ["Armatura['dialog'].open(x)", "Armatura['dialog']"],
+    "Armatura?.[\"stepper\"].get(s)": ["Armatura?.[\"stepper\"].get(s)", "Armatura?.[\"stepper\"]"],
+  };
+  const CHANGED_RESULT = {
+    "n = Armatura.stepper.get(s)": ["n = Cherrie.get(s)?.get()", "Cherrie.stepper.get"],
+    "p = Cherrie.pagination.get(el)": ["p = Cherrie.get(el)?.get()", "Cherrie.pagination.get"],
+    "t = Cherrie.timer.state(el)": ["t = Cherrie.get(el)?.state()", "Cherrie.timer.state"],
+    "on = Cherrie.toggleButton.isOn(b)": ["on = Cherrie.get(b)?.isOn()", "Cherrie.toggleButton.isOn"],
+  };
+
+  it("인자 안 주석은 건너 자른다(// 주석이 있으면 줄바꿈을 남긴다)", () => {
+    for (const [old, want] of Object.entries(SAFE_CONVERT)) {
+      const r = conv(old);
+      assert.equal(r.text, want, old);
+      assert.equal(r.counts.get("call"), 1, old);
+      assert.deepEqual(r.calls, {}, old);
+    }
+  });
+
+  it("정규식일 수 있는 인자와 문자열·주석 안의 호출은 그대로 두고 알린다", () => {
+    for (const s of LEFT_WITH_NOTE) {
+      const r = conv(s);
+      assert.equal(r.text, s, s);
+      assert.equal(r.counts.get("call"), undefined, s);
+      assert.ok("Cherrie.dialog.open" in r.calls, s);
+    }
+  });
+
+  it("구조 분해·?.·[…] 로 읽은 이름공간은 알리기만 한다", () => {
+    for (const [old, [want, what]] of Object.entries(SHAPES)) {
+      const r = conv(old);
+      assert.equal(r.text, want, old);
+      assert.equal(r.counts.get("call"), undefined, old);
+      assert.ok(what in r.calls, `${old} ${JSON.stringify(r.calls)}`);
+    }
+    assert.deepEqual(conv("const { get, icon } = Cherrie;").calls, {});
+  });
+
+  it("대상이 없을 때 반환이 바뀌는 호출은 바꾸고 알린다", () => {
+    for (const [old, [want, what]] of Object.entries(CHANGED_RESULT)) {
+      const r = conv(old);
+      assert.equal(r.text, want, old);
+      assert.equal(r.counts.get("call"), 1, old);
+      assert.ok(what in r.calls, old);
+    }
+  });
+
+  it("두 번 돌려도 같다", () => {
+    for (const s of [...Object.keys(SAFE_CONVERT), ...LEFT_WITH_NOTE, ...Object.keys(SHAPES), ...Object.keys(CHANGED_RESULT)]) {
+      const once = conv(s).text;
+      const r = conv(once);
+      assert.equal(r.text, once, s);
+      assert.equal(r.counts.get("call"), undefined, s);
+    }
+  });
+});
+
 describe("저장소는 이전할 것이 없다", () => {
   it("src·components·tokens.css 를 실제 규칙으로 훑으면 바뀔 파일 0개", () => {
     const rules = compileRules(JSON.parse(fs.readFileSync(DEFAULT_RULES, "utf8")));

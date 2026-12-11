@@ -58,8 +58,8 @@ SITE_SUFFIXES = (".html", ".css", ".js")
 PRODUCT_SUFFIXES = SITE_SUFFIXES + (".scss", ".jsx", ".ts", ".tsx", ".vue", ".svelte")
 PRODUCT_SKIP_PARTS = {"node_modules", "vendor", "dist", "build", ".git", ".next", ".nuxt", ".svelte-kit"}
 ARMATURA_COPIES = {"cherrie.css", "cherrie.js", "armatura.css", "armatura.js"}
-# 원본이 만드는 머리(tokens.css·dist/cherrie.css 「/* Armatura — generated」, bundle.css 「/* Armatura — 컴포넌트」,
-# bundle.js·dist/cherrie.js 「/* @ds-bundle」)와 USING 이 적으라는 「/* Armatura @<sha> */」
+# 원본이 만드는 머리(tokens.css·dist/cherrie.css 「/* Cherrie — generated」, bundle.css 「/* Cherrie — 컴포넌트」,
+# bundle.js·dist/cherrie.js 「/* @ds-bundle」. 0.1 사본은 「/* Armatura —」)와 USING 이 적으라는 「/* Armatura @<sha> */」
 ARMATURA_MARK = re.compile(r"^\s*/\*\s*(?:(?:Armatura|Cherrie)\s*(?:@|—)|@ds-bundle)")
 ARMATURA_LAYER = re.compile(r"@layer\s+(?:cherrie|armatura)\s*\{")
 # jsDelivr 묶음 주소(combine)로 받은 파일. jsDelivr 가 맨 위에 「Combined by jsDelivr.」와 원래 파일 목록을 단다

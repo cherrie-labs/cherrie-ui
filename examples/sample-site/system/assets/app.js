@@ -87,7 +87,7 @@
       (u.pinned ? "" : " 판이 없는 사본이라 아래 주소는 전체 압축판이다. 공개 사이트에서는 판을 고정한 묶음 주소가 나온다.");
     const inIcons = P.resolve(names, D, icons).js.filter(p => p.startsWith("icons/")).map(p => p.slice(6, -7));
     const iconLine = (inIcons.length ? `든 아이콘 ${inIcons.length}개: ${inIcons.map(n => `\`${n}\``).join(" · ")}. ` : "든 아이콘이 없다. ") +
-      "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Armatura: 없는 아이콘」 경고만 남는다.";
+      "여기 없는 아이콘(`data-icon`)을 쓰면 그 아이콘은 그려지지 않고 콘솔에 「Cherrie: 없는 아이콘」 경고만 남는다.";
     /* CLI(npx @cherrie-labs/ui add)가 첫 길이다. 제품 폴더에 고른 부품만 담은 두 파일을 넣는다. 주소는 파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에 쓴다 */
     const install = `npx @cherrie-labs/ui add ${names.length ? names.join(" ") : "<부품 이름…>"}` +
       (icons.length ? ` --icons ${icons.join(",")}` : "");

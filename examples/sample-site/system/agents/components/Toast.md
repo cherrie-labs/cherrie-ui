@@ -18,14 +18,14 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-labs/ui/css";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 7개(토큰 포함)와 스크립트 5개 · 아이콘 4개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.3KB · JS 약 26.5KB다(전체 압축판은 CSS 42.4KB · JS 167.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 7개(토큰 포함)와 스크립트 5개 · 아이콘 4개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.3KB · JS 약 26.8KB다(전체 압축판은 CSS 42.4KB · JS 167.9KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/toast.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
 <script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/info.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/warning-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-runtime.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-toast.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-start.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `check-circle`, `info`, `warning-circle`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx @cherrie-labs/ui add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `check-circle`, `info`, `warning-circle`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx @cherrie-labs/ui add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Cherrie: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -261,7 +261,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 
 ## 행동
 
-- 띄우는 길은 둘이다. 영역을 마크업에 두었으면 `Cherrie.get("toast-region").show({ tone, title, text, action: { label, onClick }, duration })`가 그 영역에 토스트를 쌓는다. 스크립트 태그 묶음에서는 `Cherrie.toast(opts)`도 된다. 문서에 영역이 있으면 첫 영역에 띄우고, 없으면 `body` 끝에 기본 영역(`<div class="cherrie-toast-region" data-cherrie="toast">`) 하나를 만들어 띄운다. 두 길 모두 `{ id, close }`를 돌려준다. `Cherrie.toast(opts)`는 묶음이 시작하기 전이면 `null`이다. 영역의 자리를 정하거나 모달 안에 따로 두려면 영역을 마크업에 둔다. `tone`은 `success`·`warning`·`danger`·`info`(기본 `info`)다.
+- 띄우는 길은 둘이다. 영역을 마크업에 두었으면 `Cherrie.get("toast-region").show({ tone, title, text, action: { label, onClick }, duration })`가 그 영역에 토스트를 쌓는다. 스크립트 태그 묶음에서는 `Cherrie.toast(opts)`도 된다. 문서에 영역이 있으면 첫 영역에 띄우고, 없으면 `body` 끝에 기본 영역(`<div class="cherrie-toast-region" data-cherrie="toast">`) 하나를 만들어 띄운다. 두 길 모두 `{ id, close }`를 돌려준다. `Cherrie.toast(opts)`를 문서를 읽는 중에 부르면 다 읽은 뒤에 띄우고, 그때 `id`는 뜬 뒤에 채워진다. 부품 묶음에 Toast가 없으면 콘솔에 한 번 알리고 `null`을 돌려준다. 영역의 자리를 정하거나 모달 안에 따로 두려면 영역을 마크업에 둔다. `tone`은 `success`·`warning`·`danger`·`info`(기본 `info`)다.
 - 영역 안에 낭독 영역이 둘 생긴다: 오류는 `role="alert"`, 나머지는 `role="status"`. 모달(`<dialog>`)이 열린 동안에는 바깥이 비활성이라 영역을 맨 위 모달(가장 나중에 연 모달) 안으로 옮겨 토스트를 누를 수 있게 하고, 그 모달이 닫히면 다음 맨 위 모달이나 원래 자리로 되돌린다. 모달 안에 영역(`data-cherrie="toast"`)을 따로 두면 그 모달 안의 단추는 그 영역에 띄우고, 문서 영역에 띄우라는 요청(`show()`, 모달 밖 단추)도 그 영역으로 넘긴다. React에서는 영역을 옮기지도 넘기지도 않는다: 모달 위에 토스트를 띄우려면 `Dialog.Content` 안에 `<Toast.Region>`을 두고, 그 `<Toast>` 공급자 안의 단추(`Toast.Trigger`)나 `useApi`로 띄운다. 앱 전체를 감싼 `<Toast>` 공급자로 모달이 열린 동안 띄운 토스트는 모달 아래에 떠서 보이기는 하지만 누르거나 초점을 줄 수 없다.
 - 오류가 아니면 5초(`duration`, 밀리초) 뒤에 닫힌다. 오류는 자동으로 닫히지 않는다. `duration: 0`이면 안 닫힌다. 마우스를 올리거나 포커스가 안에 있는 동안 시간이 멈춘다.
 - 닫기 단추와 동작 단추를 누르면 닫힌다. 반환값 `{ id, close }`의 `close()`로 직접 닫고, `Cherrie.get("toast-region").dismiss(id)`로도 닫는다.
@@ -281,7 +281,7 @@ README에 좁은 폭 절이 없다. 공통 규칙은 [레이아웃](https://yjun
 ## 끝나면 확인할 것
 
 1. 콘솔 오류가 0개인지 본다.
-2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 Cherrie 스크립트가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 Cherrie 스크립트가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Cherrie: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
 3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
 4. 색을 Cherrie 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
 5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.

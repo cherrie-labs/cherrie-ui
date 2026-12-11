@@ -26,7 +26,7 @@
 /** 표 하나의 그리기 @typedef {{ onView(v: DataTableView): void, setRows(html: string, opts?: SetRowsOptions | null): void, setLoading(on: unknown): void, getSelection(): string[], clearSelection(): void, setCurrent(key: unknown): void, refresh(): void }} DataTableDraw */
 /** 공개 API Cherrie.datatable @typedef {{ setRows(el: string | Element, html: string, opts?: SetRowsOptions | null): void, setLoading(el: string | Element, on: unknown): void, getSelection(el: string | Element): string[], clearSelection(el: string | Element): void, setCurrent(el: string | Element, key: unknown): void, refresh(el: string | Element): void }} DataTableApi */
 /** 이 파일이 쓰는 전역 Cherrie(00-core.js)의 부분 @typedef {{ focus: { selector: string }, byId(idOrEl: string | Element | null): HTMLElement | null, onRemove(el: Element, fn: () => (() => void) | void): () => void, datatable: DataTableApi }} CherrieGlobal */
-/** 헤드리스 연결 층이 전역 Cherrie 에 붙이는 것의 부분(묶음이 시작한 뒤에 생긴다) @typedef {{ get?(el: Element): Partial<DataTableCore> | null | undefined }} CherrieHeadlessGlobal */
+/** 헤드리스 연결 층이 전역 Cherrie 에 붙이는 것의 부분(묶음이 시작한 뒤에 생긴다) @typedef {{ get?(el: Element): Partial<DataTableCore> | null | undefined }} CherrieGetGlobal */
 
 (() => {
   // 00-core.js 의 전역 Cherrie(window.Cherrie 와 같은 객체). 타입 검사가 전역 선언을 모르므로 이름을 이 안에서 다시 묶는다
@@ -92,7 +92,7 @@
 
   /** 헤드리스 코어의 API. 아직 붙지 않았으면 null @param {Element} root @returns {DataTableCore | null} */
   function coreOf(root) {
-    const H = /** @type {{ Cherrie?: CherrieHeadlessGlobal }} */ (/** @type {unknown} */ (window)).Cherrie;
+    const H = /** @type {{ Cherrie?: CherrieGetGlobal }} */ (/** @type {unknown} */ (window)).Cherrie;
     const api = H && H.get ? H.get(root) : null;
     return api && api.sync ? /** @type {DataTableCore} */ (api) : null;
   }

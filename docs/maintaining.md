@@ -97,10 +97,10 @@ CLI는 `bin/cherrie.mjs`와 `cli/`다. 외부 의존이 없고 Node 18 이상이
 | --- | --- |
 | `init` | `<폴더>/start.css`(층 순서가 맞는 시작 CSS)와 `AGENTS.cherrie.md`를 넣는다. Tailwind·React 여부는 플래그나 질문, `package.json` 감지로 정한다 |
 | `add <부품…>` | 고른 부품만 담은 `<폴더>/cherrie.css`·`cherrie.js`를 만든다. `dist/parts.txt`를 읽는 규칙은 `scripts/parts.py`의 `resolve`·옛 `install.sh`와 같다 |
-| `update` | 기록(`<폴더>/cherrie.json`)대로 새 판으로 다시 만든다. 판을 안 주면 이 CLI 판(0.2)의 가장 새 릴리스다. 0.1 태그로는 만들지 않는다. 0.1 판 기록(`armatura/armatura.json`)이 있으면 거절하고, `cherrie migrate` 뒤 `update --from-armatura`를 돌리면 `cherrie/`에 새로 만들고 옛 파일을 `.bak`으로 옮긴다(지우지 않는다) |
-| `migrate <경로…>` | `scripts/migrate/rules.json`으로 옛 이름을 새 이름으로 바꾼다. 경로는 필수다(`.`로 돌지 않는다). 목록을 먼저 보이고 확인을 받는다(`--yes`, `--dry-run`). `dist`·`build`·`.next`·`out`·`coverage`·`node_modules`·`.git`·`vendor`와 2MB 넘는 파일은 건너뛴다. BOM·CRLF를 보존하고, 모든 대상의 쓰기 권한을 먼저 본 뒤 임시 파일에 써서 바꿔 넣는다. CSS 표준 `ui-monospace` 같은 키워드와 Tailwind `@theme` 블록이 선언한 변수는 바꾸지 않는다 |
+| `update` | 기록(`<폴더>/cherrie.json`)대로 새 판으로 다시 만든다. 판을 안 주면 이 CLI 판(0.2)의 가장 새 릴리스다. 0.1 태그로는 만들지 않는다. 0.1 판 기록(`armatura/armatura.json`)이 있으면 `add`·`remove`와 함께 거절하고, `cherrie migrate` 뒤 `update --from-armatura`를 돌리면 `cherrie/`에 새로 만들고 옛 파일을 `.bak`으로 옮긴다(지우지 않는다). 같은 명령이 제품 루트 `AGENTS.md`·`CLAUDE.md`의 `<옛 폴더>/AGENTS.armatura.md`를 `<새 폴더>/AGENTS.cherrie.md`로 고친다(`cli/bundle.mjs`의 `relinkAgents`, `install.sh`의 `relink_agents`가 같은 규칙) |
+| `migrate <경로…>` | `scripts/migrate/rules.json`으로 옛 이름을 새 이름으로 바꾼다. 경로는 필수다(`.`로 돌지 않는다). 목록을 먼저 보이고 확인을 받는다(`--yes`, `--dry-run`). `dist`·`build`·`.next`·`out`·`coverage`·`node_modules`·`.git`·`vendor`와 2MB 넘는 파일은 건너뛴다. 설치 폴더 `armatura`·`cherrie`는 건너뛰고 알린다(경로로 직접 주면 안을 본다). 스크립트 호출은 인자 안 주석을 건너 자르고, 정규식일 수 있는 `/`가 든 호출과 문자열·주석 안의 호출은 바꾸지 않고 알린다. BOM·CRLF를 보존하고, 모든 대상의 쓰기 권한을 먼저 본 뒤 임시 파일에 써서 바꿔 넣는다. CSS 표준 `ui-monospace` 같은 키워드와 Tailwind `@theme` 블록이 선언한 변수는 바꾸지 않는다 |
 | `docs <부품>` | `examples/sample-site/system/agents/components/<이름>.md`를 그대로 출력한다 |
-| `remove`·`list` | 옛 `install.sh`가 하던 일이다 |
+| `remove`·`list` | 옛 `install.sh`가 하던 일이다. `list`는 읽기만 하므로 0.1 판 기록이 있어도 돈다 |
 
 - 내려받는 곳은 판 태그의 jsDelivr 주소다. `--source <저장소 폴더>`(또는 `CHERRIE_SOURCE`)를 주면 그 폴더에서 읽는다. 시험이 이 방법을 쓴다.
 - 부품 CSS를 감싸는 층 이름은 받은 `tokens.css`의 `@layer <이름> {` 줄이 정한다(0.1은 `armatura`, 0.2는 `cherrie`). `install.sh`와 같은 방법이다.

@@ -18,14 +18,14 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-labs/ui/css";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 20개(토큰 포함)와 스크립트 9개 · 아이콘 11개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 20.5KB · JS 약 34.0KB다(전체 압축판은 CSS 42.4KB · JS 167.6KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 20개(토큰 포함)와 스크립트 9개 · 아이콘 11개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 20.5KB · JS 약 34.3KB다(전체 압축판은 CSS 42.4KB · JS 167.9KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/action-bar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/app-shell.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/avatar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/list.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/mobile-nav.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section-summary.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/section.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/sidebar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stack.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/stat.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/text.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
 <script src="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/00-core.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/bell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/chart-bar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/chat-circle.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/check-square.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/folder.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/gear.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/house.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/list.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/magnifying-glass.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/users.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/icons/x.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/01-icons.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-runtime.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-stack.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-app-shell.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-dialog.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-channel.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-sidebar.min.js,gh/yjun1806/armatura@v0.2.<N>/dist/parts/js/h-start.min.js"></script>
 ```
 
-이 묶음에 든 아이콘: `bell`, `chart-bar`, `chat-circle`, `check-square`, `folder`, `gear`, `house`, `list`, `magnifying-glass`, `users`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx @cherrie-labs/ui add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Armatura: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
+이 묶음에 든 아이콘: `bell`, `chart-bar`, `chat-circle`, `check-square`, `folder`, `gear`, `house`, `list`, `magnifying-glass`, `users`, `x`. 묶음에 드는 아이콘은 부품 미리보기에 나온 것뿐이다. 제품 마크업이 다른 아이콘(`data-icon="<이름>"`)을 쓰면 CLI에는 `npx @cherrie-labs/ui add --icons <이름,…>`을 돌리고, 묶음 주소에는 JS 묶음 주소의 `js/01-icons.min.js` 항목 바로 앞에 `gh/…/dist/parts/icons/<이름>.min.js` 항목을 같은 판으로 더한다(아이콘끼리는 이름 차례). 더하지 않으면 그 아이콘은 빈 `<i>`로 남고 콘솔에 경고(`Cherrie: 없는 아이콘 <이름>`)만 찍힌다. 저장소에서는 `python3 scripts/parts.py <부품,…> --icons <이름,…> --tag v<판>`이 아이콘까지 넣은 주소를 만들고, 문서 사이트 시작하기 「쓰는 부품만 불러오기」의 「더 쓸 아이콘」 칸도 같다.
 
 부품을 여럿 쓰면 부품마다 줄을 따로 넣지 않고 한 묶음으로 합친다. 각 부품 짝 문서의 묶음 주소에서 쉼표로 가른 `gh/…` 항목을 모아 같은 항목은 한 번만 두고, CSS 는 `tokens.min.css`를 맨 앞에 두고 나머지 `css/…`를 파일 이름 차례로, JS 는 `js/00-core.min.js`, `icons/…`(이름 차례), `js/01-icons.min.js`, 나머지 `js/…`(파일 이름 차례) 순으로 잇는다. 한 주소가 8,000자를 넘으면 차례를 지킨 채 두 주소로 나눠 `<link>`·`<script>`를 한 줄씩 더 둔다. CSS 와 JS 를 한 주소에 섞지 않는다(jsDelivr 가 400 을 돌려준다).
 
@@ -320,7 +320,7 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 
 - landmark를 지킨다: `nav`·`header`·`main`·`aside`. 건너뛰기 링크가 `main`을 가리키게 한다.
 - 본문은 `content-max`(1200px)에서 멈추고 가운데에 놓인다. 좌우 여백은 「쪽 여백(`--cherrie-page-gutter`, `regular` 32px)」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값이고, 상단 막대도 같은 식이라 상단 막대의 제목과 본문의 제목이 한 세로선에서 시작한다. 끝까지 쓰려면 `.cherrie-app-shell { --_content: 100%; }`.
-- 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Cherrie.get(뿌리).openDetail(id, opener)`로 열면(`opener`는 닫을 때 포커스를 돌려줄 요소의 id) 옆에서 미끄러져 들어오고 머리(`cherrie-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-cherrie-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다. 뿌리는 `data-cherrie="app-shell"`이 달린 요소다.
+- 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Cherrie.get(뿌리).openDetail(id, opener)`로 열면(`opener`는 닫을 때 포커스를 돌려줄 요소나 그 id. id가 없는 요소에는 `cherrie-back-<번호>` id 를 달아 준다) 옆에서 미끄러져 들어오고 머리(`cherrie-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-cherrie-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다. 뿌리는 `data-cherrie="app-shell"`이 달린 요소다.
 - 상세가 열리면 본문 안의 `[data-collapse]` 요소(표의 덜 중요한 열)가 접힌다. 접히는 값은 상세가 갖는다.
 - 행 하나를 읽는 넓은 상세는 `cherrie-app-shell--wide-detail`(480px)이다. 기본은 320px.
 - 사이드바 이름 줄(`cherrie-sidebar__brand`)은 상단 막대와 같은 높이(56px)에 같은 아래 선을 둔다. 두 선이 한 줄로 이어진다.
@@ -348,7 +348,7 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 
 기준은 화면이 아니라 `cherrie-app-shell` 상자의 폭이다(`@container cherrie-app-shell`).
 
-- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Cherrie.get(뿌리).openDetail("detail", 누른 행의 id)`를 부르고, 상세 안의 닫기 단추에 `data-cherrie-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다. 상세가 열려 있는 동안 상단 막대의 좌우 여백은 본문 열 기준으로 잰다. 제목은 본문 열 왼쪽 끝선, 막대의 단추는 본문 열 오른쪽 끝선에 선다.
+- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Cherrie.get(뿌리).openDetail("detail", 누른 행)`을 부르고, 상세 안의 닫기 단추에 `data-cherrie-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다. 상세가 열려 있는 동안 상단 막대의 좌우 여백은 본문 열 기준으로 잰다. 제목은 본문 열 왼쪽 끝선, 막대의 단추는 본문 열 오른쪽 끝선에 선다.
 - 768px 이상 1024px 미만: 상세는 본문 위에 그림자(`shadow-lg`)를 두고 뜬다. 본문 폭은 그대로다.
 - 767px 이하(390px 휴대폰 포함): 사이드가 숨고 상단 막대의 `__menu` 단추가 서랍을 연다. 상단 막대·본문의 쪽 여백 셋(`--cherrie-page-gutter`·`--cherrie-page-pad-top`·`--cherrie-page-pad-bottom`)이 좁은 값(`-narrow`)으로 바뀐다. `regular`에서 좌우 16px, 위 24px(넓은 화면 32px), 아래 32px(넓은 화면 48px)이다. `__menu`의 아이콘은 누를 영역만큼 왼쪽으로 나가 16px 선에 닿는다. 검색 칸은 돋보기 단추(`__search-icon`)로 바뀐다. 상세는 화면 폭 전체(`min(320px, 100%)`)를 덮는다.
 - 서랍 면은 `bg-side`라 현재 항목이 넓은 화면과 같은 흰 알약이다.
@@ -420,7 +420,7 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 ## 끝나면 확인할 것
 
 1. 콘솔 오류가 0개인지 본다.
-2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 Cherrie 스크립트가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Armatura: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
+2. 아이콘 자리가 모두 그려졌는지 본다. 콘솔에서 `document.querySelectorAll('i.cherrie-icon[data-icon]').length`가 `0`이면 Cherrie 스크립트가 모두 svg 로 바꿨다. 0이 아니거나 콘솔에 경고 `Cherrie: 없는 아이콘 <이름>`이 있으면, 묶음 주소에 그 아이콘(`icons/<이름>.min.js`)이 빠진 것이다. 「불러올 파일」의 아이콘 더하기대로 더한다.
 3. `<html data-theme>`을 `light`와 `dark`로 바꿔 한 번씩 연다. 글자가 바탕에 묻히지 않는지 본다.
 4. 색을 Cherrie 토큰(`var(--cherrie-text)` 같은)으로만 칠했는지 본다. 토큰끼리의 대비는 원본 검사 `scripts/check_contrast.py`(글자 4.5:1, 선·큰 글자 3:1)를 통과한 값이다. 제품이 새 색을 더했으면 그 글자·바탕 쌍을 같은 기준으로 잰다.
 5. 창 폭을 390px로 줄여 연다. 콘솔에서 `document.documentElement.scrollWidth <= innerWidth`가 `true`여야 가로 넘침이 없다. 이 문서의 「좁은 폭」 절대로 배치가 바뀌는지 본다.

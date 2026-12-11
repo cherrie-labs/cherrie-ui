@@ -53,18 +53,18 @@
     <div class="cherrie-drawer__body" data-cherrie-part="body">
       <div class="app-detail">
         <dl class="cherrie-metadata cherrie-metadata--horizontal" id="edit-meta"></dl>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="e-name">내용</label>
           <input class="cherrie-input" id="e-name" required maxlength="60" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
         </div>
-        <div class="cherrie-field" id="e-cat-field">
+        <div class="cherrie-field" data-cherrie-part="field" id="e-cat-field">
           <label class="cherrie-field__label" for="e-cat">분류</label>
           <div class="cherrie-combobox" data-cherrie="combobox" data-name="cat" id="e-cat-root">
             <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="e-cat" type="text" placeholder="분류를 찾습니다" aria-describedby="e-cat-help"></div>
           </div>
           <div class="cherrie-field__help" id="e-cat-help">나누면 분류는 나눈 줄에서 정합니다.</div>
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="e-memo">메모 <span class="cherrie-field__opt">(선택)</span></label>
           <textarea class="cherrie-input" id="e-memo" rows="3" maxlength="200" aria-describedby="e-memo-c"></textarea>
           <div class="cherrie-field__count" id="e-memo-c">0 / 200</div>
@@ -80,16 +80,16 @@
           <!-- cherrie-stack 은 hidden 속성을 이기므로(README 결함 표) 숨김은 바깥 div 가 맡는다 -->
           <div id="split-box" hidden><div class="cherrie-stack cherrie-stack--group">
             <div class="app-split" data-split="0">
-              <div class="cherrie-field"><label class="cherrie-field__label" for="sp0-cat">분류 1</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="sp0-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
-              <div class="cherrie-field"><label class="cherrie-field__label" for="sp0-amt">금액 1</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp0-root"><input class="cherrie-number-input__input" id="sp0-amt" type="text"></div></div>
+              <div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="sp0-cat">분류 1</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="sp0-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+              <div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="sp0-amt">금액 1</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp0-root"><input class="cherrie-number-input__input" id="sp0-amt" type="text"></div></div>
             </div>
             <div class="app-split" data-split="1">
-              <div class="cherrie-field"><label class="cherrie-field__label" for="sp1-cat">분류 2</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="sp1-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
-              <div class="cherrie-field"><label class="cherrie-field__label" for="sp1-amt">금액 2</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp1-root"><input class="cherrie-number-input__input" id="sp1-amt" type="text"></div></div>
+              <div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="sp1-cat">분류 2</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="sp1-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+              <div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="sp1-amt">금액 2</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp1-root"><input class="cherrie-number-input__input" id="sp1-amt" type="text"></div></div>
             </div>
             <div class="app-split" data-split="2" hidden>
-              <div class="cherrie-field"><label class="cherrie-field__label" for="sp2-cat">분류 3</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="sp2-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
-              <div class="cherrie-field"><label class="cherrie-field__label" for="sp2-amt">금액 3</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp2-root"><input class="cherrie-number-input__input" id="sp2-amt" type="text"></div></div>
+              <div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="sp2-cat">분류 3</label><div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="sp2-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div></div>
+              <div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="sp2-amt">금액 3</label><div class="cherrie-number-input cherrie-number-input--block" data-cherrie="number-input" data-min="0" data-step="100" data-unit="원" id="sp2-root"><input class="cherrie-number-input__input" id="sp2-amt" type="text"></div></div>
             </div>
             <div class="cherrie-cluster cherrie-cluster--16"><button type="button" class="cherrie-btn cherrie-btn--text" id="split-add"><i class="cherrie-icon" data-icon="plus"></i>줄 더하기</button><button type="button" class="cherrie-btn cherrie-btn--text" id="split-remove" hidden><i class="cherrie-icon" data-icon="trash"></i>셋째 줄 지우기</button></div>
             <p class="cherrie-text" id="split-left" role="status"></p>
@@ -118,15 +118,15 @@
           <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="a-kind" value="expense" checked><span>지출</span></label>
           <label class="cherrie-segmented__item"><input class="cherrie-segmented__input" type="radio" name="a-kind" value="income"><span>수입</span></label>
         </div>
-        <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-name="date" id="a-date-root" data-quick="today,yesterday">
+        <div class="cherrie-field cherrie-date-input" data-cherrie-part="field" data-cherrie="date-input" data-name="date" id="a-date-root" data-quick="today,yesterday">
           <label class="cherrie-field__label" for="a-date">날짜</label>
           <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="a-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요."></div>
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="a-name">내용</label>
           <input class="cherrie-input" id="a-name" required maxlength="60" placeholder="예: 동네 마트" data-error-missing="내용을 입력해 주세요. 가게 이름이나 무엇에 썼는지 적습니다.">
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="a-amt">금액</label>
           <div class="cherrie-number-input" data-cherrie="number-input" data-min="1" data-max="1000000000" data-step="1000" data-unit="원" id="a-amt-root" data-range-error="1원 이상 10억 원 이하로 입력해 주세요.">
             <input class="cherrie-number-input__input" id="a-amt" type="text" required aria-describedby="a-amt-help" data-error-missing="금액을 입력해 주세요.">
@@ -134,11 +134,11 @@
           <div class="cherrie-field__help" id="a-amt-help">1원부터 10억 원까지 적습니다. 환불은 거래를 고칠 때 넣습니다.</div>
         </div>
         <div class="cherrie-form-layout__row">
-          <div class="cherrie-field">
+          <div class="cherrie-field" data-cherrie-part="field">
             <label class="cherrie-field__label" for="a-cat">분류</label>
             <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="a-cat"></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
-          <div class="cherrie-field">
+          <div class="cherrie-field" data-cherrie-part="field">
             <label class="cherrie-field__label" for="a-pay">결제 수단</label>
             <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="a-pay"></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>

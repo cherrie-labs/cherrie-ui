@@ -52,7 +52,7 @@
     </div>
     <form class="cherrie-dialog__body cherrie-form-layout" id="report-form" data-cherrie="field-validate" novalidate>
       <p class="cherrie-text cherrie-text--muted" id="dlg-report-desc">운영진이 이 사람의 최근 글과 댓글을 읽고 하루 안에 정합니다. 신고한 사람은 알리지 않습니다.</p>
-      <div class="cherrie-field">
+      <div class="cherrie-field" data-cherrie-part="field">
         <label class="cherrie-field__label" for="report-reason">신고 이유</label>
         <div class="cherrie-select-wrap" data-cherrie="select">
           <select class="cherrie-select" id="report-reason" required data-error-missing="신고 이유를 골라 주세요.">
@@ -65,7 +65,7 @@
           <i class="cherrie-icon" data-icon="caret-down" aria-hidden="true"></i>
         </div>
       </div>
-      <div class="cherrie-field">
+      <div class="cherrie-field" data-cherrie-part="field">
         <label class="cherrie-field__label" for="report-text">자세한 내용 <span class="cherrie-field__opt">(선택)</span></label>
         <textarea class="cherrie-input" id="report-text" rows="3" maxlength="300"></textarea>
       </div>

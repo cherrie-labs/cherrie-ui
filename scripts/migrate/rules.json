@@ -1955,7 +1955,7 @@
   ]
  },
  "call": {
-  "$comment": "스크립트 호출 옮기기(0.2 헤드리스 전환). 전역 이름을 바꾼 뒤에 돈다. convert 의 호출만 Cherrie.<이름공간>.<메서드>(뿌리, 나머지…) -> Cherrie.get(뿌리)?.<새 메서드>(나머지…) 로 바꾼다. 넣은 메서드는 옛 첫 인자가 data-cherrie 로 붙은 그 요소(지금의 뿌리)이고 나머지 인자의 뜻이 같은 것만이다. 옛 호출이 안쪽 요소도 받던 부품(closest 로 뿌리를 찾던 numberInput·otpInput·tagInput·multiSelect·combobox)과 인자·반환의 뜻이 바뀐 호출은 바꾸지 않고 notify 의 문장으로 알린다. statement 는 반환값을 쓰지 않는 문장 꼴일 때만 이름만 바꾼다(toast.show -> toast). removed 는 없어진 이름공간이다. 목록에 없는 메서드나 함수로 넘긴 꼴도 removedReason 으로 알린다. 남은 전역(icon·format·byId·config·now·motion·onRemove·register·init·datatable·chat 의 메시지 짓기·chart·markdown·mermaid·codeBlock·diagram·example·get·sync·machine·stop·toast 함수)은 목록에 없어 건드리지 않는다. eventNotify 는 0.1 이 함께 보내던 붙임표 사건 이름(ui-·cherrie- 앞부분)이다",
+  "$comment": "스크립트 호출 옮기기(0.2 헤드리스 전환). 전역 이름을 바꾼 뒤에 돈다. convert 의 호출만 Cherrie.<이름공간>.<메서드>(뿌리, 나머지…) -> Cherrie.get(뿌리)?.<새 메서드>(나머지…) 로 바꾼다. 넣은 메서드는 옛 첫 인자가 data-cherrie 로 붙은 그 요소(지금의 뿌리)이고 나머지 인자의 뜻이 같은 것만이다. 옛 호출이 안쪽 요소도 받던 부품(closest 로 뿌리를 찾던 numberInput·otpInput·tagInput·multiSelect·combobox)과 인자·반환의 뜻이 바뀐 호출은 바꾸지 않고 notify 의 문장으로 알린다. convertNotify 는 바꾸되 대상(붙은 부품)이 없을 때 돌려주는 값이 달라지는 메서드라 함께 알린다. 문자열·주석 안에 적힌 호출은 literalReason, 구조 분해·?.·[…] 로 읽은 꼴은 shapeReason 으로 알리기만 한다. statement 는 반환값을 쓰지 않는 문장 꼴일 때만 이름만 바꾼다(toast.show -> toast). removed 는 없어진 이름공간이다. 목록에 없는 메서드나 함수로 넘긴 꼴도 removedReason 으로 알린다. 남은 전역(icon·format·byId·config·now·motion·onRemove·register·init·datatable·chat 의 메시지 짓기·chart·markdown·mermaid·codeBlock·diagram·example·get·sync·machine·stop·toast 함수)은 목록에 없어 건드리지 않는다. eventNotify 는 0.1 이 함께 보내던 붙임표 사건 이름(ui-·cherrie- 앞부분)이다",
   "convert": {
    "dialog": {
     "open": "open",
@@ -2090,6 +2090,20 @@
    "timeInput": {
     "open": "open",
     "close": "close"
+   }
+  },
+  "convertNotify": {
+   "stepper": {
+    "get": "바꿨다. 붙은 스테퍼가 없으면 옛 호출은 0, 새 호출은 undefined 를 돌려준다. 값을 숫자로 쓰는 곳은 ?? 0 을 붙인다"
+   },
+   "pagination": {
+    "get": "바꿨다. 붙은 쪽 나눔이 없으면 옛 호출은 null, 새 호출은 undefined 를 돌려준다. === null 로 견주던 곳은 == null 로 고친다"
+   },
+   "timer": {
+    "state": "바꿨다. 붙은 타이머가 없으면 옛 호출은 null, 새 호출은 undefined 를 돌려준다. === null 로 견주던 곳은 == null 로 고친다"
+   },
+   "toggleButton": {
+    "isOn": "바꿨다. 붙은 토글 단추가 없으면 옛 호출은 false, 새 호출은 undefined 를 돌려준다. === false 로 견주던 곳은 ! 로 고친다"
    }
   },
   "statement": {
@@ -2255,10 +2269,12 @@
    "upload"
   ],
   "removedReason": "부품별 전역 이름공간은 없어졌다. Cherrie.get(뿌리)?.<메서드>(…)로 옮긴다. 메서드는 components/<이름>/README.md 「행동」 절에 있다",
-  "failReason": "호출 꼴을 읽지 못해 바꾸지 않았다(인자가 없거나, 괄호 짝이 안 맞거나, 첫 인자가 전개 ...이거나, 함수로 넘겼다). Cherrie.get(첫 인자)?.<메서드>(나머지 인자)로 직접 옮긴다",
+  "failReason": "호출 꼴을 읽지 못해 바꾸지 않았다(인자가 없거나, 괄호 짝이 안 맞거나, 주석이 닫히지 않거나, 첫 인자가 전개 ...이거나, 인자에 정규식일 수 있는 / 가 있거나, 함수로 넘겼다). Cherrie.get(첫 인자)?.<메서드>(나머지 인자)로 직접 옮긴다",
   "eventNotify": {
    "dialog-open": "0.1 이 cherrie-dialog:open 과 함께 보내던 옛 이름이다. 0.2 는 cherrie-dialog:open 만 낸다. 듣는 이름을 cherrie-dialog:open 으로 바꾼다",
    "dialog-close": "0.1 이 cherrie-dialog:close 와 함께 보내던 옛 이름이다. 0.2 는 cherrie-dialog:close 만 낸다. 듣는 이름을 cherrie-dialog:close 로 바꾼다"
-  }
+  },
+  "literalReason": "문자열이나 주석 안에 적힌 호출이라 바꾸지 않았다. 실행하는 코드라면 Cherrie.get(첫 인자)?.<메서드>(나머지 인자)로 직접 옮긴다",
+  "shapeReason": "전역을 구조 분해하거나 ?.·[…]로 읽은 이름공간이라 바꾸지 않았다. 0.2 에는 부품별 이름공간이 없거나 뜻이 바뀌었다. 쓰는 곳마다 Cherrie.get(뿌리)?.<메서드>(…)로 옮긴다"
  }
 }

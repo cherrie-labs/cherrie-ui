@@ -130,8 +130,11 @@ def test_moves_a_0_1_folder():
                  "armatura.json": '{\n  "tag": "v0.1.9",\n  "min": false,\n  "components": ["Button", "Table"],\n  "icons": ["arrow-right"]\n}\n'}
         for name, text in files.items():
             (old / name).write_text(text)
-        r = sh(d, "add", "Dialog")
-        check(r.returncode != 0 and "--from-armatura" in r.stderr, f"0.1 기록이 있는데 add 를 받아들였다: {r.stderr}")
+        for args in (["add", "Dialog"], ["remove", "Button"], ["update"]):
+            r = sh(d, *args)
+            check(r.returncode != 0 and "--from-armatura" in r.stderr, f"0.1 기록이 있는데 {args} 를 받아들였다: {r.stderr}")
+        r = sh(d, "list")
+        check(r.returncode == 0 and "  Button\n" in r.stdout, f"0.1 기록이 있으면 list 도 거절했다: {r.stderr}")
         check(sorted(p.name for p in old.iterdir()) == sorted(files), "거절한 뒤 옛 파일이 바뀌었다")
         check(not (Path(d) / "cherrie").exists(), "거절했는데 새 폴더를 만들었다")
         r = sh(d, "update", "--from-armatura")
@@ -141,8 +144,38 @@ def test_moves_a_0_1_folder():
         for name, text in files.items():
             check(not (old / name).exists() and (old / f"{name}.bak").read_text() == text, f"{name} 을 .bak 으로 남기지 않았다")
         check((Path(d) / "cherrie/cherrie.css").exists() and (Path(d) / "cherrie/AGENTS.cherrie.md").exists(), "새 폴더에 파일이 없다")
+        check("「화면 규칙은 cherrie/AGENTS.cherrie.md 를 따른다」를 더한다" in r.stdout, f"AGENTS.md 가 없는데 더할 줄을 안내하지 않았다: {r.stdout}")
         check(sh(d, "update", "--from-armatura").returncode != 0, "0.1 기록이 없는데 --from-armatura 를 받아들였다")
         check(sh(d, "add", "Dialog").returncode == 0 and "Dialog" in state(d)["components"], "옮긴 뒤 add 가 이어지지 않는다")
+
+
+def test_relinks_agents_file():
+    """update --from-armatura 는 제품 AGENTS.md·CLAUDE.md 의 <옛 폴더>/AGENTS.armatura.md 를 <새 폴더>/AGENTS.cherrie.md 로 고친다(CLI 와 같은 규칙)"""
+    cases = [
+        ([], "armatura", "cherrie"),
+        (["--dir", "vendor/ui.v1"], "vendor/ui.v1", "vendor/ui.v1"),
+    ]
+    for extra, old_dir, new_dir in cases:
+        with tempfile.TemporaryDirectory() as d:
+            old = Path(d) / old_dir
+            old.mkdir(parents=True)
+            (old / "armatura.json").write_text('{\n  "tag": "v0.1.9",\n  "min": false,\n  "components": ["Button"],\n  "icons": []\n}\n')
+            (old / "AGENTS.armatura.md").write_text("옛 규칙")
+            agents = (f"# 제품\n화면 규칙은 {old_dir}/AGENTS.armatura.md 를 따른다.\r\n"
+                      f"같은 줄 ./{old_dir}/AGENTS.armatura.md, 다른 경로 web/{old_dir}/AGENTS.armatura.md, 비슷한 이름 {old_dir}xAGENTS.armatura.md\n")
+            dotless = f"점을 글자로 {old_dir.replace('.', 'x')}/AGENTS.armatura.md\n" if "." in old_dir else ""
+            (Path(d) / "AGENTS.md").write_bytes((agents + dotless).encode())
+            (Path(d) / "CLAUDE.md").write_text("@AGENTS.md\n")
+            r = sh(d, "update", "--from-armatura", *extra)
+            check(r.returncode == 0, f"{old_dir}: update --from-armatura 실패: {r.stderr}")
+            want = (f"# 제품\n화면 규칙은 {new_dir}/AGENTS.cherrie.md 를 따른다.\r\n"
+                    f"같은 줄 ./{new_dir}/AGENTS.cherrie.md, 다른 경로 web/{old_dir}/AGENTS.armatura.md, 비슷한 이름 {old_dir}xAGENTS.armatura.md\n")
+            want += dotless
+            got = (Path(d) / "AGENTS.md").read_bytes().decode()
+            check(got == want, f"{old_dir}: AGENTS.md 를 다르게 고쳤다: {got!r}")
+            check((Path(d) / "CLAUDE.md").read_text() == "@AGENTS.md\n", f"{old_dir}: 옛 경로가 없는 CLAUDE.md 를 고쳤다")
+            check(f"AGENTS.md: {old_dir}/AGENTS.armatura.md 을(를) {new_dir}/AGENTS.cherrie.md 로 고쳤다" in r.stdout, f"{old_dir}: 고친 줄을 알리지 않았다: {r.stdout}")
+            check("를 따른다」를 더한다" not in r.stdout, f"{old_dir}: 고쳤는데 더할 줄을 또 안내했다")
 
 
 def test_layer_name_follows_the_fetched_version():
@@ -178,7 +211,7 @@ def test_errors_write_nothing():
 
 
 if __name__ == "__main__":
-    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_moves_a_0_1_folder, test_layer_name_follows_the_fetched_version, test_errors_write_nothing):
+    for t in (test_parts_txt_fresh, test_same_as_parts, test_check_spacing_skips, test_add_remove_update, test_moves_a_0_1_folder, test_relinks_agents_file, test_layer_name_follows_the_fetched_version, test_errors_write_nothing):
         t()
     if failures:
         print("test_install: 실패\n- " + "\n- ".join(failures))

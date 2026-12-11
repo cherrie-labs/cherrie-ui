@@ -100,7 +100,7 @@ App.boot((data, view) => {
       '<dialog class="cherrie-overlay cherrie-overlay--sheet" id="dlg-review" data-cherrie="dialog" data-sheet-form aria-labelledby="dlg-review-t"><form class="cherrie-dialog" id="f-review" data-cherrie="field-validate" novalidate>' +
         '<div class="cherrie-dialog__head"><h2 class="cherrie-dialog__title" id="dlg-review-t">후기 쓰기</h2><button type="button" class="cherrie-dialog__close" data-cherrie-part="close" aria-label="닫기" data-cherrie-close><i class="cherrie-icon" data-icon="x"></i></button></div>' +
         '<div class="cherrie-dialog__body cherrie-stack cherrie-stack--group"><p class="cherrie-text cherrie-text--muted" id="review-for"></p>' +
-          '<div class="cherrie-field"><label class="cherrie-field__label" for="rv-text">어땠나요?</label>' +
+          '<div class="cherrie-field" data-cherrie-part="field"><label class="cherrie-field__label" for="rv-text">어땠나요?</label>' +
           '<textarea class="cherrie-input" id="rv-text" rows="4" required minlength="10" maxlength="300" aria-describedby="rv-help rv-count" data-error-missing="후기를 입력해 주세요." data-error-invalid="10자 이상 써 주세요."></textarea>' +
           '<div class="cherrie-field__help" id="rv-help">공방 진행자에게만 보입니다. 10자 이상 씁니다.</div><div class="cherrie-field__count" id="rv-count">0 / 300</div></div></div>' +
         '<div class="cherrie-dialog__foot"><button type="button" class="cherrie-btn cherrie-btn--secondary" data-cherrie-close>돌아가기</button><button type="submit" class="cherrie-btn cherrie-btn--primary">후기 남기기</button></div></form></dialog>';

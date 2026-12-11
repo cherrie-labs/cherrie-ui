@@ -12,7 +12,7 @@ const describe = createDescribe({ "field-validate": classes });
 // 명세에 부위 이름을 실어 넘긴다(타입 전용). H.<부위> 가 없는 부위를 가리키면 타입 오류다
 const H = createComponent(/** @type {import("../headless/core/contract").ComponentSpec<"root" | "control" | "error">} */ (spec), { decorate: describe, displayName: "FieldValidate" });
 
-/** 헤드리스 부위 error. 헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part="field"] 끝, 없으면 칸 바로 뒤. React·Vue 는 늘 칸 바로 뒤에 그린다(칸이 묶음의 마지막이면 같은 자리) */
+/** 헤드리스 부위 error. 헤드리스가 칸마다 처음 틀릴 때 만드는 오류 문장 칸. 칸을 감싼 [data-cherrie-part="field"] 끝(도움말 아래), 없으면 칸 바로 뒤. 스크립트 태그 묶음은 제출 때 표지 없는 칸 묶음(cherrie-field)에 이 표지를 달아 준다(src/js/00-core.js). React·Vue 는 늘 칸 바로 뒤에 그린다(칸이 묶음의 마지막이면 같은 자리) */
 const FieldValidateError = React.forwardRef(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<Element>} ref

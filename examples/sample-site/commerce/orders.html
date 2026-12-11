@@ -69,11 +69,11 @@
     <div class="cherrie-dialog__body">
       <div class="cherrie-stack cherrie-stack--group">
         <p class="cherrie-text" id="invoice-d"></p>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="inv-carrier">택배사</label>
           <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="inv-carrier"><option>CJ대한통운</option><option>우체국택배</option><option>한진택배</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="inv-no">송장 번호</label>
           <input class="cherrie-input" id="inv-no" inputmode="numeric" autocomplete="off" required pattern="\d{10,13}" aria-describedby="inv-help" data-error-missing="송장 번호를 입력해 주세요." data-error-invalid="송장 번호는 숫자 10~13자리입니다. 붙임표(-) 없이 입력해 주세요.">
           <div class="cherrie-field__help" id="inv-help">택배사 송장에 적힌 번호입니다.</div>

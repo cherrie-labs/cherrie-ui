@@ -116,31 +116,31 @@
       <button type="button" class="cherrie-dialog__close" aria-label="닫기" data-cherrie-close data-cherrie-part="close"><i class="cherrie-icon" data-icon="x"></i></button>
     </div>
     <div class="cherrie-dialog__body cherrie-form-layout">
-      <div class="cherrie-field">
+      <div class="cherrie-field" data-cherrie-part="field">
         <label class="cherrie-field__label" for="cal-f-title">제목</label>
         <input class="cherrie-input" id="cal-f-title" name="title" required maxlength="60" autocomplete="off" data-error-missing="일정 제목을 입력해 주세요.">
       </div>
-      <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" data-name="date" id="cal-f-date-host">
+      <div class="cherrie-field cherrie-date-input" data-cherrie-part="field" data-cherrie="date-input" data-name="date" id="cal-f-date-host">
         <label class="cherrie-field__label" for="cal-f-date">날짜</label>
         <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-date" placeholder="YYYY-MM-DD" required data-error-missing="날짜를 입력해 주세요."></div>
       </div>
       <label class="cherrie-switch"><input type="checkbox" role="switch" id="cal-f-allday" name="allday"><span class="cherrie-switch__track"></span><span>하루 종일</span></label>
       <div class="cherrie-form-layout__row">
-        <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="start" data-step="30" data-value="10:00" id="cal-f-start-host">
+        <div class="cherrie-field cherrie-time-input" data-cherrie-part="field" data-cherrie="time-input" data-name="start" data-step="30" data-value="10:00" id="cal-f-start-host">
           <label class="cherrie-field__label" for="cal-f-start">시작</label>
           <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-start" placeholder="10:00" required data-error-missing="시작 시각을 입력하거나 「하루 종일」을 켜 주세요."></div>
         </div>
-        <div class="cherrie-field cherrie-time-input" data-cherrie="time-input" data-name="end" data-step="30" data-value="11:00" id="cal-f-end-host">
+        <div class="cherrie-field cherrie-time-input" data-cherrie-part="field" data-cherrie="time-input" data-name="end" data-step="30" data-value="11:00" id="cal-f-end-host">
           <label class="cherrie-field__label" for="cal-f-end">끝</label>
           <div class="cherrie-input-wrap cherrie-time-input__box" data-cherrie-part="box"><input class="cherrie-input" id="cal-f-end" placeholder="11:00" required data-error-missing="끝 시각을 입력하거나 「하루 종일」을 켜 주세요."></div>
         </div>
       </div>
       <div class="cherrie-form-layout__row">
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="cal-f-kind">분류</label>
           <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="cal-f-kind" name="kind"><option>회의</option><option>팀</option><option>휴가</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="cal-f-place">장소 <span class="cherrie-field__opt">(선택)</span></label>
           <input class="cherrie-input" id="cal-f-place" name="place" maxlength="40" autocomplete="off">
         </div>

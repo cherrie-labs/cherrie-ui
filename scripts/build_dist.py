@@ -36,6 +36,12 @@ CLASS_USE = re.compile(r"\b(cherrie-[a-z0-9-]+(?:__[a-z0-9-]+)?(?:--[a-z0-9-]+)?
 DATA_UI = re.compile(r'data-cherrie="([^"]+)"')
 # 헤드리스 코어가 그려 넣는 중첩 부품: VNode 속성 { "data-cherrie": "menu" }
 DATA_UI_PROP = re.compile(r'"data-cherrie":\s*"([a-z0-9-]+)"')
+# 스크립트가 실행 중에 붙이는 중첩 부품: el.setAttribute("data-cherrie", "segmented")
+DATA_UI_SET = re.compile(r'setAttribute\(\s*["\']data-cherrie["\']\s*,\s*["\']([a-z0-9- ]+)["\']')
+# 미리보기 스크립트가 자료에서 아이콘을 그리는 꼴(data-icon="${f[2]}")과 그 자료의 글자
+ICON_FROM_DATA = re.compile(r'data-icon="\$\{')
+QUOTED = re.compile(r'["\']([a-z][a-z0-9-]*)["\']')
+SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script>", re.S)
 REGISTER = re.compile(r'Cherrie\.register\(\s*"([a-z0-9-]+)"')
 # data-cherrie 없이 선택자로 붙는 행동: Cherrie.register("select", setup, { selector: "select.cherrie-select" }) → cherrie-select 를 쓰면 담는다
 REGISTER_SELECTOR = re.compile(r'Cherrie\.register\([^;]*?selector:\s*"([^"]+)"')
@@ -147,13 +153,31 @@ def selector_index():
     return owner
 
 
+# 스크립트 태그 묶음의 실행 조각(src/classic/runtime.js)이 두는 편의 가운데 특정 명세가 있어야 도는 것: API 이름·속성 -> 명세 이름
+RUNTIME_API = {"toast": "toast"}
+RUNTIME_ATTR = {"data-cherrie-toast": "toast"}
+
+
+def _spec_chunks(table):
+    """{이름: 명세 이름} -> {이름: 그 명세의 조각}"""
+    by_spec = {n: c["name"] for c in chunk_map().values() for n in c["specs"]}
+    return {k: {by_spec[v]} for k, v in table.items() if v in by_spec}
+
+
 def api_index():
-    return _index("js", API_DEF)
+    """Cherrie.<이름> -> 그것을 정의한 스크립트. Cherrie.toast(…) 는 알림 명세 조각을 부른다"""
+    owner = _index("js", API_DEF)
+    for k, fs in _spec_chunks(RUNTIME_API).items():
+        owner.setdefault(k, set()).update(fs)
+    return owner
 
 
 def attr_index():
     """data-cherrie-toast 처럼 이름 하나가 행동 하나를 가리키는 속성 -> 그것을 읽는 JS. open/close/toggle 은 여러 행동이 공유하므로 뺀다."""
-    return {n: fs for n, fs in _index("js", DATA_UI_ATTR).items() if n not in SHARED_ATTRS}
+    owner = {n: fs for n, fs in _index("js", DATA_UI_ATTR).items() if n not in SHARED_ATTRS}
+    for k, fs in _spec_chunks(RUNTIME_ATTR).items():
+        owner.setdefault(k, set()).update(fs)
+    return owner
 
 
 def union(index, names):
@@ -168,16 +192,23 @@ def preview_text(comp):
     return re.sub(r"<!--\s*pv-demo\s*-->.*?<!--\s*/pv-demo\s*-->", "", text, flags=re.S)
 
 
+def data_icons(text):
+    """미리보기 스크립트가 자료 배열의 이름으로 그리는 아이콘(data-icon="${f[2]}"). 그런 스크립트 안의 따옴표 글자 가운데 아이콘 이름인 것을 담는다.
+    아이콘 이름과 같은 다른 글자(예: "star" 라는 열쇠)도 담기지만 아이콘 조각 하나가 더 실릴 뿐이다"""
+    known = {f.stem for f in (VENDOR / WEIGHTS[0]).glob("*.svg")}
+    return {n for body in SCRIPT.findall(text) if ICON_FROM_DATA.search(body) for n in QUOTED.findall(body) if n in known}
+
+
 def needs(comp, cidx, jidx):
     text = preview_text(comp)
     css = union(cidx, CLASS_USE.findall(text))
-    names = {n for v in DATA_UI.findall(text) for n in v.split()}
+    names = {n for v in DATA_UI.findall(text) + DATA_UI_SET.findall(text) for n in v.split()}
     js = union(jidx, names)
     js |= union(selector_index(), CLASS_USE.findall(text))
     js |= union(attr_index(), DATA_UI_ATTR.findall(text))
     # data-cherrie 없이 API 로만 쓰는 컴포넌트(<script> 안의 Cherrie.toast.show 등)도 그 API 를 정의한 JS 를 담는다
     js |= union(api_index(), API_USE.findall(text))
-    icons = set(ICON.findall(text))
+    icons = set(ICON.findall(text)) | data_icons(text)
     return css, js, icons
 
 
@@ -201,7 +232,7 @@ def close_js(js, cidx):
                 continue
             icons |= set(JS_ICON.findall(t)) | set(ICON.findall(t))
             css |= union(cidx, CLASS_USE.findall(t))
-            more |= union(jidx, [n for v in DATA_UI.findall(t) for n in v.split()])
+            more |= union(jidx, [n for v in DATA_UI.findall(t) + DATA_UI_SET.findall(t) for n in v.split()])
             more |= union(xidx, DATA_UI_ATTR.findall(t))
             more |= union(aidx, API_USE.findall(t))
             more |= union(sidx, CLASS_USE.findall(t))  # 다른 행동이 만든 마크업(cherrie-select)도 그 행동을 부른다
@@ -220,7 +251,7 @@ def pack(css_files, js_files, icons):
     for f in sorted(set(css_files) | set(ALWAYS_CSS)):
         css += f"/* ── {f} ── */\n" + (SRC / "css" / f).read_text().strip() + "\n\n"
     css += "} /* @layer cherrie */\n"
-    js = "/* Armatura — 참조 복사용 최소 묶음 */\n"
+    js = "/* Cherrie — 참조 복사용 최소 묶음 */\n"
     want = set(js_files) | set(ALWAYS_JS)
     for f in (n for n in js_names() if n in want):  # 실을 차례(js_sources.py)
         if f == "01-icons.js":

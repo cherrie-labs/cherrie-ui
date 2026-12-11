@@ -610,10 +610,13 @@ export function start(specs, opts = {}) {
   if (doc.readyState === "loading" && !opts.root) doc.addEventListener("DOMContentLoaded", begin);
   else begin();
 
-  const instanceOf = (/** @type {string | Element} */ idOrEl) => {
+  /** 그 뿌리에 붙은 부품들(붙은 차례). name 을 주면 그 부품 하나만 */
+  const instancesOf = (/** @type {string | Element} */ idOrEl, /** @type {string} */ name = "") => {
     const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
     const there = el && mounted.get(el);
-    return there ? there.values().next().value : null;
+    if (!there) return [];
+    if (name) { const one = there.get(name); return one ? [one] : []; }
+    return [...there.values()];
   };
   /**
    * 아직 붙지 않은 뿌리를 그 자리에서 붙인다. 문서 감시는 한 박자 늦게 돌고(방금 넣은 마크업), 문서를 읽는 중에는 아직 시작 전이다
@@ -632,12 +635,20 @@ export function start(specs, opts = {}) {
   };
 
   return {
-    /** 부품의 명령형 API(open, close, setOptions…). 아직 붙지 않은 뿌리(data-cherrie)면 그 자리에서 붙인다. 뿌리가 아니거나 문서 밖이면 null */
-    /** @param {string | Element} idOrEl */
-    get(idOrEl) {
+    /**
+     * 부품의 명령형 API(open, close, setOptions…). 아직 붙지 않은 뿌리(data-cherrie)면 그 자리에서 붙인다. 뿌리가 아니거나 문서 밖이면 null.
+     * 한 뿌리에 부품이 여럿(data-cherrie="field-validate form-layout")이면 그 API 들을 합쳐 준다. 같은 이름의 메서드는 먼저 붙은 부품 것이다.
+     * name(명세 이름)을 주면 그 부품의 API 만 준다. 그 이름의 부품이 그 뿌리에 없으면 null
+     * @param {string | Element} idOrEl
+     * @param {string} [name]
+     */
+    get(idOrEl, name) {
       attach(idOrEl);
-      const inst = instanceOf(idOrEl);
-      return inst ? /** @type {import("./types.js").ComponentApi} */ (inst.machine.api) : null;
+      const list = instancesOf(idOrEl, name);
+      if (!list.length) return null;
+      if (list.length === 1) return /** @type {import("./types.js").ComponentApi} */ (list[0].machine.api);
+      // 뒤에서부터 덮어 먼저 붙은 부품의 메서드가 남게 한다
+      return /** @type {import("./types.js").ComponentApi} */ (Object.assign({}, ...list.map(inst => inst.machine.api).reverse()));
     },
     /**
      * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
@@ -650,9 +661,9 @@ export function start(specs, opts = {}) {
       mounted.forEach(there => there.forEach(inst => { if (inst.root === el || inst.root.contains(el)) reread(inst); }));
     },
     /** 시험용: 붙은 기계 */
-    /** @param {string | Element} idOrEl */
-    machine(idOrEl) {
-      const inst = instanceOf(idOrEl);
+    /** @param {string | Element} idOrEl @param {string} [name] 부품이 여럿인 뿌리에서 고를 명세 이름(없으면 먼저 붙은 것) */
+    machine(idOrEl, name) {
+      const inst = instancesOf(idOrEl, name)[0];
       return inst ? inst.machine : null;
     },
     stop() {

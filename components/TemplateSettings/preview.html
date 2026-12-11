@@ -41,21 +41,21 @@
           <fieldset class="cherrie-form-layout__group">
             <legend class="cherrie-form-layout__legend">공개 정보</legend>
             <p class="cherrie-form-layout__desc">팀원에게 보이는 정보입니다.</p>
-            <div class="cherrie-field">
+            <div class="cherrie-field" data-cherrie-part="field">
               <label class="cherrie-field__label" for="st-name">이름</label>
               <input class="cherrie-input" id="st-name" name="name" value="김하늘" required autocomplete="name" data-error="이름을 입력해 주세요.">
             </div>
-            <div class="cherrie-field">
+            <div class="cherrie-field" data-cherrie-part="field">
               <label class="cherrie-field__label" for="st-mail">이메일</label>
               <input class="cherrie-input" id="st-mail" type="email" value="haneul@example.com" readonly aria-describedby="st-mail-help">
               <div class="cherrie-field__help" id="st-mail-help">로그인에 쓰는 주소라 여기서 바꿀 수 없습니다.</div>
             </div>
-            <div class="cherrie-field">
+            <div class="cherrie-field" data-cherrie-part="field">
               <label class="cherrie-field__label" for="st-bio">소개 <span class="cherrie-field__opt">(선택)</span></label>
               <textarea class="cherrie-input" id="st-bio" rows="3" maxlength="120" aria-describedby="st-bio-count">제품 디자이너입니다.</textarea>
               <div class="cherrie-field__count" id="st-bio-count">9 / 120</div>
             </div>
-            <div class="cherrie-field">
+            <div class="cherrie-field" data-cherrie-part="field">
               <label class="cherrie-field__label" for="st-lang">언어</label>
               <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="st-lang"><option selected>한국어</option><option>English</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
             </div>

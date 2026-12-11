@@ -501,6 +501,83 @@ class ScriptCalls(unittest.TestCase):
         self.assertEqual(notes, {})
 
 
+# 검토에서 나온 꼴(주석·정규식·문자열 안 호출·구조 분해·대상 없을 때 반환). JS 시험(cli/test/migrate.test.mjs)과 같은 사례다
+SAFE_CONVERT = {
+    "Cherrie.dialog.open(a /* ) */)": "Cherrie.get(a /* ) */)?.open()",
+    "Cherrie.dialog.open(a // x, y\n, c)": "Cherrie.get(a // x, y\n)?.open(c)",
+    "Cherrie.dialog.open(a, b /* , */)": "Cherrie.get(a)?.open(b /* , */)",
+    "Cherrie.dialog.open(a / 2, b)": "Cherrie.get(a / 2)?.open(b)",
+    "<button onclick=\"Armatura.dialog.open('d')\">": "<button onclick=\"Cherrie.get('d')?.open()\">",
+    "/*\n * x\n */ Cherrie.dialog.open(y)": "/*\n * x\n */ Cherrie.get(y)?.open()",
+    "f(\"a\"); Cherrie.dialog.open(`${a}`)": "f(\"a\"); Cherrie.get(`${a}`)?.open()",
+}
+LEFT_WITH_NOTE = [
+    "Cherrie.dialog.open(/\\)/.test(s) ? a : b)",
+    "Cherrie.dialog.open(a, /x/)",
+    "Cherrie.dialog.open(a /* )",
+    "x = \"Cherrie.dialog.open(x)\"",
+    "x = 'Cherrie.dialog.open(x)'",
+    "`Cherrie.dialog.open(x)`",
+    "// Cherrie.dialog.open(x)",
+    "/* Cherrie.dialog.open(x) */",
+    "/**\n * Cherrie.dialog.open(x)\n */",
+]
+SHAPES = {
+    "const { dialog } = Cherrie;": ("const { dialog } = Cherrie;", "{ dialog } = Cherrie"),
+    "const {\n  dialog,\n  toast: T\n} = window.Armatura;": ("const {\n  dialog,\n  toast: T\n} = window.Cherrie;", "{ dialog, toast: T } = window.Cherrie"),
+    "Cherrie?.dialog.open(x)": ("Cherrie?.dialog.open(x)", "Cherrie?.dialog"),
+    "Cherrie['dialog'].open(x)": ("Cherrie['dialog'].open(x)", "Cherrie['dialog']"),
+    "Armatura['dialog'].open(x)": ("Armatura['dialog'].open(x)", "Armatura['dialog']"),
+    "Armatura?.[\"stepper\"].get(s)": ("Armatura?.[\"stepper\"].get(s)", "Armatura?.[\"stepper\"]"),
+}
+CHANGED_RESULT = {
+    "n = Armatura.stepper.get(s)": ("n = Cherrie.get(s)?.get()", "Cherrie.stepper.get"),
+    "p = Cherrie.pagination.get(el)": ("p = Cherrie.get(el)?.get()", "Cherrie.pagination.get"),
+    "t = Cherrie.timer.state(el)": ("t = Cherrie.get(el)?.state()", "Cherrie.timer.state"),
+    "on = Cherrie.toggleButton.isOn(b)": ("on = Cherrie.get(b)?.isOn()", "Cherrie.toggleButton.isOn"),
+}
+
+
+class ScriptCallShapes(unittest.TestCase):
+    """인자 안 주석·정규식, 문자열·주석 안 호출, 구조 분해·?.·[…], 대상이 없을 때 반환이 바뀌는 호출"""
+
+    def test_comments_inside_arguments_are_skipped(self):
+        for old, want in SAFE_CONVERT.items():
+            new, counts, notes = real(old)
+            self.assertEqual(new, want, old)
+            self.assertEqual(counts["call"], 1, old)
+            self.assertEqual(notes, {}, old)
+
+    def test_regex_and_literals_are_left_with_a_note(self):
+        for s in LEFT_WITH_NOTE:
+            new, counts, notes = real(s)
+            self.assertEqual(new, s, s)
+            self.assertNotIn("call", counts, s)
+            self.assertIn("Cherrie.dialog.open", notes, s)
+
+    def test_shapes_are_noted(self):
+        for old, (want, what) in SHAPES.items():
+            new, counts, notes = real(old)
+            self.assertEqual(new, want, old)
+            self.assertNotIn("call", counts, old)
+            self.assertIn(what, notes, (old, notes))
+        self.assertEqual(real("const { get, icon } = Cherrie;")[2], {})
+
+    def test_changed_result_is_converted_and_noted(self):
+        for old, (want, what) in CHANGED_RESULT.items():
+            new, counts, notes = real(old)
+            self.assertEqual(new, want, old)
+            self.assertEqual(counts["call"], 1, old)
+            self.assertIn(what, notes, old)
+
+    def test_twice_equals_once(self):
+        for s in [*SAFE_CONVERT, *LEFT_WITH_NOTE, *SHAPES, *CHANGED_RESULT]:
+            once = real(s)[0]
+            new, counts, _ = real(once)
+            self.assertEqual(new, once, s)
+            self.assertNotIn("call", counts, s)
+
+
 class BoundariesAndBytes(unittest.TestCase):
     def test_korean_particle_after_file_name_is_a_path(self):
         out, _, _, notes = migrate.convert("ui-alert.md에서 본다", migrate.Rules(SMALL))
@@ -542,6 +619,27 @@ class SkipAndLimit(unittest.TestCase):
             self.assertTrue(big.read_text(encoding="utf-8").startswith(".ui-btn{}"))
             for name in ("dist", "build", ".next", "coverage", "node_modules"):
                 self.assertEqual((Path(d) / name / "x.css").read_text(encoding="utf-8"), ".ui-btn{}", name)
+
+    def test_install_dirs_are_skipped_and_noted(self):
+        import contextlib
+        import io
+        with tempfile.TemporaryDirectory() as d:
+            for name in ("armatura", "cherrie", "web/armatura"):
+                (Path(d) / name).mkdir(parents=True)
+                (Path(d) / name / "x.css").write_text(".ui-btn{}", encoding="utf-8")
+            ok = Path(d) / "ok.css"
+            ok.write_text(".ui-btn{}", encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                self.assertEqual(migrate.main(["--rules", str(HERE / "rules.json"), d]), 0)
+            self.assertEqual(ok.read_text(encoding="utf-8"), ".cherrie-btn{}")
+            for name in ("armatura", "cherrie", "web/armatura"):
+                self.assertEqual((Path(d) / name / "x.css").read_text(encoding="utf-8"), ".ui-btn{}", name)
+            self.assertIn("설치 폴더라 건너뛴 폴더 3개", buf.getvalue())
+            # 그 폴더를 경로로 직접 주면 node_modules 처럼 안을 본다
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(migrate.main(["--rules", str(HERE / "rules.json"), str(Path(d) / "armatura")]), 0)
+            self.assertEqual((Path(d) / "armatura" / "x.css").read_text(encoding="utf-8"), ".cherrie-btn{}")
 
 
 class AtomicWrite(unittest.TestCase):

@@ -236,6 +236,17 @@ const Cherrie = (() => {
   }
   register("badge-text", wrapBadgeText, { selector: ".cherrie-badge:not(.cherrie-badge--count)" });
 
+  /* 칸 묶음 표지: 폼 검사(field-validate)는 오류 문장 칸을 칸을 감싼 [data-cherrie-part="field"] 끝(도움말 아래)에 둔다.
+     헤드리스는 클래스를 읽지 않으므로, 표지 없이 칸 묶음 클래스만 단 0.1 마크업(.cherrie-field)에는 디자인 층이 표지를 달아 준다.
+     다는 때는 폼 검사 폼을 제출하는 순간이다. 문서의 잡기 단계라 폼 검사(폼의 잡기 단계)보다 먼저 돈다.
+     쪽을 열 때 달지 않는 것은 서버가 그린 React 마크업을 수화 전에 바꾸지 않기 위해서다. 다른 부위 표지를 이미 단 묶음은 그대로 둔다 */
+  const FIELD_GROUP = ".cherrie-field:not([data-cherrie-part])";
+  document.addEventListener("submit", e => {
+    const form = e.target;
+    if (!(form instanceof Element) || !form.matches('[data-cherrie~="field-validate"]')) return;
+    form.querySelectorAll(FIELD_GROUP).forEach(el => el.setAttribute("data-cherrie-part", "field"));
+  }, true);
+
   /* 불러오는 중(aria-busy="true")인 단추는 다시 눌리지 않는다. CSS 의 pointer-events: none 은 포인터만 막으므로,
      키보드(Enter·Space)와 스크립트 클릭(el.click()), 폼 안 Enter 로 생기는 제출 클릭은 문서 캡처 단계에서 끊는다 */
   const BUSY_BUTTON = '.cherrie-btn[aria-busy="true"]';

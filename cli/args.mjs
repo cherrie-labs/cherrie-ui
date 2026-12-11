@@ -1,5 +1,6 @@
 // 명령줄 인자 읽기. 외부 의존 없이 쓴다.
 import { CliError } from "./errors.mjs";
+import { RUN } from "./paths.mjs";
 
 const VALUE = { "--dir": "dir", "--tag": "tag", "--icons": "icons", "--source": "source", "--rules": "rules" };
 const BOOL = {
@@ -30,7 +31,7 @@ export function parseArgs(argv) {
       const [key, val] = BOOL[a];
       args[key] = val;
     } else if (a.startsWith("-") && a !== "-") {
-      throw new CliError(`모르는 선택: ${a} (cherrie help)`);
+      throw new CliError(`모르는 선택: ${a} (${RUN} help)`);
     } else {
       args.positional.push(a);
     }

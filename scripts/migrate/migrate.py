@@ -5,7 +5,8 @@
 
   python3 scripts/migrate/migrate.py [--dry-run] [--prefix-all] [--rules rules.json] 경로...
 
-- 경로가 폴더면 안의 글 파일을 모두 본다(.git·node_modules·vendor·out 은 건너뛴다).
+- 경로가 폴더면 안의 글 파일을 모두 본다(.git·node_modules·vendor·out 은 건너뛴다). 설치 폴더 armatura·cherrie 는
+  받은 파일이라 건너뛰고 알린다. 그 폴더를 경로로 직접 주면 node_modules 처럼 그 안을 본다.
 - --dry-run 은 파일을 쓰지 않고 바뀔 파일과 이름 종류별 개수를 출력한다.
 - 클래스는 rules.json 의 목록(names·stems)에 있는 이름만 바꾼다. 목록에 없는 ui- 이름은 제품이
   따로 지은 것일 수 있어 그대로 두고 끝에 알린다. --prefix-all 을 주면 ui- 로 시작하는 이름을 모두 바꾼다.
@@ -14,7 +15,8 @@
   setProperty/getPropertyValue/removeProperty 의 첫 인자. 글 속의 맨 `--x` 는 이름이 클래스 변형
   (ui-alert--success 의 success)과 겹치면 줄임말일 수 있어 바꾸지 않고 알린다. 겹치지 않으면 토큰으로 보고 바꾼다.
 - 스크립트 호출은 rules.json call 의 목록대로 Cherrie.<이름공간>.<메서드>(뿌리, …) -> Cherrie.get(뿌리)?.<메서드>(…) 로 바꾼다
-  (calls.py). 인자나 반환의 뜻이 바뀐 호출과 없어진 이름공간은 바꾸지 않고 알린다.
+  (calls.py). 인자나 반환의 뜻이 바뀐 호출과 없어진 이름공간, 문자열·주석 안의 호출, 구조 분해·?.·[…] 꼴은 바꾸지 않고 알린다.
+  대상이 없을 때 돌려주는 값만 바뀐 호출(stepper.get 등)은 바꾸고 알린다.
 - 바꾸지 못하는 꼴(글 속 맨 `ui-`, 경로 속 이름, `\\bui-` 정규식, dataset.ui*, 조립하는 변수 이름)은
   바꾸지 않고 끝에 알린다. 사람이 직접 본다.
 """
@@ -32,6 +34,8 @@ import states as state_rules
 HERE = Path(__file__).resolve().parent
 DEFAULT_RULES = HERE / "rules.json"
 SKIP_DIRS = {".git", "node_modules", "vendor", "out", "dist", "build", ".next", "coverage", "__pycache__"}
+# 설치 명령이 받은 파일을 둔 폴더(0.1 armatura/, 0.2 cherrie/). 손으로 고치지 않는 파일이라 건너뛰고 알린다
+INSTALL_DIRS = {"armatura", "cherrie"}
 MAX_BYTES = 2 * 1024 * 1024  # 넘는 파일은 건너뛰고 알린다
 
 
@@ -114,7 +118,7 @@ class Rules:
             rc(r"(?<== )" + g + r"(?=;)"),
         ]
         # 스크립트 호출(rules.json call): Cherrie.<이름공간>.<메서드>(뿌리, …) -> Cherrie.get(뿌리)?.<메서드>(…). 전역 이름을 바꾼 뒤에 돈다
-        self.call = call_rules.CallRules(data["call"], self.global_to) if "call" in data else None
+        self.call = call_rules.CallRules(data["call"], self.global_to, glob["from"]) if "call" in data else None
 
 
 def load_rules(path=DEFAULT_RULES):
@@ -260,22 +264,42 @@ def convert(text, rules, prefix_all=False):
             for _ in range(n):
                 note("상태 속성(rules.json state.notify 참고): " + rules.state.notify[name], name)
     if rules.call:
+        for why, what in call_rules.shape_notices(out, rules.call):
+            note("스크립트 호출(rules.json call 참고): " + why, what)
         for why, what in call_rules.event_notices(out, rules.call):
             note("사건 이름(rules.json call.eventNotify 참고): " + why, what)
     return out, counts, unknown, notes
 
 
-def iter_files(paths, skipped=None):
-    """경로 아래 글 파일을 차례로 낸다. 크기가 MAX_BYTES 를 넘는 파일은 건너뛰고 skipped 목록에 적는다."""
+def skip_reason(rel):
+    """상대 경로의 폴더 부분에서 처음 걸리는 건너뛸 폴더. SKIP_DIRS 면 None, INSTALL_DIRS 면 그 폴더까지의 상대 경로, 없으면 False"""
+    for k, part in enumerate(rel[:-1]):
+        if part in SKIP_DIRS:
+            return None
+        if part in INSTALL_DIRS:
+            return Path(*rel[:k + 1])
+    return False
+
+
+def iter_files(paths, skipped=None, skipped_dirs=None):
+    """경로 아래 글 파일을 차례로 낸다. 크기가 MAX_BYTES 를 넘는 파일은 건너뛰고 skipped 목록에 적는다.
+    폴더를 훑을 때 SKIP_DIRS 는 말없이, INSTALL_DIRS 는 skipped_dirs 에 적고 건너뛴다. 경로로 직접 준 폴더는 이름을 보지 않는다."""
     for p in map(Path, paths):
         if p.is_dir():
             for f in sorted(p.rglob("*")):
-                if f.is_file() and not (SKIP_DIRS & set(f.relative_to(p).parts)):
-                    if f.stat().st_size > MAX_BYTES:
-                        if skipped is not None:
-                            skipped.append(f)
-                        continue
-                    yield f
+                rel = f.relative_to(p).parts
+                why = skip_reason(rel + ("",) if f.is_dir() else rel)
+                if why is not False:
+                    if why is not None and skipped_dirs is not None and p / why not in skipped_dirs:
+                        skipped_dirs.append(p / why)
+                    continue
+                if not f.is_file():
+                    continue
+                if f.stat().st_size > MAX_BYTES:
+                    if skipped is not None:
+                        skipped.append(f)
+                    continue
+                yield f
         elif p.is_file():
             yield p
         else:
@@ -314,8 +338,9 @@ def main(argv=None):
     total, unknown_all, changed = Counter(), Counter(), 0
     notes_all = {}
     skipped = []
+    skipped_dirs = []
     changes = []
-    for f in iter_files(args.paths, skipped):
+    for f in iter_files(args.paths, skipped, skipped_dirs):
         try:
             raw = f.read_bytes()
             text = raw.decode("utf-8")  # BOM(\ufeff)과 줄바꿈(CRLF)을 그대로 둔다
@@ -341,6 +366,8 @@ def main(argv=None):
         print(f"목록에 없어 그대로 둔 ui- 이름 {len(left)}개: " + ", ".join(sorted(left)[:40]))
     if skipped:
         print(f"2MB 넘어 건너뛴 파일 {len(skipped)}개: " + ", ".join(map(str, skipped[:5])))
+    if skipped_dirs:
+        print(f"설치 폴더라 건너뛴 폴더 {len(skipped_dirs)}개(받은 파일은 update 로 새 판을 받는다): " + ", ".join(map(str, sorted(skipped_dirs)[:5])))
     for kind, items in sorted(notes_all.items()):
         print(f"바꾸지 않고 알림 - {kind} {sum(len(v) for v in items.values())}곳(직접 본다):")
         for what, where in sorted(items.items()):

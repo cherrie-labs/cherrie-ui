@@ -4,17 +4,22 @@ import path from "node:path";
 import { CliError } from "./errors.mjs";
 import { compileRules, convert } from "./migrate-core.mjs";
 import { confirm } from "./prompt.mjs";
-import { PACKAGE_ROOT } from "./paths.mjs";
+import { PACKAGE_ROOT, RUN } from "./paths.mjs";
 
 export const DEFAULT_RULES = path.join(PACKAGE_ROOT, "scripts", "migrate", "rules.json");
 // 결과물·의존 폴더는 건너뛴다(Python 판과 같다)
 export const SKIP_DIRS = new Set([".git", "node_modules", "vendor", "out", "dist", "build", ".next", "coverage", "__pycache__"]);
+// 설치 명령이 받은 파일을 둔 폴더(0.1 armatura/, 0.2 cherrie/). 손으로 고치지 않는 파일이라 건너뛰고 알린다(Python 판과 같다)
+export const INSTALL_DIRS = new Set(["armatura", "cherrie"]);
 export const MAX_BYTES = 2 * 1024 * 1024; // 넘는 파일은 건너뛰고 알린다
 
 const KIND_LABEL = { class: "클래스", attribute: "속성", cssVar: "변수", layer: "층", global: "전역", state: "상태 속성", part: "부위 이름표", call: "스크립트 호출" };
 
-/** 경로 아래 파일을 차례로 낸다. 크기가 MAX_BYTES 를 넘는 파일은 건너뛰고 skipped 에 적는다. */
-export function* walk(target, skipped = []) {
+/**
+ * 경로 아래 파일을 차례로 낸다. 크기가 MAX_BYTES 를 넘는 파일은 건너뛰고 skipped 에 적는다.
+ * 폴더를 훑을 때 SKIP_DIRS 는 말없이, INSTALL_DIRS 는 skippedDirs 에 적고 건너뛴다. 경로로 직접 준 폴더는 이름을 보지 않는다.
+ */
+export function* walk(target, skipped = [], skippedDirs = []) {
   const st = fs.statSync(target, { throwIfNoEntry: false });
   if (!st) {
     process.stderr.write(`경고: 없는 경로 ${target}\n`);
@@ -29,7 +34,9 @@ export function* walk(target, skipped = []) {
   for (const e of entries) {
     const file = path.join(target, e.name);
     if (e.isDirectory()) {
-      if (!SKIP_DIRS.has(e.name)) yield* walk(file, skipped);
+      if (SKIP_DIRS.has(e.name)) continue;
+      if (INSTALL_DIRS.has(e.name)) skippedDirs.push(file);
+      else yield* walk(file, skipped, skippedDirs);
     } else if (e.isFile()) {
       if (fs.statSync(file).size > MAX_BYTES) skipped.push(file);
       else yield file;
@@ -59,8 +66,9 @@ export function plan(paths, rules, opts) {
   const unlisted = new Map();
   const notes = new Map();
   const skipped = [];
+  const skippedDirs = [];
   for (const p of paths) {
-    for (const file of walk(p, skipped)) {
+    for (const file of walk(p, skipped, skippedDirs)) {
       const text = readText(file);
       if (text === null) continue;
       const r = convert(text, rules, opts);
@@ -78,7 +86,7 @@ export function plan(paths, rules, opts) {
       files.push({ file, text: r.text, counts: r.counts });
     }
   }
-  return { files, total, unlisted, notes, skipped };
+  return { files, total, unlisted, notes, skipped, skippedDirs };
 }
 
 /**
@@ -115,10 +123,10 @@ export function writeAll(files) {
 
 export async function runMigrate(args, io) {
   if (!args.positional.length) {
-    throw new CliError("바꿀 경로를 준다. 예: cherrie migrate src(현재 폴더 전체로 돌지 않는다)");
+    throw new CliError(`바꿀 경로를 준다. 예: ${RUN} migrate src(현재 폴더 전체로 돌지 않는다)`);
   }
   const rules = compileRules(JSON.parse(fs.readFileSync(args.rules ?? DEFAULT_RULES, "utf8")));
-  const { files, total, unlisted, notes, skipped } = plan(args.positional, rules, { prefixAll: args.prefixAll });
+  const { files, total, unlisted, notes, skipped, skippedDirs } = plan(args.positional, rules, { prefixAll: args.prefixAll });
 
   const rel = (f) => path.relative(process.cwd(), f) || f;
   for (const f of files) io.out(`${rel(f.file)}: ${fmt(f.counts, KIND_LABEL)}`);
@@ -130,6 +138,9 @@ export async function runMigrate(args, io) {
     io.out("  모두 바꾸려면 --prefix-all");
   }
   if (skipped.length) io.out(`2MB 넘어 건너뛴 파일 ${skipped.length}개: ${skipped.slice(0, 5).map(rel).join(", ")}`);
+  if (skippedDirs.length) {
+    io.out(`설치 폴더라 건너뛴 폴더 ${skippedDirs.length}개(받은 파일은 update 로 새 판을 받는다): ${skippedDirs.slice(0, 5).map(rel).join(", ")}`);
+  }
   for (const [kind, items] of [...notes].sort(([a], [b]) => (a < b ? -1 : 1))) {
     const count = [...items.values()].reduce((n, w) => n + w.length, 0);
     io.out(`바꾸지 않고 알림 - ${kind} ${count}곳(직접 본다):`);

@@ -19432,7 +19432,7 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon=\"arrow-right\"`)을 쓰면 `npx @cherrie-labs/ui add --icons arrow-right`로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Armatura: 없는 아이콘 arrow-right …`)만 찍힌다."
+       "text": "**아이콘은 따로 더한다.** 부품에 드는 아이콘은 그 부품 미리보기에 나온 것뿐이다(Button은 `magnifying-glass`·`plus`·`trash`). 제품 마크업이 다른 아이콘(`data-icon=\"arrow-right\"`)을 쓰면 `npx @cherrie-labs/ui add --icons arrow-right`로 더한다. 더하지 않으면 그 아이콘은 빈 `<i>`로 남고, 콘솔에는 오류가 아닌 경고(`Cherrie: 없는 아이콘 arrow-right …`)만 찍힌다."
       },
       {
        "t": "h",
@@ -19858,7 +19858,7 @@ window.SystemData = {
      "blocks": [
       {
        "t": "p",
-       "text": "0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름, 클래스로 알 수 있는 마크업 표시, 인자의 뜻이 그대로인 스크립트 호출 68개를 바꾼다. 인자나 반환의 뜻이 바뀐 호출은 바꾸지 않고 알리므로 직접 옮긴다."
+       "text": "0.1(Armatura)의 이름은 0.2에서 모두 바뀌었고, 옛 이름을 받아 주는 호환 층은 없다. 스크립트 호출과 마크업 구조도 바뀌었다. `cherrie migrate`가 이름, 클래스로 알 수 있는 마크업 표시, 인자의 뜻이 그대로인 스크립트 호출 68개를 바꾼다. 그중 대상이 없을 때 돌려주는 값이 달라지는 4개(`stepper.get`·`pagination.get`·`timer.state`·`toggleButton.isOn`)는 바꾸고 알린다. 인자나 반환의 뜻이 바뀐 호출은 바꾸지 않고 알리므로 직접 옮긴다."
       },
       {
        "t": "table",
@@ -19916,7 +19916,7 @@ window.SystemData = {
         [
          "인자가 달라진 호출",
          "`Armatura.accordion.toggle(details, force)` · `Armatura.sidebar.toggle(단추, open)` · `Armatura.appShell.openDetail(패널, 여는 요소)`",
-         "`Cherrie.get(뿌리).toggle(순번, force)` · `Cherrie.get(뿌리).toggle(목록 id, open)` · `Cherrie.get(앱 틀).openDetail(패널 id, 여는 요소 id)`"
+         "`Cherrie.get(뿌리).toggle(순번, force)` · `Cherrie.get(뿌리).toggle(목록 id, open)` · `Cherrie.get(앱 틀).openDetail(패널 id, 여는 요소)`(여는 요소는 요소나 그 id)"
         ],
         [
          "알림 영역",
@@ -20041,10 +20041,19 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "두 테마와 390px 폭에서 화면을 연다. 콘솔 오류가 0개인지 본다. 뿌리를 문서에서 뺐다 다시 붙이는 화면이면, 값이 기계 안에 사는 부품(MultiSelect·TagInput·OtpInput·Tabs·Pagination·Calendar·Timer·TableOfContents·Mermaid·Combobox)이 마크업의 처음 값으로 돌아가는지도 본다."
+           "text": "제품 `AGENTS.md`(없으면 `CLAUDE.md`)의 규칙 줄을 확인한다. 7번 명령은 두 파일에 적힌 `armatura/AGENTS.armatura.md`를 `cherrie/AGENTS.cherrie.md`로 고친다. 고친 파일마다 「`AGENTS.md`: … 로 고쳤다」 한 줄이 나온다. 그 줄이 없으면 「화면 규칙은 cherrie/AGENTS.cherrie.md를 따른다」를 직접 더한다."
           }
          ],
          "num": 9
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "두 테마와 390px 폭에서 화면을 연다. 콘솔 오류가 0개인지 본다. 뿌리를 문서에서 뺐다 다시 붙이는 화면이면, 값이 기계 안에 사는 부품(MultiSelect·TagInput·OtpInput·Tabs·Pagination·Calendar·Timer·TableOfContents·Mermaid·Combobox)이 마크업의 처음 값으로 돌아가는지도 본다."
+          }
+         ],
+         "num": 10
         }
        ]
       },
@@ -20064,6 +20073,22 @@ window.SystemData = {
           {
            "t": "p",
            "text": "`node_modules`·`vendor`·`dist`·`build`·`.next`·`.git` 폴더와 2MB가 넘는 파일은 건너뛴다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "설치 폴더 `armatura/`·`cherrie/`는 건너뛰고 「설치 폴더라 건너뛴 폴더」로 알린다. 안의 파일은 설치 명령이 받은 것이라 7번이 새로 받는다. 그 폴더를 경로로 직접 주면 `node_modules`와 같이 안을 고친다."
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "문자열·주석 안에 적힌 호출, 인자에 정규식일 수 있는 `/`가 있는 호출, 전역을 구조 분해하거나 `?.`·`[…]`로 읽은 꼴(`const { dialog } = Cherrie`, `Cherrie['dialog']`)은 바꾸지 않고 「스크립트 호출」로 알린다."
           }
          ]
         },
@@ -20512,7 +20537,7 @@ window.SystemData = {
        "rows": [
         [
          "`Cherrie.get(뿌리 요소나 id)`",
-         "그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 문서를 읽는 중이어도 이미 읽힌 뿌리는 붙이고, 아직 읽히지 않은 뒤쪽 요소의 id는 찾지 못해 `null`이다. 뿌리(`data-cherrie`가 달린 요소) 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소도 `null`이다. 대상이 없을 수 있으면 `Cherrie.get(x)?.open()`으로 쓴다"
+         "그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 한 뿌리에 부품이 둘이면(`data-cherrie=\"field-validate form-layout\"`) 두 부품의 API를 합쳐 주고, `Cherrie.get(x, \"form-layout\")`처럼 부품 이름을 주면 그 부품 것만 준다. 문서를 읽는 중이어도 이미 읽힌 뿌리는 붙이고, 아직 읽히지 않은 뒤쪽 요소의 id는 찾지 못해 `null`이다. 뿌리(`data-cherrie`가 달린 요소) 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소도 `null`이다. 대상이 없을 수 있으면 `Cherrie.get(x)?.open()`으로 쓴다"
         ],
         [
          "`Cherrie.sync(요소)`",
@@ -26015,7 +26040,8 @@ window.SystemData = {
       "components": [
        "Chart",
        "Icon",
-       "Stat"
+       "Stat",
+       "TemplateAnalytics"
       ]
      },
      {
@@ -26087,6 +26113,7 @@ window.SystemData = {
        "Stat",
        "TemplateAgentWork",
        "TemplateAiStart",
+       "TemplateAnalytics",
        "TemplateChat",
        "TemplateDashboard"
       ]
@@ -26335,6 +26362,7 @@ window.SystemData = {
        "CopyButton",
        "DataTable",
        "DoDont",
+       "Example",
        "Icon",
        "List",
        "Markdown",
@@ -26442,9 +26470,11 @@ window.SystemData = {
        "ContextMenu",
        "CopyButton",
        "DoDont",
+       "Example",
        "Icon",
        "Markdown",
        "Menu",
+       "Mermaid",
        "MetadataList",
        "Page",
        "TableOfContents",
@@ -26465,7 +26495,10 @@ window.SystemData = {
        "fill",
        "regular"
       ],
-      "components": []
+      "components": [
+       "Markdown",
+       "Mermaid"
+      ]
      },
      {
       "name": "cube",
@@ -26542,7 +26575,8 @@ window.SystemData = {
        "DataTable",
        "FilterBar",
        "TemplateChat",
-       "TemplateEditor"
+       "TemplateEditor",
+       "TemplateInbox"
       ]
      },
      {
@@ -26595,7 +26629,8 @@ window.SystemData = {
        "CommandPalette",
        "ContextMenu",
        "TemplateAgentWork",
-       "TemplateDocs"
+       "TemplateDocs",
+       "TemplateInbox"
       ]
      },
      {
@@ -26884,6 +26919,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
+       "Markdown",
+       "Mermaid",
        "TemplateEditor"
       ]
      },
@@ -26895,6 +26932,8 @@ window.SystemData = {
        "regular"
       ],
       "components": [
+       "Markdown",
+       "Mermaid",
        "TemplateEditor"
       ]
      },

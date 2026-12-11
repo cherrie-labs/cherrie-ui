@@ -1,5 +1,5 @@
 /* @ds-bundle: {"format": 4, "namespace": "Cherrie", "components": [{"name": "Catalog"}, {"name": "Icon"}, {"name": "Typography"}, {"name": "Accordion"}, {"name": "AppShell"}, {"name": "AspectRatio"}, {"name": "Card"}, {"name": "Cluster"}, {"name": "Container"}, {"name": "Divider"}, {"name": "FormLayout"}, {"name": "Frame"}, {"name": "Grid"}, {"name": "Lines"}, {"name": "Link"}, {"name": "Page"}, {"name": "ScrollArea"}, {"name": "Section"}, {"name": "Stack"}, {"name": "Table"}, {"name": "Tabs"}, {"name": "Breadcrumb"}, {"name": "MobileNav"}, {"name": "Pagination"}, {"name": "SectionSummary"}, {"name": "SidebarNav"}, {"name": "Stepper"}, {"name": "TableOfContents"}, {"name": "TopNav"}, {"name": "ActionBar"}, {"name": "Button"}, {"name": "ButtonGroup"}, {"name": "CopyButton"}, {"name": "SegmentedControl"}, {"name": "ToggleButton"}, {"name": "ToggleGroup"}, {"name": "Toolbar"}, {"name": "Calendar"}, {"name": "Checkbox"}, {"name": "Combobox"}, {"name": "Composer"}, {"name": "DateInput"}, {"name": "DateRangeInput"}, {"name": "DateTimeInput"}, {"name": "FileUpload"}, {"name": "MultiSelect"}, {"name": "NumberInput"}, {"name": "OtpInput"}, {"name": "Radio"}, {"name": "Select"}, {"name": "SelectableCard"}, {"name": "Slider"}, {"name": "Switch"}, {"name": "TagInput"}, {"name": "TextField"}, {"name": "TimeInput"}, {"name": "Alert"}, {"name": "Badge"}, {"name": "Banner"}, {"name": "EmptyState"}, {"name": "InlineConfirm"}, {"name": "Progress"}, {"name": "Skeleton"}, {"name": "Spinner"}, {"name": "StatusDot"}, {"name": "Tag"}, {"name": "Toast"}, {"name": "BottomSheet"}, {"name": "ChatPanel"}, {"name": "CommandPalette"}, {"name": "ContextMenu"}, {"name": "Dialog"}, {"name": "Drawer"}, {"name": "HoverCard"}, {"name": "Menu"}, {"name": "Popover"}, {"name": "Tooltip"}, {"name": "Chart"}, {"name": "DataTable"}, {"name": "FilterBar"}, {"name": "List"}, {"name": "MetadataList"}, {"name": "OverflowList"}, {"name": "RowList"}, {"name": "Stat"}, {"name": "StatusBar"}, {"name": "Timeline"}, {"name": "Timer"}, {"name": "Timestamp"}, {"name": "TreeList"}, {"name": "Blockquote"}, {"name": "Chat"}, {"name": "CodeBlock"}, {"name": "Diagram"}, {"name": "DoDont"}, {"name": "Example"}, {"name": "Heading"}, {"name": "Kbd"}, {"name": "Markdown"}, {"name": "Mermaid"}, {"name": "Text"}, {"name": "Avatar"}, {"name": "TemplateAgentWork"}, {"name": "TemplateAiStart"}, {"name": "TemplateAnalytics"}, {"name": "TemplateArticle"}, {"name": "TemplateAuth"}, {"name": "TemplateBoard"}, {"name": "TemplateCalendar"}, {"name": "TemplateChat"}, {"name": "TemplateDashboard"}, {"name": "TemplateDocs"}, {"name": "TemplateEditor"}, {"name": "TemplateEmpty"}, {"name": "TemplateError"}, {"name": "TemplateForm"}, {"name": "TemplateGallery"}, {"name": "TemplateInbox"}, {"name": "TemplateListDetail"}, {"name": "TemplatePricing"}, {"name": "TemplateProfile"}, {"name": "TemplateSettings"}, {"name": "TemplateTable"}]} */
-/* Armatura — 컴포넌트 행동. src/js 와 헤드리스 코어(src/headless·src/design·src/classic)에서 만든다 — 이 파일을 고치지 않는다. */
+/* Cherrie — 컴포넌트 행동. src/js 와 헤드리스 코어(src/headless·src/design·src/classic)에서 만든다 — 이 파일을 고치지 않는다. */
 /* ── 00-core.js ── */
 /* Armatura 코어 — 행동 등록, 자동 연결, 움직임 도우미, 기준 시각, 가로 넘침 표시.
    컴포넌트 행동은 마크업의 data-cherrie="<이름>" 에 붙는다. 문서에 새 요소가 들어와도 자동으로 붙는다. */
@@ -239,6 +239,17 @@ const Cherrie = (() => {
   }
   register("badge-text", wrapBadgeText, { selector: ".cherrie-badge:not(.cherrie-badge--count)" });
 
+  /* 칸 묶음 표지: 폼 검사(field-validate)는 오류 문장 칸을 칸을 감싼 [data-cherrie-part="field"] 끝(도움말 아래)에 둔다.
+     헤드리스는 클래스를 읽지 않으므로, 표지 없이 칸 묶음 클래스만 단 0.1 마크업(.cherrie-field)에는 디자인 층이 표지를 달아 준다.
+     다는 때는 폼 검사 폼을 제출하는 순간이다. 문서의 잡기 단계라 폼 검사(폼의 잡기 단계)보다 먼저 돈다.
+     쪽을 열 때 달지 않는 것은 서버가 그린 React 마크업을 수화 전에 바꾸지 않기 위해서다. 다른 부위 표지를 이미 단 묶음은 그대로 둔다 */
+  const FIELD_GROUP = ".cherrie-field:not([data-cherrie-part])";
+  document.addEventListener("submit", e => {
+    const form = e.target;
+    if (!(form instanceof Element) || !form.matches('[data-cherrie~="field-validate"]')) return;
+    form.querySelectorAll(FIELD_GROUP).forEach(el => el.setAttribute("data-cherrie-part", "field"));
+  }, true);
+
   /* 불러오는 중(aria-busy="true")인 단추는 다시 눌리지 않는다. CSS 의 pointer-events: none 은 포인터만 막으므로,
      키보드(Enter·Space)와 스크립트 클릭(el.click()), 폼 안 Enter 로 생기는 제출 클릭은 문서 캡처 단계에서 끊는다 */
   const BUSY_BUTTON = '.cherrie-btn[aria-busy="true"]';
@@ -307,7 +318,7 @@ window.Cherrie = Cherrie;
     opts ??= {};
     const set = ICONS[name];
     /* 묶음 주소(dist/parts)로 받으면 부품 미리보기에 나온 아이콘만 든다. 빠진 아이콘을 더하는 길을 경고에 적는다 */
-    if (!set) { console.warn(`Armatura: 없는 아이콘 ${name} — 묶음 주소로 받았으면 JS 묶음의 01-icons 앞에 icons/${name}.min.js 를 더한다`); return null; }
+    if (!set) { console.warn(`Cherrie: 없는 아이콘 ${name} — 묶음 주소로 받았으면 JS 묶음의 01-icons 앞에 icons/${name}.min.js 를 더한다`); return null; }
     const weight = set[opts.weight] ? opts.weight : "regular";
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 256 256");
@@ -1946,7 +1957,7 @@ window.Cherrie = Cherrie;
 /** 표 하나의 그리기 @typedef {{ onView(v: DataTableView): void, setRows(html: string, opts?: SetRowsOptions | null): void, setLoading(on: unknown): void, getSelection(): string[], clearSelection(): void, setCurrent(key: unknown): void, refresh(): void }} DataTableDraw */
 /** 공개 API Cherrie.datatable @typedef {{ setRows(el: string | Element, html: string, opts?: SetRowsOptions | null): void, setLoading(el: string | Element, on: unknown): void, getSelection(el: string | Element): string[], clearSelection(el: string | Element): void, setCurrent(el: string | Element, key: unknown): void, refresh(el: string | Element): void }} DataTableApi */
 /** 이 파일이 쓰는 전역 Cherrie(00-core.js)의 부분 @typedef {{ focus: { selector: string }, byId(idOrEl: string | Element | null): HTMLElement | null, onRemove(el: Element, fn: () => (() => void) | void): () => void, datatable: DataTableApi }} CherrieGlobal */
-/** 헤드리스 연결 층이 전역 Cherrie 에 붙이는 것의 부분(묶음이 시작한 뒤에 생긴다) @typedef {{ get?(el: Element): Partial<DataTableCore> | null | undefined }} CherrieHeadlessGlobal */
+/** 헤드리스 연결 층이 전역 Cherrie 에 붙이는 것의 부분(묶음이 시작한 뒤에 생긴다) @typedef {{ get?(el: Element): Partial<DataTableCore> | null | undefined }} CherrieGetGlobal */
 
 (() => {
   // 00-core.js 의 전역 Cherrie(window.Cherrie 와 같은 객체). 타입 검사가 전역 선언을 모르므로 이름을 이 안에서 다시 묶는다
@@ -2012,7 +2023,7 @@ window.Cherrie = Cherrie;
 
   /** 헤드리스 코어의 API. 아직 붙지 않았으면 null @param {Element} root @returns {DataTableCore | null} */
   function coreOf(root) {
-    const H = /** @type {{ Cherrie?: CherrieHeadlessGlobal }} */ (/** @type {unknown} */ (window)).Cherrie;
+    const H = /** @type {{ Cherrie?: CherrieGetGlobal }} */ (/** @type {unknown} */ (window)).Cherrie;
     const api = H && H.get ? H.get(root) : null;
     return api && api.sync ? /** @type {DataTableCore} */ (api) : null;
   }
@@ -4438,13 +4449,13 @@ window.Cherrie = Cherrie;
     return e;
   }
 
-  function iconBtn(label, icon, part) {
+  function iconBtn(label, iconEl, part) {
     const anchor = mk("span", "cherrie-tooltip-anchor");
     anchor.setAttribute("data-cherrie", "tooltip");
     const b = mk("button", "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon");
     b.type = "button"; b.setAttribute("aria-label", label);
     b.setAttribute("data-cherrie-part", part);
-    b.appendChild(Cherrie.icon(icon));
+    b.appendChild(iconEl);
     anchor.appendChild(b);
     // 말풍선은 role="tooltip" 으로 짓는다(Tooltip README 의 마크업). 헤드리스 Tooltip 은 이 role 로 말풍선을 찾는다.
     // 없으면 단추의 aria-describedby 가 없는 id 를 가리킨다
@@ -4491,14 +4502,14 @@ window.Cherrie = Cherrie;
     list.appendChild(tabD); list.appendChild(tabS); tabs.appendChild(list); head.appendChild(tabs);
 
     const tools = mk("div", "cherrie-mermaid__tools");
-    const zoomOut = iconBtn("축소", "magnifying-glass-minus", "zoom-out");
+    const zoomOut = iconBtn("축소", Cherrie.icon("magnifying-glass-minus"), "zoom-out");
     const zoomLabel = mk("span", "cherrie-mermaid__zoom", "100%");
     zoomLabel.setAttribute("data-cherrie-part", "zoom-label");
-    const zoomIn = iconBtn("확대", "magnifying-glass-plus", "zoom-in");
-    const fitBtn = iconBtn("화면에 맞추기", "corners-in", "fit");
+    const zoomIn = iconBtn("확대", Cherrie.icon("magnifying-glass-plus"), "zoom-in");
+    const fitBtn = iconBtn("화면에 맞추기", Cherrie.icon("corners-in"), "fit");
     const zoomGroup = mk("div", "cherrie-mermaid__tools");
     [zoomOut.anchor, zoomLabel, zoomIn.anchor, fitBtn.anchor].forEach(n => { zoomGroup.appendChild(n); });
-    const copyBtn = iconBtn("원문 복사", "copy", "copy");
+    const copyBtn = iconBtn("원문 복사", Cherrie.icon("copy"), "copy");
     tools.appendChild(zoomGroup); tools.appendChild(mk("span", "cherrie-mermaid__sep")); tools.appendChild(copyBtn.anchor);
     head.appendChild(tools);
     root.appendChild(head);
@@ -7448,10 +7459,15 @@ window.Cherrie = Cherrie;
     }
     if (doc.readyState === "loading" && !opts.root) doc.addEventListener("DOMContentLoaded", begin2);
     else begin2();
-    const instanceOf = (idOrEl) => {
+    const instancesOf = (idOrEl, name = "") => {
       const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
       const there = el && mounted.get(el);
-      return there ? there.values().next().value : null;
+      if (!there) return [];
+      if (name) {
+        const one = there.get(name);
+        return one ? [one] : [];
+      }
+      return [...there.values()];
     };
     const attach = (idOrEl) => {
       const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
@@ -7464,15 +7480,25 @@ window.Cherrie = Cherrie;
       if (!started && mounted.has(el)) early = true;
     };
     return {
-      /** 부품의 명령형 API(open, close, setOptions…). 아직 붙지 않은 뿌리(data-cherrie)면 그 자리에서 붙인다. 뿌리가 아니거나 문서 밖이면 null */
-      /** @param {string | Element} idOrEl */
-      get(idOrEl) {
+      /**
+       * 부품의 명령형 API(open, close, setOptions…). 아직 붙지 않은 뿌리(data-cherrie)면 그 자리에서 붙인다. 뿌리가 아니거나 문서 밖이면 null.
+       * 한 뿌리에 부품이 여럿(data-cherrie="field-validate form-layout")이면 그 API 들을 합쳐 준다. 같은 이름의 메서드는 먼저 붙은 부품 것이다.
+       * name(명세 이름)을 주면 그 부품의 API 만 준다. 그 이름의 부품이 그 뿌리에 없으면 null
+       * @param {string | Element} idOrEl
+       * @param {string} [name]
+       */
+      get(idOrEl, name) {
         attach(idOrEl);
-        const inst = instanceOf(idOrEl);
-        return inst ? (
+        const list = instancesOf(idOrEl, name);
+        if (!list.length) return null;
+        if (list.length === 1) return (
           /** @type {import("./types.js").ComponentApi} */
-          inst.machine.api
-        ) : null;
+          list[0].machine.api
+        );
+        return (
+          /** @type {import("./types.js").ComponentApi} */
+          Object.assign({}, ...list.map((inst) => inst.machine.api).reverse())
+        );
       },
       /**
        * 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 속성값(option.selected = true)을 바꾸고
@@ -7487,9 +7513,9 @@ window.Cherrie = Cherrie;
         }));
       },
       /** 시험용: 붙은 기계 */
-      /** @param {string | Element} idOrEl */
-      machine(idOrEl) {
-        const inst = instanceOf(idOrEl);
+      /** @param {string | Element} idOrEl @param {string} [name] 부품이 여럿인 뿌리에서 고를 명세 이름(없으면 먼저 붙은 것) */
+      machine(idOrEl, name) {
+        const inst = instancesOf(idOrEl, name)[0];
         return inst ? inst.machine : null;
       },
       stop() {
@@ -8057,6 +8083,7 @@ window.Cherrie = Cherrie;
     return art ? art.innerHTML : null;
   };
   var REGION = '[data-cherrie~="toast"]';
+  var hasToast = () => specs.some((sp) => sp.name === "toast");
   function toastRegion() {
     const found = document.querySelector(REGION);
     if (found) return found;
@@ -8066,13 +8093,34 @@ window.Cherrie = Cherrie;
     document.body.append(made);
     return made;
   }
-  function toast(opts) {
+  var warned = false;
+  function showNow(opts) {
+    if (!hasToast()) {
+      if (!warned) console.warn("Cherrie: 알림(Toast) 부품이 이 묶음에 없다. 부품 묶음에 Toast 를 더한다");
+      warned = true;
+      return null;
+    }
     const get = (
       /** @type {((el: Element) => ToastApi | null) | undefined} */
       Cherrie.get
     );
     const api = get ? get(toastRegion()) : null;
     return api ? api.show(opts) : null;
+  }
+  function toast(opts) {
+    if (document.readyState !== "loading") return showNow(opts);
+    let shown = null;
+    let cancelled = false;
+    const handle = { id: "", close: () => {
+      cancelled = true;
+      if (shown) shown.close();
+    } };
+    document.addEventListener("DOMContentLoaded", () => {
+      if (cancelled) return;
+      shown = showNow(opts);
+      if (shown) handle.id = shown.id;
+    }, { once: true });
+    return handle;
   }
   function watchToastTriggers() {
     const need = () => !document.querySelector(REGION);
@@ -8096,9 +8144,8 @@ window.Cherrie = Cherrie;
       const v = outer().now;
       return typeof v === "function" ? v() : v;
     } });
-    const hasToast = specs.some((sp) => sp.name === "toast");
-    if (hasToast) {
-      if (document.body) watchToastTriggers();
+    if (hasToast()) {
+      if (document.readyState !== "loading") watchToastTriggers();
       else document.addEventListener("DOMContentLoaded", watchToastTriggers, { once: true });
     }
     const api = start(specs, { decorate: createDecorator({ iconSource }) });
@@ -8336,6 +8383,13 @@ window.Cherrie = Cherrie;
   var createStack = /* @__PURE__ */ (() => from2.createStack)();
 
   // src/headless/core/app-shell.js
+  var backSeq = 0;
+  function backId(opener) {
+    if (typeof opener === "string") return opener || null;
+    if (!opener || typeof opener !== "object" || typeof opener.id !== "string") return null;
+    if (!opener.id) opener.id = `cherrie-back-${++backSeq}`;
+    return opener.id;
+  }
   var appShell = {
     name: "app-shell",
     parts: {
@@ -8481,11 +8535,14 @@ window.Cherrie = Cherrie;
       },
       api: (send) => ({
         /**
-         * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소의 id(행을 눌러 연 경우). 없으면 열 때 초점이 있던 요소로 돌아간다
+         * 상세 칸 열기. opener 는 닫을 때 초점을 돌려줄 요소(행을 눌러 연 경우)나 그 id. 없으면 열 때 초점이 있던 요소로 돌아간다
          * @param {string} id
-         * @param {string} [opener]
+         * @param {Opener} [opener]
          */
-        openDetail: (id, opener) => send(opener ? { type: "open", id, opener } : { type: "open", id }),
+        openDetail: (id, opener) => {
+          const back = backId(opener);
+          send(back ? { type: "open", id, opener: back } : { type: "open", id });
+        },
         /** @param {string} id */
         closeDetail: (id) => send({ type: "close", id }),
         /** @param {string} id */
@@ -21146,7 +21203,7 @@ window.Cherrie = Cherrie;
           selected: { attr: "aria-selected", equals: "true" }
         }
       },
-      panel: { find: [{ role: ["tabpanel"] }], many: true, tag: "div", read: { id: { attr: "id" } } },
+      panel: { find: [{ idref: "aria-controls", from: "tab" }, { role: ["tabpanel"] }], many: true, tag: "div", read: { id: { attr: "id" } } },
       /** 미끄러지는 표시줄. 목록 맨 앞에 만들어 넣는다 */
       indicator: { generate: { tag: "span", near: "list", where: "prepend" } }
     },

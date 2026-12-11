@@ -49,7 +49,7 @@
 
 기준은 화면이 아니라 `cherrie-app-shell` 상자의 폭이다(`@container cherrie-app-shell`).
 
-- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Cherrie.get(뿌리).openDetail("detail", 누른 행의 id)`를 부르고, 상세 안의 닫기 단추에 `data-cherrie-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다. 상세가 열려 있는 동안 상단 막대의 좌우 여백은 본문 열 기준으로 잰다. 제목은 본문 열 왼쪽 끝선, 막대의 단추는 본문 열 오른쪽 끝선에 선다.
+- 1024px 이상: 사이드 240px 고정. 상세(`__detail`)는 본문 오른쪽 320px 열로 열리고 본문이 그만큼 좁아진다. 목록 화면은 행을 누르면 `Cherrie.get(뿌리).openDetail("detail", 누른 행)`을 부르고, 상세 안의 닫기 단추에 `data-cherrie-close`를 단다. 본문의 `[data-collapse]` 열은 상세가 열린 동안 접힌다. 상세가 열려 있는 동안 상단 막대의 좌우 여백은 본문 열 기준으로 잰다. 제목은 본문 열 왼쪽 끝선, 막대의 단추는 본문 열 오른쪽 끝선에 선다.
 - 768px 이상 1024px 미만: 상세는 본문 위에 그림자(`shadow-lg`)를 두고 뜬다. 본문 폭은 그대로다.
 - 767px 이하(390px 휴대폰 포함): 사이드가 숨고 상단 막대의 `__menu` 단추가 서랍을 연다. 상단 막대·본문의 쪽 여백 셋(`--cherrie-page-gutter`·`--cherrie-page-pad-top`·`--cherrie-page-pad-bottom`)이 좁은 값(`-narrow`)으로 바뀐다. `regular`에서 좌우 16px, 위 24px(넓은 화면 32px), 아래 32px(넓은 화면 48px)이다. `__menu`의 아이콘은 누를 영역만큼 왼쪽으로 나가 16px 선에 닿는다. 검색 칸은 돋보기 단추(`__search-icon`)로 바뀐다. 상세는 화면 폭 전체(`min(320px, 100%)`)를 덮는다.
 - 서랍 면은 `bg-side`라 현재 항목이 넓은 화면과 같은 흰 알약이다.
@@ -83,7 +83,7 @@
 
 - landmark를 지킨다: `nav`·`header`·`main`·`aside`. 건너뛰기 링크가 `main`을 가리키게 한다.
 - 본문은 `content-max`(1200px)에서 멈추고 가운데에 놓인다. 좌우 여백은 「쪽 여백(`--cherrie-page-gutter`, `regular` 32px)」과 「최대 폭을 넘는 만큼의 절반」 중 큰 값이고, 상단 막대도 같은 식이라 상단 막대의 제목과 본문의 제목이 한 세로선에서 시작한다. 끝까지 쓰려면 `.cherrie-app-shell { --_content: 100%; }`.
-- 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Cherrie.get(뿌리).openDetail(id, opener)`로 열면(`opener`는 닫을 때 포커스를 돌려줄 요소의 id) 옆에서 미끄러져 들어오고 머리(`cherrie-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-cherrie-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다. 뿌리는 `data-cherrie="app-shell"`이 달린 요소다.
+- 상세 칸은 **목록을 떠나지 않는 상세**다(`patterns.md`). 막이 없고 본문은 계속 눌린다. `Cherrie.get(뿌리).openDetail(id, opener)`로 열면(`opener`는 닫을 때 포커스를 돌려줄 요소나 그 id. id가 없는 요소에는 `cherrie-back-<번호>` id 를 달아 준다) 옆에서 미끄러져 들어오고 머리(`cherrie-app-shell__detail-head`, 56px: `__detail-title`·닫기)로 포커스가 간다. Esc·닫기(`data-cherrie-close`)는 opener 로 포커스를 돌려준다. `closeDetail(id)`·`toggleDetail(id)`도 있다. 뿌리는 `data-cherrie="app-shell"`이 달린 요소다.
 - 상세가 열리면 본문 안의 `[data-collapse]` 요소(표의 덜 중요한 열)가 접힌다. 접히는 값은 상세가 갖는다.
 - 행 하나를 읽는 넓은 상세는 `cherrie-app-shell--wide-detail`(480px)이다. 기본은 320px.
 - 사이드바 이름 줄(`cherrie-sidebar__brand`)은 상단 막대와 같은 높이(56px)에 같은 아래 선을 둔다. 두 선이 한 줄로 이어진다.

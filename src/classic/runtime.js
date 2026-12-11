@@ -48,6 +48,8 @@ const iconSource = (/** @type {string} */ name, /** @type {string} */ weight) =>
 };
 
 const REGION = '[data-cherrie~="toast"]';
+/** 알림 명세가 이 묶음에 실렸나(부품별 묶음에서 Toast 를 고르지 않으면 없다) */
+const hasToast = () => specs.some(sp => sp.name === "toast");
 /**
  * 알림을 띄울 영역. 문서에 알림 영역(data-cherrie="toast")이 없으면 body 끝에 기본 영역 하나를 만든다.
  * 알림은 뿌리 없이 부르는 유일한 부품이라 이 편의만 둔다(코어와 연결 층의 계약은 그대로다)
@@ -63,16 +65,41 @@ function toastRegion() {
   return made;
 }
 
-/** @typedef {{ show: (opts: Record<string, unknown>) => { id: string, close: () => void } }} ToastApi */
-/**
- * 알림 하나를 띄운다. Cherrie.get(알림 영역).show(opts) 와 같고, 영역이 없으면 기본 영역을 만든다
- * @param {Record<string, unknown>} opts
- * @returns {{ id: string, close: () => void } | null} 묶음이 아직 시작하지 않았으면 null
- */
-export function toast(opts) {
+/** @typedef {{ id: string, close: () => void }} ToastHandle */
+/** @typedef {{ show: (opts: Record<string, unknown>) => ToastHandle }} ToastApi */
+let warned = false;
+/** @param {Record<string, unknown>} opts @returns {ToastHandle | null} */
+function showNow(opts) {
+  if (!hasToast()) {
+    if (!warned) console.warn("Cherrie: 알림(Toast) 부품이 이 묶음에 없다. 부품 묶음에 Toast 를 더한다");
+    warned = true;
+    return null;
+  }
   const get = /** @type {((el: Element) => ToastApi | null) | undefined} */ (Cherrie.get);
   const api = get ? get(toastRegion()) : null;
   return api ? api.show(opts) : null;
+}
+
+/**
+ * 알림 하나를 띄운다. Cherrie.get(알림 영역).show(opts) 와 같고, 영역이 없으면 기본 영역을 만든다.
+ * 문서를 읽는 중에 부르면 다 읽은 뒤에 띄운다(아직 읽히지 않은 작성자 영역을 두고 기본 영역을 또 만들지 않게).
+ * 그때 돌려주는 것의 id 는 뜬 뒤에 채워지고, close 는 뜨기 전이면 띄우지 않는다
+ * @param {Record<string, unknown>} opts
+ * @returns {ToastHandle | null} 알림 부품이 묶음에 없으면 null
+ */
+export function toast(opts) {
+  if (document.readyState !== "loading") return showNow(opts);
+  /** @type {ToastHandle | null} */
+  let shown = null;
+  let cancelled = false;
+  /** @type {ToastHandle} */
+  const handle = { id: "", close: () => { cancelled = true; if (shown) shown.close(); } };
+  document.addEventListener("DOMContentLoaded", () => {
+    if (cancelled) return;
+    shown = showNow(opts);
+    if (shown) handle.id = shown.id;
+  }, { once: true });
+  return handle;
 }
 
 /** 알림 영역이 없는 쪽에서 data-cherrie-toast 단추를 누르면 기본 영역을 만들어 붙인다(누른 그 사건을 새 영역이 받는다) */
@@ -95,8 +122,7 @@ export function begin() {
   // 기준 시각은 Cherrie.config({ now }) 하나로 정한다(디자인 층 스크립트의 설정을 코어 설정으로 잇는다. 함수면 불러서)
   const outer = Cherrie.config;
   if (outer) config({ now: () => { const v = outer().now; return typeof v === "function" ? v() : v; } });
-  const hasToast = specs.some(sp => sp.name === "toast");
-  if (hasToast) { if (document.body) watchToastTriggers(); else document.addEventListener("DOMContentLoaded", watchToastTriggers, { once: true }); }
+  if (hasToast()) { if (document.readyState !== "loading") watchToastTriggers(); else document.addEventListener("DOMContentLoaded", watchToastTriggers, { once: true }); }
   const api = start(specs, { decorate: createDecorator({ iconSource }) });
   Object.assign(Cherrie, { get: api.get, sync: api.sync, machine: api.machine, stop: api.stop });
   // 켜진 ToggleButton 의 아이콘 굵기는 디자인 몫이다(헤드리스는 aria-pressed 만 바꾼다)

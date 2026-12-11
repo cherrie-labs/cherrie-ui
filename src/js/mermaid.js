@@ -135,13 +135,13 @@
     return e;
   }
 
-  function iconBtn(label, icon, part) {
+  function iconBtn(label, iconEl, part) {
     const anchor = mk("span", "cherrie-tooltip-anchor");
     anchor.setAttribute("data-cherrie", "tooltip");
     const b = mk("button", "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon");
     b.type = "button"; b.setAttribute("aria-label", label);
     b.setAttribute("data-cherrie-part", part);
-    b.appendChild(Cherrie.icon(icon));
+    b.appendChild(iconEl);
     anchor.appendChild(b);
     // 말풍선은 role="tooltip" 으로 짓는다(Tooltip README 의 마크업). 헤드리스 Tooltip 은 이 role 로 말풍선을 찾는다.
     // 없으면 단추의 aria-describedby 가 없는 id 를 가리킨다
@@ -188,14 +188,14 @@
     list.appendChild(tabD); list.appendChild(tabS); tabs.appendChild(list); head.appendChild(tabs);
 
     const tools = mk("div", "cherrie-mermaid__tools");
-    const zoomOut = iconBtn("축소", "magnifying-glass-minus", "zoom-out");
+    const zoomOut = iconBtn("축소", Cherrie.icon("magnifying-glass-minus"), "zoom-out");
     const zoomLabel = mk("span", "cherrie-mermaid__zoom", "100%");
     zoomLabel.setAttribute("data-cherrie-part", "zoom-label");
-    const zoomIn = iconBtn("확대", "magnifying-glass-plus", "zoom-in");
-    const fitBtn = iconBtn("화면에 맞추기", "corners-in", "fit");
+    const zoomIn = iconBtn("확대", Cherrie.icon("magnifying-glass-plus"), "zoom-in");
+    const fitBtn = iconBtn("화면에 맞추기", Cherrie.icon("corners-in"), "fit");
     const zoomGroup = mk("div", "cherrie-mermaid__tools");
     [zoomOut.anchor, zoomLabel, zoomIn.anchor, fitBtn.anchor].forEach(n => { zoomGroup.appendChild(n); });
-    const copyBtn = iconBtn("원문 복사", "copy", "copy");
+    const copyBtn = iconBtn("원문 복사", Cherrie.icon("copy"), "copy");
     tools.appendChild(zoomGroup); tools.appendChild(mk("span", "cherrie-mermaid__sep")); tools.appendChild(copyBtn.anchor);
     head.appendChild(tools);
     root.appendChild(head);

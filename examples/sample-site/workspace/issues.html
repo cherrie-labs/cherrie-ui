@@ -65,43 +65,43 @@
     </div>
     <div class="cherrie-dialog__body">
       <div class="cherrie-form-layout">
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="new-title">제목</label>
           <input class="cherrie-input" id="new-title" required maxlength="200" autocomplete="off" aria-describedby="new-title-help" data-error="제목을 입력해 주세요. 무엇이 문제인지 한 줄로 적습니다.">
           <div class="cherrie-field__help" id="new-title-help">예: 결제 화면에서 쿠폰을 적용해도 금액이 그대로 보임</div>
         </div>
         <div class="cherrie-form-layout__row">
-          <div class="cherrie-field">
+          <div class="cherrie-field" data-cherrie-part="field">
             <label class="cherrie-field__label" for="new-project">프로젝트</label>
             <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="new-project" required data-error="프로젝트를 골라 주세요."></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
-          <div class="cherrie-field">
+          <div class="cherrie-field" data-cherrie-part="field">
             <label class="cherrie-field__label" for="new-priority">우선순위</label>
             <div class="cherrie-select-wrap" data-cherrie="select"><select class="cherrie-select" id="new-priority"><option>긴급</option><option>높음</option><option selected>보통</option><option>낮음</option></select><i class="cherrie-icon" data-icon="caret-down"></i></div>
           </div>
         </div>
         <div class="cherrie-form-layout__row">
-          <div class="cherrie-field">
+          <div class="cherrie-field" data-cherrie-part="field">
             <label class="cherrie-field__label" for="new-assignee">담당자 <span class="cherrie-field__opt">(선택)</span></label>
             <div class="cherrie-combobox" data-cherrie="combobox" data-name="assignee" id="new-assignee-root">
               <div class="cherrie-combobox__control"><input class="cherrie-combobox__input" id="new-assignee" type="text" placeholder="이름을 검색합니다"></div>
               <select class="cherrie-combobox__source" hidden id="new-assignee-source"></select>
             </div>
           </div>
-          <div class="cherrie-field cherrie-date-input" data-cherrie="date-input" id="new-due-root" data-name="due" data-quick="today,tomorrow">
+          <div class="cherrie-field cherrie-date-input" data-cherrie-part="field" data-cherrie="date-input" id="new-due-root" data-name="due" data-quick="today,tomorrow">
             <label class="cherrie-field__label" for="new-due">마감일 <span class="cherrie-field__opt">(선택)</span></label>
             <div class="cherrie-input-wrap cherrie-date-input__box" data-cherrie-part="box"><input class="cherrie-input" id="new-due" placeholder="YYYY-MM-DD" aria-describedby="new-due-help"></div>
             <div class="cherrie-field__help" id="new-due-help">오늘부터 고를 수 있습니다.</div>
           </div>
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="new-labels">라벨 <span class="cherrie-field__opt">(선택)</span></label>
           <div class="cherrie-multi-select" data-cherrie="multi-select" data-name="labels" data-max-visible="4" id="new-labels-root">
             <div class="cherrie-multi-select__control"><div class="cherrie-multi-select__tags"><input class="cherrie-multi-select__input" id="new-labels" type="text" placeholder="라벨을 검색합니다"></div></div>
             <select class="cherrie-multi-select__source" hidden multiple id="new-labels-source"></select>
           </div>
         </div>
-        <div class="cherrie-field">
+        <div class="cherrie-field" data-cherrie-part="field">
           <label class="cherrie-field__label" for="new-desc">설명 <span class="cherrie-field__opt">(선택)</span></label>
           <textarea class="cherrie-input" id="new-desc" rows="4" aria-describedby="new-desc-help"></textarea>
           <div class="cherrie-field__help" id="new-desc-help">마크다운을 쓸 수 있습니다. 재현 순서와 기대하는 동작을 적어 주세요.</div>

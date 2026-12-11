@@ -22,7 +22,7 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 
 | 호출 | 하는 일 |
 | --- | --- |
-| `Cherrie.get(뿌리 요소나 id)` | 그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 문서를 읽는 중이어도 이미 읽힌 뿌리는 붙이고, 아직 읽히지 않은 뒤쪽 요소의 id는 찾지 못해 `null`이다. 뿌리(`data-cherrie`가 달린 요소) 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소도 `null`이다. 대상이 없을 수 있으면 `Cherrie.get(x)?.open()`으로 쓴다 |
+| `Cherrie.get(뿌리 요소나 id)` | 그 부품의 명령형 API를 돌려준다. 아직 붙지 않은 뿌리면 그 자리에서 붙인다. 한 뿌리에 부품이 둘이면(`data-cherrie="field-validate form-layout"`) 두 부품의 API를 합쳐 주고, `Cherrie.get(x, "form-layout")`처럼 부품 이름을 주면 그 부품 것만 준다. 문서를 읽는 중이어도 이미 읽힌 뿌리는 붙이고, 아직 읽히지 않은 뒤쪽 요소의 id는 찾지 못해 `null`이다. 뿌리(`data-cherrie`가 달린 요소) 안쪽 요소, `data-cherrie`가 없거나 실리지 않은 부품 이름인 요소, 문서에 없는 요소도 `null`이다. 대상이 없을 수 있으면 `Cherrie.get(x)?.open()`으로 쓴다 |
 | `Cherrie.sync(요소)` | 그 뿌리(또는 그 안의 원본 요소)의 부품이 문서를 다시 읽는다. 속성이 아니라 값(`option.selected = true`)을 코드로 바꾸고 사건을 내지 않았을 때 부른다 |
 | `Cherrie.stop()` | 붙인 부품을 모두 떼고 문서 감시를 멈춘다 |
 | `Cherrie.machine(요소)` | 붙은 상태 기계를 돌려준다. 시험용이다 |

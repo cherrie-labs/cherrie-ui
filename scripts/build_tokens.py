@@ -80,7 +80,8 @@ def layout_blocks(doc):
 def main():
     doc = load()
     ids = themes(doc)
-    lines = [f"/* {doc['name']} — generated from tokens.json */", ""]
+    # 머리 이름은 제품 이름 Cherrie 로 고정한다(tokens.json 의 name 은 0.1 의 이름이다). 0.1 사본(Armatura —)은 check_spacing.py 가 함께 알아본다
+    lines = ["/* Cherrie — generated from tokens.json */", ""]
     lines += layout_blocks(doc)
     themed = per_theme(doc, ("color", "shadow"))
     for i, t in enumerate(ids):

@@ -52,6 +52,10 @@ node tools/capture/test.mjs
 node tools/capture/test-audit-marks.mjs # filled-icon·link-color·program-focus-ring·float-anchor·foot-cover 와 390px 수렴의 큰 글자(좁은 폭 display 31px 초과) 양성·음성
 node tools/capture/test-cli.mjs        # 고정 저장소: 실패 종료·비교·layout strict·샘플 쪽 관문 실패와 --page-advisory
 node tools/capture/test-lifecycle.mjs
+node tools/capture/test-field-error-place.mjs  # 폼 검사 오류 칸 자리: 칸 묶음 표지·0.1 칸 묶음(.cherrie-field)·나중에 넣은 묶음은 도움말 아래, 둘 다 없으면 칸 바로 뒤
+node tools/capture/test-get-api.mjs            # Cherrie.get: 부품이 둘인 뿌리의 합친 API·이름으로 고르기, 문서를 읽는 중에 붙인 탭의 뿌리 밖 패널
+node tools/capture/test-part-bundles.mjs       # 부품별 묶음: 부품마다 자기 묶음만으로 쪽 오류·빠진 아이콘·붙지 못한 부품이 없는지
+node tools/capture/test-app-shell-opener.mjs   # AppShell openDetail(칸 id, opener): 요소(id 없으면 임시 id)·id 글자·opener 없음, Esc·닫기 단추로 닫으면 그리로 초점
 node tools/capture/test-datatable-rows.mjs
 node tools/capture/test-density-css.mjs
 node tools/capture/test-button-text.mjs

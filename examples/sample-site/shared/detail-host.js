@@ -27,8 +27,6 @@
       shell.appendChild(toggle);
       Cherrie.sync(shell);
     }
-    /* 앱 틀의 상세 칸 API 는 칸 id 와 연 단추의 id 글자를 받는다 */
-    const openerId = opener => (typeof opener === "string" ? opener : opener && opener.id) || undefined;
     const paneSlot = pane.querySelector("[data-detail-slot]") || pane;
     let where = null;
 
@@ -50,7 +48,7 @@
       if (wide) {
         if (drawer.open) Cherrie.get(drawer).close();
         moveTo("pane");
-        Cherrie.get(shell).openDetail(pane.id, openerId(opener));
+        Cherrie.get(shell).openDetail(pane.id, opener); // opener: 닫을 때 초점이 돌아갈 요소(id 가 없어도 된다)나 그 id
         if (opt.table) Cherrie.datatable.setCurrent(opt.table, key);
         return;
       }

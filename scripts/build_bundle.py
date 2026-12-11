@@ -23,7 +23,7 @@ def css_text():
         parts.append(f"/* ── {f.name} ── */\n" + f.read_text().strip())
     body = "\n\n".join(parts)
     head = (
-        "/* Armatura — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.\n"
+        "/* Cherrie — 컴포넌트 스타일시트(뼈대 + 기본 스타일). src/css 에서 만든다 — 이 파일을 고치지 않는다.\n"
         "   값은 전부 tokens.css 의 변수에서 온다. 전부 @layer cherrie 안에 있어 층 밖의 제품 CSS 가 늘 이긴다.\n"
         "   제품 쪽 순서 선언 예: @layer cherrie, product; */\n"
     )
@@ -47,7 +47,7 @@ def build_js():
     for name in js_names():  # src/js 다음에 헤드리스 조각(js_sources.py)
         parts.append(f"/* ── {name} ── */\n" + js_text(name).strip())
     text = "/* @ds-bundle: " + json.dumps(header, ensure_ascii=False) + " */\n" \
-        "/* Armatura — 컴포넌트 행동. src/js 와 헤드리스 코어(src/headless·src/design·src/classic)에서 만든다 — 이 파일을 고치지 않는다. */\n" \
+        "/* Cherrie — 컴포넌트 행동. src/js 와 헤드리스 코어(src/headless·src/design·src/classic)에서 만든다 — 이 파일을 고치지 않는다. */\n" \
         + "\n\n".join(parts) + "\n"
     if re.search(r"</script|<!--", text, re.I):
         sys.exit("bundle.js 에 </script 나 <!-- 가 있다")

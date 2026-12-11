@@ -282,7 +282,7 @@ try {
       const keep = keeps.has(comp);
       const want = keep ? r.changed : r.initial;
       const bad = [];
-      // 빈 뿌리 안을 코어가 통째로 그리는 부품(쪽 번호 줄·달력 칸)은 뗀 뒤에도 그린 것이 남는다(다시 붙으면 그 위에 새로 그린다). 여기서는 값과 새 기계만 본다
+      // 예외 없이 모든 부품이 뗀 직후 원문으로 돌아와야 한다. 빈 뿌리 안을 코어가 통째로 그리는 부품(쪽 번호 줄·달력 칸)도 그린 자식을 뺀다
       if (!r.clean) bad.push('뗀 직후 부품이 만든 요소가 남음(원문과 요소 차례가 다름)');
       if (!r.fresh) bad.push('다시 붙인 뒤 새 기계가 아님');
       if (r.after !== want) bad.push(`값 ${r.after} (기대 ${want})`);

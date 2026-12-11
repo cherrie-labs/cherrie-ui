@@ -504,10 +504,15 @@ export function start(specs, opts = {}) {
   }
   if (doc.readyState === "loading" && !opts.root) doc.addEventListener("DOMContentLoaded", begin);
   else begin();
-  const instanceOf = (idOrEl) => {
+  const instancesOf = (idOrEl, name = "") => {
     const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
     const there = el && mounted.get(el);
-    return there ? there.values().next().value : null;
+    if (!there) return [];
+    if (name) {
+      const one = there.get(name);
+      return one ? [one] : [];
+    }
+    return [...there.values()];
   };
   const attach = (idOrEl) => {
     const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
@@ -519,18 +524,20 @@ export function start(specs, opts = {}) {
     });
     if (!started && mounted.has(el)) early = true;
   };
-  return { get(idOrEl) {
+  return { get(idOrEl, name) {
     attach(idOrEl);
-    const inst = instanceOf(idOrEl);
-    return inst ? inst.machine.api : null;
+    const list = instancesOf(idOrEl, name);
+    if (!list.length) return null;
+    if (list.length === 1) return list[0].machine.api;
+    return Object.assign({}, ...list.map((inst) => inst.machine.api).reverse());
   }, sync(idOrEl) {
     const el = typeof idOrEl === "string" ? doc.getElementById(idOrEl) : idOrEl;
     if (!el) return;
     mounted.forEach((there) => there.forEach((inst) => {
       if (inst.root === el || inst.root.contains(el)) reread(inst);
     }));
-  }, machine(idOrEl) {
-    const inst = instanceOf(idOrEl);
+  }, machine(idOrEl, name) {
+    const inst = instancesOf(idOrEl, name)[0];
     return inst ? inst.machine : null;
   }, stop() {
     observer.disconnect();
