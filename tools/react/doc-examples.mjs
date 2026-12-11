@@ -87,6 +87,15 @@ async function packageAlias(empty) {
     for (const [sub, target] of Object.entries(pkg.exports)) {
       if (sub === './package.json') continue;
       const file = typeof target === 'string' ? target : target.default;
+      // 패턴 진입점(./react/* → dist/react/entry/*.js)은 그 폴더의 파일마다 하나씩 잇는다
+      if (sub.includes('*')) {
+        const dir = path.join(root, path.dirname(file));
+        const tail = path.basename(file).split('*')[1];
+        for (const f of await fs.readdir(dir)) {
+          if (f.endsWith(tail) && !f.endsWith('.d.ts')) alias[`${name}${sub.slice(1).replace('*', f.slice(0, -tail.length))}`] = path.join(dir, f);
+        }
+        continue;
+      }
       alias[`${name}${sub.slice(1)}`] = /\.css$/.test(file) ? empty : path.join(root, file);
     }
   }

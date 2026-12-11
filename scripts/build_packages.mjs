@@ -18,6 +18,9 @@
 // React 진입점(react/index.js)에도 단다. 진입점이 서버 모듈이면 webpack 은 서버 구성요소가 부품 하나만 가져와도 진입점이 다시 내보내는
 // 클라이언트 모듈 전부(부품 95개)를 브라우저 묶음에 넣는다. 진입점이 클라이언트 모듈이면 쓴 이름만 담는다.
 // 그래서 이 진입점이 내보내는 것은 서버에서 모두 클라이언트 참조다. 서버에서 불러야 하는 순수 함수는 "use client" 없는 진입점(@cherrie-labs/ui/code-lines)으로 가져온다.
+// 부품별 진입점(@cherrie-labs/ui/react/<부품>)은 dist/react/entry/<부품>.js 다. 그 부품 모듈의 이름만 다시 내보내는 한 줄짜리 클라이언트 모듈이고,
+// 이름은 React 진입점(src/react/index.js)의 부품 줄에서 읽는다. 파일 이름은 부품 이름을 낱말마다 끊은 소문자·하이픈 꼴이다(DataTable → data-table).
+// 서버 구성요소 쪽이 이 경로로 가져오면 쪽마다 쓴 부품의 묶음만 받는다(진입점 하나로 가져오면 앱의 서버 쪽들이 쓴 부품을 합친 묶음을 함께 받는다).
 // esbuild 는 tools/capture 의 개발 의존이다(npm ci --prefix tools/capture). 압축판을 만드는 minify.mjs 와 같은 판을 쓴다.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +36,10 @@ export const ENTRIES = ['headless/index.js', 'react/index.js'];
 export const OUT_DIRS = ['headless', 'react', 'design'];
 /** 통째로 클라이언트 모듈인 진입점(react 를 직접 가져오지 않아도 "use client" 를 단다) */
 const CLIENT_ENTRIES = ['react/index.js'];
+/** 부품별 진입점을 두는 폴더(dist/react 기준). package.json 의 exports "./react/*" 가 가리킨다 */
+export const PART_ENTRY_DIR = 'react/entry';
+/** 부품 이름을 부품별 진입점 이름으로: 낱말마다 끊어 소문자·하이픈으로(BottomSheet → bottom-sheet, OtpInput → otp-input) */
+export const partEntryName = name => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase();
 /** 묶음에 넣지 않는 것(쓰는 쪽이 깐다) */
 const EXTERNAL = ['react', 'react-dom'];
 
@@ -102,6 +109,26 @@ function stripComments(esbuild, source) {
 /** 서버 구성요소 환경(React Server Components)이 클라이언트 모듈을 알아보는 표지. 모듈의 첫 문장이어야 한다 */
 const CLIENT = '"use client";\n';
 
+/**
+ * 부품별 진입점: { dist 기준 경로: 내용 }. React 진입점의 부품 줄(export { … } from "./<부품>.js")마다 JS 와 d.ts 를 하나씩 만든다.
+ * "use client" 모듈은 export * 를 쓸 수 없어(프레임워크가 클라이언트 참조의 이름을 미리 알아야 한다) 이름을 적어 다시 내보낸다
+ */
+export function partEntries() {
+  const index = fs.readFileSync(path.join(SRC, 'react/index.js'), 'utf8');
+  /** @type {Record<string, string>} */
+  const out = {};
+  for (const m of index.matchAll(/^export \{ ([^}]+) \} from "\.\/([A-Z]\w*)\.js";$/gm)) {
+    const [, names, file] = m;
+    const rel = `${PART_ENTRY_DIR}/${partEntryName(file)}`;
+    if (out[`${rel}.js`]) throw new Error(`부품별 진입점 이름이 겹친다: ${rel}`);
+    const line = `export { ${names} } from "../${file}.js";\n`;
+    out[`${rel}.js`] = head(`react/${file}.js`) + CLIENT + line;
+    out[`${rel}.d.ts`] = head(`react/${file}.d.ts`) + line;
+  }
+  if (!Object.keys(out).length) throw new Error('src/react/index.js 에서 부품 줄을 찾지 못했다');
+  return out;
+}
+
 /** 만들 파일 전부: { dist 기준 경로: 내용 } */
 export async function build() {
   const esbuild = loadEsbuild();
@@ -122,6 +149,10 @@ export async function build() {
       const js = posix(path.normalize(path.join(path.dirname(rel), spec)));
       if (!out[js] && fs.existsSync(path.join(SRC, js))) throw new Error(`dist/${rel} 가 값을 다시 내보내는 ${spec} 의 구현(src/${js})이 묶음에 없다`);
     }
+  }
+  for (const [rel, text] of Object.entries(partEntries())) {
+    if (out[rel]) throw new Error(`부품별 진입점 ${rel} 이 원천 모듈과 같은 자리다`);
+    out[rel] = text;
   }
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }

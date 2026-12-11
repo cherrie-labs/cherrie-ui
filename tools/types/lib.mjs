@@ -11,7 +11,8 @@ export const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "
 
 /**
  * package.json exports 에서 뽑은 공개 진입점. 타입이 있어야 하는 것(JS·부작용)만이고 ./package.json 은 뺀다.
- * @returns {{ subpath: string, specifier: string, types: string | undefined, target: string | undefined }[]}
+ * 패턴 진입점("./react/*")은 pattern 이 참이고 types·target 에 * 가 그대로 있다(partEntries 가 실제 경로로 푼다).
+ * @returns {{ subpath: string, specifier: string, types: string | undefined, target: string | undefined, pattern: boolean }[]}
  */
 export function entries() {
   return Object.entries(PKG.exports)
@@ -20,12 +21,30 @@ export function entries() {
       subpath: k,
       specifier: `${PKG.name}/${k.slice(2)}`,
       types: typeof v === "object" ? v.types : undefined,
-      target: typeof v === "object" ? v.default ?? v.import : v
+      target: typeof v === "object" ? v.default ?? v.import : v,
+      pattern: k.includes("*")
     }));
 }
 
+/**
+ * 패턴 진입점을 저장소의 파일로 푼 목록. "./react/*" → dist/react/entry/ 의 파일마다 하나.
+ * @returns {{ subpath: string, specifier: string, types: string, target: string }[]}
+ */
+export function patternEntries() {
+  return entries().filter((e) => e.pattern).flatMap((e) => {
+    const target = String(e.target);
+    const [before, after] = target.split("*");
+    const dir = path.join(ROOT, path.dirname(target));
+    const base = String(before).slice(String(before).lastIndexOf("/") + 1);
+    return fs.readdirSync(dir).filter((f) => f.startsWith(base) && f.endsWith(String(after)) && !f.endsWith(".d.ts")).sort().map((f) => {
+      const star = f.slice(base.length, f.length - String(after).length);
+      return { subpath: e.subpath.replace("*", star), specifier: `${PKG.name}/${e.subpath.slice(2).replace("*", star)}`, types: String(e.types).replace("*", star), target: target.replace("*", star) };
+    });
+  });
+}
+
 /** 진입점 가운데 값을 내보내는 것(부작용 진입점 css·tailwind.css·js 는 뺀다) */
-export const valueEntries = () => entries().filter((e) => e.types && !e.types.endsWith("side-effect.d.ts"));
+export const valueEntries = () => entries().filter((e) => !e.pattern && e.types && !e.types.endsWith("side-effect.d.ts"));
 
 /** npm pack 으로 묶음을 만들고 그 경로를 돌려준다. 이미 같은 실행에서 만들었으면 다시 쓴다 */
 export function pack() {

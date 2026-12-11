@@ -7,6 +7,7 @@
 //   2. React 18 · 19 로 @cherrie-labs/ui/react 의 Dialog 를 서버에서 그린다(renderToString). 클래스와 부위가 나온다
 //   3. 부품마다 보이는 이름(displayName · name)이 내보낸 이름과 같다. 부위마다 이름 붙은 내보내기(DialogTrigger)가 있고 점 표기(Dialog.Trigger)와 같은 값이다
 //   4. 서버 구성요소 환경: "use client" 규칙을 흉내 낸 적재 갈고리와 react-server 조건으로 @cherrie-labs/ui/react 를 가져온다. 문서 예가 쓰는 이름 붙은 내보내기가 클라이언트 참조로 온다
+//   3-2. 부품별 진입점(@cherrie-labs/ui/react/<부품>)이 부품마다 있고 진입점 하나와 같은 값을 내보낸다
 //   5. 부품 · 명세를 하나씩 가져온 앱을 esbuild 로 묶어 한도 표(bundle-budget.json)와 견준다. Dialog 묶음에 다른 부품이 딸려 오지 않는다
 //   node tools/react/test-package.mjs --update-budget   한도 표를 지금 크기 + 5% 로 다시 쓴다
 // 타입은 tools/types/check-consumer.mjs 가 본다. React 는 tools/react(19) · tools/react/r18(18)에 깐 것을 쓴다.
@@ -135,6 +136,33 @@ console.log(JSON.stringify({ n, parts, bad, unnamed }));
   }
 }
 
+// 3-2. 부품별 진입점(@cherrie-labs/ui/react/<부품>): 부품마다 하나씩 있고, 내보내는 값이 진입점 하나(@cherrie-labs/ui/react)의 것과 같다
+{
+  const r = runNode(path.join(WORK, 'react19'), 'part-entries.mjs', `
+import fs from "node:fs";
+import * as all from "@cherrie-labs/ui/react";
+const dir = "node_modules/@cherrie-labs/ui/dist/react/entry";
+const files = fs.readdirSync(dir).filter(f => f.endsWith(".js")).map(f => f.replace(/\\.js$/, "")).sort();
+const seen = new Set();
+const bad = [];
+for (const f of files) {
+  const m = await import("@cherrie-labs/ui/react/" + f);
+  for (const [k, v] of Object.entries(m)) { seen.add(k); if (all[k] !== v) bad.push(f + ": " + k); }
+  if (!fs.existsSync(dir + "/" + f + ".d.ts")) bad.push(f + ": 선언 없음");
+  if (f !== f.toLowerCase()) bad.push(f + ": 소문자·하이픈 꼴이 아니다");
+}
+const missing = Object.keys(all).filter(k => /^[A-Z]/.test(k) && k !== "CherrieRoot" && !seen.has(k));
+console.log(JSON.stringify({ n: files.length, names: seen.size, bad, missing }));
+`);
+  if (!r.ok) fail(`부품별 진입점을 가져오지 못했다:\n${r.out.split('\n').slice(0, 12).join('\n')}`);
+  else {
+    const { n, names, bad, missing } = JSON.parse(r.out);
+    if (bad.length) fail(`부품별 진입점이 진입점 하나와 다르다: ${bad.slice(0, 12).join(', ')}`);
+    else if (missing.length) fail(`부품별 진입점 어디에도 없는 이름: ${missing.slice(0, 12).join(', ')}`);
+    else console.log(`통과  부품별 진입점 ${n}개가 이름 ${names}개를 진입점 하나와 같은 값으로 내보낸다`);
+  }
+}
+
 // 4. 서버 구성요소 환경(React Server Components): "use client" 를 단 모듈은 서버에서 돌지 않고 참조로 바뀐다.
 //    그 규칙을 흉내 낸 적재 갈고리(rsc-hooks.mjs)와 react-server 조건으로 @cherrie-labs/ui/react 를 가져온다.
 //    표지가 빠진 모듈이 react 의 클라이언트 전용 API 를 쓰면 여기서 그대로 돌아 실패한다
@@ -184,8 +212,11 @@ const used = ["Dialog", "DialogTrigger", "DialogOverlay", "DialogContent", "Dial
 // 진입점도 클라이언트 모듈이다(webpack 이 서버 구성요소가 쓴 이름만 브라우저 묶음에 담는다). 서버에서 부르는 순수 함수는 "use client" 없는 진입점에서 온다
 const pure = await import("@cherrie-labs/ui/code-lines");
 const entryClient = typeof m.codeLines !== "function" && m.codeLines.$$typeof === ref;
+// 부품별 진입점도 클라이언트 모듈이고 이름 붙은 내보내기가 클라이언트 참조다
+const part = await import("@cherrie-labs/ui/react/dialog");
+const partOk = ["Dialog", "DialogTrigger", "DialogCancel"].every(k => part[k] && part[k].$$typeof === ref) && (await import("@cherrie-labs/ui/react/button")).Button.$$typeof === ref;
 const pureOk = typeof pure.codeLines === "function" && pure.codeLines({ source: "a\\nb" }).lines.length === 2 && pure.langName("js") === "JavaScript";
-console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typeof !== ref), lost: used.filter(k => !m[k] || m[k].$$typeof !== ref), dot: m.Dialog.Trigger === undefined, entryClient, pureOk }));
+console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typeof !== ref), lost: used.filter(k => !m[k] || m[k].$$typeof !== ref), dot: m.Dialog.Trigger === undefined, entryClient, pureOk, partOk }));
 `);
     try {
       return { ok: true, out: execFileSync(process.execPath, ['--conditions=react-server', '--import', './rsc-register.mjs', 'rsc.mjs'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) };
@@ -195,10 +226,11 @@ console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typ
   })();
   if (!r.ok) fail(`서버 구성요소 환경(react-server 조건)에서 @cherrie-labs/ui/react 를 가져오지 못했다:\n${r.out.split('\n').slice(0, 12).join('\n')}`);
   else {
-    const { n, real, lost, dot, entryClient, pureOk } = JSON.parse(r.out);
+    const { n, real, lost, dot, entryClient, pureOk, partOk } = JSON.parse(r.out);
     if (real.length) fail(`서버에서 그대로 돈 부품(클라이언트 참조가 아니다): ${real.join(', ')}`);
     else if (lost.length) fail(`서버 구성요소가 가져올 이름 붙은 내보내기가 없다: ${lost.join(', ')}`);
     else if (!entryClient) fail('진입점 dist/react/index.js 가 클라이언트 모듈이 아니다("use client" 가 없으면 webpack 이 서버 구성요소가 가져온 부품 하나에 부품 전부를 딸려 넣는다)');
+    else if (!partOk) fail('부품별 진입점(@cherrie-labs/ui/react/dialog · button)의 이름 붙은 내보내기가 클라이언트 참조가 아니다');
     else if (!pureOk) fail('서버에서 @cherrie-labs/ui/code-lines 의 codeLines·langName 을 부를 수 없다');
     else if (!dot) fail('시험 갈고리가 클라이언트 참조의 점 표기를 막지 않는다(서버 구성요소 환경을 흉내 내지 못했다)');
     else console.log(`통과  서버 구성요소 환경: @cherrie-labs/ui/react 를 가져오고 부품 ${n}개가 클라이언트 참조다("use client" 모듈 ${marked}개)`);
@@ -246,6 +278,23 @@ console.log(JSON.stringify({ n: names.length, real: names.filter(k => m[k].$$typ
       if (over.length) fail(`${PKG.name}/${kind} 하나만 가져온 묶음이 한도를 넘었다. 까닭을 본 뒤 node tools/react/test-package.mjs --update-budget:\n  ${over.join('\n  ')}`);
       else console.log(`통과  ${PKG.name}/${kind} 하나씩 묶은 ${names[kind].length}개가 한도 안이다(가장 큰 것: ${top})`);
     }
+  }
+
+  // 부품별 진입점으로 가져온 묶음도 같은 한도 안이다(진입점 하나로 가져온 것과 같은 모듈을 담는다)
+  {
+    const entryDir = path.join(dir, 'node_modules', PKG.name, 'dist/react/entry');
+    const over = [];
+    let count = 0;
+    for (const f of fs.readdirSync(entryDir).filter(x => x.endsWith('.js')).sort()) {
+      const n = (/from "\.\.\/(\w+)\.js"/.exec(fs.readFileSync(path.join(entryDir, f), 'utf8')) || [])[1];
+      const limit = budget.react?.[n];
+      const bytes = bundle(`${PKG.name}/react/${f.replace(/\.js$/, '')}`, n).bytes;
+      count++;
+      if (limit !== undefined && bytes > limit) over.push(`${f}: ${bytes}B > 한도 ${limit}B`);
+    }
+    if (count !== names.react.length) fail(`부품별 진입점이 ${count}개다(부품 ${names.react.length}개)`);
+    else if (over.length && !process.argv.includes('--update-budget')) fail(`부품별 진입점으로 가져온 묶음이 한도를 넘었다:\n  ${over.join('\n  ')}`);
+    else console.log(`통과  부품별 진입점 ${count}개로 하나씩 묶은 것이 한도 안이다`);
   }
 
   // Dialog 하나만 가져온 앱: 다른 부품의 디자인 클래스와 모듈이 딸려 오지 않는다(코어 명세끼리는 서로 가져올 수 있어 디자인 층으로 본다)

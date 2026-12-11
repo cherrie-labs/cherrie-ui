@@ -183,7 +183,7 @@ const api = React.useRef<ApiOf<typeof Dialog> | null>(null);
 
 ### 서버 구성요소에서 쓰기
 
-`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 진입점과 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않고, 서버 구성요소가 가져온 부품만 브라우저 묶음에 담긴다. 묶음은 앱 단위로 합쳐진다. 서버 구성요소 쪽 여럿이 서로 다른 부품을 가져오면, 그 쪽들은 가져온 부품을 모두 합친 묶음을 함께 받는다(Next.js 14 webpack, Next.js 16 webpack·Turbopack에서 같다). 쪽마다 쓰는 부품만 받게 하려면 부품을 `"use client"` 파일에서 가져와 그 파일을 서버 구성요소가 쓴다.
+`@cherrie-labs/ui/react`의 부품은 클라이언트 구성요소다. 진입점과 부품 모듈마다 첫 줄에 `"use client"`가 있어서, 서버 구성요소(React Server Components)를 쓰는 프레임워크에서 가져와도 빌드가 깨지지 않고, 서버 구성요소가 가져온 부품만 브라우저 묶음에 담긴다. 묶음은 앱 단위로 합쳐진다. 서버 구성요소 쪽 여럿이 서로 다른 부품을 가져오면, 그 쪽들은 가져온 부품을 모두 합친 묶음을 함께 받는다(Next.js 14 webpack, Next.js 16 webpack·Turbopack에서 같다). 쪽마다 쓰는 부품만 받게 하려면 부품별 경로 `@cherrie-labs/ui/react/<부품>`에서 가져온다(아래 「둘째」).
 
 `@cherrie-labs/ui/react`가 내보내는 것은 서버 구성요소 파일에서 모두 클라이언트 참조다. 그릴 수는 있지만 함수로 부를 수는 없다. 서버에서 불러야 하는 CodeBlock의 줄 나누기 함수 `codeLines`와 `langName`은 `"use client"`가 없는 진입점 `@cherrie-labs/ui/code-lines`에서 가져온다(`import { codeLines } from "@cherrie-labs/ui/code-lines"`). 클라이언트 파일에서는 어느 쪽에서 가져와도 같다.
 
@@ -220,14 +220,14 @@ export function DeleteProject({ onDelete }) {
 
 서버 구성요소는 이 파일의 `DeleteProject`를 가져다 쓴다.
 
-둘째, 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다. 이름은 부품 이름에 부위 이름을 붙인 것이고(`Dialog.Trigger` → `DialogTrigger`), 점 표기와 같은 컴포넌트다. 서버 구성요소는 함수를 prop으로 넘길 수 없으므로 `onClick` 같은 처리 함수가 필요한 자리는 첫째 길로 만든 클라이언트 구성요소를 둔다.
+둘째, 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다. 이름은 부품 이름에 부위 이름을 붙인 것이고(`Dialog.Trigger` → `DialogTrigger`), 점 표기와 같은 컴포넌트다. 가져오는 경로는 부품별 진입점 `@cherrie-labs/ui/react/<부품>`을 쓴다. `<부품>`은 부품 이름을 낱말마다 끊은 소문자·하이픈 꼴이다(`Dialog` → `dialog`, `DataTable` → `data-table`, `OtpInput` → `otp-input`). 이 경로로 가져오면 쪽마다 그 쪽이 쓴 부품만 브라우저 묶음에 담긴다. `@cherrie-labs/ui/react` 하나에서 가져와도 동작하지만, 서버 구성요소 쪽 여럿이 서로 다른 부품을 가져오면 그 쪽들이 합친 묶음을 함께 받는다. 서버 구성요소는 함수를 prop으로 넘길 수 없으므로 `onClick` 같은 처리 함수가 필요한 자리는 첫째 길로 만든 클라이언트 구성요소를 둔다.
 
 <!-- doc-example: headless-server -->
 ```jsx
 import {
   Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogHeader, DialogTitle,
   DialogCloseIcon, DialogBody, DialogFooter, DialogCancel,
-} from "@cherrie-labs/ui/react";
+} from "@cherrie-labs/ui/react/dialog";
 
 export default function Page() {
   return (

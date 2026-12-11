@@ -541,7 +541,18 @@ INTRO = ("코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 �
 # 서버 구성요소에서 쓰는 법. 예 바로 앞에 둔다(규칙의 원문은 docs/headless.md 「서버 구성요소에서 쓰기」)
 SERVER = ("서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 이 코드를 첫 줄에 `\"use client\"`를 적은 파일에 둔다. "
           "서버 구성요소 파일에서는 `{dot}` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. "
-          "서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`<{dot}>` → `<{named}>`). 두 꼴의 예는 {headless} 「서버 구성요소에서 쓰기」에 있다.")
+          "서버 구성요소 파일에서 바로 쓰려면 부품별 경로 `{path}`에서 부위를 이름 붙은 내보내기로 가져온다(`<{dot}>` → `<{named}>`). 두 꼴의 예는 {headless} 「서버 구성요소에서 쓰기」에 있다.")
+
+
+def entry_paths():
+    """부품·부위 이름 → 부품별 진입점 경로(@cherrie-labs/ui/react/<부품>). React 진입점(src/react/index.js)의 부품 줄에서 읽는다.
+    파일 이름을 낱말마다 끊어 소문자·하이픈으로 바꾼다(scripts/build_packages.mjs 의 partEntryName 과 같은 규칙)"""
+    out = {}
+    for names, file in re.findall(r'^export \{ ([^}]+) \} from "\./([A-Z]\w*)\.js";$', (DTS.parent / "index.js").read_text(encoding="utf-8"), re.M):
+        slug = re.sub(r"([A-Z])([A-Z][a-z])", r"\1-\2", re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", file)).lower()
+        for name in names.split(","):
+            out[name.strip()] = f"{PACKAGE}/{slug}"
+    return out
 
 
 def server_note(items, headless):
@@ -549,7 +560,8 @@ def server_note(items, headless):
     for item in items:
         for row in item["parts"]:
             if "." in row["name"]:
-                return SERVER.format(dot=row["name"], named=row["name"].replace(".", ""), headless=headless)
+                named = row["name"].replace(".", "")
+                return SERVER.format(dot=row["name"], named=named, headless=headless, path=entry_paths().get(named, PACKAGE))
     return ""
 STATIC_NOTE = "행동이 없는 부품이라 공급자가 없다. 부위는 모두 그 태그의 네이티브 prop을 받고, `as`로 태그를 바꾼다."
 

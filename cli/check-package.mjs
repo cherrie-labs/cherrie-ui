@@ -26,6 +26,13 @@ export function check({ strict }) {
   const missing = [];
   const pending = [];
   const consider = (rel, what) => {
+    // 패턴 진입점("./react/*" → dist/react/entry/*.js): 그 폴더에 맞는 파일이 하나라도 있어야 한다
+    if (rel.includes("*")) {
+      const [dir, tail] = [path.dirname(rel), path.basename(rel).split("*")[1]];
+      const any = exists(dir) && fs.readdirSync(path.join(PACKAGE_ROOT, dir)).some((f) => f.endsWith(tail));
+      if (!any) missing.push(`${what}: ${rel}(맞는 파일이 없다)`);
+      return;
+    }
     if (exists(rel)) return;
     (!strict && isPending(rel) ? pending : missing).push(`${what}: ${rel}`);
   };

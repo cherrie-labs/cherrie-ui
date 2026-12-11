@@ -7,7 +7,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { HERE, ROOT, PKG, entries, pack } from "./lib.mjs";
+import { HERE, ROOT, PKG, entries, patternEntries, pack } from "./lib.mjs";
 
 const bin = (name) => path.join(HERE, "node_modules", ".bin", name);
 const errors = [];
@@ -21,7 +21,12 @@ for (const e of entries()) {
   }
   const cond = PKG.exports[e.subpath];
   if (Object.keys(cond)[0] !== "types") errors.push(`${e.subpath}: types 조건이 맨 앞이 아니다(TypeScript 는 먼저 맞는 조건을 쓴다)`);
-  if (!fs.existsSync(path.join(ROOT, e.types))) errors.push(`${e.subpath}: types 파일 ${e.types} 이 없다`);
+  if (e.pattern) {
+    // 패턴 진입점: 푼 파일마다 JS 와 선언이 짝으로 있어야 한다
+    const found = patternEntries().filter((p) => p.subpath.startsWith(e.subpath.split("*")[0]));
+    if (!found.length) errors.push(`${e.subpath}: 패턴에 맞는 파일이 없다`);
+    for (const p of found) if (!fs.existsSync(path.join(ROOT, p.types))) errors.push(`${p.subpath}: types 파일 ${p.types} 이 없다`);
+  } else if (!fs.existsSync(path.join(ROOT, e.types))) errors.push(`${e.subpath}: types 파일 ${e.types} 이 없다`);
   const legacy = tv[e.subpath.slice(2)];
   if (!legacy || legacy.length !== 1 || legacy[0] !== e.types) {
     errors.push(`${e.subpath}: typesVersions["*"]["${e.subpath.slice(2)}"] 가 [${JSON.stringify(e.types)}] 가 아니다(node10 해석이 다른 파일을 읽는다)`);
