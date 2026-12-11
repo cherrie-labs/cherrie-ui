@@ -436,29 +436,39 @@ export function createInstance(spec, { idBase, props, decorate, shared, changePr
       return;
     }
     const byKey = hints.get(part) || /* @__PURE__ */ new Map();
-    byKey.set(key, hintItem(ps, key, src));
+    const item = hintItem(ps, key, src);
+    const changed = !byKey.has(key) || JSON.stringify(byKey.get(key)) !== JSON.stringify(item);
+    byKey.set(key, item);
+    if (changed && byKey.size >= (scanned.get(part) || []).length) hintRev++;
     hints.set(part, byKey);
   }
   function hintItem(ps, key, src) {
     return { key, ...Object.fromEntries(Object.entries(ps.read || {}).map(([field, rs]) => [field, readFromSource(rs, src)])) };
   }
   let scanned = /* @__PURE__ */ new Map();
+  let scannedSig = "";
+  let hintRev = 0;
   function scan(found) {
     if (inst.started) return;
     scanned = new Map(Object.entries(found).filter(([part]) => parts[part] && parts[part].many && parts[part].ahead).map(([part, list]) => [part, list.map((src, i) => hintItem(parts[part], `ahead:${i}`, src))]));
+    const sig = JSON.stringify([...scanned]);
+    if (sig !== scannedSig) {
+      scannedSig = sig;
+      hintRev++;
+    }
   }
   function view() {
     if (inst.started || inst.dead) return inst.machine;
-    const items = {};
-    hints.forEach((byKey, part) => {
-      items[part] = [...byKey.values()];
-    });
-    scanned.forEach((list, part) => {
-      if ((items[part] || []).length < list.length) items[part] = list;
-    });
     const options = readOptions(false);
-    const sig = JSON.stringify([items, options]);
+    const sig = `${hintRev}:${JSON.stringify(options)}`;
     if (!inst.preview || sig !== inst.previewSig) {
+      const items = {};
+      hints.forEach((byKey, part) => {
+        items[part] = [...byKey.values()];
+      });
+      scanned.forEach((list, part) => {
+        if ((items[part] || []).length < list.length) items[part] = list;
+      });
       const pm = spec.create({ name: spec.name, options, ids: ids(), items: {}, label: inst.lastLabel, idBase, shared });
       Object.entries(spec.controls || {}).forEach(([k, c]) => {
         const first = inst.props[k] !== void 0 ? inst.props[k] : inst.props[`default${pascal(k)}`];

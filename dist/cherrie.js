@@ -18102,7 +18102,8 @@ window.Cherrie = Cherrie;
         case "set-value": {
           const next = setValue(s, e.value, fx, !!e.quiet);
           const asked = e.asked ? normalizeList(e.value) : null;
-          return sameValue(next.asked || null, asked) ? next : { ...next, asked };
+          const early = asked && asked.length && !s.options.length ? asked : null;
+          return sameValue(next.asked || null, asked) && sameValue(next.early || null, early) ? next : { ...next, asked, early };
         }
         case "set-options": {
           const next = { ...s, options: (
@@ -18120,9 +18121,9 @@ window.Cherrie = Cherrie;
           const mark = markOf(list);
           let next = { ...s, options: list, marked: mark };
           if (mark !== s.marked) next = { ...next, picked: list.filter((x) => x.selected) };
-          if (!s.options.length && s.asked && s.asked.length && !next.picked.length) {
-            const first = s.asked.map((v) => list.find((x) => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
-            next = { ...next, picked: (
+          if (s.early && list.length) {
+            const first = s.early.map((v) => list.find((x) => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
+            next = { ...next, early: null, picked: next.picked.length ? next.picked : (
               /** @type {Option[]} */
               first
             ) };
