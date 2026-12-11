@@ -113,6 +113,7 @@
 
 ### 그 밖에
 
+- README·`USING.md`·문서 사이트에서 0.1에서 옮기는 절과 판 번호 꼴 설명을 뺐다. `cherrie migrate`와 `update --from-armatura`는 그대로 있고 `cherrie --help`에 남는다. 설치 안내에 npm·pnpm·yarn·bun의 설치 명령과 CLI 실행 명령(`npx`·`pnpm dlx`·`yarn dlx`·`bunx`) 표를 더했다.
 - **스크립트 묶음의 구조.** `cherrie.js`·`cherrie.min.js`와 부품별 `parts/js/`는 옛 행동 스크립트(`src/js`의 부품별 파일 57개) 대신 세 층으로 만든다. 헤드리스 코어(`src/headless`), 바닐라 연결 층과 디자인 층 꾸밈(`src/classic/runtime.js`·`src/design`)을 `scripts/build_classic.mjs`(esbuild)가 코어 모듈마다 조각 하나(`h-<모듈>.js`)로 묶는다. 조각은 67개다. 코어 조각 65개에 실행 조각(`h-runtime.js`, 연결 층과 DOM 효과와 디자인 꾸밈)과 시작 조각(`h-start.js`)이 더해진다. `src/js`에는 디자인 층 스크립트 11개(전역 `Cherrie`, 아이콘, 서식, 그리기 여덟 개)만 남아 조각 앞에 실린다.
 - **스크립트 태그 한 줄.** 조각끼리는 전역 `Cherrie`의 등록부로 서로를 읽고, 문서가 준비되면(`DOMContentLoaded`) 스스로 시작한다. 제품이 시작 코드를 따로 쓸 필요가 없다.
 - **묶음 주소의 차례.** JS는 디자인 층 스크립트 다음에 실행 조각, 코어 조각(의존이 먼저), 시작 조각 순이다. `install.sh`·CLI의 원본 모드(`--min` 없이)도 조각은 압축판을 받는다. 조각은 코어에서 만든 파일이라 `src/js`에 원본이 없기 때문이다.

@@ -89,8 +89,6 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 
 넷째 칸은 헤드리스 코어가 그 `data-*`를 실제로 적는 부품이다. Checkbox·Radio·Button처럼 스크립트가 없는 부품에는 `data-*` 상태가 없으니 `:checked`·`:disabled`·`aria-*`로 읽는다.
 
-0.1의 상태 속성 이름은 0.2에서 이 표의 이름으로 바뀌었다. 옮기는 법은 [쓰는 법](https://cherrie-labs.github.io/cherrie-ui/examples/sample-site/system/agents/getting-started.md)의 「0.1에서 옮기기」에 있다.
-
 ## 사건과 명령형 API
 
 부품은 `cherrie-<이름>:<사건>` 꼴의 사건을 뿌리 요소에서 올린다. 사건은 위로 전파되므로 문서에서 한 번에 들을 수 있다. 부품마다 내는 사건과 `detail`의 꼴은 그 부품 문서의 「행동」에 있다.

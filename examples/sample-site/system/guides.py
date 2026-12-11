@@ -252,9 +252,9 @@ def walk_text(bl):
 # 두 절은 번호 대신 고정 id 를 써서, 전부터 있던 절의 id(u-1 먼저 읽을 것 · u-2 절차 · u-3 아티팩트에서 · u-4 하지 말 것)가 그대로다
 USING_PASTE = "AI 도구에 붙여 넣기"
 USING_CHECK = "내 코드가 규칙을 지키나"
-# 0.2 에서 더한 네 절도 고정 id 다(Tailwind·TypeScript·옮기기·판)
+# 0.2 에서 더한 절도 고정 id 다(Tailwind·TypeScript·판)
 USING_FIXED_IDS = {USING_PASTE: "u-paste", USING_CHECK: "u-check", "Tailwind와 함께 쓰기": "u-tailwind", "TypeScript": "u-typescript",
-                   "0.1에서 옮기기": "u-migrate", "판": "u-version"}
+                   "판": "u-version"}
 EXTEND = "변형하고 확장하는 법"
 
 
