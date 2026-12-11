@@ -769,6 +769,76 @@ try {
     const st = await page.evaluate(() => document.getElementById('cstc').getAttribute('data-step'));
     check(st === '2', `앱이 aria-current="step" 을 옮기면 Stepper 가 따른다(data-step ${st})`);
     nav();
+    // 문서 예 그대로의 Tabs(id·aria-controls 없음): 순번·value 로 짝짓고 id 를 지어 잇는다. 서버 그리기 뒤 수화에서도 같다
+    {
+      /** 탭 목록과 패널의 상태: 고름, 잇기(aria-controls 가 가리키는 패널이 있고 그 패널의 aria-labelledby 가 고른 탭인가), 보이는 패널의 글 */
+      const tabsOf = root => page.evaluate(r => {
+        const el = document.getElementById(r);
+        const tabs = [...el.querySelectorAll('[role="tab"]')], panels = [...el.querySelectorAll('[role="tabpanel"]')];
+        const shown = panels.filter(p => !p.hidden);
+        const sel = tabs.find(t => t.getAttribute('aria-selected') === 'true');
+        return {
+          sel: tabs.map(t => t.getAttribute('aria-selected')).join(),
+          linked: tabs.every(t => t.id && document.getElementById(t.getAttribute('aria-controls') || '') && document.getElementById(t.getAttribute('aria-controls')).getAttribute('role') === 'tabpanel'),
+          shown: shown.map(p => p.textContent).join(),
+          labelled: shown.length === 1 && !!sel && shown[0].getAttribute('aria-labelledby') === sel.id && sel.getAttribute('aria-controls') === shown[0].id,
+          ids: [...tabs, ...panels].map(x => x.id)
+        };
+      }, root);
+      const clickTab = (root, i) => page.evaluate(([r, n]) => document.getElementById(r).querySelectorAll('[role="tab"]')[n].click(), [root, i]);
+      await nav();
+      let b = await tabsOf('bt-bare');
+      check(b.sel === 'true,false' && b.shown === '개요 내용' && b.linked && b.labelled, `id 없는 Tabs: 첫 탭이 골라지고 첫 패널만 보이고 id 가 이어진다(${JSON.stringify(b)})`);
+      check(new Set(b.ids).size === 4 && b.ids.every(x => /^cherrie-bt-/.test(x)), `id 없는 Tabs: 지은 id 가 서로 다르고 공급자 id 로 시작한다(${b.ids})`);
+      await clickTab('bt-bare', 1); await w(150);
+      b = await tabsOf('bt-bare');
+      n = await nav();
+      check(b.sel === 'false,true' && b.shown === '작업 내용' && b.labelled, `id 없는 Tabs: 둘째 탭을 누르면 둘째 패널만 보인다(${JSON.stringify(b)})`);
+      check(n.length === 1 && n[0] === `bt-bare:${b.ids[1]}`, `id 없는 Tabs: onValueChange 가 고른 탭의 id 로 한 번 온다(${n})`);
+      let vt = await tabsOf('bt-val');
+      check(vt.sel === 'false,true' && vt.shown === '작업 내용' && vt.linked && vt.labelled, `value Tabs: defaultValue="tasks" 로 둘째 탭과 그 값의 패널이 보인다(${JSON.stringify(vt)})`);
+      await clickTab('bt-val', 0); await w(150);
+      vt = await tabsOf('bt-val');
+      n = await nav();
+      check(vt.sel === 'true,false' && vt.shown === '개요 내용' && n.join() === 'bt-val:overview', `value Tabs: 누르면 그 값의 패널이 보이고 onValueChange 가 값으로 온다(${JSON.stringify(vt)} ${n})`);
+      await clickTab('bt-ctl', 1); await w(150);
+      let ct = await tabsOf('bt-ctl');
+      n = await nav();
+      check(ct.sel === 'false,true' && ct.shown === '작업 내용' && n.join() === 'bt-ctl:tasks', `제어 value Tabs: 요청을 받은 부모가 값을 바꾸면 고른다(${JSON.stringify(ct)} ${n})`);
+      await page.evaluate(() => window.T.setBareValue('overview')); await w(150);
+      ct = await tabsOf('bt-ctl');
+      check(ct.sel === 'true,false' && ct.shown === '개요 내용' && (await nav()).length === 0, `제어 value Tabs: 부모가 값을 바꾸면 따르고 되울리지 않는다(${JSON.stringify(ct)})`);
+      // 서버 그리기: 패널의 보임·숨김과 id 가 첫 HTML 부터 맞고, 수화 뒤 id 가 그대로다
+      for (const name of ['bt-ssr', 'bt-ssr-strict']) {
+        const html = await page.evaluate(k => window.T.ssr[k], name);
+        const panels = [...html.matchAll(/<div[^>]*role="tabpanel"[^>]*>([^<]*)/g)].map(m => `${/ hidden=""/.test(m[0]) ? 'h' : 'v'}:${m[1]}`);
+        check(panels.join() === 'v:개요 내용,h:작업 내용,v:작업 내용,h:개요 내용', `${name}: 서버 그리기 HTML 에서 고른 탭의 패널만 보인다(${panels})`);
+        const ssrIds = [...html.matchAll(/\sid="(cherrie-[^"]+)"/g)].map(m => m[1]);
+        const live = [...(await tabsOf(`${name}-bare`)).ids, ...(await tabsOf(`${name}-val`)).ids];
+        check(ssrIds.length > 0 && ssrIds.every(x => live.includes(x)), `${name}: 서버가 그린 id 가 수화 뒤에도 그대로다(${ssrIds} / ${live})`);
+        const hb = await tabsOf(`${name}-bare`), hv = await tabsOf(`${name}-val`);
+        check(hb.linked && hb.labelled && hb.shown === '개요 내용' && hv.linked && hv.labelled && hv.shown === '작업 내용', `${name}: 수화 뒤 탭과 패널이 이어져 있다(${JSON.stringify(hb)} ${JSON.stringify(hv)})`);
+        await clickTab(`${name}-bare`, 1); await w(150);
+        check((await tabsOf(`${name}-bare`)).shown === '작업 내용', `${name}: 수화 뒤 누르면 패널이 바뀐다`);
+      }
+      const herr = await page.evaluate(() => window.T.hydrateErrors);
+      check(herr.length === 0, `id 없는 Tabs 의 수화 불일치가 없다(${herr})`);
+      await nav();
+    }
+    // 짝 문서 뼈대 그대로의 HoverCard·Sidebar(role·id·aria-controls 없음)
+    {
+      const card = await page.evaluate(() => { const c = document.querySelector('#bl-hover > [popover]'); return c ? c.getAttribute('role') : null; });
+      check(card === 'dialog', `role 을 주지 않은 HoverCard 가 그려지고 카드에 role=dialog 가 있다(${card})`);
+      const subs = () => page.evaluate(() => [...document.querySelectorAll('#bl-side button')].map(t => {
+        const sub = document.getElementById(t.getAttribute('aria-controls') || '');
+        return `${t.getAttribute('aria-expanded')}/${sub ? (sub.hidden ? 'h' : 'v') : 'none'}`;
+      }).join(' '));
+      check(await subs() === 'false/h false/h', `id 없는 Sidebar: 단추마다 제 하위 목록을 가리키고 처음에는 접혀 있다(${await subs()})`);
+      await page.evaluate(() => document.querySelectorAll('#bl-side button')[1].click()); await w(150);
+      check(await subs() === 'false/h true/v', `id 없는 Sidebar: 둘째 단추는 둘째 목록만 편다(${await subs()})`);
+      const bl = (await T()).log.filter(l => /UNCAUGHT BareLinks/.test(l));
+      check(bl.length === 0, `뼈대 그대로의 HoverCard·Sidebar 에 끝없는 다시 그리기가 없다(${bl})`);
+    }
     // 분할 Tabs: 공급자에 variant 없이 Tabs.Root 의 variant 만으로 분할로 동작한다(표시줄이 고른 탭 끝에서 끝까지)
     {
       const { page: tp, errors: terr } = await open(`/components/Tabs/react.html${q}`, { ready: 'html[data-react-ready]' });

@@ -369,3 +369,86 @@ function TimerProp() {
     </CherrieRoot>
   );
 }
+
+// 문서 예 그대로의 Tabs: 탭·패널에 id·aria-controls 를 주지 않는다. 순번으로 짝짓는 것, value 로 짝짓는 것, 서버 그리기 뒤 수화(StrictMode 포함)
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server.browser';
+function BareTabs({ id }) {
+  return (
+    <Tabs onValueChange={v => N(`${id}:${v}`)}>
+      <Tabs.Root id={id}>
+        <Tabs.List>
+          <Tabs.Tab>개요</Tabs.Tab>
+          <Tabs.Tab>작업</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel>개요 내용</Tabs.Panel>
+        <Tabs.Panel>작업 내용</Tabs.Panel>
+      </Tabs.Root>
+    </Tabs>
+  );
+}
+function ValueTabs({ id, ...props }) {
+  return (
+    <Tabs onValueChange={v => N(`${id}:${v}`)} {...props}>
+      <Tabs.Root id={id}>
+        <Tabs.List>
+          <Tabs.Tab value="overview">개요</Tabs.Tab>
+          <Tabs.Tab value="tasks">작업</Tabs.Tab>
+        </Tabs.List>
+        {/* 패널 차례가 탭과 달라도 값으로 짝짓는다 */}
+        <Tabs.Panel value="tasks">작업 내용</Tabs.Panel>
+        <Tabs.Panel value="overview">개요 내용</Tabs.Panel>
+      </Tabs.Root>
+    </Tabs>
+  );
+}
+function ValueTabsControlled() {
+  const [v, setV] = React.useState('overview');
+  window.T.setBareValue = setV;
+  return <ValueTabs id="bt-ctl" value={v} onValueChange={x => { N(`bt-ctl:${x}`); setV(x); }} />;
+}
+{
+  const host = document.createElement('section');
+  host.id = 'scene-BareTabs';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT BareTabs: ${String(e && e.message).slice(0, 160)}`) }).render(
+    <CherrieRoot idPrefix="bt"><BareTabs id="bt-bare" /><ValueTabs id="bt-val" defaultValue="tasks" /><ValueTabsControlled /></CherrieRoot>
+  );
+  // 서버가 그린 HTML 을 수화한다. 수화 불일치는 onRecoverableError 와 콘솔 오류로 드러난다
+  window.T.ssr = {};
+  window.T.hydrateErrors = [];
+  for (const [name, strict] of [['bt-ssr', false], ['bt-ssr-strict', true]]) {
+    const inner = <CherrieRoot idPrefix={name}><BareTabs id={`${name}-bare`} /><ValueTabs id={`${name}-val`} defaultValue="tasks" /></CherrieRoot>;
+    const tree = strict ? <React.StrictMode>{inner}</React.StrictMode> : inner;
+    const h = document.createElement('section');
+    h.id = `scene-${name}`;
+    // 브라우저 안에서 서버 그리기를 하므로 연결 층이 레이아웃 효과를 고른다(window 가 있다). React 18 이 그것을 경고하는데 이 장면의 사정이라 거른다
+    const orig = console.error;
+    console.error = (...a) => { if (!/useLayoutEffect does nothing on the server/.test(String(a[0]))) orig(...a); };
+    try { h.innerHTML = renderToString(tree); } finally { console.error = orig; }
+    window.T.ssr[name] = h.innerHTML;
+    document.body.append(h);
+    hydrateRoot(h, tree, { onRecoverableError: e => window.T.hydrateErrors.push(`${name}: ${String(e && e.message).slice(0, 200)}`) });
+  }
+}
+
+// 짝 문서 뼈대 그대로(손으로 준 role·id·aria-controls 없음): HoverCard 가 끝없이 다시 그리지 않고, Sidebar 의 단추가 제 하위 목록만 편다
+import { HoverCard } from '../../../src/react/index.js';
+{
+  const host = document.createElement('section');
+  host.id = 'scene-BareLinks';
+  document.body.append(host);
+  createRoot(host, { onUncaughtError: e => L(`UNCAUGHT BareLinks: ${String(e && e.message).slice(0, 160)}`) }).render(
+    <CherrieRoot>
+      <HoverCard><HoverCard.Anchor id="bl-hover"><HoverCard.Trigger href="#bl">사람</HoverCard.Trigger><HoverCard.Content><HoverCard.Body>카드</HoverCard.Body></HoverCard.Content></HoverCard.Anchor></HoverCard>
+      <Sidebar>
+        <Sidebar.Root id="bl-side" aria-label="하위 목록 둘">
+          <Sidebar.Group><Sidebar.List>
+            <li><Sidebar.Trigger>프로젝트</Sidebar.Trigger><Sidebar.Sub><li><Sidebar.SubItem href="#bl-1">하나</Sidebar.SubItem></li></Sidebar.Sub></li>
+            <li><Sidebar.Trigger>설정</Sidebar.Trigger><Sidebar.Sub><li><Sidebar.SubItem href="#bl-2">둘</Sidebar.SubItem></li></Sidebar.Sub></li>
+          </Sidebar.List></Sidebar.Group>
+        </Sidebar.Root>
+      </Sidebar>
+    </CherrieRoot>
+  );
+}

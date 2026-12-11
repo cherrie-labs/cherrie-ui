@@ -188,7 +188,9 @@ export function createHoverCard(init) {
         }, {}, anchor.anchorStyle);
       case "card":
         return bundle({
-          role: s.role ? undefined : "dialog",
+          // 작성자가 다른 역할을 주지 않았으면 dialog 다. 코어가 적은 dialog 를 연결 층이 문서에서 다시 읽어 와도 계속 낸다
+          // (요소를 그리는 연결 층은 코어가 내지 않은 속성을 지운다. 내다 말다 하면 읽기와 그리기가 끝없이 되풀이된다)
+          role: s.role && s.role !== "dialog" ? undefined : "dialog",
           popover: s.popover,
           hidden: false,
           "data-open": flag(s.open)

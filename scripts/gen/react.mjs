@@ -16,7 +16,7 @@ const q = s => JSON.stringify(s);
 /** @param {import('./model.mjs').PartModel} p */
 function partCode(m, p) {
   const fn = `${m.component}${p.Name}`;
-  const variantProps = p.variants.map(v => v.prop);
+  const variantProps = [...p.variants.map(v => v.prop), ...(p.propAttrs || []).map(a => a.prop)];
   // 디자인만의 부위는 태그를 직접 그리므로 as 를 여기서 받는다(헤드리스 부위는 연결 층이 받는다)
   const destructure = [...(p.kind === 'design' ? ['as'] : []), 'className', 'children', ...variantProps].join(', ');
   const classArgs = [
@@ -35,7 +35,7 @@ function partCode(m, p) {
     Object.keys(bound).length ? `...(as ? {} : { ${Object.entries(bound).map(([k, v]) => `${q(k)}: ${q(v)}`).join(', ')} }), ` : '',
     Object.entries(always).map(([k, v]) => `${q(k)}: ${q(v)}, `).join(''),
     // 코어 옵션을 읽는 속성(variant → data-variant). 작성자가 그 속성을 직접 주면 그쪽이 이긴다
-    (p.optionAttrs || []).map(o => `${q(o.attr)}: ${o.prop}, `).join('')
+    [...(p.optionAttrs || []), ...(p.propAttrs || [])].map(o => `${q(o.attr)}: ${o.prop}, `).join('')
   ].join('');
   // 헤드리스 부위 컴포넌트는 as 에 따라 prop 이 바뀌는 꼴이다(types.d.ts 의 PartComponent). 여기서는 대응표의 기본 prop(HTML 속성 글자)과
   // 작성자 prop 을 그대로 넘기므로 prop 을 가리지 않는 꼴(React.ElementType)로 부른다. 없는 부위(H.Nope)는 그 앞에서 타입 오류다.
@@ -57,7 +57,7 @@ function partCode(m, p) {
     body = `h(React.Fragment, null, ${[...p.before.map(gen), body, ...p.after.map(gen)].join(', ')})`;
   }
   const doc = [p.kind === 'design' ? `디자인만의 부위(${p.tag})` : `헤드리스 부위 ${p.name}`, p.note].filter(Boolean).join('. ');
-  const fields = p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`);
+  const fields = [...p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`), ...(p.propAttrs || []).map(a => `${a.prop}?: string | undefined`)];
   return `/** ${doc} */\nconst ${fn} = forwardPart(${renderDoc(fields, 'unknown')}function ${fn}({ ${destructure}, ...props }, ref) {\n  return ${body};\n});\n${fn}.displayName = ${q(`${m.component}.${p.Name}`)};\n`;
 }
 
@@ -206,7 +206,7 @@ ${designExportLines(models)}${unpub}`;
 function headlessDts(m) {
   // 부위의 타입은 코어 없는 부품과 같은 꼴(StaticPart)이다: 기본 태그의 속성 + 변형 prop, as 로 고른 태그·컴포넌트의 prop 과 ref.
   // ref 는 부위 태그의 요소다(Dialog.Overlay → HTMLDialogElement). 변형 이름이 네이티브 속성과 겹치면(select 의 size) 변형이 이긴다
-  const partType = p => `StaticPart<${q(p.tag)}, { ${p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`).join('; ')} }>`;
+  const partType = p => `StaticPart<${q(p.tag)}, { ${[...p.variants.map(v => `${v.prop}?: ${variantType(v)} | undefined`), ...(p.propAttrs || []).map(a => `${a.prop}?: string | undefined`)].join('; ')} }>`;
   const parts = m.parts.filter(p => p.kind !== 'vnode' && !p.generated).map(p => `  ${p.Name}: ${partType(p)};`).join('\n');
   const S = specType(m);
   return `export declare const ${m.component}: ((props: ProviderProps<SpecApi<${S}>, SpecEvents<${S}>> & { ${ownProps(m)} }) => React.ReactElement) & {\n${parts}\n  useApi(): SpecApi<${S}> | null;\n  Headless: HeadlessOf<${S}>;\n};`;
