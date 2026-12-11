@@ -16,6 +16,8 @@ Cherrie 상징은 둥근 네모 조각 셋을 2×2 격자에 놓은 체리다. �
 | `png/apple-touch-icon.png` | 홈 화면 아이콘 180px. 흰 바탕에 상징 144px |
 | `png/mark-512.png`·`png/mark-512-white.png`·`png/mark-dark-512.png` | 문서·발표 자료. 투명 바탕, 흰 바탕, 어두운 바탕용(잎 #F7F8FA) |
 
+`../cherrie-hero.svg`는 루트 README의 대표 그림이다. 1200×400에 체리 상징을 가운데 두고, 왼쪽에 선만 있는 부품 견본, 오른쪽에 색이 칠해진 부품 견본을 놓았다. 색은 상징과 같은 먹색·체리색 두 단계와 옅은 분홍이다. README에서만 쓰고 npm 패키지 `files`에는 넣지 않는다.
+
 PNG는 SVG에서 굽는다. SVG를 고치면 `node tools/capture/brand-png.mjs`를 다시 돌려 함께 커밋한다.
 
 `<head>`에 넣는 파비콘 세 줄이다. PNG 대체를 먼저, SVG를 뒤에 둔다. 그래야 SVG를 읽는 브라우저가 SVG를 고른다.
