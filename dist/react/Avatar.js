@@ -19,3 +19,4 @@ const AvatarGroup = forwardPart(function AvatarGroup2({ as, className, children,
 });
 AvatarGroup.displayName = "Avatar.Group";
 export const Avatar = Object.assign(AvatarRoot, { Status: AvatarStatus, Group: AvatarGroup });
+export { AvatarStatus, AvatarGroup };

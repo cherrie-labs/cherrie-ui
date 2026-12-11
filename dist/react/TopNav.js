@@ -40,3 +40,4 @@ TopNavActions.displayName = "TopNav.Actions";
 export const TopNav = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "TopNav", Root: TopNavRoot, Scroller: TopNavScroller, Inner: TopNavInner, Brand: TopNavBrand, Links: TopNavLinks, Link: TopNavLink, Actions: TopNavActions, useApi: H.useApi, Headless: H });
+export { TopNavRoot, TopNavScroller, TopNavInner, TopNavBrand, TopNavLinks, TopNavLink, TopNavActions };

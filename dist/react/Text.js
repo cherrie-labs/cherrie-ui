@@ -14,3 +14,4 @@ const TextStyle = forwardPart(function TextStyle2({ as, className, children, ton
 });
 TextStyle.displayName = "Text.Style";
 export const Text = Object.assign(TextRoot, { Style: TextStyle });
+export { TextStyle };

@@ -41,3 +41,4 @@ SelectLabel.displayName = "Select.Label";
 export const Select = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Select", Root: SelectRoot, Source: SelectSource, Option: SelectOption, Label: SelectLabel, useApi: H.useApi, Headless: H });
+export { SelectRoot, SelectSource, SelectOption, SelectLabel };

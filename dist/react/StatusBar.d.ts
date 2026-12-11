@@ -11,3 +11,15 @@ export declare const StatusBar: StaticPart<"div", { size?: "lg" | undefined }> &
   Field: StaticPart<"div", {  }>;
   FieldValue: StaticPart<"span", {  }>;
 };
+/** `<StatusBar.Segment>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatusBarSegment: (typeof StatusBar)["Segment"];
+/** `<StatusBar.Legend>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatusBarLegend: (typeof StatusBar)["Legend"];
+/** `<StatusBar.Key>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatusBarKey: (typeof StatusBar)["Key"];
+/** `<StatusBar.Count>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatusBarCount: (typeof StatusBar)["Count"];
+/** `<StatusBar.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatusBarField: (typeof StatusBar)["Field"];
+/** `<StatusBar.FieldValue>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StatusBarFieldValue: (typeof StatusBar)["FieldValue"];

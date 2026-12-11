@@ -10,3 +10,15 @@ export declare const Checkbox: StaticPart<"label", {  }> & {
   Text: StaticPart<"span", {  }>;
   Description: StaticPart<"span", {  }>;
 };
+/** `<Checkbox.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CheckboxInput: (typeof Checkbox)["Input"];
+/** `<Checkbox.Box>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CheckboxBox: (typeof Checkbox)["Box"];
+/** `<Checkbox.Tick>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CheckboxTick: (typeof Checkbox)["Tick"];
+/** `<Checkbox.Dash>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CheckboxDash: (typeof Checkbox)["Dash"];
+/** `<Checkbox.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CheckboxText: (typeof Checkbox)["Text"];
+/** `<Checkbox.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CheckboxDescription: (typeof Checkbox)["Description"];

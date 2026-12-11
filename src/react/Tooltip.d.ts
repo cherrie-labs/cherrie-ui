@@ -12,3 +12,9 @@ export declare const Tooltip: ((props: ProviderProps<SpecApi<TooltipSpec>, SpecE
   useApi(): SpecApi<TooltipSpec> | null;
   Headless: HeadlessOf<TooltipSpec>;
 };
+/** `<Tooltip.Anchor>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TooltipAnchor: (typeof Tooltip)["Anchor"];
+/** `<Tooltip.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TooltipTrigger: (typeof Tooltip)["Trigger"];
+/** `<Tooltip.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TooltipContent: (typeof Tooltip)["Content"];

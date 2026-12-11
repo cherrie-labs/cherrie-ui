@@ -49,3 +49,4 @@ const TextFieldWrapEnd = forwardPart(function TextFieldWrapEnd2({ as, className,
 });
 TextFieldWrapEnd.displayName = "TextField.WrapEnd";
 export const TextField = Object.assign(TextFieldRoot, { Field: TextFieldField, Label: TextFieldLabel, Optional: TextFieldOptional, Help: TextFieldHelp, Error: TextFieldError, Count: TextFieldCount, Wrap: TextFieldWrap, WrapEnd: TextFieldWrapEnd });
+export { TextFieldField, TextFieldLabel, TextFieldOptional, TextFieldHelp, TextFieldError, TextFieldCount, TextFieldWrap, TextFieldWrapEnd };

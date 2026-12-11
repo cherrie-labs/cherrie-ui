@@ -56,3 +56,4 @@ TagInputOption.displayName = "TagInput.Option";
 export const TagInput = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "TagInput", Field: TagInputField, Root: TagInputRoot, Control: TagInputControl, Input: TagInputInput, Source: TagInputSource, Option: TagInputOption, useApi: H.useApi, Headless: H });
+export { TagInputField, TagInputRoot, TagInputControl, TagInputInput, TagInputSource, TagInputOption };

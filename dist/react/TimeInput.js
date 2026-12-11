@@ -44,3 +44,4 @@ TimeInputInput.displayName = "TimeInput.Input";
 export const TimeInput = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "TimeInput", Root: TimeInputRoot, Label: TimeInputLabel, InputGroup: TimeInputInputGroup, Input: TimeInputInput, useApi: H.useApi, Headless: H });
+export { TimeInputRoot, TimeInputLabel, TimeInputInputGroup, TimeInputInput };

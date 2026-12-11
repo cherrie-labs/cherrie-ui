@@ -1,5 +1,5 @@
 /* cherrie — MIT License. 생성물이라 고치지 않는다. 원천: src/headless/core/sidebar.js. 다시 만들기: node scripts/build_packages.mjs */
-import { createMachine, flag, ariaBool, ref, bundle } from "./machine.js";
+import { createMachine, flag, ariaBool, ref, bundle, idFor } from "./machine.js";
 import { createChannel } from "./channel.js";
 const SHELL = '[data-cherrie~="app-shell"]';
 function makeNavSpec(name, tag, inShell) {
@@ -11,6 +11,14 @@ export const mobileNav = makeNavSpec("mobile-nav", "nav");
 function createNav(init) {
   const toItem = (it) => ({ key: it.key, current: it.current || null });
   const toToggle = (it) => ({ key: it.key, controls: String(it.controls || ""), expanded: !!it.expanded });
+  const subBase = idFor(init, "sub");
+  const authored = (v) => v && !v.startsWith(`${subBase}-`) ? v : "";
+  const subId = (sub) => authored(sub.id) || `${subBase}-${String(sub.key).replace(/[^A-Za-z0-9_-]/g, "")}`;
+  const subOf = (s, t) => {
+    const controls = authored(t.controls);
+    if (controls) return s.subs.find((x) => subId(x) === controls) || null;
+    return s.subs[s.toggles.indexOf(t)] || null;
+  };
   const initial = { items: (init.items.item || []).map(toItem), toggles: (init.items.toggle || []).map(toToggle), subs: (init.items.sub || []).map((it) => ({ key: it.key, id: it.id || "" })), select: !!init.options.select, picked: null };
   const syncName = typeof init.options.sync === "string" && init.options.sync ? init.options.sync : "";
   const channel = syncName && init.shared ? init.shared(`cherrie:nav-sync:${syncName}`, createChannel) : null;
@@ -48,7 +56,10 @@ function createNav(init) {
       case "toggle-click":
         return toggle(s, (t) => t.key === e.key);
       case "toggle":
-        return toggle(s, (t) => t.controls === e.id, typeof e.open === "boolean" ? e.open : void 0);
+        return toggle(s, (t) => {
+          const sub = subOf(s, t);
+          return t.controls === e.id || !!sub && subId(sub) === e.id;
+        }, typeof e.open === "boolean" ? e.open : void 0);
       case "$items": {
         const list = e.items;
         if (e.part === "item") return { ...s, items: list.map(toItem) };
@@ -75,12 +86,13 @@ function createNav(init) {
       case "toggle": {
         const t = s.toggles.find((x) => x.key === key);
         if (!t) return bundle();
-        return bundle({ "aria-expanded": ariaBool(t.expanded), "data-expanded": flag(t.expanded) }, { click: () => send({ type: "toggle-click", key: t.key }) });
+        const mine = subOf(s, t);
+        return bundle({ "aria-controls": !authored(t.controls) && mine ? subId(mine) : void 0, "aria-expanded": ariaBool(t.expanded), "data-expanded": flag(t.expanded) }, { click: () => send({ type: "toggle-click", key: t.key }) });
       }
       case "sub": {
         const sub = s.subs.find((x) => x.key === key);
-        const t = sub && s.toggles.find((x) => x.controls === sub.id);
-        return t ? bundle({ hidden: !t.expanded }) : bundle();
+        const t = sub && s.toggles.find((x) => subOf(s, x) === sub);
+        return sub && t ? bundle({ id: authored(sub.id) ? void 0 : subId(sub), hidden: !t.expanded }) : bundle();
       }
       default:
         return bundle();

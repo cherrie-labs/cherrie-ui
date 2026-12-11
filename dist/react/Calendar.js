@@ -16,3 +16,4 @@ CalendarRoot.displayName = "Calendar.Root";
 export const Calendar = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Calendar", Root: CalendarRoot, useApi: H.useApi, Headless: H });
+export { CalendarRoot };

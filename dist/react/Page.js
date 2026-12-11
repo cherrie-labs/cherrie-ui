@@ -64,3 +64,4 @@ const PageShellNav = forwardPart(function PageShellNav2({ as, className, childre
 });
 PageShellNav.displayName = "Page.ShellNav";
 export const Page = Object.assign(PageRoot, { Body: PageBody, Aside: PageAside, Header: PageHeader, HeaderRow: PageHeaderRow, Label: PageLabel, Title: PageTitle, Description: PageDescription, Meta: PageMeta, Actions: PageActions, Shell: PageShell, ShellNav: PageShellNav });
+export { PageBody, PageAside, PageHeader, PageHeaderRow, PageLabel, PageTitle, PageDescription, PageMeta, PageActions, PageShell, PageShellNav };

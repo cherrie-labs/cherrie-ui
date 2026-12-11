@@ -11,3 +11,5 @@ export declare const ScrollArea: ((props: ProviderProps<SpecApi<ScrollAreaSpec>,
   useApi(): SpecApi<ScrollAreaSpec> | null;
   Headless: HeadlessOf<ScrollAreaSpec>;
 };
+/** `<ScrollArea.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ScrollAreaRoot: (typeof ScrollArea)["Root"];

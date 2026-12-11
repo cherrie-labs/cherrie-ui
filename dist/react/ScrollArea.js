@@ -16,3 +16,4 @@ ScrollAreaRoot.displayName = "ScrollArea.Root";
 export const ScrollArea = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "ScrollArea", Root: ScrollAreaRoot, useApi: H.useApi, Headless: H });
+export { ScrollAreaRoot };

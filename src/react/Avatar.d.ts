@@ -6,3 +6,7 @@ export declare const Avatar: StaticPart<"span", { size?: "sm" | "lg" | "xl" | un
   Status: StaticPart<"span", { status?: "online" | "away" | "busy" | undefined }>;
   Group: StaticPart<"div", {  }>;
 };
+/** `<Avatar.Status>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const AvatarStatus: (typeof Avatar)["Status"];
+/** `<Avatar.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const AvatarGroup: (typeof Avatar)["Group"];

@@ -44,3 +44,4 @@ MetadataListCopy.displayName = "MetadataList.Copy";
 export const MetadataList = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "MetadataList", Root: MetadataListRoot, Item: MetadataListItem, Key: MetadataListKey, Detail: MetadataListDetail, Value: MetadataListValue, Empty: MetadataListEmpty, Copy: MetadataListCopy, useApi: H.useApi, Headless: H });
+export { MetadataListRoot, MetadataListItem, MetadataListKey, MetadataListDetail, MetadataListValue, MetadataListEmpty, MetadataListCopy };

@@ -56,3 +56,4 @@ DrawerClose.displayName = "Drawer.Close";
 export const Drawer = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Drawer", Trigger: DrawerTrigger, Overlay: DrawerOverlay, Content: DrawerContent, Header: DrawerHeader, Title: DrawerTitle, CloseIcon: DrawerCloseIcon, Body: DrawerBody, Footer: DrawerFooter, Cancel: DrawerCancel, Close: DrawerClose, useApi: H.useApi, Headless: H });
+export { DrawerTrigger, DrawerOverlay, DrawerContent, DrawerHeader, DrawerTitle, DrawerCloseIcon, DrawerBody, DrawerFooter, DrawerCancel, DrawerClose };

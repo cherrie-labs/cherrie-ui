@@ -60,3 +60,4 @@ SidebarChevron.displayName = "Sidebar.Chevron";
 export const Sidebar = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Sidebar", Root: SidebarRoot, Brand: SidebarBrand, Group: SidebarGroup, GroupLabel: SidebarGroupLabel, List: SidebarList, Item: SidebarItem, Trigger: SidebarTrigger, Sub: SidebarSub, SubItem: SidebarSubItem, Label: SidebarLabel, Count: SidebarCount, Chevron: SidebarChevron, useApi: H.useApi, Headless: H });
+export { SidebarRoot, SidebarBrand, SidebarGroup, SidebarGroupLabel, SidebarList, SidebarItem, SidebarTrigger, SidebarSub, SidebarSubItem, SidebarLabel, SidebarCount, SidebarChevron };

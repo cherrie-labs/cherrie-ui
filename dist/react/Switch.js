@@ -19,3 +19,4 @@ const SwitchTrack = forwardPart(function SwitchTrack2({ as, className, children,
 });
 SwitchTrack.displayName = "Switch.Track";
 export const Switch = Object.assign(SwitchRoot, { Input: SwitchInput, Track: SwitchTrack });
+export { SwitchInput, SwitchTrack };

@@ -59,3 +59,4 @@ const ProgressStep = forwardPart(function ProgressStep2({ as, className, childre
 });
 ProgressStep.displayName = "Progress.Step";
 export const Progress = Object.assign(ProgressRoot, { Bar: ProgressBar, Field: ProgressField, FieldHead: ProgressFieldHead, FieldLabel: ProgressFieldLabel, FieldValue: ProgressFieldValue, Track: ProgressTrack, Mark: ProgressMark, MarkLabel: ProgressMarkLabel, Steps: ProgressSteps, Step: ProgressStep });
+export { ProgressBar, ProgressField, ProgressFieldHead, ProgressFieldLabel, ProgressFieldValue, ProgressTrack, ProgressMark, ProgressMarkLabel, ProgressSteps, ProgressStep };

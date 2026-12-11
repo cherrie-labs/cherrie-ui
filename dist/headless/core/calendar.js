@@ -23,12 +23,12 @@ function parseMarks(raw) {
   }
 }
 export function calInit(o, uid) {
-  const c = { mode: o.mode === "range" ? "range" : "single", weekStart: o.weekStart === 1 ? 1 : 0, months: o.months === 2 ? 2 : 1, min: o.min || "", max: o.max || "", weekends: !!o.weekends, isDisabled: o.isDisabled || null, marks: cleanMarks(parseMarks(o.marks)), markLabel: o.markLabel || "", month: /^\d{4}-\d{2}$/.test(o.month || "") ? o.month : "", name: o.name || "", nameStart: o.nameStart || "", nameEnd: o.nameEnd || "", today: o.today || U.toISO(U.firstToday()), live: false, uid, view: "days", value: o.value || "", start: o.start || "", end: o.end || "", hover: "", focus: "", vy: 0, vm: 0, py: 0, ys: 0, dir: null, drawn: true, ghost: null, seq: 0 };
+  const c = { mode: o.mode === "range" ? "range" : "single", weekStart: o.weekStart === 1 ? 1 : 0, months: o.months === 2 ? 2 : 1, min: o.min || "", max: o.max || "", weekends: !!o.weekends, isDisabled: o.isDisabled || null, marks: cleanMarks(parseMarks(o.marks)), markLabel: o.markLabel || "", month: /^\d{4}-\d{2}$/.test(o.month || "") ? o.month : "", name: o.name || "", nameStart: o.nameStart || "", nameEnd: o.nameEnd || "", today: o.today || U.NO_TODAY, pending: !o.today, live: false, uid, view: "days", value: o.value || "", start: o.start || "", end: o.end || "", hover: "", focus: "", vy: 0, vm: 0, py: 0, ys: 0, dir: null, drawn: true, ghost: null, seq: 0 };
   return initFocus(c);
 }
 export function calLive(c, today) {
   if (c.live && c.today === today) return c;
-  return calRefocus(c, { ...c, live: true, today });
+  return calRefocus(c, { ...c, live: true, pending: false, today });
 }
 function calRefocus(prev, next) {
   if (prev.value || prev.start || prev.month || next.value || next.start || next.month) return next;
@@ -198,7 +198,10 @@ export function calPatch(c, patch) {
     else if (k === "mode") n.mode = v === "range" ? "range" : "single";
     else if (k === "marks") n.marks = cleanMarks(parseMarks(v));
     else if (k === "disableWeekends" || k === "weekends") n.weekends = !!v;
-    else if (["min", "max", "markLabel", "name", "nameStart", "nameEnd", "month", "today"].includes(k)) n[k] = v || "";
+    else if (k === "today") {
+      n.today = v || (c.live ? c.today : U.NO_TODAY);
+      n.pending = !v && !c.live;
+    } else if (["min", "max", "markLabel", "name", "nameStart", "nameEnd", "month"].includes(k)) n[k] = v || "";
     else if (k === "isDisabled") n.isDisabled = typeof v === "function" ? v : null;
     else if (["value", "start", "end"].includes(k)) n[k] = v || "";
   });
@@ -397,7 +400,7 @@ export function calNodes(c, send) {
     if (isRange(c) && c.hover) send({ type: "cal", act: "hover", iso: "" });
   } }, children: body }];
 }
-export const calAttrs = (c) => ({ "data-view": c.view, "data-months": String(c.months) });
+export const calAttrs = (c) => ({ "data-view": c.view, "data-months": String(c.months), "data-today-pending": flag(c.pending && !c.value && !c.start && !c.month) });
 export function calKeydown(c, send) {
   return (ev) => {
     if (ev.key === "Escape" && c.view !== "days") {
@@ -410,7 +413,10 @@ export function calKeydown(c, send) {
 const calValue = (c) => isRange(c) ? c.start || c.end ? `${c.start}/${c.end}` : "" : c.value;
 export const calendar = { name: "calendar", parts: { root: { find: [{ self: true }], tag: "div" } }, options: { mode: { attr: "data-mode", propType: '"single" | "range"' }, weekStart: { attr: "data-week-start" }, months: { attr: "data-months" }, min: { attr: "data-min" }, max: { attr: "data-max" }, value: { attr: "data-value" }, start: { attr: "data-start" }, end: { attr: "data-end" }, name: { attr: "data-name" }, nameStart: { attr: "data-name-start" }, nameEnd: { attr: "data-name-end" }, weekends: { attr: "data-disable-weekends", present: true }, marks: { attr: "data-marks" }, markLabel: { attr: "data-mark-label" }, month: { attr: "data-month" }, today: { ancestor: "[data-today]", attr: "data-today" }, now: { ancestor: "[data-cherrie-now]", attr: "data-cherrie-now" } }, controls: { value: { type: "string", get: (s) => calValue(s.cal), set: (v) => ({ type: "set", value: v }), normalize: (v) => v == null ? "" : String(v) } }, create: (init) => createCalendar(init) };
 const todayOf = (o) => U.toISO(U.today({ today: o.today, now: o.now }));
-const firstTodayOf = (o) => U.toISO(U.firstToday({ today: o.today, now: o.now }));
+const firstTodayOf = (o) => {
+  const d = U.firstToday({ today: o.today, now: o.now });
+  return d ? U.toISO(d) : "";
+};
 const optsOf = (o) => ({ mode: o.mode, weekStart: o.weekStart === "1" ? 1 : 0, months: o.months === "2" ? 2 : 1, min: o.min, max: o.max, value: o.value, start: o.start, end: o.end, name: o.name, nameStart: o.nameStart, nameEnd: o.nameEnd, weekends: !!o.weekends, marks: o.marks, markLabel: o.markLabel, month: o.month, today: firstTodayOf(o) });
 function createCalendar(init) {
   const o = init.options;

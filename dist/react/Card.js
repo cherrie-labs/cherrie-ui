@@ -44,3 +44,4 @@ const CardFooter = forwardPart(function CardFooter2({ as, className, children, .
 });
 CardFooter.displayName = "Card.Footer";
 export const Card = Object.assign(CardRoot, { Header: CardHeader, Title: CardTitle, Meta: CardMeta, End: CardEnd, Body: CardBody, Price: CardPrice, Footer: CardFooter });
+export { CardHeader, CardTitle, CardMeta, CardEnd, CardBody, CardPrice, CardFooter };

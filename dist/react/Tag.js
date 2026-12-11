@@ -29,3 +29,4 @@ const TagGroup = forwardPart(function TagGroup2({ as, className, children, ...pr
 });
 TagGroup.displayName = "Tag.Group";
 export const Tag = Object.assign(TagRoot, { Count: TagCount, Text: TagText, Remove: TagRemove, Group: TagGroup });
+export { TagCount, TagText, TagRemove, TagGroup };

@@ -13,3 +13,11 @@ export declare const TimeInput: ((props: ProviderProps<SpecApi<TimeInputSpec>, S
   useApi(): SpecApi<TimeInputSpec> | null;
   Headless: HeadlessOf<TimeInputSpec>;
 };
+/** `<TimeInput.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimeInputRoot: (typeof TimeInput)["Root"];
+/** `<TimeInput.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimeInputLabel: (typeof TimeInput)["Label"];
+/** `<TimeInput.InputGroup>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimeInputInputGroup: (typeof TimeInput)["InputGroup"];
+/** `<TimeInput.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimeInputInput: (typeof TimeInput)["Input"];

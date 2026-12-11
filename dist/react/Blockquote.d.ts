@@ -8,3 +8,9 @@ export declare const Blockquote: StaticPart<"figure", { pull?: boolean | undefin
   Body: StaticPart<"blockquote", {  }>;
   Cite: StaticPart<"figcaption", {  }>;
 };
+/** `<Blockquote.Mark>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BlockquoteMark: (typeof Blockquote)["Mark"];
+/** `<Blockquote.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BlockquoteBody: (typeof Blockquote)["Body"];
+/** `<Blockquote.Cite>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BlockquoteCite: (typeof Blockquote)["Cite"];

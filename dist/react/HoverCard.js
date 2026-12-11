@@ -48,3 +48,4 @@ HoverCardFooter.displayName = "HoverCard.Footer";
 export const HoverCard = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "HoverCard", Anchor: HoverCardAnchor, Trigger: HoverCardTrigger, Content: HoverCardContent, Header: HoverCardHeader, Who: HoverCardWho, Name: HoverCardName, Meta: HoverCardMeta, Body: HoverCardBody, Footer: HoverCardFooter, useApi: H.useApi, Headless: H });
+export { HoverCardAnchor, HoverCardTrigger, HoverCardContent, HoverCardHeader, HoverCardWho, HoverCardName, HoverCardMeta, HoverCardBody, HoverCardFooter };

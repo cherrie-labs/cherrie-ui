@@ -28,3 +28,4 @@ ToastTrigger.displayName = "Toast.Trigger";
 export const Toast = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Toast", Region: ToastRegion, Trigger: ToastTrigger, useApi: H.useApi, Headless: H });
+export { ToastRegion, ToastTrigger };

@@ -15,3 +15,15 @@ export declare const MultiSelect: ((props: ProviderProps<SpecApi<MultiSelectSpec
   useApi(): SpecApi<MultiSelectSpec> | null;
   Headless: HeadlessOf<MultiSelectSpec>;
 };
+/** `<MultiSelect.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MultiSelectField: (typeof MultiSelect)["Field"];
+/** `<MultiSelect.InputGroup>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MultiSelectInputGroup: (typeof MultiSelect)["InputGroup"];
+/** `<MultiSelect.Tags>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MultiSelectTags: (typeof MultiSelect)["Tags"];
+/** `<MultiSelect.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MultiSelectInput: (typeof MultiSelect)["Input"];
+/** `<MultiSelect.Source>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MultiSelectSource: (typeof MultiSelect)["Source"];
+/** `<MultiSelect.Option>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MultiSelectOption: (typeof MultiSelect)["Option"];

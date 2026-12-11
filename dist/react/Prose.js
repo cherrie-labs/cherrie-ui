@@ -24,3 +24,4 @@ const ProseScroll = forwardPart(function ProseScroll2({ as, className, children,
 });
 ProseScroll.displayName = "Prose.Scroll";
 export const Prose = Object.assign(ProseRoot, { Anchor: ProseAnchor, TitleNote: ProseTitleNote, Scroll: ProseScroll });
+export { ProseAnchor, ProseTitleNote, ProseScroll };

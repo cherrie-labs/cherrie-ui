@@ -29,3 +29,4 @@ const SectionSummaryLabel = forwardPart(function SectionSummaryLabel2({ as, clas
 });
 SectionSummaryLabel.displayName = "SectionSummary.Label";
 export const SectionSummary = Object.assign(SectionSummaryRoot, { List: SectionSummaryList, Item: SectionSummaryItem, Count: SectionSummaryCount, Label: SectionSummaryLabel });
+export { SectionSummaryList, SectionSummaryItem, SectionSummaryCount, SectionSummaryLabel };

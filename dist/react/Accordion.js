@@ -36,3 +36,4 @@ AccordionContent.displayName = "Accordion.Content";
 export const Accordion = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Accordion", Root: AccordionRoot, Item: AccordionItem, Trigger: AccordionTrigger, Title: AccordionTitle, Panel: AccordionPanel, Content: AccordionContent, useApi: H.useApi, Headless: H });
+export { AccordionRoot, AccordionItem, AccordionTrigger, AccordionTitle, AccordionPanel, AccordionContent };

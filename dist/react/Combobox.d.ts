@@ -15,3 +15,13 @@ export declare const Combobox: ((props: ProviderProps<SpecApi<ComboboxSpec>, Spe
   useApi(): SpecApi<ComboboxSpec> | null;
   Headless: HeadlessOf<ComboboxSpec>;
 };
+/** `<Combobox.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComboboxField: (typeof Combobox)["Field"];
+/** `<Combobox.InputGroup>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComboboxInputGroup: (typeof Combobox)["InputGroup"];
+/** `<Combobox.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComboboxInput: (typeof Combobox)["Input"];
+/** `<Combobox.Source>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComboboxSource: (typeof Combobox)["Source"];
+/** `<Combobox.Option>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ComboboxOption: (typeof Combobox)["Option"];

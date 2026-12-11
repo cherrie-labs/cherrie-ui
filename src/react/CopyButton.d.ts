@@ -12,3 +12,9 @@ export declare const CopyButton: ((props: ProviderProps<SpecApi<CopySpec>, SpecE
   useApi(): SpecApi<CopySpec> | null;
   Headless: HeadlessOf<CopySpec>;
 };
+/** `<CopyButton.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CopyButtonText: (typeof CopyButton)["Text"];
+/** `<CopyButton.Target>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CopyButtonTarget: (typeof CopyButton)["Target"];
+/** `<CopyButton.Button>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CopyButtonButton: (typeof CopyButton)["Button"];

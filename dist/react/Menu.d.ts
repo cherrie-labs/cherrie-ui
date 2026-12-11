@@ -18,3 +18,19 @@ export declare const Menu: ((props: ProviderProps<SpecApi<MenuSpec>, SpecEvents<
   useApi(): SpecApi<MenuSpec> | null;
   Headless: HeadlessOf<MenuSpec>;
 };
+/** `<Menu.Anchor>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuAnchor: (typeof Menu)["Anchor"];
+/** `<Menu.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuTrigger: (typeof Menu)["Trigger"];
+/** `<Menu.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuContent: (typeof Menu)["Content"];
+/** `<Menu.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuLabel: (typeof Menu)["Label"];
+/** `<Menu.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuItem: (typeof Menu)["Item"];
+/** `<Menu.ItemIndicator>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuItemIndicator: (typeof Menu)["ItemIndicator"];
+/** `<Menu.ItemText>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuItemText: (typeof Menu)["ItemText"];
+/** `<Menu.Separator>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const MenuSeparator: (typeof Menu)["Separator"];

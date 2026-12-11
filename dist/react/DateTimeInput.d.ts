@@ -18,3 +18,19 @@ export declare const DateTimeInput: ((props: ProviderProps<SpecApi<DatetimeInput
   useApi(): SpecApi<DatetimeInputSpec> | null;
   Headless: HeadlessOf<DatetimeInputSpec>;
 };
+/** `<DateTimeInput.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputRoot: (typeof DateTimeInput)["Root"];
+/** `<DateTimeInput.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputLabel: (typeof DateTimeInput)["Label"];
+/** `<DateTimeInput.Row>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputRow: (typeof DateTimeInput)["Row"];
+/** `<DateTimeInput.DateInput>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputDateInput: (typeof DateTimeInput)["DateInput"];
+/** `<DateTimeInput.DateField>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputDateField: (typeof DateTimeInput)["DateField"];
+/** `<DateTimeInput.TimeInput>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputTimeInput: (typeof DateTimeInput)["TimeInput"];
+/** `<DateTimeInput.TimeField>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputTimeField: (typeof DateTimeInput)["TimeField"];
+/** `<DateTimeInput.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DateTimeInputDescription: (typeof DateTimeInput)["Description"];

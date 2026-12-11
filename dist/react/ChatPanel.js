@@ -56,3 +56,4 @@ ChatPanelList.displayName = "ChatPanel.List";
 export const ChatPanel = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "ChatPanel", Root: ChatPanelRoot, Launcher: ChatPanelLauncher, Head: ChatPanelHead, Title: ChatPanelTitle, Sub: ChatPanelSub, Close: ChatPanelClose, Suggest: ChatPanelSuggest, Foot: ChatPanelFoot, Input: ChatPanelInput, Composer: ChatPanelComposer, List: ChatPanelList, useApi: H.useApi, Headless: H });
+export { ChatPanelRoot, ChatPanelLauncher, ChatPanelHead, ChatPanelTitle, ChatPanelSub, ChatPanelClose, ChatPanelSuggest, ChatPanelFoot, ChatPanelInput, ChatPanelComposer, ChatPanelList };

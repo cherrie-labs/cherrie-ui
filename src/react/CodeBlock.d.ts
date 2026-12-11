@@ -24,3 +24,33 @@ export declare const CodeBlock: ((props: ProviderProps<SpecApi<CodeBlockSpec>, S
   useApi(): SpecApi<CodeBlockSpec> | null;
   Headless: HeadlessOf<CodeBlockSpec>;
 };
+/** `<CodeBlock.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockRoot: (typeof CodeBlock)["Root"];
+/** `<CodeBlock.Head>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockHead: (typeof CodeBlock)["Head"];
+/** `<CodeBlock.File>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockFile: (typeof CodeBlock)["File"];
+/** `<CodeBlock.Lang>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockLang: (typeof CodeBlock)["Lang"];
+/** `<CodeBlock.Copy>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockCopy: (typeof CodeBlock)["Copy"];
+/** `<CodeBlock.CopyIcon>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockCopyIcon: (typeof CodeBlock)["CopyIcon"];
+/** `<CodeBlock.CopyLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockCopyLabel: (typeof CodeBlock)["CopyLabel"];
+/** `<CodeBlock.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockBody: (typeof CodeBlock)["Body"];
+/** `<CodeBlock.Code>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockCode: (typeof CodeBlock)["Code"];
+/** `<CodeBlock.Line>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockLine: (typeof CodeBlock)["Line"];
+/** `<CodeBlock.Sign>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockSign: (typeof CodeBlock)["Sign"];
+/** `<CodeBlock.Status>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockStatus: (typeof CodeBlock)["Status"];
+/** `<CodeBlock.More>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockMore: (typeof CodeBlock)["More"];
+/** `<CodeBlock.Expand>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockExpand: (typeof CodeBlock)["Expand"];
+/** `<CodeBlock.ExpandLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CodeBlockExpandLabel: (typeof CodeBlock)["ExpandLabel"];

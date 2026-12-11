@@ -36,3 +36,4 @@ CopyButtonButton.displayName = "CopyButton.Button";
 export const CopyButton = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "CopyButton", Text: CopyButtonText, Target: CopyButtonTarget, Button: CopyButtonButton, useApi: H.useApi, Headless: H });
+export { CopyButtonText, CopyButtonTarget, CopyButtonButton };

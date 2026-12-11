@@ -36,3 +36,4 @@ MobileNavSub.displayName = "MobileNav.Sub";
 export const MobileNav = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "MobileNav", Root: MobileNavRoot, Item: MobileNavItem, Icon: MobileNavIcon, Label: MobileNavLabel, Trigger: MobileNavTrigger, Sub: MobileNavSub, useApi: H.useApi, Headless: H });
+export { MobileNavRoot, MobileNavItem, MobileNavIcon, MobileNavLabel, MobileNavTrigger, MobileNavSub };

@@ -18,3 +18,21 @@ export declare const ContextMenu: ((props: ProviderProps<SpecApi<ContextMenuSpec
   useApi(): SpecApi<ContextMenuSpec> | null;
   Headless: HeadlessOf<ContextMenuSpec>;
 };
+/** `<ContextMenu.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuTrigger: (typeof ContextMenu)["Trigger"];
+/** `<ContextMenu.Target>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuTarget: (typeof ContextMenu)["Target"];
+/** `<ContextMenu.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuContent: (typeof ContextMenu)["Content"];
+/** `<ContextMenu.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuLabel: (typeof ContextMenu)["Label"];
+/** `<ContextMenu.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuItem: (typeof ContextMenu)["Item"];
+/** `<ContextMenu.ItemText>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuItemText: (typeof ContextMenu)["ItemText"];
+/** `<ContextMenu.Sub>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuSub: (typeof ContextMenu)["Sub"];
+/** `<ContextMenu.SubContent>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuSubContent: (typeof ContextMenu)["SubContent"];
+/** `<ContextMenu.Separator>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ContextMenuSeparator: (typeof ContextMenu)["Separator"];

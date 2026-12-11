@@ -15,3 +15,13 @@ export declare const Timer: ((props: ProviderProps<SpecApi<TimerSpec>, SpecEvent
   useApi(): SpecApi<TimerSpec> | null;
   Headless: HeadlessOf<TimerSpec>;
 };
+/** `<Timer.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimerRoot: (typeof Timer)["Root"];
+/** `<Timer.Display>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimerDisplay: (typeof Timer)["Display"];
+/** `<Timer.Actions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimerActions: (typeof Timer)["Actions"];
+/** `<Timer.Action>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimerAction: (typeof Timer)["Action"];
+/** `<Timer.When>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimerWhen: (typeof Timer)["When"];

@@ -12,3 +12,17 @@ export declare const Card: StaticPart<"article", { interactive?: boolean | undef
   Price: StaticPart<"span", {  }>;
   Footer: StaticPart<"div", {  }>;
 };
+/** `<Card.Header>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CardHeader: (typeof Card)["Header"];
+/** `<Card.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CardTitle: (typeof Card)["Title"];
+/** `<Card.Meta>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CardMeta: (typeof Card)["Meta"];
+/** `<Card.End>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CardEnd: (typeof Card)["End"];
+/** `<Card.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CardBody: (typeof Card)["Body"];
+/** `<Card.Price>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CardPrice: (typeof Card)["Price"];
+/** `<Card.Footer>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CardFooter: (typeof Card)["Footer"];

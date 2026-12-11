@@ -36,3 +36,4 @@ TimerWhen.displayName = "Timer.When";
 export const Timer = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Timer", Root: TimerRoot, Display: TimerDisplay, Actions: TimerActions, Action: TimerAction, When: TimerWhen, useApi: H.useApi, Headless: H });
+export { TimerRoot, TimerDisplay, TimerActions, TimerAction, TimerWhen };

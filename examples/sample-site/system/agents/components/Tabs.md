@@ -18,7 +18,7 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-labs/ui/css";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 5개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.7KB · JS 약 25.9KB다(전체 압축판은 CSS 42.4KB · JS 167.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 5개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 7.7KB · JS 약 26.1KB다(전체 압축판은 CSS 42.4KB · JS 168.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -165,9 +165,42 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 - 표시줄(`cherrie-tabs__indicator`)은 스크립트가 목록 맨 앞에 만든다. 표시줄이 생기면 탭의 `::after` 밑줄은 숨는다.
 - 밑줄 탭의 첫 탭은 앞 여백이 0이다. 첫 글자와 밑줄이 탭 줄 위의 제목·아래 본문과 같은 x에서 시작한다. 밑줄은 글자 양쪽으로 탭 여백 − 4px(다른 탭은 4px, 첫 탭 앞쪽은 0) 나온다. 분할 단추(`--segmented`)는 상자라 그대로다.
 
+### React에서 탭과 패널 잇기
+
+`@cherrie-labs/ui/react`의 `Tabs`는 탭과 패널에 `id`·`aria-controls`·`aria-labelledby`를 주지 않아도 된다. 탭과 패널에 같은 `value`를 주면 그 둘이 짝이고, `value`가 없으면 같은 순번끼리 짝이다. 짝지은 탭과 패널의 `id`·`aria-controls`·`aria-labelledby`는 부품이 지어 단다. 서버에서 그린 HTML과 브라우저에서 다시 그린 것이 같은 `id`를 갖는다.
+
+```jsx
+"use client";
+import * as React from "react";
+import { Tabs } from "@cherrie-labs/ui/react";
+
+export function ProjectTabs() {
+  const [tab, setTab] = React.useState("overview");
+  return (
+    <Tabs value={tab} onValueChange={setTab}>
+      <Tabs.Root>
+        <Tabs.List aria-label="프로젝트 보기">
+          <Tabs.Tab value="overview">개요</Tabs.Tab>
+          <Tabs.Tab value="tasks">작업</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="overview">개요 내용</Tabs.Panel>
+        <Tabs.Panel value="tasks">작업 내용</Tabs.Panel>
+      </Tabs.Root>
+    </Tabs>
+  );
+}
+```
+
+- 공급자 `<Tabs>`의 `value`·`defaultValue`·`onValueChange`는 탭의 `value`로 탭을 부른다. 탭에 `value`가 없으면 탭의 `id`로 부른다. `id`도 주지 않았으면 부품이 지은 `id`가 오므로, 고른 탭을 앱이 쥐려면 `value`를 준다.
+- 처음 고를 탭만 정하면 `<Tabs defaultValue="tasks">`로 충분하다. `value`도 `defaultValue`도 없으면 첫 탭이 골라진다.
+- 손으로 준 `id`와 `aria-controls`가 있으면 그것이 먼저다(패널 하나를 여러 탭이 나눠 쓸 때는 `aria-controls`로 잇는다).
+- 바닐라 마크업도 같은 규칙이다. `id`와 `aria-controls`를 빼면 탭과 패널의 `data-value`가 같은 것끼리, 없으면 같은 순번끼리 짝짓고 스크립트가 `id`를 지어 단다.
+
 ## React로 쓰기
 
-코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. 이름(`aria-label`)처럼 내용에 따라 달라지는 속성은 위 「마크업」과 같게 준다. 부위를 잇는 `id`·`aria-controls`·`aria-labelledby`와 상태 속성(`aria-selected`·`aria-expanded`·`aria-sort`)은 부품이 스스로 단다. 손으로 준 것이 있으면 그것을 쓰므로, 상태 속성을 직접 적으면 그 값에 묶인다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 이 코드를 첫 줄에 `"use client"`를 적은 파일에 둔다. 서버 구성요소 파일에서는 `Tabs.Root` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`<Tabs.Root>` → `<TabsRoot>`). 두 꼴의 예는 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md) 「서버 구성요소에서 쓰기」에 있다.
 
 ```jsx
 import { Tabs } from "@cherrie-labs/ui/react";
@@ -186,8 +219,8 @@ import { Tabs } from "@cherrie-labs/ui/react";
 | --- | --- | --- | --- | --- |
 | `<Tabs.Root>` | `section` | 없음 | `variant?: "segmented"` | 분할 단추. variant="segmented" 는 클래스와 함께 data-variant 를 달아 코어 옵션에 닿는다(표시줄을 탭 끝에서 끝까지 둔다). 바닐라는 뿌리에 data-variant 를 직접 단다 |
 | `<Tabs.List>` | `div` | `cherrie-tabs__list` | 없음 |  |
-| `<Tabs.Tab>` | `button` | `cherrie-tabs__tab` | 없음 |  |
-| `<Tabs.Panel>` | `div` | `cherrie-tabs__panel` | 없음 |  |
+| `<Tabs.Tab>` | `button` | `cherrie-tabs__tab` | 없음 | value 는 같은 값의 패널과 짝짓고, 공급자의 value·defaultValue·onValueChange 가 이 값으로 탭을 부른다. id·aria-controls 는 주지 않으면 코어가 지어 적는다 |
+| `<Tabs.Panel>` | `div` | `cherrie-tabs__panel` | `value?: string` | value 는 같은 값의 탭(<Tabs.Tab value>)과 짝짓는다. 없으면 같은 순번의 탭과 짝짓는다. id·aria-labelledby 는 주지 않으면 코어가 지어 적는다 |
 
 공급자(`<Tabs>`)는 DOM을 그리지 않고 상태를 쥔다.
 

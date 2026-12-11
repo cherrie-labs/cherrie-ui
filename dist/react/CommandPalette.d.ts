@@ -21,3 +21,25 @@ export declare const CommandPalette: ((props: ProviderProps<SpecApi<CommandPalet
   useApi(): SpecApi<CommandPaletteSpec> | null;
   Headless: HeadlessOf<CommandPaletteSpec>;
 };
+/** `<CommandPalette.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteTrigger: (typeof CommandPalette)["Trigger"];
+/** `<CommandPalette.Overlay>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteOverlay: (typeof CommandPalette)["Overlay"];
+/** `<CommandPalette.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteContent: (typeof CommandPalette)["Content"];
+/** `<CommandPalette.Search>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteSearch: (typeof CommandPalette)["Search"];
+/** `<CommandPalette.Crumb>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteCrumb: (typeof CommandPalette)["Crumb"];
+/** `<CommandPalette.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteInput: (typeof CommandPalette)["Input"];
+/** `<CommandPalette.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteList: (typeof CommandPalette)["List"];
+/** `<CommandPalette.Empty>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteEmpty: (typeof CommandPalette)["Empty"];
+/** `<CommandPalette.EmptyActions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteEmptyActions: (typeof CommandPalette)["EmptyActions"];
+/** `<CommandPalette.Footer>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteFooter: (typeof CommandPalette)["Footer"];
+/** `<CommandPalette.Close>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const CommandPaletteClose: (typeof CommandPalette)["Close"];

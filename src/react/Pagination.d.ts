@@ -10,3 +10,5 @@ export declare const Pagination: ((props: ProviderProps<SpecApi<PaginationSpec>,
   useApi(): SpecApi<PaginationSpec> | null;
   Headless: HeadlessOf<PaginationSpec>;
 };
+/** `<Pagination.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PaginationRoot: (typeof Pagination)["Root"];

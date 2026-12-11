@@ -13,3 +13,11 @@ export declare const Select: ((props: ProviderProps<SpecApi<SelectSpec>, SpecEve
   useApi(): SpecApi<SelectSpec> | null;
   Headless: HeadlessOf<SelectSpec>;
 };
+/** `<Select.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectRoot: (typeof Select)["Root"];
+/** `<Select.Source>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectSource: (typeof Select)["Source"];
+/** `<Select.Option>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectOption: (typeof Select)["Option"];
+/** `<Select.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SelectLabel: (typeof Select)["Label"];

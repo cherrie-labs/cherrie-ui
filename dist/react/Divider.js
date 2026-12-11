@@ -15,3 +15,4 @@ const DividerLabel = forwardPart(function DividerLabel2({ as, className, childre
 });
 DividerLabel.displayName = "Divider.Label";
 export const Divider = Object.assign(DividerRoot, { Label: DividerLabel });
+export { DividerLabel };

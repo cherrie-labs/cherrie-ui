@@ -14,3 +14,23 @@ export declare const Progress: StaticPart<"div", { tone?: "success" | "warning" 
   Steps: StaticPart<"ol", {  }>;
   Step: StaticPart<"li", {  }>;
 };
+/** `<Progress.Bar>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressBar: (typeof Progress)["Bar"];
+/** `<Progress.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressField: (typeof Progress)["Field"];
+/** `<Progress.FieldHead>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressFieldHead: (typeof Progress)["FieldHead"];
+/** `<Progress.FieldLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressFieldLabel: (typeof Progress)["FieldLabel"];
+/** `<Progress.FieldValue>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressFieldValue: (typeof Progress)["FieldValue"];
+/** `<Progress.Track>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressTrack: (typeof Progress)["Track"];
+/** `<Progress.Mark>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressMark: (typeof Progress)["Mark"];
+/** `<Progress.MarkLabel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressMarkLabel: (typeof Progress)["MarkLabel"];
+/** `<Progress.Steps>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressSteps: (typeof Progress)["Steps"];
+/** `<Progress.Step>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProgressStep: (typeof Progress)["Step"];

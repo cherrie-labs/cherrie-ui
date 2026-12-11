@@ -24,3 +24,4 @@ FieldValidateControl.displayName = "FieldValidate.Control";
 export const FieldValidate = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "FieldValidate", Form: FieldValidateForm, Control: FieldValidateControl, useApi: H.useApi, Headless: H });
+export { FieldValidateForm, FieldValidateControl };

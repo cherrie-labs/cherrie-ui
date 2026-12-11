@@ -44,3 +44,4 @@ InlineConfirmCancel.displayName = "InlineConfirm.Cancel";
 export const InlineConfirm = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "InlineConfirm", Root: InlineConfirmRoot, Trigger: InlineConfirmTrigger, Content: InlineConfirmContent, Text: InlineConfirmText, Actions: InlineConfirmActions, Confirm: InlineConfirmConfirm, Cancel: InlineConfirmCancel, useApi: H.useApi, Headless: H });
+export { InlineConfirmRoot, InlineConfirmTrigger, InlineConfirmContent, InlineConfirmText, InlineConfirmActions, InlineConfirmConfirm, InlineConfirmCancel };

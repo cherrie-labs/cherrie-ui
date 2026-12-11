@@ -6,3 +6,7 @@ export declare const Radio: StaticPart<"label", {  }> & {
   Input: StaticPart<"input", { children?: never }>;
   Dot: StaticPart<"span", {  }>;
 };
+/** `<Radio.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const RadioInput: (typeof Radio)["Input"];
+/** `<Radio.Dot>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const RadioDot: (typeof Radio)["Dot"];

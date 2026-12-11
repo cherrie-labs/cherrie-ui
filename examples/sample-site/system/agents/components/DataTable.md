@@ -18,7 +18,7 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-labs/ui/css";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 21개(토큰 포함)와 스크립트 14개 · 아이콘 9개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 22.6KB · JS 약 52.6KB다(전체 압축판은 CSS 42.4KB · JS 167.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 21개(토큰 포함)와 스크립트 14개 · 아이콘 9개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 22.6KB · JS 약 53.0KB다(전체 압축판은 CSS 42.4KB · JS 168.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/badge.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/bottom-sheet.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/check.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/context-menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/datatable.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/dialog.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/drawer.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/empty.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/field.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/menu.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/pagination.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/select.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/skeleton.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/table.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tabs.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/tag.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -176,7 +176,9 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 
 ## React로 쓰기
 
-코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. 이름(`aria-label`)처럼 내용에 따라 달라지는 속성은 위 「마크업」과 같게 준다. 부위를 잇는 `id`·`aria-controls`·`aria-labelledby`와 상태 속성(`aria-selected`·`aria-expanded`·`aria-sort`)은 부품이 스스로 단다. 손으로 준 것이 있으면 그것을 쓰므로, 상태 속성을 직접 적으면 그 값에 묶인다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 이 코드를 첫 줄에 `"use client"`를 적은 파일에 둔다. 서버 구성요소 파일에서는 `DataTable.Root` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`<DataTable.Root>` → `<DataTableRoot>`). 두 꼴의 예는 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md) 「서버 구성요소에서 쓰기」에 있다.
 
 ```jsx
 import { DataTable } from "@cherrie-labs/ui/react";
@@ -1085,6 +1087,80 @@ import { DataTable } from "@cherrie-labs/ui/react";
 
 - 선택이 생기면 도구 막대와 일괄 동작 막대가 글자 바꿈처럼 바뀐다: `duration-quick`, `distance-micro`, `blur-small`, `ease-in-out`.
 - 행은 움직이지 않는다. 정렬·검색·쪽 넘김에 애니메이션이 없다.
+
+## React에서 행 그리기
+
+`@cherrie-labs/ui/react`의 `DataTable`은 행을 옮기지 않는다. 정렬·검색·거르기·쪽 넘김의 결과를 `onView`로 알리고, 앱이 그 `keys` 차례로 행을 그린다. `keys` 차례로 그리지 않으면 머리를 누르거나 검색해도 화면이 바뀌지 않는다.
+
+1. 붙은 뒤 `apiRef`의 `setRows`로 행 자료를 준다. 행마다 `key`와, 열 이름(`data-col`)마다 칸의 글자를 준다. 정렬값이 글자와 다르면 `{ text, value }`로 준다. 자료가 바뀌면 다시 부른다.
+2. `onView`가 주는 `keys`를 상태에 담는다. `keys`는 거르고 찾고 정렬한 뒤 지금 쪽에 보일 행의 `key`다. `ready`가 `false`인 첫 알림은 행 자료를 받기 전이라 건너뛴다.
+3. `keys` 차례로 `<DataTable.Row data-key>`를 그린다.
+
+```jsx
+"use client";
+import * as React from "react";
+import { DataTable } from "@cherrie-labs/ui/react";
+
+const people = [
+  { key: "u1", name: "김하늘", tasks: 12 },
+  { key: "u2", name: "박바다", tasks: 3 },
+  { key: "u3", name: "이구름", tasks: 7 },
+];
+
+export function PeopleTable() {
+  const api = React.useRef(null);
+  const [keys, setKeys] = React.useState(() => people.map((p) => p.key));
+
+  React.useEffect(() => {
+    api.current?.setRows(people.map((p) => ({ key: p.key, cells: { name: p.name, tasks: String(p.tasks) } })));
+  }, []);
+
+  return (
+    <DataTable apiRef={api} onView={(view) => { if (view.ready) setKeys(view.keys); }}>
+      <DataTable.Root>
+        <DataTable.Header>
+          <DataTable.Toolbar>
+            <DataTable.SearchBox>
+              <DataTable.Search aria-label="팀원 검색" />
+            </DataTable.SearchBox>
+          </DataTable.Toolbar>
+        </DataTable.Header>
+        <DataTable.Wrap>
+          <DataTable.Table>
+            <caption className="cherrie-sr-only">팀원</caption>
+            <thead>
+              <tr>
+                <DataTable.ColumnHeader data-col="name" data-type="text">
+                  <DataTable.SortButton>이름</DataTable.SortButton>
+                </DataTable.ColumnHeader>
+                <DataTable.ColumnHeader data-col="tasks" data-type="number">
+                  <DataTable.SortButton>작업</DataTable.SortButton>
+                </DataTable.ColumnHeader>
+              </tr>
+            </thead>
+            <DataTable.Body>
+              {keys.map((key) => {
+                const p = people.find((x) => x.key === key);
+                return p && (
+                  <DataTable.Row key={key} data-key={key}>
+                    <td data-col="name">{p.name}</td>
+                    <td data-col="tasks">{p.tasks}</td>
+                  </DataTable.Row>
+                );
+              })}
+            </DataTable.Body>
+          </DataTable.Table>
+        </DataTable.Wrap>
+        <DataTable.Live />
+      </DataTable.Root>
+    </DataTable>
+  );
+}
+```
+
+- 정렬 머리에 `aria-sort`를 적지 않는다. `<DataTable.SortButton>`이 든 머리가 정렬 머리이고, `aria-sort`는 부품이 정렬에 맞춰 단다. `aria-sort="none"`을 직접 적으면 정렬해도 그 값이 남는다. 처음부터 정렬해 두려면 공급자에 `defaultSort="name"`(내림차순은 `"-name"`)을 준다.
+- 쪽 넘김 단추, 범위 글자(「1–20 / 37」), 빈 행, 불러오는 중 행도 `onView`의 `page`·`pages`·`from`·`to`·`total`·`loading`으로 앱이 그린다.
+- 서버 모드(`mode="server"`)는 `onSort`·`onSearch`·`onPage`·`onFilter`로 요청을 받고, 받아 온 행을 `setRows(rows, { total, id })`로 넣는다. `id`에는 요청 사건의 `detail.id`를 돌려준다. 늦게 온 옛 응답을 버린다.
 
 ## 도구 줄
 

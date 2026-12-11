@@ -40,7 +40,7 @@ const TabsList = forwardPart(/**
 });
 TabsList.displayName = "Tabs.List";
 
-/** 헤드리스 부위 tab */
+/** 헤드리스 부위 tab. value 는 같은 값의 패널과 짝짓고, 공급자의 value·defaultValue·onValueChange 가 이 값으로 탭을 부른다. id·aria-controls 는 주지 않으면 코어가 지어 적는다 */
 const TabsTab = forwardPart(/**
  * @param {import("./shared.js").PartProps} props
  * @param {React.ForwardedRef<unknown>} ref
@@ -49,12 +49,12 @@ const TabsTab = forwardPart(/**
 });
 TabsTab.displayName = "Tabs.Tab";
 
-/** 헤드리스 부위 panel */
+/** 헤드리스 부위 panel. value 는 같은 값의 탭(<Tabs.Tab value>)과 짝짓는다. 없으면 같은 순번의 탭과 짝짓는다. id·aria-labelledby 는 주지 않으면 코어가 지어 적는다 */
 const TabsPanel = forwardPart(/**
- * @param {import("./shared.js").PartProps} props
+ * @param {import("./shared.js").PartProps & { value?: string | undefined }} props
  * @param {React.ForwardedRef<unknown>} ref
- */ function TabsPanel({ className, children, ...props }, ref) {
-  return h(/** @type {React.ElementType} */ (H.Panel), { "role": "tabpanel", ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
+ */ function TabsPanel({ className, children, value, ...props }, ref) {
+  return h(/** @type {React.ElementType} */ (H.Panel), { "role": "tabpanel", "data-value": value, ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
 });
 TabsPanel.displayName = "Tabs.Panel";
 
@@ -75,3 +75,5 @@ export const Tabs = Object.assign(/**
   useApi: H.useApi,
   Headless: H
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Tabs.Root>) 대신 이 이름을 가져다 쓴다
+export { TabsRoot, TabsList, TabsTab, TabsPanel };

@@ -12,3 +12,19 @@ export declare const TextField: StaticPart<"input", { size?: "sm" | "lg" | undef
   Wrap: StaticPart<"div", {  }>;
   WrapEnd: StaticPart<"span", {  }>;
 };
+/** `<TextField.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldField: (typeof TextField)["Field"];
+/** `<TextField.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldLabel: (typeof TextField)["Label"];
+/** `<TextField.Optional>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldOptional: (typeof TextField)["Optional"];
+/** `<TextField.Help>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldHelp: (typeof TextField)["Help"];
+/** `<TextField.Error>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldError: (typeof TextField)["Error"];
+/** `<TextField.Count>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldCount: (typeof TextField)["Count"];
+/** `<TextField.Wrap>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldWrap: (typeof TextField)["Wrap"];
+/** `<TextField.WrapEnd>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TextFieldWrapEnd: (typeof TextField)["WrapEnd"];

@@ -53,3 +53,4 @@ FilterBarReset.displayName = "FilterBar.Reset";
 export const FilterBar = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "FilterBar", Root: FilterBarRoot, Search: FilterBarSearch, Group: FilterBarGroup, Label: FilterBarLabel, Separator: FilterBarSeparator, Actions: FilterBarActions, ActionLabel: FilterBarActionLabel, Reset: FilterBarReset, useApi: H.useApi, Headless: H });
+export { FilterBarRoot, FilterBarSearch, FilterBarGroup, FilterBarLabel, FilterBarSeparator, FilterBarActions, FilterBarActionLabel, FilterBarReset };

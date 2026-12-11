@@ -40,3 +40,4 @@ ComposerStop.displayName = "Composer.Stop";
 export const Composer = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Composer", Root: ComposerRoot, Input: ComposerInput, Bar: ComposerBar, Tools: ComposerTools, Hint: ComposerHint, Send: ComposerSend, Stop: ComposerStop, useApi: H.useApi, Headless: H });
+export { ComposerRoot, ComposerInput, ComposerBar, ComposerTools, ComposerHint, ComposerSend, ComposerStop };

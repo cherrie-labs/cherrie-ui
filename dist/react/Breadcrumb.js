@@ -39,3 +39,4 @@ const BreadcrumbMore = forwardPart(function BreadcrumbMore2({ as, className, chi
 });
 BreadcrumbMore.displayName = "Breadcrumb.More";
 export const Breadcrumb = Object.assign(BreadcrumbRoot, { List: BreadcrumbList, Item: BreadcrumbItem, Link: BreadcrumbLink, Separator: BreadcrumbSeparator, Current: BreadcrumbCurrent, More: BreadcrumbMore });
+export { BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbCurrent, BreadcrumbMore };

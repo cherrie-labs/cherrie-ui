@@ -82,3 +82,5 @@ export const StatusBar = Object.assign(StatusBarRoot, {
   Field: StatusBarField,
   FieldValue: StatusBarFieldValue
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<StatusBar.Segment>) 대신 이 이름을 가져다 쓴다
+export { StatusBarSegment, StatusBarLegend, StatusBarKey, StatusBarCount, StatusBarField, StatusBarFieldValue };

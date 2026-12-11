@@ -48,3 +48,4 @@ StatSpark.displayName = "Stat.Spark";
 export const Stat = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Stat", Group: StatGroup, Item: StatItem, Label: StatLabel, Value: StatValue, Number: StatNumber, Unit: StatUnit, Delta: StatDelta, Vs: StatVs, Spark: StatSpark, useApi: H.useApi, Headless: H });
+export { StatGroup, StatItem, StatLabel, StatValue, StatNumber, StatUnit, StatDelta, StatVs, StatSpark };

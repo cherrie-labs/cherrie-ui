@@ -7,3 +7,9 @@ export declare const Prose: StaticPart<"div", { size?: "sm" | undefined; nested?
   TitleNote: StaticPart<"span", {  }>;
   Scroll: StaticPart<"div", {  }>;
 };
+/** `<Prose.Anchor>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProseAnchor: (typeof Prose)["Anchor"];
+/** `<Prose.TitleNote>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProseTitleNote: (typeof Prose)["TitleNote"];
+/** `<Prose.Scroll>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ProseScroll: (typeof Prose)["Scroll"];

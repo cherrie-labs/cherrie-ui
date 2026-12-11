@@ -100,3 +100,4 @@ ChatRetry.displayName = "Chat.Retry";
 export const Chat = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Chat", Root: ChatRoot, Day: ChatDay, Note: ChatNote, Intro: ChatIntro, Suggestions: ChatSuggestions, Message: ChatMessage, Avatar: ChatAvatar, Head: ChatHead, Author: ChatAuthor, Time: ChatTime, Text: ChatText, Typing: ChatTyping, Caret: ChatCaret, Cites: ChatCites, Cite: ChatCite, Foot: ChatFoot, Actions: ChatActions, Copy: ChatCopy, Status: ChatStatus, Retry: ChatRetry, useApi: H.useApi, Headless: H });
+export { ChatRoot, ChatDay, ChatNote, ChatIntro, ChatSuggestions, ChatMessage, ChatAvatar, ChatHead, ChatAuthor, ChatTime, ChatText, ChatTyping, ChatCaret, ChatCites, ChatCite, ChatFoot, ChatActions, ChatCopy, ChatStatus, ChatRetry };

@@ -49,3 +49,5 @@ export const Prose = Object.assign(ProseRoot, {
   TitleNote: ProseTitleNote,
   Scroll: ProseScroll
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Prose.Anchor>) 대신 이 이름을 가져다 쓴다
+export { ProseAnchor, ProseTitleNote, ProseScroll };

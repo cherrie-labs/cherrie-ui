@@ -115,3 +115,5 @@ export const Section = Object.assign(SectionRoot, {
   Actions: SectionActions,
   None: SectionNone
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Section.Header>) 대신 이 이름을 가져다 쓴다
+export { SectionHeader, SectionHeading, SectionEyebrow, SectionTitleline, SectionTitle, SectionCount, SectionDescription, SectionActions, SectionNone };

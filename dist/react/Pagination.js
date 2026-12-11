@@ -16,3 +16,4 @@ PaginationRoot.displayName = "Pagination.Root";
 export const Pagination = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Pagination", Root: PaginationRoot, useApi: H.useApi, Headless: H });
+export { PaginationRoot };

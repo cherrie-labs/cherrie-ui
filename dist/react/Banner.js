@@ -44,3 +44,4 @@ BannerClose.displayName = "Banner.Close";
 export const Banner = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Banner", Stack: BannerStack, Root: BannerRoot, Icon: BannerIcon, Text: BannerText, Title: BannerTitle, Link: BannerLink, Actions: BannerActions, Close: BannerClose, useApi: H.useApi, Headless: H });
+export { BannerStack, BannerRoot, BannerIcon, BannerText, BannerTitle, BannerLink, BannerActions, BannerClose };

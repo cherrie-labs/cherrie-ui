@@ -131,3 +131,5 @@ export const TagInput = Object.assign(/**
   useApi: H.useApi,
   Headless: H
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<TagInput.Field>) 대신 이 이름을 가져다 쓴다
+export { TagInputField, TagInputRoot, TagInputControl, TagInputInput, TagInputSource, TagInputOption };

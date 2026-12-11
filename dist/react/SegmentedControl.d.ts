@@ -13,3 +13,9 @@ export declare const SegmentedControl: ((props: ProviderProps<SpecApi<SegmentedS
   useApi(): SpecApi<SegmentedSpec> | null;
   Headless: HeadlessOf<SegmentedSpec>;
 };
+/** `<SegmentedControl.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SegmentedControlRoot: (typeof SegmentedControl)["Root"];
+/** `<SegmentedControl.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SegmentedControlItem: (typeof SegmentedControl)["Item"];
+/** `<SegmentedControl.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const SegmentedControlInput: (typeof SegmentedControl)["Input"];

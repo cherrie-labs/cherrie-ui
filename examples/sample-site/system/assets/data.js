@@ -19163,12 +19163,12 @@ window.SystemData = {
          "blocks": [
           {
            "t": "p",
-           "text": "부품을 가져다 쓴다. 부품마다의 부위와 prop은 그 부품 짝 문서의 「React로 쓰기」에 있다."
+           "text": "부품을 가져다 쓴다. 부품마다의 부위와 prop은 그 부품 짝 문서의 「React로 쓰기」에 있다. 서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 아래처럼 파일 첫 줄에 `\"use client\"`를 적는다."
           },
           {
            "t": "code",
            "lang": "jsx",
-           "text": "import { Button, Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject({ onDelete }) {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Button variant=\"danger\" onClick={onDelete}>프로젝트 삭제</Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
+           "text": "\"use client\";\nimport { Button, Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject({ onDelete }) {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Button variant=\"danger\" onClick={onDelete}>프로젝트 삭제</Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
           }
          ],
          "num": 3
@@ -19178,6 +19178,14 @@ window.SystemData = {
       {
        "t": "ul",
        "items": [
+        {
+         "blocks": [
+          {
+           "t": "p",
+           "text": "`\"use client\"`가 없는 서버 구성요소 파일에서는 `Dialog.Trigger` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`import { Dialog, DialogTrigger } from \"@cherrie-labs/ui/react\"` 뒤 `<DialogTrigger>`). 예는 헤드리스 층 쪽(`docs/headless.md`) 「서버 구성요소에서 쓰기」에 있다."
+          }
+         ]
+        },
         {
          "blocks": [
           {
@@ -20798,7 +20806,7 @@ window.SystemData = {
       {
        "t": "code",
        "lang": "jsx",
-       "text": "import { Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject() {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Dialog.Close className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
+       "text": "\"use client\";\nimport { Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject() {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Dialog.Close className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Close>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
       },
       {
        "t": "h",
@@ -20940,16 +20948,29 @@ window.SystemData = {
       },
       {
        "t": "p",
-       "text": "부품을 조립하는 파일에는 `\"use client\"`를 적는다. 서버 구성요소 파일에서는 `<Dialog.Trigger>`처럼 점으로 부위를 꺼낼 수 없다. React가 서버에서 클라이언트 모듈의 속성을 읽지 못하게 막기 때문이다. `icon()`과 `addIcons()`도 클라이언트 파일에서 부른다."
+       "text": "서버 구성요소 파일에서는 `<Dialog.Trigger>`처럼 점으로 부위를 꺼낼 수 없다. React가 서버에서 클라이언트 모듈의 속성을 읽지 못하게 막아서 `Dialog.Trigger`가 `undefined`가 되고, 빌드가 「Element type is invalid」로 실패한다. 타입 검사는 이것을 잡지 못한다. 쓰는 길은 둘이다."
+      },
+      {
+       "t": "p",
+       "text": "첫째, 부품을 조립하는 파일 첫 줄에 `\"use client\"`를 적는다. 점 표기를 그대로 쓴다. 상태(`useState`)나 처리 함수(`onClick`)를 함께 두는 파일은 이 길로 간다. `icon()`과 `addIcons()`도 클라이언트 파일에서 부른다."
       },
       {
        "t": "code",
        "lang": "jsx",
-       "text": "\"use client\";\nimport { Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject() {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      …\n    </Dialog>\n  );\n}"
+       "text": "\"use client\";\nimport { Button, Dialog } from \"@cherrie-labs/ui/react\";\n\nexport function DeleteProject({ onDelete }) {\n  return (\n    <Dialog alert>\n      <Dialog.Trigger className=\"cherrie-btn cherrie-btn--danger\">프로젝트 삭제</Dialog.Trigger>\n      <Dialog.Overlay>\n        <Dialog.Content>\n          <Dialog.Header>\n            <Dialog.Title>프로젝트를 삭제할까요?</Dialog.Title>\n            <Dialog.CloseIcon />\n          </Dialog.Header>\n          <Dialog.Body>삭제하면 되돌릴 수 없습니다.</Dialog.Body>\n          <Dialog.Footer>\n            <Dialog.Cancel className=\"cherrie-btn cherrie-btn--secondary\">취소</Dialog.Cancel>\n            <Button variant=\"danger\" onClick={onDelete}>프로젝트 삭제</Button>\n          </Dialog.Footer>\n        </Dialog.Content>\n      </Dialog.Overlay>\n    </Dialog>\n  );\n}"
       },
       {
        "t": "p",
        "text": "서버 구성요소는 이 파일의 `DeleteProject`를 가져다 쓴다."
+      },
+      {
+       "t": "p",
+       "text": "둘째, 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다. 이름은 부품 이름에 부위 이름을 붙인 것이고(`Dialog.Trigger` → `DialogTrigger`), 점 표기와 같은 컴포넌트다. 서버 구성요소는 함수를 prop으로 넘길 수 없으므로 `onClick` 같은 처리 함수가 필요한 자리는 첫째 길로 만든 클라이언트 구성요소를 둔다."
+      },
+      {
+       "t": "code",
+       "lang": "jsx",
+       "text": "import {\n  Dialog, DialogTrigger, DialogOverlay, DialogContent, DialogHeader, DialogTitle,\n  DialogCloseIcon, DialogBody, DialogFooter, DialogCancel,\n} from \"@cherrie-labs/ui/react\";\n\nexport default function Page() {\n  return (\n    <Dialog>\n      <DialogTrigger className=\"cherrie-btn\">약관 보기</DialogTrigger>\n      <DialogOverlay>\n        <DialogContent>\n          <DialogHeader>\n            <DialogTitle>이용 약관</DialogTitle>\n            <DialogCloseIcon />\n          </DialogHeader>\n          <DialogBody>약관 본문</DialogBody>\n          <DialogFooter>\n            <DialogCancel className=\"cherrie-btn cherrie-btn--secondary\">닫기</DialogCancel>\n          </DialogFooter>\n        </DialogContent>\n      </DialogOverlay>\n    </Dialog>\n  );\n}"
       }
      ]
     },

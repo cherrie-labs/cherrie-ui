@@ -60,3 +60,4 @@ DialogClose.displayName = "Dialog.Close";
 export const Dialog = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Dialog", Trigger: DialogTrigger, Overlay: DialogOverlay, Content: DialogContent, Header: DialogHeader, Title: DialogTitle, Tools: DialogTools, CloseIcon: DialogCloseIcon, Body: DialogBody, Footer: DialogFooter, Cancel: DialogCancel, Close: DialogClose, useApi: H.useApi, Headless: H });
+export { DialogTrigger, DialogOverlay, DialogContent, DialogHeader, DialogTitle, DialogTools, DialogCloseIcon, DialogBody, DialogFooter, DialogCancel, DialogClose };

@@ -60,3 +60,4 @@ MultiSelectOption.displayName = "MultiSelect.Option";
 export const MultiSelect = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "MultiSelect", Field: MultiSelectField, InputGroup: MultiSelectInputGroup, Tags: MultiSelectTags, Input: MultiSelectInput, Source: MultiSelectSource, Option: MultiSelectOption, useApi: H.useApi, Headless: H });
+export { MultiSelectField, MultiSelectInputGroup, MultiSelectTags, MultiSelectInput, MultiSelectSource, MultiSelectOption };

@@ -17,3 +17,19 @@ export declare const Upload: ((props: ProviderProps<SpecApi<UploadSpec>, SpecEve
   useApi(): SpecApi<UploadSpec> | null;
   Headless: HeadlessOf<UploadSpec>;
 };
+/** `<Upload.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadRoot: (typeof Upload)["Root"];
+/** `<Upload.Dropzone>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadDropzone: (typeof Upload)["Dropzone"];
+/** `<Upload.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadInput: (typeof Upload)["Input"];
+/** `<Upload.Icon>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadIcon: (typeof Upload)["Icon"];
+/** `<Upload.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadTitle: (typeof Upload)["Title"];
+/** `<Upload.Hint>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadHint: (typeof Upload)["Hint"];
+/** `<Upload.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadList: (typeof Upload)["List"];
+/** `<Upload.Row>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const UploadRow: (typeof Upload)["Row"];

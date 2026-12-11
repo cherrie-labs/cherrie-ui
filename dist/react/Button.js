@@ -14,3 +14,4 @@ const ButtonLabel = forwardPart(function ButtonLabel2({ as, className, children,
 });
 ButtonLabel.displayName = "Button.Label";
 export const Button = Object.assign(ButtonRoot, { Label: ButtonLabel });
+export { ButtonLabel };

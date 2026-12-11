@@ -16,3 +16,17 @@ export declare const List: ((props: ProviderProps<SpecApi<ListSpec>, SpecEvents<
   useApi(): SpecApi<ListSpec> | null;
   Headless: HeadlessOf<ListSpec>;
 };
+/** `<List.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ListRoot: (typeof List)["Root"];
+/** `<List.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ListItem: (typeof List)["Item"];
+/** `<List.Leading>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ListLeading: (typeof List)["Leading"];
+/** `<List.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ListBody: (typeof List)["Body"];
+/** `<List.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ListTitle: (typeof List)["Title"];
+/** `<List.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ListDescription: (typeof List)["Description"];
+/** `<List.Meta>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const ListMeta: (typeof List)["Meta"];

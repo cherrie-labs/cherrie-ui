@@ -11,3 +11,7 @@ export declare const FieldValidate: ((props: ProviderProps<SpecApi<FieldValidate
   useApi(): SpecApi<FieldValidateSpec> | null;
   Headless: HeadlessOf<FieldValidateSpec>;
 };
+/** `<FieldValidate.Form>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FieldValidateForm: (typeof FieldValidate)["Form"];
+/** `<FieldValidate.Control>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const FieldValidateControl: (typeof FieldValidate)["Control"];

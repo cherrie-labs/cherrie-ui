@@ -18,7 +18,7 @@ CLI는 제품 폴더 `cherrie/`에 고른 부품(과 그 부품이 쓰는 부품
 
 React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-labs/ui/css";`로 CSS를 한 번 불러오고 `@cherrie-labs/ui/react`의 부품을 쓴다(React 18 이상). 이 길에서는 바닐라 스크립트(`cherrie.js`)를 부르지 않는다. 생성 부품이 스스로 행동을 붙인다.
 
-파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 6개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.9KB · JS 약 31.1KB다(전체 압축판은 CSS 42.4KB · JS 167.8KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
+파일을 둘 수 없는 곳(아티팩트·한 파일 화면)에서는 묶음 주소로 부른다. 아래 두 줄은 이 부품이 쓰는 CSS 파일 6개(토큰 포함)와 스크립트 6개 · 아이콘 0개를 jsDelivr 가 차례대로 이어 한 주소로 보내는 묶음 주소다. 받는 크기는 brotli 로 CSS 약 8.9KB · JS 약 31.2KB다(전체 압축판은 CSS 42.4KB · JS 168.7KB). `<N>`은 모두 같은 판 번호로 바꾼다. 가장 새 판은 <https://github.com/yjun1806/armatura/releases>에 있다.
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/combine/gh/yjun1806/armatura@v0.2.<N>/dist/parts/tokens.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/00-base.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/button.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/calendar.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/icon.min.css,gh/yjun1806/armatura@v0.2.<N>/dist/parts/css/zz-reduced-motion.min.css">
@@ -150,7 +150,7 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
      data-start="2026-10-12" data-end="2026-10-20"></div>
 ```
 
-- 「오늘」 표시는 기기 시계가 아니라 기준 시각을 따른다. 전역은 `Cherrie.config({ now })` 또는 `<html data-cherrie-now="2026-12-04T14:00:00+09:00">`, 이 달력(과 그 안의 `DateInput`·`DateRangeInput`)만이면 `data-today="2026-12-05"`다. 설정이 없으면 실제 시계다. 서버에서 그린 첫 화면과 수화가 어긋나지 않게, 기준일을 주지 않은 달력의 첫 그림은 UTC 날짜를 오늘로 쓰고 붙은 뒤 기기 시간대의 오늘로 바꾼다. 값·시작 달이 없고 초점 날을 아직 옮기지 않았으면 초점 날도 기기의 오늘로 옮기고, `min`·`max`·오늘이 바뀌어도 같게 따른다(한국 0시~9시처럼 UTC 날짜가 기기의 오늘보다 하루 이를 때). 보이는 달은 `setView`나 넘기기로 옮긴 적이 없고 날 판을 보는 중일 때만 함께 따라간다.
+- 「오늘」 표시는 기기 시계가 아니라 기준 시각을 따른다. 전역은 `Cherrie.config({ now })` 또는 `<html data-cherrie-now="2026-12-04T14:00:00+09:00">`, 이 달력(과 그 안의 `DateInput`·`DateRangeInput`)만이면 `data-today="2026-12-05"`다. 설정이 없으면 실제 시계다. 기준일을 주지 않은 달력은 그리는 동안 시계를 읽지 않고, 붙은 뒤에 기기 시간대의 오늘을 정한다. 서버에서 그린 첫 화면과 수화가 어긋나지 않고, 그리는 중의 시계 읽기를 막는 정적 생성(Next.js `cacheComponents`)도 지난다. 붙기 전에는 오늘 표시가 없다. 값·시작일·시작 달(`data-month`)도 없으면 보일 달을 정할 수 없어 달력 안을 감추고 자리만 지킨다(뿌리의 `data-today-pending`). 서버에서 그린 첫 화면부터 달을 보이려면 `data-today`(React는 `today`)나 값·시작 달을 준다. 붙은 뒤에는 값·시작 달이 없고 초점 날을 아직 옮기지 않았으면 초점 날을 기기의 오늘로 옮기고, `min`·`max`·오늘이 바뀌어도 같게 따른다. 보이는 달은 `setView`나 넘기기로 옮긴 적이 없고 날 판을 보는 중일 때만 함께 따라간다.
 - 처음 보이는 달은 값(`data-value`·`data-start`) → `data-month="2026-12"` → 오늘이 있는 달 순이다. 고를 수 있는 날이 하나도 없으면(모든 날이 `data-min`·`data-max`·`isDisabled`로 꺼짐) 마지막 달이 아니라 이 달을 연다.
 - 속성: `data-mode`(`single`·`range`), `data-months`(1·2), `data-min`·`data-max`(`YYYY-MM-DD`), `data-week-start`(0 일요일, 1 월요일), `data-name`·`data-name-start`·`data-name-end`(숨은 입력).
 - 안은 스크립트가 그린다. 표는 `role="grid"`, 날은 단추다.
@@ -163,7 +163,9 @@ React 앱은 `npm i @cherrie-labs/ui` 뒤 진입 파일에서 `import "@cherrie-
 
 ## React로 쓰기
 
-코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. `aria-*`·`role` 같은 속성은 위 「마크업」과 같게 주고, 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+코드 하나하나는 그대로 `return ( … )` 안에 넣을 수 있는 한 덩어리이고, 부위가 놓이는 자리를 들여쓰기로 적었다. `…`에는 내용을 넣는다. 부위 컴포넌트가 없는 사이 요소는 HTML 요소(`<thead>`, `<tr>`)로 적었다. 이름(`aria-label`)처럼 내용에 따라 달라지는 속성은 위 「마크업」과 같게 준다. 부위를 잇는 `id`·`aria-controls`·`aria-labelledby`와 상태 속성(`aria-selected`·`aria-expanded`·`aria-sort`)은 부품이 스스로 단다. 손으로 준 것이 있으면 그것을 쓰므로, 상태 속성을 직접 적으면 그 값에 묶인다. 부위 컴포넌트에 준 `className`은 Cherrie 클래스 뒤에 더해진다.
+
+서버 구성요소를 쓰는 프레임워크(Next.js App Router)에서는 이 코드를 첫 줄에 `"use client"`를 적은 파일에 둔다. 서버 구성요소 파일에서는 `Calendar.Root` 같은 점 표기가 `undefined`가 되어 빌드가 「Element type is invalid」로 실패한다. 서버 구성요소 파일에서 바로 쓰려면 부위를 이름 붙은 내보내기로 가져온다(`<Calendar.Root>` → `<CalendarRoot>`). 두 꼴의 예는 [헤드리스 층](https://yjun1806.github.io/armatura/examples/sample-site/system/agents/headless.md) 「서버 구성요소에서 쓰기」에 있다.
 
 ```jsx
 import { Calendar } from "@cherrie-labs/ui/react";

@@ -20,3 +20,4 @@ ToggleGroupItem.displayName = "ToggleGroup.Item";
 export const ToggleGroup = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "ToggleGroup", Root: ToggleGroupRoot, Item: ToggleGroupItem, useApi: H.useApi, Headless: H });
+export { ToggleGroupRoot, ToggleGroupItem };

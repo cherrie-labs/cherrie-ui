@@ -8,3 +8,11 @@ export declare const Tag: StaticPart<"span", { filter?: boolean | undefined }> &
   Remove: StaticPart<"button", {  }>;
   Group: StaticPart<"div", {  }>;
 };
+/** `<Tag.Count>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagCount: (typeof Tag)["Count"];
+/** `<Tag.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagText: (typeof Tag)["Text"];
+/** `<Tag.Remove>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagRemove: (typeof Tag)["Remove"];
+/** `<Tag.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TagGroup: (typeof Tag)["Group"];

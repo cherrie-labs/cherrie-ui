@@ -17,3 +17,19 @@ export declare const Stepper: ((props: ProviderProps<SpecApi<StepperSpec>, SpecE
   useApi(): SpecApi<StepperSpec> | null;
   Headless: HeadlessOf<StepperSpec>;
 };
+/** `<Stepper.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperRoot: (typeof Stepper)["Root"];
+/** `<Stepper.Step>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperStep: (typeof Stepper)["Step"];
+/** `<Stepper.Marker>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperMarker: (typeof Stepper)["Marker"];
+/** `<Stepper.Number>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperNumber: (typeof Stepper)["Number"];
+/** `<Stepper.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperBody: (typeof Stepper)["Body"];
+/** `<Stepper.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperTitle: (typeof Stepper)["Title"];
+/** `<Stepper.Status>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperStatus: (typeof Stepper)["Status"];
+/** `<Stepper.Description>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const StepperDescription: (typeof Stepper)["Description"];

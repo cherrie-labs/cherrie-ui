@@ -20,3 +20,23 @@ export declare const Drawer: ((props: ProviderProps<SpecApi<DrawerSpec>, SpecEve
   useApi(): SpecApi<DrawerSpec> | null;
   Headless: HeadlessOf<DrawerSpec>;
 };
+/** `<Drawer.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerTrigger: (typeof Drawer)["Trigger"];
+/** `<Drawer.Overlay>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerOverlay: (typeof Drawer)["Overlay"];
+/** `<Drawer.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerContent: (typeof Drawer)["Content"];
+/** `<Drawer.Header>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerHeader: (typeof Drawer)["Header"];
+/** `<Drawer.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerTitle: (typeof Drawer)["Title"];
+/** `<Drawer.CloseIcon>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerCloseIcon: (typeof Drawer)["CloseIcon"];
+/** `<Drawer.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerBody: (typeof Drawer)["Body"];
+/** `<Drawer.Footer>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerFooter: (typeof Drawer)["Footer"];
+/** `<Drawer.Cancel>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerCancel: (typeof Drawer)["Cancel"];
+/** `<Drawer.Close>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const DrawerClose: (typeof Drawer)["Close"];

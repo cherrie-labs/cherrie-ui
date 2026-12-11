@@ -15,3 +15,15 @@ export declare const TreeList: ((props: ProviderProps<SpecApi<TreeListSpec>, Spe
   useApi(): SpecApi<TreeListSpec> | null;
   Headless: HeadlessOf<TreeListSpec>;
 };
+/** `<TreeList.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TreeListRoot: (typeof TreeList)["Root"];
+/** `<TreeList.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TreeListItem: (typeof TreeList)["Item"];
+/** `<TreeList.Row>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TreeListRow: (typeof TreeList)["Row"];
+/** `<TreeList.Caret>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TreeListCaret: (typeof TreeList)["Caret"];
+/** `<TreeList.Label>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TreeListLabel: (typeof TreeList)["Label"];
+/** `<TreeList.Group>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TreeListGroup: (typeof TreeList)["Group"];

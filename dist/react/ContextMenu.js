@@ -48,3 +48,4 @@ ContextMenuSeparator.displayName = "ContextMenu.Separator";
 export const ContextMenu = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "ContextMenu", Trigger: ContextMenuTrigger, Target: ContextMenuTarget, Content: ContextMenuContent, Label: ContextMenuLabel, Item: ContextMenuItem, ItemText: ContextMenuItemText, Sub: ContextMenuSub, SubContent: ContextMenuSubContent, Separator: ContextMenuSeparator, useApi: H.useApi, Headless: H });
+export { ContextMenuTrigger, ContextMenuTarget, ContextMenuContent, ContextMenuLabel, ContextMenuItem, ContextMenuItemText, ContextMenuSub, ContextMenuSubContent, ContextMenuSeparator };

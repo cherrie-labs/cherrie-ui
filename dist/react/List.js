@@ -40,3 +40,4 @@ ListMeta.displayName = "List.Meta";
 export const List = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "List", Root: ListRoot, Item: ListItem, Leading: ListLeading, Body: ListBody, Title: ListTitle, Description: ListDescription, Meta: ListMeta, useApi: H.useApi, Headless: H });
+export { ListRoot, ListItem, ListLeading, ListBody, ListTitle, ListDescription, ListMeta };

@@ -44,3 +44,4 @@ MenuSeparator.displayName = "Menu.Separator";
 export const Menu = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Menu", Anchor: MenuAnchor, Trigger: MenuTrigger, Content: MenuContent, Label: MenuLabel, Item: MenuItem, ItemIndicator: MenuItemIndicator, ItemText: MenuItemText, Separator: MenuSeparator, useApi: H.useApi, Headless: H });
+export { MenuAnchor, MenuTrigger, MenuContent, MenuLabel, MenuItem, MenuItemIndicator, MenuItemText, MenuSeparator };

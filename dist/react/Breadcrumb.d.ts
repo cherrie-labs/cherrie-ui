@@ -11,3 +11,15 @@ export declare const Breadcrumb: StaticPart<"nav", {  }> & {
   Current: StaticPart<"span", {  }>;
   More: StaticPart<"button", {  }>;
 };
+/** `<Breadcrumb.List>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BreadcrumbList: (typeof Breadcrumb)["List"];
+/** `<Breadcrumb.Item>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BreadcrumbItem: (typeof Breadcrumb)["Item"];
+/** `<Breadcrumb.Link>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BreadcrumbLink: (typeof Breadcrumb)["Link"];
+/** `<Breadcrumb.Separator>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BreadcrumbSeparator: (typeof Breadcrumb)["Separator"];
+/** `<Breadcrumb.Current>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BreadcrumbCurrent: (typeof Breadcrumb)["Current"];
+/** `<Breadcrumb.More>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BreadcrumbMore: (typeof Breadcrumb)["More"];

@@ -36,3 +36,4 @@ TreeListGroup.displayName = "TreeList.Group";
 export const TreeList = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "TreeList", Root: TreeListRoot, Item: TreeListItem, Row: TreeListRow, Caret: TreeListCaret, Label: TreeListLabel, Group: TreeListGroup, useApi: H.useApi, Headless: H });
+export { TreeListRoot, TreeListItem, TreeListRow, TreeListCaret, TreeListLabel, TreeListGroup };

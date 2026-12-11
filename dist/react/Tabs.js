@@ -25,10 +25,11 @@ const TabsTab = forwardPart(function TabsTab2({ className, children, ...props },
   return h(H.Tab, { "type": "button", "role": "tab", ...props, ref, className: cx("cherrie-tabs__tab", className) }, children);
 });
 TabsTab.displayName = "Tabs.Tab";
-const TabsPanel = forwardPart(function TabsPanel2({ className, children, ...props }, ref) {
-  return h(H.Panel, { "role": "tabpanel", ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
+const TabsPanel = forwardPart(function TabsPanel2({ className, children, value, ...props }, ref) {
+  return h(H.Panel, { "role": "tabpanel", "data-value": value, ...props, ref, className: cx("cherrie-tabs__panel", className) }, children);
 });
 TabsPanel.displayName = "Tabs.Panel";
 export const Tabs = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Tabs", Root: TabsRoot, List: TabsList, Tab: TabsTab, Panel: TabsPanel, useApi: H.useApi, Headless: H });
+export { TabsRoot, TabsList, TabsTab, TabsPanel };

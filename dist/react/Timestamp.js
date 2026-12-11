@@ -16,3 +16,4 @@ TimestampRoot.displayName = "Timestamp.Root";
 export const Timestamp = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "Timestamp", Root: TimestampRoot, useApi: H.useApi, Headless: H });
+export { TimestampRoot };

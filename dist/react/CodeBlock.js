@@ -72,3 +72,4 @@ CodeBlockExpandLabel.displayName = "CodeBlock.ExpandLabel";
 export const CodeBlock = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "CodeBlock", Root: CodeBlockRoot, Head: CodeBlockHead, File: CodeBlockFile, Lang: CodeBlockLang, Copy: CodeBlockCopy, CopyIcon: CodeBlockCopyIcon, CopyLabel: CodeBlockCopyLabel, Body: CodeBlockBody, Code: CodeBlockCode, Line: CodeBlockLine, Sign: CodeBlockSign, Status: CodeBlockStatus, More: CodeBlockMore, Expand: CodeBlockExpand, ExpandLabel: CodeBlockExpandLabel, useApi: H.useApi, Headless: H });
+export { CodeBlockRoot, CodeBlockHead, CodeBlockFile, CodeBlockLang, CodeBlockCopy, CodeBlockCopyIcon, CodeBlockCopyLabel, CodeBlockBody, CodeBlockCode, CodeBlockLine, CodeBlockSign, CodeBlockStatus, CodeBlockMore, CodeBlockExpand, CodeBlockExpandLabel };

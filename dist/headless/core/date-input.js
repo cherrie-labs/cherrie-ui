@@ -31,7 +31,10 @@ export const DATE_OPTIONS = { min: { attr: "data-min" }, max: { attr: "data-max"
 export const kindOf = (v) => v === "long" ? "long" : "iso";
 export const weekStartOf = (v) => v === "1" || v === 1 ? 1 : 0;
 export const todayISO = (o) => U.toISO(U.today({ today: o.today, now: o.now }));
-export const firstTodayISO = (o) => U.toISO(U.firstToday({ today: o.today, now: o.now }));
+export const firstTodayISO = (o) => {
+  const d = U.firstToday({ today: o.today, now: o.now });
+  return d ? U.toISO(d) : "";
+};
 const QUICK = { today: { label: "오늘", at: (t) => t }, tomorrow: { label: "내일", at: (t) => U.addDays(t, 1) }, yesterday: { label: "어제", at: (t) => U.addDays(t, -1) } };
 const REQUIRED_MSG = "날짜를 입력해 주세요.";
 function settle(s) {
@@ -91,14 +94,19 @@ export function createDateInput(init) {
     if (notify && iso !== s.value) emitChange(fx, iso);
     return next;
   }
+  const todayDate = (s) => U.parseISO(s.today) || U.parseISO(U.NO_TODAY);
+  function quickOffOf(s) {
+    const t = todayDate(s);
+    const out = {};
+    s.quick.forEach((k) => {
+      out[k] = !!dateProblem(s, U.toISO(QUICK[k].at(t)));
+    });
+    return out;
+  }
   function open(s, fx) {
     if (s.open) return s;
     const cal = calReset(calSetValue(calPatch(s.cal, calOptions(s)), s.value));
-    const t = U.parseISO(s.today);
-    const quickOff = {};
-    s.quick.forEach((k) => {
-      quickOff[k] = !!dateProblem(s, U.toISO(QUICK[k].at(t)));
-    });
+    const quickOff = quickOffOf(s);
     fx.push({ type: "show-popover", target: ref(P) });
     fx.push({ type: "position", target: ref(P), anchor: ref("box") });
     fx.push({ type: "focus", target: ref(P, DAY_FOCUS) });
@@ -115,7 +123,9 @@ export function createDateInput(init) {
       case "$mount": {
         const today = todayISO(o);
         const cal = calLive(s.cal, today);
-        return cal === s.cal && today === s.today ? s : { ...s, today, cal };
+        if (cal === s.cal && today === s.today) return s;
+        const next = { ...s, today, cal };
+        return s.open ? { ...next, quickOff: quickOffOf(next) } : next;
       }
       case "input": {
         let next = { ...s, text: String(e.value ?? "") };
@@ -143,7 +153,7 @@ export function createDateInput(init) {
         return { ...set(s, "", true, fx), refocus: true };
       case "quick": {
         if (s.quickOff[e.key]) return s;
-        const iso = U.toISO(QUICK[e.key].at(U.parseISO(s.today)));
+        const iso = U.toISO(QUICK[e.key].at(todayDate(s)));
         return close(set(s, iso, true, fx), fx, true);
       }
       case "cal": {

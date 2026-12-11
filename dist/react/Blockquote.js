@@ -23,3 +23,4 @@ const BlockquoteCite = forwardPart(function BlockquoteCite2({ as, className, chi
 });
 BlockquoteCite.displayName = "Blockquote.Cite";
 export const Blockquote = Object.assign(BlockquoteRoot, { Mark: BlockquoteMark, Body: BlockquoteBody, Cite: BlockquoteCite });
+export { BlockquoteMark, BlockquoteBody, BlockquoteCite };

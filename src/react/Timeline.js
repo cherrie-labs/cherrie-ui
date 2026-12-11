@@ -93,3 +93,5 @@ export const Timeline = Object.assign(TimelineRoot, {
   Description: TimelineDescription,
   Who: TimelineWho
 });
+// 이름 붙은 내보내기: 서버 구성요소 파일은 점 표기(<Timeline.Item>) 대신 이 이름을 가져다 쓴다
+export { TimelineItem, TimelineDot, TimelineBody, TimelineTime, TimelineTitle, TimelineDescription, TimelineWho };

@@ -10,3 +10,5 @@ export declare const Timestamp: ((props: ProviderProps<SpecApi<TimestampSpec>, S
   useApi(): SpecApi<TimestampSpec> | null;
   Headless: HeadlessOf<TimestampSpec>;
 };
+/** `<Timestamp.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const TimestampRoot: (typeof Timestamp)["Root"];

@@ -17,3 +17,19 @@ export declare const Banner: ((props: ProviderProps<SpecApi<BannerSpec>, SpecEve
   useApi(): SpecApi<BannerSpec> | null;
   Headless: HeadlessOf<BannerSpec>;
 };
+/** `<Banner.Stack>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerStack: (typeof Banner)["Stack"];
+/** `<Banner.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerRoot: (typeof Banner)["Root"];
+/** `<Banner.Icon>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerIcon: (typeof Banner)["Icon"];
+/** `<Banner.Text>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerText: (typeof Banner)["Text"];
+/** `<Banner.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerTitle: (typeof Banner)["Title"];
+/** `<Banner.Link>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerLink: (typeof Banner)["Link"];
+/** `<Banner.Actions>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerActions: (typeof Banner)["Actions"];
+/** `<Banner.Close>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const BannerClose: (typeof Banner)["Close"];

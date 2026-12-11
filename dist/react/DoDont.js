@@ -44,3 +44,4 @@ const DoDontContext = forwardPart(function DoDontContext2({ as, className, child
 });
 DoDontContext.displayName = "DoDont.Context";
 export const DoDont = Object.assign(DoDontRoot, { Item: DoDontItem, Example: DoDontExample, Body: DoDontBody, Verdict: DoDontVerdict, Text: DoDontText, List: DoDontList, Context: DoDontContext });
+export { DoDontItem, DoDontExample, DoDontBody, DoDontVerdict, DoDontText, DoDontList, DoDontContext };

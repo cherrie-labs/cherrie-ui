@@ -56,3 +56,4 @@ FormLayoutActions.displayName = "FormLayout.Actions";
 export const FormLayout = Object.assign(function Provider(props) {
   return h(H, props);
 }, { displayName: "FormLayout", Root: FormLayoutRoot, Summary: FormLayoutSummary, SummaryBody: FormLayoutSummaryBody, SummaryTitle: FormLayoutSummaryTitle, SummaryList: FormLayoutSummaryList, Control: FormLayoutControl, Group: FormLayoutGroup, Legend: FormLayoutLegend, Description: FormLayoutDescription, Row: FormLayoutRow, Actions: FormLayoutActions, useApi: H.useApi, Headless: H });
+export { FormLayoutRoot, FormLayoutSummary, FormLayoutSummaryBody, FormLayoutSummaryTitle, FormLayoutSummaryList, FormLayoutControl, FormLayoutGroup, FormLayoutLegend, FormLayoutDescription, FormLayoutRow, FormLayoutActions };

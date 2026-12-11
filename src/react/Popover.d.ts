@@ -16,3 +16,17 @@ export declare const Popover: ((props: ProviderProps<SpecApi<PopoverSpec>, SpecE
   useApi(): SpecApi<PopoverSpec> | null;
   Headless: HeadlessOf<PopoverSpec>;
 };
+/** `<Popover.Anchor>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PopoverAnchor: (typeof Popover)["Anchor"];
+/** `<Popover.Trigger>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PopoverTrigger: (typeof Popover)["Trigger"];
+/** `<Popover.Content>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PopoverContent: (typeof Popover)["Content"];
+/** `<Popover.Title>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PopoverTitle: (typeof Popover)["Title"];
+/** `<Popover.Body>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PopoverBody: (typeof Popover)["Body"];
+/** `<Popover.Footer>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PopoverFooter: (typeof Popover)["Footer"];
+/** `<Popover.Close>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const PopoverClose: (typeof Popover)["Close"];

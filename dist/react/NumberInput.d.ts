@@ -13,3 +13,9 @@ export declare const NumberInput: ((props: ProviderProps<SpecApi<NumberInputSpec
   useApi(): SpecApi<NumberInputSpec> | null;
   Headless: HeadlessOf<NumberInputSpec>;
 };
+/** `<NumberInput.Field>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const NumberInputField: (typeof NumberInput)["Field"];
+/** `<NumberInput.Root>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const NumberInputRoot: (typeof NumberInput)["Root"];
+/** `<NumberInput.Input>` 와 같다. 서버 구성요소 파일에서는 이 이름으로 가져온다 */
+export declare const NumberInputInput: (typeof NumberInput)["Input"];
