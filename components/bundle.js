@@ -11520,6 +11520,7 @@ window.Cherrie = Cherrie;
         tag: "option",
         within: "source",
         many: true,
+        ahead: true,
         read: {
           value: { prop: "value" },
           label: { text: true },
@@ -17845,6 +17846,7 @@ window.Cherrie = Cherrie;
         tag: "option",
         within: "source",
         many: true,
+        ahead: true,
         read: {
           value: { prop: "value" },
           label: { text: true },
@@ -18118,6 +18120,13 @@ window.Cherrie = Cherrie;
           const mark = markOf(list);
           let next = { ...s, options: list, marked: mark };
           if (mark !== s.marked) next = { ...next, picked: list.filter((x) => x.selected) };
+          if (!s.options.length && s.asked && s.asked.length && !next.picked.length) {
+            const first = s.asked.map((v) => list.find((x) => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
+            next = { ...next, picked: (
+              /** @type {Option[]} */
+              first
+            ) };
+          }
           return next.open ? rerender(next, fx) : next;
         }
         case "$options": {
