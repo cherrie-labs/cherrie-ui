@@ -169,8 +169,28 @@ jobs:
         if: steps.exists.outputs.published != 'true'
         env:
           NAME: ${{ steps.exists.outputs.name }}
+        # 출처 증명을 기록하는 sigstore 투명성 로그가 가끔 500 을 낸다(TLOG_CREATE_ENTRY_ERROR).
+        # 그 오류와 5xx 일 때만 30초·60초 쉬고 두 번 더 해 본다. 그사이 실제로 올라갔으면 성공으로 본다
         run: |
-          if ! npm publish --access public --ignore-scripts; then
-            echo "::error::$NAME@$NPM_VERSION 게시에 실패했다. 신뢰 게시 등록이 없거나 어긋났을 수 있다: npm trust github $NAME --file release.yml --repo $GITHUB_REPOSITORY --allow-publish (2단계 인증 필요, 등록 뒤 이틀 안에 첫 게시가 성공해야 한다). 저장소 이름을 바꿨으면 package.json 의 repository.url 과 등록을 다시 맞춘다(docs/maintaining.md 「npm 게시」)"
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if npm publish --access public --ignore-scripts 2>&1 | tee "$RUNNER_TEMP/publish.log"; then
+              exit 0
+            fi
+            if [ -n "$(npm view "$NAME@$NPM_VERSION" version 2>/dev/null)" ]; then
+              echo "$NAME@$NPM_VERSION 이 이미 올라가 있다. 성공으로 본다"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ] && grep -qE 'TLOG_CREATE_ENTRY_ERROR|E50[0-9]|\(5[0-9][0-9]\)' "$RUNNER_TEMP/publish.log"; then
+              echo "::warning::일시 오류로 게시에 실패했다($attempt 번째). $((attempt * 30))초 뒤 다시 한다"
+              sleep $((attempt * 30))
+              continue
+            fi
+            break
+          done
+          if grep -q TLOG_CREATE_ENTRY_ERROR "$RUNNER_TEMP/publish.log"; then
+            echo "::error::$NAME@$NPM_VERSION 게시에 실패했다. sigstore 투명성 로그가 세 번 모두 오류를 냈다. 잠시 뒤 실패한 작업만 다시 돌린다"
             exit 1
           fi
+          echo "::error::$NAME@$NPM_VERSION 게시에 실패했다. 신뢰 게시 등록이 없거나 어긋났을 수 있다: npm trust github $NAME --file release.yml --repo $GITHUB_REPOSITORY --allow-publish (2단계 인증 필요, 등록 뒤 이틀 안에 첫 게시가 성공해야 한다). 저장소 이름을 바꿨으면 package.json 의 repository.url 과 등록을 다시 맞춘다(docs/maintaining.md 「npm 게시」)"
+          exit 1
