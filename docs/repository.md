@@ -10,7 +10,7 @@
 | `themes/` | 견본 테마 세 벌의 원천 `themes.json`과 덮어쓰기 CSS(`<id>.css`, `tokens.css` 다음에 불러온다) |
 | `src/css` | 부품 CSS 원본. 부품마다 한 파일이고, `build_bundle.py`가 이 파일들을 묶어 `components/bundle.css`를 만든다 |
 | `src/js` | 디자인 층 스크립트 11개. 전역 `Cherrie`(`00-core.js`), 아이콘(`01-icons.js`), 서식(`02-format.js`)과 그리기 여덟 개(`chart.js`·`chat.js`·`code-block.js`·`datatable-draw.js`·`diagram-render.js`·`example.js`·`markdown.js`·`mermaid.js`)다. 부품의 행동(열기·키보드·초점)은 여기 없고 `src/headless`가 맡는다 |
-| `src/classic` | 스크립트 태그 묶음의 실행 조각 원천 `runtime.js`. 바닐라 연결 층, DOM 효과, 디자인 꾸밈을 이어 `h-runtime.js`가 된다. `scripts/build_classic.mjs`가 코어 모듈마다 만든 조각(`h-<모듈>.js`)과 시작 조각(`h-start.js`)과 함께 `scripts/js_sources.py`가 정한 차례로 `components/bundle.js`·`dist/`에 실린다 |
+| `src/classic` | 스크립트 태그 묶음의 실행 조각 원천 `runtime.js`. 바닐라 연결 층, DOM 효과, 디자인 꾸밈을 이어 `h-runtime.js`가 된다. `scripts/build_classic.mjs`가 코어 모듈마다 만든 조각(`h-<모듈>.js`)과 시작 조각(`h-start.js`)과 함께 `scripts/js_sources.py`가 정한 차례로 `dist/parts/js/`에 실린다. 전체 묶음(`components/bundle.js`·`dist/cherrie.js`)에는 같은 모듈을 IIFE 하나로 묶은 통째 조각(`h-headless.js`)이 실린다 |
 | `src/headless` | 0.2 헤드리스 원본. `core/`는 DOM을 모르는 상태 기계와 속성 묶음(부품마다 한 파일), `dom/`은 효과 실행기, `vanilla/`는 바닐라 연결 층, `react/`·`vue/`는 React·Vue 연결 층(부위 컴포넌트 공장. 공통 일은 `dom/instance.js`). 계약은 `src/headless/CONTRACT.md` |
 | `src/partmap` | 부위 대응표 원천. 헤드리스 부품마다 JSON 하나에 부위 → 클래스·변형·기본 prop·아이콘을 적는다. 꼴은 `src/partmap/README.md` |
 | `src/design` | 디자인 묶음. `decorate.js`(손으로 씀)가 대응표로 클래스·아이콘을 단다. `describe.js`(손으로 씀)는 부품별 클래스 표로 같은 일을 하는 공용 부분이고 생성 React 부품이 쓴다. `partmap.js`·`icons.js`·`classes/<이름>.js`(부품별 클래스 표)는 생성물 |

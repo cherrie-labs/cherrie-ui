@@ -6,7 +6,7 @@
 
 1. 바꾼 원본에 따라 만든 파일을 다시 만든다.
    - `tokens.json`을 바꿨으면 `python3 scripts/build_tokens.py`로 `tokens.css`를 다시 만든다.
-   - `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다. `bundle.js`는 `src/js`의 디자인 층 스크립트 11개와, `scripts/build_classic.mjs`가 코어 모듈마다 만든 헤드리스 조각 67개를 `scripts/js_sources.py`가 정한 차례로 이은 것이다. `build_classic.mjs`는 `build_bundle.py`와 `build_dist.py`가 부르고, esbuild가 필요하므로 처음 한 번 `npm ci --prefix tools/capture`를 돌린다.
+   - `src/`를 바꿨으면 `python3 scripts/build_bundle.py`로 `components/bundle.css`·`bundle.js`를 다시 만든다. 이 두 파일은 직접 고치지 않는다. `bundle.js`는 `src/js`의 디자인 층 스크립트 11개 뒤에, `scripts/build_classic.mjs`가 헤드리스 코어 전부를 IIFE 하나로 묶은 통째 조각(`h-headless.js`)을 이은 것이다. 부품별 파일(`dist/parts/js/`)과 `--pick` 묶음은 같은 스크립트가 코어 모듈마다 만든 조각 67개를 `scripts/js_sources.py`가 정한 차례로 쓴다. 통째 조각은 그 조각을 모두 이은 것과 같은 모듈을 같은 차례로 등록하고 시작하되, 조각마다 붙는 등록부 읽기와 IIFE 껍데기가 없어 압축판 gzip이 약 7KB 작다. `build_classic.mjs`는 `build_bundle.py`와 `build_dist.py`가 부르고, esbuild가 필요하므로 처음 한 번 `npm ci --prefix tools/capture`를 돌린다.
    - `tokens.json`을 바꿨으면 `python3 scripts/build_tailwind.py`로 `dist/tailwind.css`(Tailwind v4 `@theme inline`과 상태 별칭 변형)도 다시 만든다. `--check`는 파일이 원천과 맞는지만 본다. 시험은 `python3 scripts/test_build_tailwind.py`이고, 실제 Tailwind 빌드로 하는 확인(층 순서, 유틸리티가 부품을 이기는지, 별칭 변형과 group-·peer- 조합, preflight 견주기)은 `npm ci --prefix tools/tailwind-check` 뒤 `node tools/tailwind-check/check.mjs`다. 이름공간 대응과 겹침 처리는 `docs/tailwind.md`에 있다.
    - JS를 바꿨으면 `python3 scripts/check_js_syntax.py`로 `var`가 없는지 본다(ES2022 문법). 있으면 종료 코드가 1이다.
    - `src/headless/`·`src/react/`·`src/design/`·`src/vue/`의 JS나 d.ts, `package.json`의 `exports`를 바꿨으면 아래 「타입 게이트」를 돈다. 새 JS 파일은 checkJs 오류 0으로 들인다.

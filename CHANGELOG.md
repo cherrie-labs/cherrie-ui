@@ -128,6 +128,8 @@
 
 옛 값은 이 변경 직전의 `dist/armatura.*`다. 행동이 있는 부품의 묶음에는 실행 조각 65.8KB(압축판)가 늘 든다. 부품 묶음의 크기는 `dist/README.md`의 「크기」에 있다.
 
+- **전체 묶음은 통째 조각 하나.** `cherrie.js`·`cherrie.min.js`는 조각 67개를 잇지 않고, 같은 코어를 `scripts/build_classic.mjs`가 IIFE 하나(`h-headless.js`)로 묶어 싣는다. 모듈을 등록하는 차례와 시작 시점은 조각을 이은 것과 같고, `Cherrie` 전역의 이름도 그대로다. 조각마다 붙던 등록부 읽기(584곳)와 IIFE 껍데기가 빠져 `cherrie.min.js`가 670.4KB → 648.5KB(gzip 207.8KB → 200.5KB, brotli 168.6KB → 163.9KB)로 줄었다. 부품별 파일(`parts/js/`)과 묶음 주소는 그대로 조각을 쓴다.
+
 ### npm 패키지
 
 - npm 패키지 이름이 `cherrie`에서 `@cherrie-labs/ui`로 바뀌었다. 가져오는 경로는 `@cherrie-labs/ui/react`·`@cherrie-labs/ui/headless`·`@cherrie-labs/ui/css`·`@cherrie-labs/ui/js`·`@cherrie-labs/ui/tailwind.css`이고, 설치 없이 부르는 명령은 `npx @cherrie-labs/ui <명령>`이다. 설치한 뒤의 명령 이름(`cherrie init`), 클래스 접두사 `cherrie-`, 속성 `data-cherrie`, 전역 `Cherrie`, 파일 이름 `cherrie.css`·`cherrie.js`는 그대로다. 옛 이름으로 배포한 판은 없다.
