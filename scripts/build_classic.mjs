@@ -1,9 +1,10 @@
 // 스크립트 태그 묶음의 헤드리스 조각을 만든다(scripts/js_sources.py 가 불러 build_bundle.py·build_dist.py 에 넘긴다).
-//   node scripts/build_classic.mjs            → 표준 출력에 JSON { chunks: [{ name, key, text, specs, deps }] }
-// 조각:
+//   node scripts/build_classic.mjs            → 표준 출력에 JSON { chunks: [{ name, key, text, specs, deps }], whole: { name, text } }
+// 조각(부품별 파일 dist/parts/js/ 와 --pick 묶음이 쓴다):
 //   h-runtime.js  src/classic/runtime.js 와 그것이 가져오는 모듈 전부(바닐라 연결 층, 효과 실행기, 꾸미기, 아이콘 등록부, 코어의 기계·설정·서식)
 //   h-<모듈>.js   나머지 코어 모듈 하나에 조각 하나(src/headless/core/<모듈>.js). 명세와 그 명세의 부위 대응표 몫을 등록한다
 //   h-start.js    등록된 명세를 문서에 붙이는 한 줄. 늘 맨 뒤다
+// 통째 조각(whole, h-headless.js): 전체 묶음이 쓴다. 위 조각을 모두 이은 것과 같은 모듈·등록·시작을 IIFE 하나로 묶는다
 // 조각끼리의 import 는 전역 등록부(Cherrie.__m[경로])에서 읽는다. 그래서 조각은 의존 차례(deps 가 먼저)로 실어야 한다. chunks 는 그 차례다.
 // 부위 대응표(src/design/partmap.js)는 꾸미기가 읽는 칸(class·variants)만 남겨 조각마다 나눠 싣는다.
 // 묶기는 tools/capture 의 esbuild(개발 의존, npm ci --prefix tools/capture)가 한다. 같은 입력이면 같은 출력이다(test-built-fresh).
@@ -18,6 +19,7 @@ const CORE = path.join(SRC, 'headless/core');
 const RUNTIME = path.join(SRC, 'classic/runtime.js');
 const PARTMAP = path.join(SRC, 'design/partmap.js');
 const REGISTRY = 'Cherrie.__m';
+const WHOLE_NAME = 'h-headless.js';
 
 const require = createRequire(path.join(root, 'tools/capture/package.json'));
 /** @returns {typeof import('esbuild')} */
@@ -158,7 +160,23 @@ async function main() {
     }),
     { name: START_NAME, key: '', text: 'Cherrie.__begin();\n', specs: [], deps: [RUNTIME_NAME] }
   ];
-  process.stdout.write(JSON.stringify({ chunks }));
+
+  // 4. 통째 조각: 전체 묶음(components/bundle.js·dist/cherrie.js)은 조각을 잇지 않고 같은 모듈을 IIFE 하나로 묶는다.
+  //    조각마다 붙는 등록부 읽기와 esbuild 껍데기가 빠진다. 등록(define)과 시작(begin)의 차례는 조각을 이은 것과 같다
+  const all = [...runtimeFiles, ...order];
+  const wholeEntry = [
+    ...all.map((f, i) => `import * as m${i} from ${JSON.stringify(f)};`),
+    `import { define, begin } from ${JSON.stringify(RUNTIME)};`,
+    ...runtimeFiles.map((f, i) => `define(${JSON.stringify(keyOf(f))}, m${i});`),
+    ...order.map((f, j) => {
+      const names = /** @type {{ specs: string[] }} */ (built.get(f)).specs.filter(n => small[n]);
+      const parts = Object.fromEntries(names.map(n => [n, small[n]]));
+      return `define(${JSON.stringify(keyOf(f))}, m${runtimeFiles.length + j}${names.length ? `, ${JSON.stringify(parts)}` : ''});`;
+    }),
+    'begin();'
+  ].join('\n');
+  const whole = await esbuild.build({ ...COMMON, stdin: { contents: wholeEntry, resolveDir: root, loader: 'js' }, plugins: [emptyPartmap] });
+  process.stdout.write(JSON.stringify({ chunks, whole: { name: WHOLE_NAME, text: whole.outputFiles[0].text } }));
 }
 
 main().catch(err => { console.error(err.stack || String(err)); process.exit(1); });

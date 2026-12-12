@@ -179,6 +179,20 @@ class ChunkTest(unittest.TestCase):
                 self.assertIn(js.RUNTIME, c["js"], name)
                 self.assertIn("h-start.js", c["js"], name)
 
+    def test_full_bundle_registers_every_chunk_module_in_chunk_order(self):
+        # 전체 묶음은 조각 대신 통째 조각 하나를 싣는다. 조각을 이은 것과 같은 모듈을 같은 차례로 등록하고 맨 끝에 시작한다
+        import js_sources as js
+        text = js.whole()["text"]
+        bundle = (HERE.parent / "components" / "bundle.js").read_text()
+        self.assertIn(f"/* ── {js.whole()['name']} ── */", bundle)
+        self.assertNotIn("/* ── h-start.js ── */", bundle)
+        self.assertNotIn("Cherrie.__m[", text)  # 조각끼리 등록부로 읽는 일이 없다
+        keys = [c["key"] for c in js.chunks()[1:-1]]
+        at = [text.find(f'define("{k}", ') for k in keys]
+        self.assertNotIn(-1, at, [k for k, i in zip(keys, at) if i < 0])
+        self.assertEqual(at, sorted(at))
+        self.assertGreater(text.rfind("begin();"), at[-1])
+
     def test_runtime_first_and_start_last(self):
         import js_sources as js
         names = [c["name"] for c in js.chunks()]

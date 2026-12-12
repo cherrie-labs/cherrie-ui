@@ -1,6 +1,6 @@
 # dist
 
-가져다 쓰는 파일이다. 쓰는 부품만 받으면 Button 하나는 받는 크기가 약 11KB(brotli)이고, 전체 압축판은 209KB다. 이 폴더의 파일은 모두 빌드가 만든다. 손으로 고치지 않는다.
+가져다 쓰는 파일이다. 쓰는 부품만 받으면 Button 하나는 받는 크기가 약 11KB(brotli)이고, 전체 압축판은 194KB다. 이 폴더의 파일은 모두 빌드가 만든다. 손으로 고치지 않는다.
 
 | 파일 | 무엇 |
 | --- | --- |
@@ -53,21 +53,21 @@ npx @cherrie-labs/ui add Button Dialog
 | CSS | 589.8KB | 392.4KB | 33% |
 | CSS gzip | 126.1KB | 55.0KB | 56% |
 | CSS brotli | 92.6KB | 42.4KB | 54% |
-| JS | 1,153.7KB | 666.6KB | 42% |
-| JS gzip | 277.5KB | 206.4KB | 26% |
-| JS brotli | 209.7KB | 167.6KB | 20% |
+| JS | 1,120.5KB | 639.7KB | 43% |
+| JS gzip | 276.3KB | 188.6KB | 32% |
+| JS brotli | 210.7KB | 151.5KB | 28% |
 
-압축판은 원본에서 CSS의 197.3KB, JS의 487.1KB를 덜어 낸다. gzip·brotli로 잰 줄어든 비율은 CSS가 JS보다 크다. JS는 아이콘 SVG 경로가 압축판에도 그대로 남아서로 보인다(추정). `parts/js/`의 파일 크기를 합치면 헤드리스 조각 67개가 412.9KB(그중 실행 조각 `h-runtime.min.js` 65.8KB)이고, 디자인 층 스크립트 11개가 125.2KB다. 묶음 주소는 쓰는 아이콘만 담아 아이콘 몫을 줄인다.
+압축판은 원본에서 CSS의 197.3KB, JS의 480.8KB를 덜어 낸다. gzip·brotli로 잰 줄어든 비율은 CSS가 JS보다 크다. JS는 아이콘 SVG 경로가 압축판에도 그대로 남아서로 보인다(추정). `parts/js/`의 파일 크기를 합치면 헤드리스 조각 67개가 415.9KB(그중 실행 조각 `h-runtime.min.js` 66.3KB)이고, 디자인 층 스크립트 11개가 124.9KB다. JS 압축은 esbuild로 줄인 뒤 terser로 지역 이름을 한 번 더 줄인다. 원본 바이트는 거의 그대로지만, 같은 짧은 이름이 되풀이되어 전체 압축판 gzip이 12.1KB 더 작다. 전체 묶음(`cherrie.js`·`cherrie.min.js`)은 조각 67개를 잇지 않고 같은 코어를 IIFE 하나(`h-headless.js`)로 묶어 싣는다. 조각마다 붙는 등록부 읽기와 껍데기가 빠져, 조각을 이을 때보다 압축판 gzip이 7.2KB 작다(terser 전에 잰 값). 묶음 주소는 쓰는 아이콘만 담아 아이콘 몫을 줄인다.
 
 | 묶음 | CSS(이어 붙인 크기·brotli) | JS(이어 붙인 크기·brotli) | 전체 압축판 brotli 대비 |
 | --- | --- | --- | --- |
-| Button | 57.0KB · 6.8KB | 8.9KB · 3.0KB | 5% |
-| Select | 78.9KB · 9.3KB | 102.7KB · 31.2KB | 19% |
-| Dialog | 71.5KB · 8.8KB | 83.4KB · 25.7KB | 16% |
-| DataTable | 133.2KB · 15.8KB | 155.0KB · 44.9KB | 29% |
-| Table 템플릿 | 200.9KB · 23.3KB | 221.8KB · 63.1KB | 41% |
+| Button | 57.8KB · 6.8KB | 9.1KB · 3.1KB | 5% |
+| Select | 79.0KB · 9.3KB | 105.0KB · 30.2KB | 20% |
+| Dialog | 72.3KB · 8.8KB | 85.3KB · 24.9KB | 17% |
+| DataTable | 134.0KB · 15.8KB | 158.1KB · 43.6KB | 31% |
+| Table 템플릿 | 201.7KB · 23.3KB | 228.1KB · 61.6KB | 44% |
 
-묶음의 brotli는 이어 붙인 글을 한 번에 압축한 값이다. 문서 사이트가 보이는 「받는 크기」는 파일마다 따로 잰 값의 합이라 이보다 크게 잡힌다(위 다섯에서 10~29%). 행동이 있는 부품의 JS에는 실행 조각 `h-runtime.min.js`(65.8KB)가 늘 든다. Button은 행동 스크립트가 없어 들지 않는다. 묶음의 CSS 가운데 약 51.2KB는 늘 드는 토큰과 기본 CSS(`tokens.min.css`, `00-base`, `icon`, `zz-reduced-motion`)다.
+묶음의 brotli는 이어 붙인 글을 한 번에 압축한 값이다. 문서 사이트가 보이는 「받는 크기」는 파일마다 따로 잰 값의 합이라 이보다 크게 잡힌다(위 다섯에서 10~29%). 행동이 있는 부품의 JS에는 실행 조각 `h-runtime.min.js`(66.3KB)가 늘 든다. Button은 행동 스크립트가 없어 들지 않는다. 묶음의 CSS 가운데 약 51.2KB는 늘 드는 토큰과 기본 CSS(`tokens.min.css`, `00-base`, `icon`, `zz-reduced-motion`)다.
 
 ## 압축판과 같게 그려지는지
 

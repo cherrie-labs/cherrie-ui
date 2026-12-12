@@ -24,7 +24,7 @@ Cherrie 헤드리스는 부품의 행동과 접근성만 맡고 모양은 정하
 <script src="cherrie/cherrie.js" defer></script>
 ```
 
-시작한 뒤에는 `Cherrie`에 다섯 메서드가 생긴다. 묶음의 마지막 조각(`h-start.js`)이 실행될 때 생기므로, 묶음 `<script>`보다 먼저 실행되는 코드에서는 `Cherrie.get`이 아직 없다.
+시작한 뒤에는 `Cherrie`에 다섯 메서드가 생긴다. 묶음의 헤드리스 부분이 끝날 때(전체 묶음은 통째 조각 `h-headless.js`의 끝, 부품별 파일은 마지막 조각 `h-start.js`) 생기므로, 묶음 `<script>`보다 먼저 실행되는 코드에서는 `Cherrie.get`이 아직 없다.
 
 | 호출 | 하는 일 |
 | --- | --- |

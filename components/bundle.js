@@ -4800,7 +4800,7 @@ window.Cherrie = Cherrie;
   };
 })();
 
-/* ── h-runtime.js ── */
+/* ── h-headless.js ── */
 (() => {
   var __defProp = Object.defineProperty;
   var __export = (target, all) => {
@@ -4917,10 +4917,10 @@ window.Cherrie = Cherrie;
   }
   function findPart(root, name, spec, scope, claimedByInner, partEls) {
     const box = scope || root;
-    let list = spec.find || [];
-    if (!list.length && spec.generate) return spec.many ? [] : null;
-    if (!list.some((f) => "part" in f)) list = list.concat([{ part: true }]);
-    for (const f of list) {
+    let list2 = spec.find || [];
+    if (!list2.length && spec.generate) return spec.many ? [] : null;
+    if (!list2.some((f) => "part" in f)) list2 = list2.concat([{ part: true }]);
+    for (const f of list2) {
       let hits = [];
       let scoped = true;
       if ("self" in f) {
@@ -5294,13 +5294,13 @@ window.Cherrie = Cherrie;
         if (def.mount) send({ type: "$mount" });
         if (!def.onConnect) return () => {
         };
-        const off = def.onConnect(send, get);
+        const off2 = def.onConnect(send, get);
         let done = false;
         const stop = () => {
           if (done) return;
           done = true;
           disconnects.delete(stop);
-          off();
+          off2();
         };
         disconnects.add(stop);
         return stop;
@@ -5351,8 +5351,8 @@ window.Cherrie = Cherrie;
   }
   function privateShared() {
     const store = /* @__PURE__ */ new Map();
-    return (key, make) => {
-      if (!store.has(key)) store.set(key, make());
+    return (key, make2) => {
+      if (!store.has(key)) store.set(key, make2());
       return store.get(key);
     };
   }
@@ -5507,13 +5507,13 @@ window.Cherrie = Cherrie;
     st.owners.set(owner, sh);
     write(el, st);
   }
-  function mergeBundles(list) {
-    if (list.length === 1) return list[0];
+  function mergeBundles(list2) {
+    if (list2.length === 1) return list2[0];
     const attrs = {};
     const style = {};
     const on = {};
     const capture = [];
-    list.forEach((b) => {
+    list2.forEach((b) => {
       (b.capture || []).forEach((n) => {
         if (!capture.includes(n)) capture.push(n);
       });
@@ -5783,18 +5783,18 @@ window.Cherrie = Cherrie;
     }, true);
   }
   function topModal(doc) {
-    let list = [];
+    let list2 = [];
     try {
-      list = [...doc.querySelectorAll(":modal")];
+      list2 = [...doc.querySelectorAll(":modal")];
     } catch {
-      list = [];
+      list2 = [];
     }
-    if (!list.length) return null;
+    if (!list2.length) return null;
     const order = modalOrders.get(doc) || [];
-    const unseen = list.filter((m) => !order.includes(m));
+    const unseen = list2.filter((m) => !order.includes(m));
     if (unseen.length) return unseen[unseen.length - 1];
-    for (let i = order.length - 1; i >= 0; i--) if (list.includes(order[i])) return order[i];
-    return list[list.length - 1];
+    for (let i = order.length - 1; i >= 0; i--) if (list2.includes(order[i])) return order[i];
+    return list2[list2.length - 1];
   }
   var EXIT_FALLBACK_MS = 600;
   function restoreDefault(target, mode) {
@@ -5948,8 +5948,8 @@ window.Cherrie = Cherrie;
       if (open) pop.hidePopover();
       modal.appendChild(el);
       if (open) pop.showPopover();
-      modal.addEventListener("close", function off() {
-        modal.removeEventListener("close", off);
+      modal.addEventListener("close", function off2() {
+        modal.removeEventListener("close", off2);
         if (dead || !modal.contains(el)) return;
         const wasOpen = el.matches(":popover-open");
         if (wasOpen) pop.hidePopover();
@@ -5999,15 +5999,15 @@ window.Cherrie = Cherrie;
       return out;
     }
     function scrollState(box) {
-      const pad = (el) => {
+      const pad3 = (el) => {
         const v = parseFloat(viewOf(el).getComputedStyle(el).scrollPaddingTop);
         return isNaN(v) ? 0 : v;
       };
       if ("nodeType" in box) {
-        return { window: false, top: box.getBoundingClientRect().top, scrollPaddingTop: pad(box), scrollTop: box.scrollTop, scrollLeft: box.scrollLeft, clientHeight: box.clientHeight, clientWidth: box.clientWidth, scrollHeight: box.scrollHeight, scrollWidth: box.scrollWidth };
+        return { window: false, top: box.getBoundingClientRect().top, scrollPaddingTop: pad3(box), scrollTop: box.scrollTop, scrollLeft: box.scrollLeft, clientHeight: box.clientHeight, clientWidth: box.clientWidth, scrollHeight: box.scrollHeight, scrollWidth: box.scrollWidth };
       }
       const de = box.document.documentElement;
-      return { window: true, top: 0, scrollPaddingTop: pad(de), scrollTop: box.scrollY, scrollLeft: box.scrollX, clientHeight: box.innerHeight, clientWidth: de.clientWidth, scrollHeight: de.scrollHeight, scrollWidth: de.scrollWidth };
+      return { window: true, top: 0, scrollPaddingTop: pad3(de), scrollTop: box.scrollY, scrollLeft: box.scrollX, clientHeight: box.innerHeight, clientWidth: de.clientWidth, scrollHeight: de.scrollHeight, scrollWidth: de.scrollWidth };
     }
     function scrollParent(el) {
       const win = viewOf(el);
@@ -6018,10 +6018,10 @@ window.Cherrie = Cherrie;
       return win;
     }
     function stopWatch(id) {
-      const off = watchers.get(id);
-      if (off) {
+      const off2 = watchers.get(id);
+      if (off2) {
         watchers.delete(id);
-        off();
+        off2();
       }
     }
     function observe(fx) {
@@ -6242,15 +6242,15 @@ window.Cherrie = Cherrie;
             n.scrollIntoView({ block, behavior: reducedMotion(n) ? "auto" : "smooth" });
             return;
           }
-          const list = one(fx.container);
-          if (!list) return;
+          const list2 = one(fx.container);
+          if (!list2) return;
           const m = fx.margin || 0;
           const top = n.offsetTop, bottom = top + n.offsetHeight;
-          if (block === "center") list.scrollTop = Math.max(0, top - list.clientHeight / 2 + n.offsetHeight / 2);
-          else if (block === "start") list.scrollTop = Math.max(0, top - m);
-          else if (block === "end") list.scrollTop = Math.max(0, bottom - list.clientHeight + m);
-          else if (top < list.scrollTop) list.scrollTop = top - m;
-          else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + m;
+          if (block === "center") list2.scrollTop = Math.max(0, top - list2.clientHeight / 2 + n.offsetHeight / 2);
+          else if (block === "start") list2.scrollTop = Math.max(0, top - m);
+          else if (block === "end") list2.scrollTop = Math.max(0, bottom - list2.clientHeight + m);
+          else if (top < list2.scrollTop) list2.scrollTop = top - m;
+          else if (bottom > list2.scrollTop + list2.clientHeight) list2.scrollTop = bottom - list2.clientHeight + m;
           return;
         }
         case "position": {
@@ -6462,9 +6462,9 @@ window.Cherrie = Cherrie;
             if (reducedMotion(el)) return;
             void el.offsetWidth;
             el.setAttribute(fx.attr, "");
-            el.addEventListener("animationend", function off() {
+            el.addEventListener("animationend", function off2() {
               el.removeAttribute(fx.attr);
-              el.removeEventListener("animationend", off);
+              el.removeEventListener("animationend", off2);
             });
           });
           return;
@@ -6558,9 +6558,9 @@ window.Cherrie = Cherrie;
             const win = viewOf(box);
             if (!win) return;
             const cs = win.getComputedStyle(box);
-            const edge = (scrollPad, pad) => {
+            const edge = (scrollPad, pad3) => {
               const sp = parseFloat(scrollPad);
-              return Number.isFinite(sp) ? sp : Math.max(8, parseFloat(pad) || 0);
+              return Number.isFinite(sp) ? sp : Math.max(8, parseFloat(pad3) || 0);
             };
             const padStart = edge(cs.scrollPaddingInlineStart, cs.paddingInlineStart);
             const padEnd = edge(cs.scrollPaddingInlineEnd, cs.paddingInlineEnd);
@@ -6738,8 +6738,8 @@ window.Cherrie = Cherrie;
             offKey();
             keyListeners.delete(fx.id);
           }
-          const off = listeners.get(fx.id);
-          if (off) off();
+          const off2 = listeners.get(fx.id);
+          if (off2) off2();
           return;
         }
         case "navigate": {
@@ -6761,11 +6761,11 @@ window.Cherrie = Cherrie;
         dead = true;
         timers.forEach((t) => clearTimeout(t));
         timers.clear();
-        keyListeners.forEach((off) => off());
+        keyListeners.forEach((off2) => off2());
         keyListeners.clear();
         exits.clear();
         [...watchers.keys()].forEach(stopWatch);
-        [...listeners.values()].forEach((off) => off());
+        [...listeners.values()].forEach((off2) => off2());
         remembered.clear();
         const open = new Set([...hosts.values()].filter((d) => (
           /** @type {HTMLDialogElement} */
@@ -6797,8 +6797,8 @@ window.Cherrie = Cherrie;
       } catch {
       }
     }
-    const list = e && e.type === "drop" && e.dataTransfer ? e.dataTransfer.files : target && target.type === "file" ? target.files : null;
-    if (list) out.files = Array.from(list);
+    const list2 = e && e.type === "drop" && e.dataTransfer ? e.dataTransfer.files : target && target.type === "file" ? target.files : null;
+    if (list2) out.files = Array.from(list2);
     if (e && e.type === "submit") out.noValidate = !!(e.submitter && e.submitter.formNoValidate);
     return out;
   }
@@ -6822,12 +6822,12 @@ window.Cherrie = Cherrie;
     const hit = target ? els.find((el) => el === target || el.contains(target)) : void 0;
     if (!hit) return [];
     const first = read(hit);
-    const group = ps.live && ps.live !== true ? ps.live.group : void 0;
-    const g = group ? first[group] : void 0;
-    if (!group || g === void 0 || g === null || g === "") return [first];
+    const group2 = ps.live && ps.live !== true ? ps.live.group : void 0;
+    const g = group2 ? first[group2] : void 0;
+    if (!group2 || g === void 0 || g === null || g === "") return [first];
     return (
       /** @type {Array<Record<string, unknown>>} */
-      els.map((el) => el === hit ? first : readField(el, group) === g ? read(el) : null).filter(Boolean)
+      els.map((el) => el === hit ? first : readField(el, group2) === g ? read(el) : null).filter(Boolean)
     );
   }
 
@@ -6842,8 +6842,8 @@ window.Cherrie = Cherrie;
     const decorate = opts.decorate || (() => {
     });
     const store = /* @__PURE__ */ new Map();
-    const shared = opts.shared || ((key, make) => {
-      if (!store.has(key)) store.set(key, make());
+    const shared = opts.shared || ((key, make2) => {
+      if (!store.has(key)) store.set(key, make2());
       return store.get(key);
     });
     const keyOf = (el) => {
@@ -6905,11 +6905,11 @@ window.Cherrie = Cherrie;
       return item;
     }
     function readItems(inst, name) {
-      const list = (
+      const list2 = (
         /** @type {Element[]} */
         inst.els.get(name) || []
       );
-      return list.map((el) => readItem(inst, name, el));
+      return list2.map((el) => readItem(inst, name, el));
     }
     function readOptions(inst) {
       const out = {};
@@ -7166,7 +7166,7 @@ window.Cherrie = Cherrie;
               kids
             ]);
           });
-          perEl.forEach((list, el) => applyBundle(el, mergeBundles(list), info, inst));
+          perEl.forEach((list2, el) => applyBundle(el, mergeBundles(list2), info, inst));
           fills.forEach(([el, kids]) => {
             inst.filled.add(el);
             reconcile(el, kids, ctx);
@@ -7383,13 +7383,13 @@ window.Cherrie = Cherrie;
       flush(inst);
     }
     function scan(node) {
-      const list = (
+      const list2 = (
         /** @type {Element[]} */
         node.nodeType === 1 && /** @type {Element} */
         node.hasAttribute("data-cherrie") ? [node] : []
       );
-      if (node.querySelectorAll) list.push(...node.querySelectorAll("[data-cherrie]"));
-      list.forEach((el) => {
+      if (node.querySelectorAll) list2.push(...node.querySelectorAll("[data-cherrie]"));
+      list2.forEach((el) => {
         (el.getAttribute("data-cherrie") || "").split(/\s+/).forEach((n) => {
           const spec = byName.get(n);
           if (spec) mount(el, spec);
@@ -7492,15 +7492,15 @@ window.Cherrie = Cherrie;
        */
       get(idOrEl, name) {
         attach(idOrEl);
-        const list = instancesOf(idOrEl, name);
-        if (!list.length) return null;
-        if (list.length === 1) return (
+        const list2 = instancesOf(idOrEl, name);
+        if (!list2.length) return null;
+        if (list2.length === 1) return (
           /** @type {import("./types.js").ComponentApi} */
-          list[0].machine.api
+          list2[0].machine.api
         );
         return (
           /** @type {import("./types.js").ComponentApi} */
-          Object.assign({}, ...list.map((inst) => inst.machine.api).reverse())
+          Object.assign({}, ...list2.map((inst) => inst.machine.api).reverse())
         );
       },
       /**
@@ -7669,9 +7669,9 @@ window.Cherrie = Cherrie;
       if (!d) return DASH;
       const base = toDate(now) || /* @__PURE__ */ new Date();
       const p = parts(d);
-      const same = p.year === parts(base).year;
-      if (korean) return `${same ? "" : `${p.year}년 `}${Number(p.month)}월 ${Number(p.day)}일`;
-      return dtf(same ? "md" : "ymd", same ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" }).format(d);
+      const same2 = p.year === parts(base).year;
+      if (korean) return `${same2 ? "" : `${p.year}년 `}${Number(p.month)}월 ${Number(p.day)}일`;
+      return dtf(same2 ? "md" : "ymd", same2 ? { month: "short", day: "numeric" } : { year: "numeric", month: "short", day: "numeric" }).format(d);
     }
     function relative(v, now) {
       const d = toDate(v);
@@ -7720,7 +7720,7 @@ window.Cherrie = Cherrie;
       const d = o.decimals === void 0 ? 1 : Math.max(0, Math.min(3, Math.floor(o.decimals)));
       const sign = x < 0 ? "-" : "";
       const a = Math.abs(x);
-      const fmt = new Intl.NumberFormat(ko ? "ko-KR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+      const fmt3 = new Intl.NumberFormat(ko ? "ko-KR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
       for (let i = 0; i < units.length; i++) {
         let size = units[i][0];
         if (a < size) continue;
@@ -7734,7 +7734,7 @@ window.Cherrie = Cherrie;
           size * Math.pow(10, d)) / Math.pow(10, d);
           i -= 1;
         }
-        let text = fmt.format(v);
+        let text = fmt3.format(v);
         if (o.trim) text = text.replace(/\.0+$/, "");
         return sign + text + units[i][1];
       }
@@ -7773,9 +7773,9 @@ window.Cherrie = Cherrie;
     return out.length ? out.join(" ") : "0초";
   }
   function clock(sec, withHours) {
-    const pad = (n) => n < 10 ? `0${n}` : String(n);
+    const pad3 = (n) => n < 10 ? `0${n}` : String(n);
     const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
-    return withHours || h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+    return withHours || h > 0 ? `${pad3(h)}:${pad3(m)}:${pad3(s)}` : `${pad3(m)}:${pad3(s)}`;
   }
   var format = createFormat();
 
@@ -8112,16 +8112,16 @@ window.Cherrie = Cherrie;
   }
   function toast(opts) {
     if (document.readyState !== "loading") return showNow(opts);
-    let shown = null;
+    let shown2 = null;
     let cancelled = false;
     const handle = { id: "", close: () => {
       cancelled = true;
-      if (shown) shown.close();
+      if (shown2) shown2.close();
     } };
     document.addEventListener("DOMContentLoaded", () => {
       if (cancelled) return;
-      shown = showNow(opts);
-      if (shown) handle.id = shown.id;
+      shown2 = showNow(opts);
+      if (shown2) handle.id = shown2.id;
     }, { once: true });
     return handle;
   }
@@ -8157,56 +8157,14 @@ window.Cherrie = Cherrie;
   }
   Object.assign(Cherrie, { __m: modules, __define: define, __begin: begin, __partmap: partmap, toast });
 
-  // <stdin>
-  define("classic/runtime.js", runtime_exports);
-  define("design/decorate.js", decorate_exports);
-  define("design/describe.js", describe_exports);
-  define("design/icons.js", icons_exports);
-  define("design/partmap.js", partmap_exports);
-  define("design/pressed-icons.js", pressed_icons_exports);
-  define("headless/core/config.js", config_exports);
-  define("headless/core/format.js", format_exports);
-  define("headless/core/machine.js", machine_exports);
-  define("headless/core/text.js", text_exports);
-  define("headless/core/values.js", values_exports);
-  define("headless/dom/attr-merge.js", attr_merge_exports);
-  define("headless/dom/baseline.js", baseline_exports);
-  define("headless/dom/effects.js", effects_exports);
-  define("headless/dom/facts.js", facts_exports);
-  define("headless/dom/live.js", live_exports);
-  define("headless/dom/move.js", move_exports);
-  define("headless/dom/own-write.js", own_write_exports);
-  define("headless/dom/request.js", request_exports);
-  define("headless/dom/settle.js", settle_exports);
-  define("headless/vanilla/apply.js", apply_exports);
-  define("headless/vanilla/find.js", find_exports);
-  define("headless/vanilla/index.js", vanilla_exports);
-})();
-
-/* ── h-accordion.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/accordion.js
   var accordion_exports = {};
   __export(accordion_exports, {
     accordion: () => accordion
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-
-  // src/headless/core/accordion.js
   var normalize = (v) => {
-    const list = Array.isArray(v) ? v : String(v == null ? "" : v).split(/\s+/);
-    return list.map(String).filter(Boolean).sort().join(" ");
+    const list2 = Array.isArray(v) ? v : String(v == null ? "" : v).split(/\s+/);
+    return list2.map(String).filter(Boolean).sort().join(" ");
   };
   var accordion = {
     name: "accordion",
@@ -8229,8 +8187,8 @@ window.Cherrie = Cherrie;
       }
     },
     create: (init) => {
-      const toItems = (list) => list.map((it, i) => ({ key: it.key, open: !!it.open, value: String(it.value || it.id || i) }));
-      const initial = { items: toItems(init.items.item || []), wanted: null };
+      const toItems2 = (list2) => list2.map((it, i) => ({ key: it.key, open: !!it.open, value: String(it.value || it.id || i) }));
+      const initial2 = { items: toItems2(init.items.item || []), wanted: null };
       const openBy = (items, values) => {
         const set = new Set(values.split(" ").filter(Boolean));
         return items.map((it) => it.open === set.has(it.value) ? it : { ...it, open: set.has(it.value) });
@@ -8241,7 +8199,7 @@ window.Cherrie = Cherrie;
         return it.open === open ? s : { ...s, items: s.items.map((x) => x === it ? { ...x, open } : x) };
       };
       return createMachine({
-        initial,
+        initial: initial2,
         // 브라우저가 이미 열고 닫은 것(찾기로 열기, 같은 name 의 닫힘)은 사실이다. 제어 중이면 연결 층이 알리고 부모 값으로 되돌린다
         facts: ["native-toggle"],
         controls: accordion.controls,
@@ -8263,7 +8221,7 @@ window.Cherrie = Cherrie;
             }
             case "$items": {
               if (e.part !== "item") return s;
-              const items = toItems(
+              const items = toItems2(
                 /** @type {import("./contract").ItemData[]} */
                 e.items
               );
@@ -8298,18 +8256,6 @@ window.Cherrie = Cherrie;
         )
       });
     }
-  };
-
-  // <stdin>
-  Cherrie.__define("headless/core/accordion.js", accordion_exports, { "accordion": { "parts": { "root": { "class": "cherrie-accordion" }, "item": { "class": "cherrie-accordion__item" }, "trigger": { "class": "cherrie-accordion__trigger" }, "title": { "class": "cherrie-accordion__title" }, "inner": { "class": "cherrie-accordion__inner" }, "content": { "class": "cherrie-accordion__content" } } } });
-})();
-
-/* ── h-stack.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
   };
 
   // src/headless/core/stack.js
@@ -8359,37 +8305,11 @@ window.Cherrie = Cherrie;
     };
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/stack.js", stack_exports);
-})();
-
-/* ── h-app-shell.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/app-shell.js
   var app_shell_exports = {};
   __export(app_shell_exports, {
     appShell: () => appShell
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/stack.js
-  var from2 = Cherrie.__m["headless/core/stack.js"];
-  var createStack = /* @__PURE__ */ (() => from2.createStack)();
-
-  // src/headless/core/app-shell.js
   var backSeq = 0;
   function backId(opener) {
     if (typeof opener === "string") return opener || null;
@@ -8427,7 +8347,7 @@ window.Cherrie = Cherrie;
         it.id || ""
       ), open: !it.hidden, entering: old ? old.entering : false, opener: old ? old.opener : null, back: old ? old.back : null };
     };
-    const initial = {
+    const initial2 = {
       toggles: (init.items.toggle || []).map(toToggle),
       details: (init.items.detail || []).map((it) => toDetail(it, null)),
       closing: 0
@@ -8457,7 +8377,7 @@ window.Cherrie = Cherrie;
       return { ...s, details: s.details.map((x) => x === d ? next : x) };
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition(s, e, fx) {
         switch (e.type) {
           case "toggle-click": {
@@ -8494,12 +8414,12 @@ window.Cherrie = Cherrie;
           case "drawer-link":
             return { ...s, closing: s.closing + 1 };
           case "$items": {
-            const list = (
+            const list2 = (
               /** @type {ItemData[]} */
               e.items
             );
-            if (e.part === "toggle") return { ...s, toggles: list.map(toToggle) };
-            if (e.part === "detail") return { ...s, details: list.map((it) => toDetail(it, s.details)) };
+            if (e.part === "toggle") return { ...s, toggles: list2.map(toToggle) };
+            if (e.part === "detail") return { ...s, details: list2.map((it) => toDetail(it, s.details)) };
             return s;
           }
           default:
@@ -8568,33 +8488,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/app-shell.js", app_shell_exports);
-})();
-
-/* ── h-banner.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/banner.js
   var banner_exports = {};
   __export(banner_exports, {
     banner: () => banner,
     createBanner: () => createBanner
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/banner.js
   var banner = {
     name: "banner",
     parts: {
@@ -8607,7 +8506,7 @@ window.Cherrie = Cherrie;
     create: (init) => createBanner(init)
   };
   function createBanner(init) {
-    const initial = { status: init.options.hidden ? "hidden" : "shown" };
+    const initial2 = { status: init.options.hidden ? "hidden" : "shown" };
     function transition(s, e, fx) {
       switch (e.type) {
         case "dismiss":
@@ -8654,7 +8553,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       /** @param {(e: import("./contract").MachineEvent) => void} send */
@@ -8668,18 +8567,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/banner.js", banner_exports, { "banner": { "parts": { "stack": { "class": "cherrie-banner-stack" }, "root": { "class": "cherrie-banner", "variants": { "tone": { "success": "cherrie-banner--success", "warning": "cherrie-banner--warning", "danger": "cherrie-banner--danger", "brand": "cherrie-banner--brand" } } }, "icon": { "class": "cherrie-icon cherrie-banner__icon" }, "text": { "class": "cherrie-banner__text" }, "title": { "class": "cherrie-banner__title" }, "link": { "class": "cherrie-banner__link" }, "actions": { "class": "cherrie-banner__actions" }, "closer": { "class": "cherrie-banner__close" } } } });
-})();
-
-/* ── h-dialog.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/dialog.js
   var dialog_exports = {};
   __export(dialog_exports, {
@@ -8690,26 +8577,6 @@ window.Cherrie = Cherrie;
     dialogDef: () => dialogDef,
     drawer: () => drawer
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var privateShared = /* @__PURE__ */ (() => from.privateShared)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/stack.js
-  var from2 = Cherrie.__m["headless/core/stack.js"];
-  var createStack = /* @__PURE__ */ (() => from2.createStack)();
-
-  // registry:headless/core/text.js
-  var from3 = Cherrie.__m["headless/core/text.js"];
-  var particle = /* @__PURE__ */ (() => from3.particle)();
-
-  // src/headless/core/dialog.js
   var DIALOG_PARTS = {
     /** <dialog>. 화면을 덮는 막이기도 하다 */
     root: { find: [{ self: true }], tag: "dialog" },
@@ -8783,7 +8650,7 @@ window.Cherrie = Cherrie;
     const shared = init.shared || privateShared();
     const stack = isDrawer ? shared("cherrie:drawer-stack", () => createStack(3)) : null;
     const ext = tweak.extend || {};
-    const initial = {
+    const initial2 = {
       status: init.options.open ? "open" : "closed",
       variant,
       alert: !!init.options.alert,
@@ -8980,7 +8847,7 @@ window.Cherrie = Cherrie;
       }
     }
     return {
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -9005,28 +8872,16 @@ window.Cherrie = Cherrie;
       onConnect: (send, get) => {
         if (!stack) return () => {
         };
-        const off = stack.subscribe(() => send({ type: "stack" }));
+        const off2 = stack.subscribe(() => send({ type: "stack" }));
         if (get().status === "open" && !stack.has(stackId)) stack.push(entry(get()));
         send({ type: "stack" });
         return () => {
-          off();
+          off2();
           stack.remove(stackId);
         };
       }
     };
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/dialog.js", dialog_exports, { "dialog": { "parts": { "root": { "class": "cherrie-overlay" }, "panel": { "class": "cherrie-dialog", "variants": { "size": { "lg": "cherrie-dialog--lg", "full": "cherrie-dialog--full" } } }, "head": { "class": "cherrie-dialog__head" }, "title": { "class": "cherrie-dialog__title" }, "tools": { "class": "cherrie-dialog__tools" }, "close": { "class": "cherrie-dialog__close" }, "body": { "class": "cherrie-dialog__body" }, "footer": { "class": "cherrie-dialog__foot" } } }, "drawer": { "parts": { "root": { "class": "cherrie-overlay cherrie-overlay--drawer" }, "panel": { "class": "cherrie-drawer", "variants": { "side": { "left": "cherrie-drawer--left", "bottom": "cherrie-drawer--bottom" } } }, "head": { "class": "cherrie-drawer__head" }, "title": { "class": "cherrie-drawer__title" }, "close": { "class": "cherrie-drawer__close" }, "body": { "class": "cherrie-drawer__body" }, "footer": { "class": "cherrie-drawer__foot" }, "back": { "class": "cherrie-drawer__back" } } } });
-})();
-
-/* ── h-bottom-sheet.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/bottom-sheet.js
   var bottom_sheet_exports = {};
@@ -9034,19 +8889,6 @@ window.Cherrie = Cherrie;
     bottomSheet: () => bottomSheet,
     createBottomSheet: () => createBottomSheet
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/dialog.js
-  var from2 = Cherrie.__m["headless/core/dialog.js"];
-  var DIALOG_PARTS = /* @__PURE__ */ (() => from2.DIALOG_PARTS)();
-  var createDialog = /* @__PURE__ */ (() => from2.createDialog)();
-
-  // src/headless/core/bottom-sheet.js
   var DRAG_START = 6;
   var GRABBER_LABEL = "시트 높이 바꾸기";
   var PARTS = {
@@ -9341,18 +9183,6 @@ window.Cherrie = Cherrie;
     return machine;
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/bottom-sheet.js", bottom_sheet_exports, { "bottom-sheet": { "parts": { "root": { "class": "cherrie-bottom-sheet", "variants": { "variant": { "adaptive": "cherrie-bottom-sheet--adaptive" } } }, "panel": { "class": "cherrie-bottom-sheet__panel" }, "grabber": { "class": "cherrie-bottom-sheet__grabber" }, "head": { "class": "cherrie-bottom-sheet__head" }, "title": { "class": "cherrie-bottom-sheet__title" }, "close": { "class": "cherrie-bottom-sheet__close" }, "body": { "class": "cherrie-bottom-sheet__body" }, "footer": { "class": "cherrie-bottom-sheet__foot" } } } });
-})();
-
-/* ── h-date.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/date.js
   var date_exports = {};
   __export(date_exports, {
@@ -9364,7 +9194,7 @@ window.Cherrie = Cherrie;
     endOfMonth: () => endOfMonth,
     endOfWeek: () => endOfWeek,
     firstToday: () => firstToday,
-    format: () => format,
+    format: () => format2,
     formatTime: () => formatTime,
     fullName: () => fullName,
     make: () => make,
@@ -9487,7 +9317,7 @@ window.Cherrie = Cherrie;
       FULL_FMT.format(d)
     );
   }
-  function format(d, kind) {
+  function format2(d, kind) {
     if (kind === "long") return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${weekdayShort(d.getDay())})`;
     return toISO(d);
   }
@@ -9553,8 +9383,8 @@ window.Cherrie = Cherrie;
     try {
       const now = /* @__PURE__ */ new Date();
       const long = new Intl.DateTimeFormat("ko-KR", { timeZone: id, timeZoneName: "long" }).formatToParts(now).filter((p) => p.type === "timeZoneName")[0];
-      const off = new Intl.DateTimeFormat("en-US", { timeZone: id, timeZoneName: "shortOffset" }).formatToParts(now).filter((p) => p.type === "timeZoneName")[0];
-      const o = off ? off.value.replace("GMT", "UTC") : "";
+      const off2 = new Intl.DateTimeFormat("en-US", { timeZone: id, timeZoneName: "shortOffset" }).formatToParts(now).filter((p) => p.type === "timeZoneName")[0];
+      const o = off2 ? off2.value.replace("GMT", "UTC") : "";
       return (long ? long.value : id) + (o ? `(${o})` : "");
     } catch {
       return id;
@@ -9565,18 +9395,6 @@ window.Cherrie = Cherrie;
     if (max && iso > max) return max;
     return iso;
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/date.js", date_exports);
-})();
-
-/* ── h-calendar.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/calendar.js
   var calendar_exports = {};
@@ -9597,34 +9415,6 @@ window.Cherrie = Cherrie;
     calUid: () => calUid,
     calendar: () => calendar
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/date.js
-  var from2 = Cherrie.__m["headless/core/date.js"];
-  var NO_TODAY = /* @__PURE__ */ (() => from2.NO_TODAY)();
-  var addDays = /* @__PURE__ */ (() => from2.addDays)();
-  var addMonths = /* @__PURE__ */ (() => from2.addMonths)();
-  var clampISO = /* @__PURE__ */ (() => from2.clampISO)();
-  var daysInMonth = /* @__PURE__ */ (() => from2.daysInMonth)();
-  var endOfWeek = /* @__PURE__ */ (() => from2.endOfWeek)();
-  var firstToday = /* @__PURE__ */ (() => from2.firstToday)();
-  var fullName = /* @__PURE__ */ (() => from2.fullName)();
-  var pad = /* @__PURE__ */ (() => from2.pad)();
-  var parseISO = /* @__PURE__ */ (() => from2.parseISO)();
-  var startOfWeek = /* @__PURE__ */ (() => from2.startOfWeek)();
-  var toISO = /* @__PURE__ */ (() => from2.toISO)();
-  var today = /* @__PURE__ */ (() => from2.today)();
-  var weekdayLong = /* @__PURE__ */ (() => from2.weekdayLong)();
-  var weekdayShort = /* @__PURE__ */ (() => from2.weekdayShort)();
-
-  // src/headless/core/calendar.js
   var DAY_FOCUS = '[data-cherrie-part="day"][tabindex="0"]';
   var PANES = '[data-cherrie-part="panes"]';
   var GHOST = '[data-cherrie-part="ghost"]';
@@ -9649,7 +9439,7 @@ window.Cherrie = Cherrie;
       return {};
     }
   }
-  function calInit(o, uid) {
+  function calInit(o, uid2) {
     const c = (
       /** @type {Cal} */
       {
@@ -9674,7 +9464,7 @@ window.Cherrie = Cherrie;
         // (보는 달 규칙은 calRefocus). 오늘을 고정하려면 today 옵션(data-today)을 준다. 계약 변경(0.2 7단계 input, 0.2 그리는 중 시계 읽기 없앰)
         pending: !o.today,
         live: false,
-        uid,
+        uid: uid2,
         view: "days",
         value: o.value || "",
         start: o.start || "",
@@ -9997,11 +9787,11 @@ window.Cherrie = Cherrie;
     const rows = [];
     for (let i = 0; i < c.months; i++) {
       const first = new Date(c.vy, c.vm + i, 1);
-      const from3 = startOfWeek(first, c.weekStart);
+      const from = startOfWeek(first, c.weekStart);
       const pm = `${first.getFullYear()}-${pad(first.getMonth() + 1)}`;
       const cells = [];
       for (let k = 0; k < 42; k++) {
-        const d = addDays(from3, k);
+        const d = addDays(from, k);
         const iso = toISO(d);
         cells.push({ d, iso, outside: iso.slice(0, 7) !== pm, dis: calDisabled(c, iso) });
       }
@@ -10306,8 +10096,8 @@ window.Cherrie = Cherrie;
       /** @type {Record<string, any>} */
       init.options
     );
-    const uid = calUid(init);
-    const initial = { cal: calInit(optsOf(o), uid), attrs: o };
+    const uid2 = calUid(init);
+    const initial2 = { cal: calInit(optsOf(o), uid2), attrs: o };
     const P = "root";
     function emit(s, fx) {
       const detail = calDetail(s.cal);
@@ -10417,7 +10207,7 @@ window.Cherrie = Cherrie;
     return createMachine({
       controls: calendar.controls,
       mount: true,
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -10439,18 +10229,6 @@ window.Cherrie = Cherrie;
       )
     });
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/calendar.js", calendar_exports, { "calendar": { "parts": { "root": { "class": "cherrie-calendar" }, "head": { "class": "cherrie-calendar__head" }, "prev": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev" }, "title": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" }, "next": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next" }, "body": { "class": "cherrie-calendar__body" }, "panes": { "class": "cherrie-calendar__panes" }, "pane": { "class": "cherrie-calendar__pane" }, "grid": { "class": "cherrie-calendar__grid" }, "day": { "class": "cherrie-calendar__day" }, "picker": { "class": "cherrie-calendar__picker" }, "pick": { "class": "cherrie-calendar__pick" }, "ghost": { "class": "cherrie-calendar__ghost" } } } });
-})();
-
-/* ── h-channel.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/channel.js
   var channel_exports = {};
@@ -10475,32 +10253,11 @@ window.Cherrie = Cherrie;
     };
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/channel.js", channel_exports);
-})();
-
-/* ── h-chart.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/chart.js
   var chart_exports = {};
   __export(chart_exports, {
     chart: () => chart
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-
-  // src/headless/core/chart.js
   var chart = {
     name: "chart",
     parts: {
@@ -10520,16 +10277,16 @@ window.Cherrie = Cherrie;
       /** @type {any} */
       init.options
     );
-    const items = (list) => (list || []).map(
+    const items = (list2) => (list2 || []).map(
       /** @param {import("./contract").ItemData} i */
       (i) => ({ key: i.key, series: String(i.series ?? "") })
     );
-    const initial = { count: Number(o.count) || 0, drawn: String(o.drawn ?? ""), hidden: (
+    const initial2 = { count: Number(o.count) || 0, drawn: String(o.drawn ?? ""), hidden: (
       /** @type {Record<string, boolean>} */
       {}
     ), active: -1, legend: items(init.items["legend-item"]) };
     const root = { $part: "root" };
-    const visible = (s) => s.legend.filter((it) => !s.hidden[it.series]);
+    const visible2 = (s) => s.legend.filter((it) => !s.hidden[it.series]);
     function move(s, index, key, fx) {
       if (index === s.active && !key) return s;
       fx.push(
@@ -10541,7 +10298,7 @@ window.Cherrie = Cherrie;
     function transition(s, e, fx) {
       switch (e.type) {
         case "toggle": {
-          const vis = visible(s);
+          const vis = visible2(s);
           const h = {};
           if (e.isolate) {
             const only = vis.length === 1 && vis[0].series === e.series;
@@ -10555,7 +10312,7 @@ window.Cherrie = Cherrie;
             if (!s.hidden[e.series] && vis.length === 1) return s;
             Object.assign(h, s.hidden, { [e.series]: !s.hidden[e.series] });
           }
-          const off = s.legend.filter(
+          const off2 = s.legend.filter(
             /** @param {ChartLegend} it */
             (it) => h[it.series]
           ).map(
@@ -10564,7 +10321,7 @@ window.Cherrie = Cherrie;
           );
           fx.push(
             /** @satisfies {import("./contract").Emit<ChartEvents, "series">} */
-            { type: "emit", target: root, name: "cherrie-chart:series", detail: { hidden: off } }
+            { type: "emit", target: root, name: "cherrie-chart:series", detail: { hidden: off2 } }
           );
           return { ...s, hidden: h, active: -1 };
         }
@@ -10627,7 +10384,7 @@ window.Cherrie = Cherrie;
           );
           if (!it) return bundle();
           const on = !s.hidden[it.series];
-          const last = on && visible(s).length === 1;
+          const last = on && visible2(s).length === 1;
           return bundle({ "aria-pressed": ariaBool(on), "data-pressed": flag(on), "aria-disabled": last ? "true" : null }, {
             click: (ev) => send({ type: "toggle", series: it.series, isolate: !!ev.shiftKey })
           });
@@ -10637,7 +10394,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       /** @param {(e: import("./contract").MachineEvent) => void} send */
@@ -10652,32 +10409,11 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/chart.js", chart_exports, { "chart": { "parts": { "root": { "class": "cherrie-chart", "variants": { "variant": { "spark": "cherrie-chart--spark" } } }, "head": { "class": "cherrie-chart__head" }, "titles": { "class": "cherrie-chart__titles" }, "title": { "class": "cherrie-chart__title" }, "subtitle": { "class": "cherrie-chart__subtitle" }, "legend": { "class": "cherrie-chart__legend" }, "legend-item": { "class": "cherrie-chart__legend-item" }, "key": { "class": "cherrie-chart__key", "variants": { "variant": { "line": "cherrie-chart__key--line", "rect": "cherrie-chart__key--rect" } } }, "legend-label": { "class": "cherrie-chart__legend-label" }, "plot": { "class": "cherrie-chart__plot" }, "tip": { "class": "cherrie-chart__tip" }, "table": { "class": "cherrie-chart__table" } } } });
-})();
-
-/* ── h-chat-panel.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/chat-panel.js
   var chat_panel_exports = {};
   __export(chat_panel_exports, {
     chatPanel: () => chatPanel
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-
-  // src/headless/core/chat-panel.js
   var chatPanel = {
     name: "chat-panel",
     parts: {
@@ -10698,11 +10434,11 @@ window.Cherrie = Cherrie;
     create: (init) => createChatPanel(init)
   };
   function createChatPanel(init) {
-    const items = (list) => (list || []).map(
+    const items = (list2) => (list2 || []).map(
       /** @param {import("./contract").ItemData} i */
       (i) => ({ key: i.key, text: String(i.value || i.label || "") })
     );
-    const initial = { open: init.options.hidden === false, closing: false, suggests: items(init.items.suggest) };
+    const initial2 = { open: init.options.hidden === false, closing: false, suggests: items(init.items.suggest) };
     const root = { $part: "root" };
     function transition(s, e, fx) {
       switch (e.type) {
@@ -10776,7 +10512,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       /** @param {(e: import("./contract").MachineEvent) => void} send */
@@ -10791,33 +10527,11 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/chat-panel.js", chat_panel_exports, { "chat-panel": { "parts": { "root": { "class": "cherrie-chat-panel" }, "launcher": { "class": "cherrie-chat-launcher" }, "head": { "class": "cherrie-chat-panel__head" }, "title": { "class": "cherrie-chat-panel__title" }, "sub": { "class": "cherrie-chat-panel__sub" }, "close": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "suggest": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "foot": { "class": "cherrie-chat-panel__foot" } } } });
-})();
-
-/* ── h-chat.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/chat.js
   var chat_exports = {};
   __export(chat_exports, {
     chat: () => chat
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-
-  // src/headless/core/chat.js
   var NEAR = 48;
   var RESTORE_MS = 1500;
   var chat = {
@@ -10832,9 +10546,9 @@ window.Cherrie = Cherrie;
     },
     create: (init) => createChat(init)
   };
-  var ofItems = (list) => (list || []).map((i) => ({ key: i.key, cite: i.cite == null ? null : String(i.cite), label: i.label == null ? "" : String(i.label) }));
+  var ofItems = (list2) => (list2 || []).map((i) => ({ key: i.key, cite: i.cite == null ? null : String(i.cite), label: i.label == null ? "" : String(i.label) }));
   function createChat(init) {
-    const initial = {
+    const initial2 = {
       pinned: true,
       jump: false,
       cites: ofItems(init.items.cite),
@@ -10953,7 +10667,7 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -10973,18 +10687,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/chat.js", chat_exports, { "chat": { "parts": { "root": { "class": "cherrie-chat" }, "day": { "class": "cherrie-chat__day" }, "note": { "class": "cherrie-chat__note" }, "intro": { "class": "cherrie-chat__intro" }, "suggestions": { "class": "cherrie-chat__suggest" }, "message": { "class": "cherrie-chat__msg", "variants": { "variant": { "mine": "cherrie-chat__msg--mine" } } }, "avatar": { "class": "cherrie-chat__avatar" }, "head": { "class": "cherrie-chat__head" }, "author": { "class": "cherrie-chat__author" }, "time": { "class": "cherrie-chat__time" }, "text": { "class": "cherrie-chat__text" }, "typing": { "class": "cherrie-chat__typing" }, "caret": { "class": "cherrie-chat__caret" }, "cites": { "class": "cherrie-chat__cites" }, "cite": { "class": "cherrie-chat__cite" }, "foot": { "class": "cherrie-chat__foot" }, "actions": { "class": "cherrie-chat__actions" }, "copy": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon" }, "status": { "class": "cherrie-chat__status", "variants": { "tone": { "failed": "cherrie-chat__status--failed" } } }, "retry": { "class": "cherrie-chat__retry" }, "live": { "class": "cherrie-sr-only" }, "jump": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-chat__jump" } } } });
-})();
-
-/* ── h-overflow.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/overflow.js
   var overflow_exports = {};
   __export(overflow_exports, {
@@ -10995,14 +10697,6 @@ window.Cherrie = Cherrie;
     overflowFlags: () => overflowFlags,
     sameFlags: () => sameFlags
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-
-  // src/headless/core/overflow.js
   var OVERFLOW_SLACK = 8;
   var NO_OVERFLOW = Object.freeze({ start: false, end: false, bottom: false });
   function overflowFlags(m) {
@@ -11029,7 +10723,7 @@ window.Cherrie = Cherrie;
     create: () => createOverflow()
   };
   function createOverflow() {
-    const initial = NO_OVERFLOW;
+    const initial2 = NO_OVERFLOW;
     function transition(s, e, fx) {
       switch (e.type) {
         case "connect":
@@ -11047,7 +10741,7 @@ window.Cherrie = Cherrie;
       return part === "root" ? bundle({ "data-overflow-headless": "", ...overflowAttrs(s) }) : bundle();
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       api: () => ({}),
@@ -11060,39 +10754,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/overflow.js", overflow_exports);
-})();
-
-/* ── h-code-block.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/code-block.js
   var code_block_exports = {};
   __export(code_block_exports, {
     codeBlock: () => codeBlock
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-
-  // registry:headless/core/overflow.js
-  var from2 = Cherrie.__m["headless/core/overflow.js"];
-  var NO_OVERFLOW = /* @__PURE__ */ (() => from2.NO_OVERFLOW)();
-  var overflowAttrs = /* @__PURE__ */ (() => from2.overflowAttrs)();
-  var overflowFlags = /* @__PURE__ */ (() => from2.overflowFlags)();
-  var sameFlags = /* @__PURE__ */ (() => from2.sameFlags)();
-
-  // src/headless/core/code-block.js
-  var RESTORE_MS = 1500;
+  var RESTORE_MS2 = 1500;
   var CLIP_TIMEOUT = 1e3;
   var MSG = {
     ok: "코드를 복사했습니다.",
@@ -11116,10 +10783,10 @@ window.Cherrie = Cherrie;
     create: (init) => createCodeBlock(init)
   };
   function createCodeBlock(init) {
-    const initial = { collapsible: !!init.options.collapsible, open: false, copied: false, label: "복사", status: "", over: NO_OVERFLOW };
-    function restore(s, fx) {
+    const initial2 = { collapsible: !!init.options.collapsible, open: false, copied: false, label: "복사", status: "", over: NO_OVERFLOW };
+    function restore2(s, fx) {
       fx.push({ type: "cancel-timer", id: "restore" });
-      fx.push({ type: "timer", id: "restore", ms: RESTORE_MS, then: { type: "restore" } });
+      fx.push({ type: "timer", id: "restore", ms: RESTORE_MS2, then: { type: "restore" } });
       return s;
     }
     function transition(s, e, fx) {
@@ -11138,10 +10805,10 @@ window.Cherrie = Cherrie;
           fx.push({ type: "clipboard", from: { $part: "code" }, timeout: CLIP_TIMEOUT, then: { type: "copied" }, otherwise: { type: "copy-failed" } });
           return s;
         case "copied":
-          return restore({ ...s, copied: true, label: "복사했습니다", status: MSG.ok }, fx);
+          return restore2({ ...s, copied: true, label: "복사했습니다", status: MSG.ok }, fx);
         case "copy-failed":
           fx.push({ type: "select-text", target: { $part: "code" } });
-          return restore({ ...s, label: "선택했습니다", status: MSG.fail }, fx);
+          return restore2({ ...s, label: "선택했습니다", status: MSG.fail }, fx);
         case "restore":
           return { ...s, copied: false, label: "복사", status: "" };
         case "toggle":
@@ -11176,7 +10843,7 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -11196,31 +10863,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/code-block.js", code_block_exports, { "code-block": { "parts": { "root": { "class": "cherrie-code-block", "variants": { "numbered": { "true": "cherrie-code-block--numbered" }, "wrapLines": { "true": "cherrie-code-block--wrap" } } }, "head": { "class": "cherrie-code-block__head" }, "file": { "class": "cherrie-code-block__file" }, "lang": { "class": "cherrie-code-block__lang" }, "copy": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-code-block__copy" }, "copyIcon": { "class": "cherrie-code-block__copy-icon" }, "copy-label": { "class": "cherrie-code-block__copy-label" }, "body": { "class": "cherrie-code-block__body" }, "line": { "class": "cherrie-code-block__line" }, "sign": { "class": "cherrie-code-block__sign" }, "status": { "class": "cherrie-code-block__status" }, "more": { "class": "cherrie-code-block__more" }, "expand": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" } } } });
-})();
-
-/* ── h-float.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/float.js
   var float_exports = {};
   __export(float_exports, {
     createAnchor: () => createAnchor,
     placeEffect: () => placeEffect
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/float.js
   function createAnchor(init) {
     const name = `--${idFor(init, "anchor")}`;
     return {
@@ -11232,18 +10880,6 @@ window.Cherrie = Cherrie;
     };
   }
   var placeEffect = (floating, anchor) => ({ type: "position", target: ref(floating), anchor: ref(anchor) });
-
-  // <stdin>
-  Cherrie.__define("headless/core/float.js", float_exports);
-})();
-
-/* ── h-listbox.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/listbox.js
   var listbox_exports = {};
@@ -11258,26 +10894,14 @@ window.Cherrie = Cherrie;
     toOption: () => toOption,
     typeahead: () => typeahead
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-
-  // registry:headless/core/text.js
-  var from2 = Cherrie.__m["headless/core/text.js"];
-  var splitHit = /* @__PURE__ */ (() => from2.splitHit)();
-
-  // src/headless/core/listbox.js
-  function navigate(key, current, count, o = {}) {
+  function navigate(key, current2, count, o = {}) {
     const wrap = o.wrap !== false, page = o.page || 0;
     const vertical = o.vertical !== false, horizontal = !!o.horizontal;
     if (count <= 0) return null;
     const last = count - 1;
     const step = (d) => {
-      if (current < 0) return d > 0 ? 0 : last;
-      const n = current + d;
+      if (current2 < 0) return d > 0 ? 0 : last;
+      const n = current2 + d;
       if (wrap) return (n % count + count) % count;
       return Math.max(0, Math.min(last, n));
     };
@@ -11285,8 +10909,8 @@ window.Cherrie = Cherrie;
     if (vertical && key === "ArrowUp" || horizontal && key === "ArrowLeft") return step(-1);
     if (key === "Home") return 0;
     if (key === "End") return last;
-    if (page && key === "PageDown") return current < 0 ? 0 : Math.min(last, current + page);
-    if (page && key === "PageUp") return current < 0 ? last : Math.max(0, current - page);
+    if (page && key === "PageDown") return current2 < 0 ? 0 : Math.min(last, current2 + page);
+    if (page && key === "PageUp") return current2 < 0 ? last : Math.max(0, current2 - page);
     return null;
   }
   var TYPEAHEAD_MS = 600;
@@ -11306,16 +10930,16 @@ window.Cherrie = Cherrie;
     return true;
   }
   var isTypeKey = (key, ev = {}) => typeof key === "string" && key.length === 1 && key !== " " && !ev.altKey && !ev.ctrlKey && !ev.metaKey;
-  function typeahead(buffer, ch, labels, current, fx, o = {}) {
+  function typeahead(buffer, ch, labels, current2, fx, o = {}) {
     const typed = buffer + String(ch).toLowerCase();
     fx.push({ type: "cancel-timer", id: TYPEAHEAD_TIMER });
     fx.push({ type: "timer", id: TYPEAHEAD_TIMER, ms: o.ms || TYPEAHEAD_MS, then: { type: o.resetType || "typeahead-reset" } });
-    const same = typed.split("").every((c) => c === typed[0]);
-    const q = same ? typed[0] : typed;
-    const start = same || o.from === "next" ? current + 1 : current;
+    const same2 = typed.split("").every((c) => c === typed[0]);
+    const q = same2 ? typed[0] : typed;
+    const start2 = same2 || o.from === "next" ? current2 + 1 : current2;
     const n = labels.length;
     for (let k = 0; k < n; k++) {
-      const i = (Math.max(0, start) + k) % n;
+      const i = (Math.max(0, start2) + k) % n;
       if (startsWithText(labels[i], q, o.korean !== false)) return { index: i, buffer: typed };
     }
     return { index: -1, buffer: typed };
@@ -11399,12 +11023,12 @@ window.Cherrie = Cherrie;
       last = { g, k };
     });
     order.forEach((k, gi) => {
-      const list = (
+      const list2 = (
         /** @type {ListOption[]} */
         byGroup.get(k)
       );
-      const g = list[0].group || "";
-      const nodes = list.map(optionNode);
+      const g = list2[0].group || "";
+      const nodes = list2.map(optionNode);
       if (!g) {
         out.push(...nodes);
         return;
@@ -11441,57 +11065,15 @@ window.Cherrie = Cherrie;
     return out;
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/listbox.js", listbox_exports);
-})();
-
-/* ── h-combobox.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/combobox.js
   var combobox_exports = {};
   __export(combobox_exports, {
     combobox: () => combobox,
     createCombobox: () => createCombobox
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var composing = /* @__PURE__ */ (() => from.composing)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/float.js
-  var from2 = Cherrie.__m["headless/core/float.js"];
-  var createAnchor = /* @__PURE__ */ (() => from2.createAnchor)();
-  var placeEffect = /* @__PURE__ */ (() => from2.placeEffect)();
-
-  // registry:headless/core/text.js
-  var from3 = Cherrie.__m["headless/core/text.js"];
-  var filterOptions = /* @__PURE__ */ (() => from3.filterOptions)();
-
-  // registry:headless/core/listbox.js
-  var from4 = Cherrie.__m["headless/core/listbox.js"];
-  var listboxNodes = /* @__PURE__ */ (() => from4.listboxNodes)();
-  var navigate = /* @__PURE__ */ (() => from4.navigate)();
-  var statusRow = /* @__PURE__ */ (() => from4.statusRow)();
-  var toOption = /* @__PURE__ */ (() => from4.toOption)();
-
-  // src/headless/core/combobox.js
   var INNER = ["input", "clear", "toggle"];
   var LIST_FX = ["show-popover", "hide-popover", "position"];
-  var CONTROLS = {
+  var CONTROLS2 = {
     open: {
       type: "boolean",
       get: (s) => s.open,
@@ -11550,7 +11132,7 @@ window.Cherrie = Cherrie;
       inputValue: { part: "input", prop: "value" },
       hiddenValue: { part: "hidden", prop: "value" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS2,
     create: (init) => createCombobox(init)
   };
   function createCombobox(init) {
@@ -11570,7 +11152,7 @@ window.Cherrie = Cherrie;
     if (!sel && hiddenValue) {
       sel = options.find((x) => x.value === hiddenValue) || (typed ? { value: hiddenValue, label: typed } : null);
     }
-    const initial = {
+    const initial2 = {
       disabled: !!o.disabled,
       readOnly: !!o.readOnly,
       invalid: !!o.invalid,
@@ -11676,7 +11258,7 @@ window.Cherrie = Cherrie;
         }
       );
     }
-    function select(s, opt, fx) {
+    function select2(s, opt, fx) {
       let next = { ...s, sel: opt, dirty: false, inputValue: opt.label };
       next = closeList(next, fx);
       announceSelect(fx, opt);
@@ -11700,7 +11282,7 @@ window.Cherrie = Cherrie;
         );
         return s;
       }
-      return select(s, row.opt, fx);
+      return select2(s, row.opt, fx);
     }
     function revert(s) {
       return { ...s, dirty: false, inputValue: s.sel ? s.sel.label : "" };
@@ -11804,7 +11386,7 @@ window.Cherrie = Cherrie;
             e.label
           ), created: true };
           const next = s.async ? s : { ...s, options: s.options.concat([opt]) };
-          return select(next, opt, fx);
+          return select2(next, opt, fx);
         }
         case "create-cancel":
           return closeList({ ...s, dirty: false }, fx);
@@ -11841,19 +11423,19 @@ window.Cherrie = Cherrie;
             /** @type {string} */
             e.label || String(v)
           ) };
-          const shown = !opt ? "" : found || e.label ? opt.label : "";
-          return { ...s, sel: opt, dirty: false, inputValue: shown };
+          const shown2 = !opt ? "" : found || e.label ? opt.label : "";
+          return { ...s, sel: opt, dirty: false, inputValue: shown2 };
         }
         case "$items": {
           if (e.part !== "sourceOption") return s;
-          const list = (
+          const list2 = (
             /** @type {unknown[]} */
             e.items.map(toOption)
           );
-          const mark = list.find((x) => x.selected) || null;
-          let next = { ...s, options: list, marked: mark ? mark.value : null };
+          const mark = list2.find((x) => x.selected) || null;
+          let next = { ...s, options: list2, marked: mark ? mark.value : null };
           if (mark && mark.value !== s.marked) next = { ...next, sel: mark, dirty: false, inputValue: mark.label };
-          const known = next.sel && list.find((x) => x.value === String(
+          const known = next.sel && list2.find((x) => x.value === String(
             /** @type {Option} */
             next.sel.value
           ));
@@ -11975,8 +11557,8 @@ window.Cherrie = Cherrie;
       });
     }
     return createMachine({
-      controls: CONTROLS,
-      initial,
+      controls: CONTROLS2,
+      initial: initial2,
       transition,
       props,
       children,
@@ -11985,7 +11567,7 @@ window.Cherrie = Cherrie;
         /** @satisfies {ComboboxApi} */
         {
           // meta: { id } 또는 { q } — query 사건의 detail 에 온 값. 주면 마지막 요청의 응답만 받는다
-          setOptions: (list, meta) => send({ type: "set-options", list, meta }),
+          setOptions: (list2, meta) => send({ type: "set-options", list: list2, meta }),
           setLoading: (on) => send({ type: "set-loading", on }),
           setValue: (value, label) => send({ type: "set-value", value, label }),
           getValue: () => {
@@ -12000,53 +11582,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/combobox.js", combobox_exports, { "combobox": { "parts": { "root": { "class": "cherrie-combobox" }, "control": { "class": "cherrie-combobox__control" }, "input": { "class": "cherrie-combobox__input" }, "source": { "class": "cherrie-combobox__source" }, "clear": { "class": "cherrie-combobox__clear" }, "toggle": { "class": "cherrie-combobox__toggle" }, "listbox": { "class": "cherrie-listbox" }, "option": { "class": "cherrie-listbox__option" }, "create-option": { "class": "cherrie-listbox__option" }, "group": { "class": "cherrie-listbox__groupbox" }, "group-label": { "class": "cherrie-listbox__group" }, "separator": { "class": "cherrie-listbox__sep" }, "status": { "class": "cherrie-listbox__status" }, "spinner": { "class": "cherrie-spinner" }, "option-icon": { "class": "cherrie-listbox__icon" }, "create-icon": { "class": "cherrie-listbox__icon cherrie-listbox__icon--create" }, "option-label": { "class": "cherrie-listbox__label" }, "hit": { "class": "cherrie-listbox__hit" }, "option-meta": { "class": "cherrie-listbox__meta" }, "option-check": { "class": "cherrie-listbox__check" } } } });
-})();
-
-/* ── h-command-palette.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/command-palette.js
   var command_palette_exports = {};
   __export(command_palette_exports, {
     commandPalette: () => commandPalette
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var privateShared = /* @__PURE__ */ (() => from.privateShared)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/dialog.js
-  var from2 = Cherrie.__m["headless/core/dialog.js"];
-  var DIALOG_CONTROLS = /* @__PURE__ */ (() => from2.DIALOG_CONTROLS)();
-  var DIALOG_PARTS = /* @__PURE__ */ (() => from2.DIALOG_PARTS)();
-  var dialogDef = /* @__PURE__ */ (() => from2.dialogDef)();
-
-  // registry:headless/core/listbox.js
-  var from3 = Cherrie.__m["headless/core/listbox.js"];
-  var hitNodes = /* @__PURE__ */ (() => from3.hitNodes)();
-  var navigate = /* @__PURE__ */ (() => from3.navigate)();
-
-  // registry:headless/core/text.js
-  var from4 = Cherrie.__m["headless/core/text.js"];
-  var josa = /* @__PURE__ */ (() => from4.josa)();
-
-  // src/headless/core/command-palette.js
-  var PARTS = {
+  var PARTS2 = {
     root: (
       /** @type {PartSpec} */
       DIALOG_PARTS.root
@@ -12088,7 +11629,7 @@ window.Cherrie = Cherrie;
   }
   var commandPalette = {
     name: "command-palette",
-    parts: PARTS,
+    parts: PARTS2,
     options: {
       variant: { default: "dialog" },
       open: { attr: "open", present: true },
@@ -12120,7 +11661,7 @@ window.Cherrie = Cherrie;
       []
     ));
     const str = (v) => typeof v === "string" ? v : null;
-    const initial = {
+    const initial2 = {
       ...d.initial,
       /** @type {CommandItem[]} */
       items: [],
@@ -12136,10 +11677,10 @@ window.Cherrie = Cherrie;
     function view(s) {
       const q = lc(s.query.trim());
       const top = s.levels[s.levels.length - 1];
-      const shown = (top ? top.children || [] : s.items).filter((it) => matches(it, q));
+      const shown2 = (top ? top.children || [] : s.items).filter((it) => matches(it, q));
       const groups = [];
       const byName = /* @__PURE__ */ new Map();
-      shown.forEach((it) => {
+      shown2.forEach((it) => {
         const g = it.group || "";
         if (!byName.has(g)) {
           byName.set(g, { label: g, list: [] });
@@ -12329,7 +11870,7 @@ window.Cherrie = Cherrie;
     }
     holder.machine = createMachine({
       ...d,
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -12363,30 +11904,11 @@ window.Cherrie = Cherrie;
     return holder.machine;
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/command-palette.js", command_palette_exports, { "command-palette": { "parts": { "root": { "class": "cherrie-command-palette" }, "panel": { "class": "cherrie-command-palette__panel" }, "search": { "class": "cherrie-command-palette__search" }, "crumb": { "class": "cherrie-command-palette__crumb" }, "input": { "class": "cherrie-command-palette__input" }, "list": { "class": "cherrie-command-palette__list" }, "group": { "class": "cherrie-command-palette__group" }, "group-label": { "class": "cherrie-command-palette__group-label" }, "item": { "class": "cherrie-command-palette__item" }, "item-icon": { "class": "cherrie-command-palette__icon" }, "item-text": { "class": "cherrie-command-palette__text" }, "item-name": { "class": "cherrie-command-palette__name" }, "hit": { "class": "cherrie-command-palette__mark" }, "item-hint": { "class": "cherrie-command-palette__hint" }, "item-keys": { "class": "cherrie-command-palette__keys" }, "kbd": { "class": "cherrie-kbd" }, "item-next": { "class": "cherrie-command-palette__next" }, "empty": { "class": "cherrie-command-palette__empty cherrie-empty" }, "emptyTitle": { "class": "cherrie-empty__title" }, "emptyText": { "class": "cherrie-empty__text" }, "emptyActions": { "class": "cherrie-empty__actions" }, "foot": { "class": "cherrie-command-palette__foot" }, "status": { "class": "cherrie-command-palette__status" } } } });
-})();
-
-/* ── h-composer.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/composer.js
   var composer_exports = {};
   __export(composer_exports, {
     composer: () => composer
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-
-  // src/headless/core/composer.js
   var composer = {
     name: "composer",
     parts: {
@@ -12410,7 +11932,7 @@ window.Cherrie = Cherrie;
       init.options
     );
     const streaming0 = o.streaming === true;
-    const initial = { value: String(o.value ?? ""), disabled: o.disabled === true || o.disabled === "true", streaming: streaming0, held: streaming0 };
+    const initial2 = { value: String(o.value ?? ""), disabled: o.disabled === true || o.disabled === "true", streaming: streaming0, held: streaming0 };
     const stream = (s, on) => on === s.streaming ? s : { ...s, streaming: on, held: on };
     const blocked = (s) => s.disabled || s.streaming;
     function transition(s, e, fx) {
@@ -12489,7 +12011,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       onConnect: (send) => {
@@ -12508,18 +12030,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/composer.js", composer_exports, { "composer": { "parts": { "root": { "class": "cherrie-composer" }, "input": { "class": "cherrie-composer__input" }, "bar": { "class": "cherrie-composer__bar" }, "tools": { "class": "cherrie-composer__tools" }, "hint": { "class": "cherrie-composer__hint", "variants": { "variant": { "keys": "cherrie-composer__hint--keys" } } }, "send": { "class": "cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" }, "stop": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" } } } });
-})();
-
-/* ── h-menu.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/menu.js
   var menu_exports = {};
   __export(menu_exports, {
@@ -12531,22 +12041,6 @@ window.Cherrie = Cherrie;
     pickItem: () => pickItem,
     toItem: () => toItem
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/float.js
-  var from2 = Cherrie.__m["headless/core/float.js"];
-  var createAnchor = /* @__PURE__ */ (() => from2.createAnchor)();
-  var placeEffect = /* @__PURE__ */ (() => from2.placeEffect)();
-
-  // src/headless/core/menu.js
   var ITEM_ROLES = ["menuitem", "menuitemcheckbox", "menuitemradio"];
   var ITEM_READ = {
     kind: { attr: "role" },
@@ -12600,12 +12094,12 @@ window.Cherrie = Cherrie;
   }
   function itemAttrs(it, highlighted) {
     if (!it) return { role: "menuitem", tabindex: "-1" };
-    const checkable = it.kind !== "menuitem";
+    const checkable2 = it.kind !== "menuitem";
     return {
       role: it.kind,
       tabindex: "-1",
-      "aria-checked": checkable ? ariaBool(it.checked) : void 0,
-      "data-checked": checkable ? flag(it.checked) : void 0,
+      "aria-checked": checkable2 ? ariaBool(it.checked) : void 0,
+      "data-checked": checkable2 ? flag(it.checked) : void 0,
       "data-disabled": flag(it.disabled),
       "data-highlighted": flag(highlighted)
     };
@@ -12613,7 +12107,7 @@ window.Cherrie = Cherrie;
   function createMenu(init) {
     const anchor = createAnchor(init);
     const contentId = init.ids.content || idFor(init, "menu");
-    const initial = {
+    const initial2 = {
       open: false,
       focusFirst: true,
       focusedKey: null,
@@ -12625,9 +12119,9 @@ window.Cherrie = Cherrie;
     };
     const enabled = (s) => s.items.filter((it) => !it.disabled);
     function focusAt(s, i, fx) {
-      const list = enabled(s);
-      if (!list.length) return;
-      const it = list[(i + list.length) % list.length];
+      const list2 = enabled(s);
+      if (!list2.length) return;
+      const it = list2[(i + list2.length) % list2.length];
       fx.push({ type: "focus", target: ref("item", it.key) });
     }
     function close(s, fx, returnFocus) {
@@ -12647,9 +12141,9 @@ window.Cherrie = Cherrie;
         case "toggle": {
           const isOpen = e.newState === "open";
           if (isOpen && s.focusFirst) {
-            const list = enabled(s);
+            const list2 = enabled(s);
             const checked = s.items.find((it) => it.checked);
-            const first = checked && list.includes(checked) ? checked : list[0];
+            const first = checked && list2.includes(checked) ? checked : list2[0];
             if (first) fx.push({ type: "focus", target: ref("item", first.key) });
           }
           if (isOpen) fx.push(placeEffect("content", "root"));
@@ -12663,8 +12157,8 @@ window.Cherrie = Cherrie;
           focusAt(s, e.key === "ArrowDown" ? 0 : -1, fx);
           return s;
         case "content-key": {
-          const list = enabled(s);
-          const i = list.findIndex((it) => it.key === s.focusedKey);
+          const list2 = enabled(s);
+          const i = list2.findIndex((it) => it.key === s.focusedKey);
           if (e.key === "ArrowDown") focusAt(s, i + 1, fx);
           else if (e.key === "ArrowUp") focusAt(s, i < 0 ? -1 : i - 1, fx);
           else if (e.key === "Home") focusAt(s, 0, fx);
@@ -12759,7 +12253,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       controls: menu.controls,
@@ -12777,42 +12271,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/menu.js", menu_exports, { "menu": { "parts": { "anchor": { "class": "cherrie-menu-anchor" }, "content": { "class": "cherrie-menu", "variants": { "align": { "end": "cherrie-menu--end" } } }, "label": { "class": "cherrie-menu__label" }, "item": { "class": "cherrie-menu__item", "variants": { "tone": { "danger": "cherrie-menu__item--danger" } } }, "check": { "class": "cherrie-menu__check" }, "text": { "class": "cherrie-menu__text" }, "sep": { "class": "cherrie-menu__sep" } } } });
-})();
-
-/* ── h-context-menu.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/context-menu.js
   var context_menu_exports = {};
   __export(context_menu_exports, {
     contextMenu: () => contextMenu,
     createContextMenu: () => createContextMenu
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/menu.js
-  var from2 = Cherrie.__m["headless/core/menu.js"];
-  var ITEM_READ = /* @__PURE__ */ (() => from2.ITEM_READ)();
-  var ITEM_ROLES = /* @__PURE__ */ (() => from2.ITEM_ROLES)();
-  var itemAttrs = /* @__PURE__ */ (() => from2.itemAttrs)();
-  var pickItem = /* @__PURE__ */ (() => from2.pickItem)();
-  var toItem = /* @__PURE__ */ (() => from2.toItem)();
-
-  // src/headless/core/context-menu.js
   var LONG_PRESS = 500;
   var MOVE_SLOP = 10;
   var FRESH_MS = 400;
@@ -12848,7 +12312,7 @@ window.Cherrie = Cherrie;
   };
   var toCtxItem = (raw) => ({ ...toItem(raw), sub: !!raw.sub, controls: raw.controls || "", menu: raw.menu || "" });
   function createContextMenu(init) {
-    const initial = {
+    const initial2 = {
       open: false,
       contentId: (
         /** @type {string} */
@@ -12882,9 +12346,9 @@ window.Cherrie = Cherrie;
       (s, menuId) => s.items.filter((it) => it.menu === menuId && !it.disabled)
     );
     function focusAt(s, menuId, i, fx) {
-      const list = itemsOf(s, menuId);
-      if (!list.length) return;
-      fx.push({ type: "focus", target: ref("item", list[(i + list.length) % list.length].key) });
+      const list2 = itemsOf(s, menuId);
+      if (!list2.length) return;
+      fx.push({ type: "focus", target: ref("item", list2[(i + list2.length) % list2.length].key) });
     }
     function showSub(s, it, focusFirst, fx) {
       const found = s.subs.find((x) => x.id === it.controls);
@@ -13029,8 +12493,8 @@ window.Cherrie = Cherrie;
         case "menu-key": {
           const cur = s.items.find((it) => it.key === s.focusedKey);
           const menuId = cur ? cur.menu : s.contentId;
-          const list = itemsOf(s, menuId);
-          const i = cur ? list.indexOf(cur) : -1;
+          const list2 = itemsOf(s, menuId);
+          const i = cur ? list2.indexOf(cur) : -1;
           const k = e.key;
           if (k === "ArrowDown") focusAt(s, menuId, i + 1, fx);
           else if (k === "ArrowUp") focusAt(s, menuId, i < 0 ? -1 : i - 1, fx);
@@ -13169,14 +12633,14 @@ window.Cherrie = Cherrie;
         case "submenu": {
           const sub = s.subs.find((x) => x.key === key);
           if (!sub) return bundle();
-          const shown = !!s.sub && s.sub.id === sub.id;
-          const closing = !shown && s.subClosing === sub.id;
+          const shown2 = !!s.sub && s.sub.id === sub.id;
+          const closing = !shown2 && s.subClosing === sub.id;
           return bundle({
-            hidden: flag(!shown && !closing),
-            "data-open": flag(shown),
+            hidden: flag(!shown2 && !closing),
+            "data-open": flag(shown2),
             "data-closing": flag(closing),
-            "data-side": shown && s.subFlip ? "left" : null
-          }, {}, { translate: shown && s.subShift ? `0 ${s.subShift}px` : null });
+            "data-side": shown2 && s.subFlip ? "left" : null
+          }, {}, { translate: shown2 && s.subShift ? `0 ${s.subShift}px` : null });
         }
         case "item": {
           const it = s.items.find((x) => x.key === key);
@@ -13198,7 +12662,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       /** @param {Send} send */
@@ -13213,39 +12677,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/context-menu.js", context_menu_exports, { "context-menu": { "parts": { "content": { "class": "cherrie-menu cherrie-context-menu" }, "label": { "class": "cherrie-menu__label" }, "item": { "class": "cherrie-menu__item", "variants": { "tone": { "danger": "cherrie-menu__item--danger" } } }, "text": { "class": "cherrie-menu__text" }, "sub": { "class": "cherrie-context-menu__sub" }, "submenu": { "class": "cherrie-menu cherrie-context-menu__submenu" }, "sep": { "class": "cherrie-menu__sep" } } } });
-})();
-
-/* ── h-copy-button.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/copy-button.js
   var copy_button_exports = {};
   __export(copy_button_exports, {
     copyButton: () => copyButton,
     createCopyButton: () => createCopyButton
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/float.js
-  var from2 = Cherrie.__m["headless/core/float.js"];
-  var createAnchor = /* @__PURE__ */ (() => from2.createAnchor)();
-
-  // src/headless/core/copy-button.js
   var SHOW_MS = 1500;
   var OK_TEXT = "복사했습니다.";
   var FAIL_TEXT = "복사하지 못했습니다. 선택된 글자를 직접 복사해 주세요.";
@@ -13278,7 +12715,7 @@ window.Cherrie = Cherrie;
       /** @type {Record<string, string | null | undefined>} */
       init.options
     );
-    const initial = {
+    const initial2 = {
       copy: o0.copy ?? null,
       targetText: String(o0.targetText || "").trim(),
       label: o0.label ?? null,
@@ -13392,7 +12829,7 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -13406,18 +12843,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/copy-button.js", copy_button_exports, { "copy": { "parts": { "text": { "class": "cherrie-copy-text" }, "root": { "class": "cherrie-copy" }, "icon": { "class": "cherrie-copy__icon" }, "bubble": { "class": "cherrie-copy__bubble" }, "live": { "class": "cherrie-sr-only" } } } });
-})();
-
-/* ── h-datatable.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/datatable.js
   var datatable_exports = {};
   __export(datatable_exports, {
@@ -13426,22 +12851,12 @@ window.Cherrie = Cherrie;
     parseSort: () => parseSort,
     sortString: () => sortString
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/datatable.js
   var INTERN = /* @__PURE__ */ new Map();
   var INTERN_MAX = 512;
   var EMPTY = Object.freeze([]);
-  function intern(list) {
-    if (!list.length) return EMPTY;
-    const arr = list.map(String);
+  function intern(list2) {
+    if (!list2.length) return EMPTY;
+    const arr = list2.map(String);
     const sig = JSON.stringify(arr);
     const hit = INTERN.get(sig);
     if (hit) return hit;
@@ -13460,7 +12875,7 @@ window.Cherrie = Cherrie;
   };
   var fmt = (n) => n.toLocaleString("en-US");
   var clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
-  var num = (v, d) => {
+  var num2 = (v, d) => {
     const n = parseInt(String(v), 10);
     return Number.isNaN(n) ? d : n;
   };
@@ -13560,13 +12975,13 @@ window.Cherrie = Cherrie;
         type: "number",
         get: (s) => s.size,
         set: (v) => ({ type: "$set-page-size", value: v }),
-        normalize: (v) => Math.max(1, num(v, 20))
+        normalize: (v) => Math.max(1, num2(v, 20))
       },
       page: {
         type: "number",
         get: (s) => s.page,
         set: (v) => ({ type: "$set-page", page: v }),
-        normalize: (v) => Math.max(1, num(v, 1)),
+        normalize: (v) => Math.max(1, num2(v, 1)),
         // 바깥이 쪽을 쥐어도 정렬·검색·거르기·쪽당 개수는 받는다. 쪽만 되돌린다(1쪽으로 돌아가는 요청은 따로 간다).
         // 쪽만 옮기려던 조작(쪽 넘김 단추·쪽 제어 값)은 통째로 버린다(알림·사건도 내지 않는다)
         keep: (next, prev, fx) => {
@@ -13590,11 +13005,11 @@ window.Cherrie = Cherrie;
     const pageCount = Math.max(1, Math.ceil(total / s.size));
     const page = s.ready ? clamp(s.page, 1, pageCount) : Math.max(1, s.page);
     const keys = s.server ? order : order.slice((page - 1) * s.size, page * s.size);
-    const same = (a, b) => a.length === b.length && a.every((k, i) => k === b[i]);
+    const same2 = (a, b) => a.length === b.length && a.every((k, i) => k === b[i]);
     return {
       ...s,
-      order: same(order, s.order) ? s.order : Object.freeze(order.slice()),
-      keys: same(keys, s.keys) ? s.keys : Object.freeze(keys.slice()),
+      order: same2(order, s.order) ? s.order : Object.freeze(order.slice()),
+      keys: same2(keys, s.keys) ? s.keys : Object.freeze(keys.slice()),
       total,
       pageCount,
       page
@@ -13607,7 +13022,7 @@ window.Cherrie = Cherrie;
     const hidden = new Set(s.hidden);
     const q = s.q.toLowerCase();
     const cols = Object.keys(s.filters);
-    const list = s.rows.map((r, index) => ({ r, index })).filter(({ r }) => {
+    const list2 = s.rows.map((r, index) => ({ r, index })).filter(({ r }) => {
       for (const col of cols) {
         const vals = s.filters[col];
         if (!vals.length) continue;
@@ -13625,9 +13040,9 @@ window.Cherrie = Cherrie;
       const head = s.heads.find((h) => h.col === key);
       const type = head ? head.type : "";
       let numeric = type === "number" || type === "date";
-      if (!type) numeric = list.length > 0 && list.every(({ r }) => r.cells[key] && !Number.isNaN(toNumber(r.cells[key].value)));
+      if (!type) numeric = list2.length > 0 && list2.every(({ r }) => r.cells[key] && !Number.isNaN(toNumber(r.cells[key].value)));
       const sign = s.sort.dir === "descending" ? -1 : 1;
-      list.sort((a, b) => {
+      list2.sort((a, b) => {
         const av = a.r.cells[key] ? a.r.cells[key].value : "", bv = b.r.cells[key] ? b.r.cells[key].value : "";
         let r;
         if (numeric) {
@@ -13642,13 +13057,13 @@ window.Cherrie = Cherrie;
         return r * sign || a.index - b.index;
       });
     }
-    const order = list.map((x) => x.r.key);
+    const order = list2.map((x) => x.r.key);
     orderMemo.set(s.rows, { s, order });
     return order;
   }
-  function rowsOf(list) {
-    if (!Array.isArray(list)) return EMPTY_ROWS;
-    return Object.freeze(list.filter((r) => r && r.key !== void 0 && r.key !== null).map((r) => {
+  function rowsOf(list2) {
+    if (!Array.isArray(list2)) return EMPTY_ROWS;
+    return Object.freeze(list2.filter((r) => r && r.key !== void 0 && r.key !== null).map((r) => {
       const cells = {};
       Object.entries(r.cells || {}).forEach(([k, c]) => {
         const text = clean(c && typeof c === "object" ? (
@@ -13682,14 +13097,14 @@ window.Cherrie = Cherrie;
       if (f.pressed) (filters[f.col] = filters[f.col] || []).push(f.value);
     });
     const server = o.mode === "server";
-    const initial = derive({
+    const initial2 = derive({
       server,
       rowOpen: !!o.rowOpen,
       ready: false,
       reqId: 0,
       rows: EMPTY_ROWS,
       hidden: EMPTY,
-      given: server ? num(o.total, 0) : 0,
+      given: server ? num2(o.total, 0) : 0,
       heads,
       sorts: sortsOf(items.sort),
       filterItems,
@@ -13708,7 +13123,7 @@ window.Cherrie = Cherrie;
       filters,
       filtersSeen: filterItems.length > 0,
       page: 1,
-      size: Math.max(1, num(o.pageSize, 20)),
+      size: Math.max(1, num2(o.pageSize, 20)),
       loading: false,
       selected: EMPTY,
       expanded: EMPTY,
@@ -13739,7 +13154,7 @@ window.Cherrie = Cherrie;
         { type: "emit", target: root, name: `cherrie-datatable:${name}`, detail, ...more }
       );
     }
-    const latest = (s, id) => !s.server || id === void 0 || id === null || num(id, -1) === s.reqId;
+    const latest = (s, id) => !s.server || id === void 0 || id === null || num2(id, -1) === s.reqId;
     function request(n, fx, name, detail) {
       const id = n.reqId + 1;
       emit(
@@ -13753,34 +13168,34 @@ window.Cherrie = Cherrie;
     const measureLock = (fx) => {
       fx.push({ type: "measure", target: root, then: { type: "lock-at" } });
     };
-    const redraw = (s, part, reason) => ({ ...s, viewSeq: s.viewSeq + 1, viewPart: part, viewReason: reason });
+    const redraw2 = (s, part, reason) => ({ ...s, viewSeq: s.viewSeq + 1, viewPart: part, viewReason: reason });
     const pageKeys = (s) => s.loading ? EMPTY : s.keys;
     const openable = (s, it) => !!it.href || it.open || s.rowOpen;
     const focusable = (s) => s.rowItems.filter((it) => it.row && openable(s, it));
     function activeRow(s) {
-      const list = focusable(s);
-      return list.find((it) => it.row === s.focusKey) || list.find((it) => it.row === s.current) || list[0] || null;
+      const list2 = focusable(s);
+      return list2.find((it) => it.row === s.focusKey) || list2.find((it) => it.row === s.current) || list2[0] || null;
     }
     function announceSelect(s, fx) {
       emit(fx, "select", { keys: s.selected.slice() });
       say(fx, `${fmt(s.total)}건 중 ${fmt(s.selected.length)}개 선택됨`);
     }
     function withSelected(s, keys, on) {
-      const list = s.selected.slice();
+      const list2 = s.selected.slice();
       keys.forEach((k) => {
-        const i = list.indexOf(k);
-        if (on && i < 0) list.push(k);
-        if (!on && i >= 0) list.splice(i, 1);
+        const i = list2.indexOf(k);
+        if (on && i < 0) list2.push(k);
+        if (!on && i >= 0) list2.splice(i, 1);
       });
-      return { ...s, selected: intern(list) };
+      return { ...s, selected: intern(list2) };
     }
     function goPage(s, p, fx) {
       const next = clamp(p, 1, s.pageCount);
       if (next === s.page) return s;
       let n = derive({ ...s, page: next });
       if (s.server) {
-        n = request(redraw(n, "foot", "page"), fx, "page", { page: n.page, size: n.size });
-      } else n = redraw(n, "all", "page");
+        n = request(redraw2(n, "foot", "page"), fx, "page", { page: n.page, size: n.size });
+      } else n = redraw2(n, "all", "page");
       say(fx, `${n.page}쪽`);
       return n;
     }
@@ -13790,8 +13205,8 @@ window.Cherrie = Cherrie;
       const label = head ? clean(head.label) : key;
       say(fx, dir === "none" ? `${label} 정렬 해제` : `${label + (dir === "ascending" ? " 오름차순" : " 내림차순")} 정렬`);
       if (s.server) {
-        n = request(redraw(n, "foot", "sort"), fx, "sort", { key, dir: dir === "ascending" ? "asc" : dir === "descending" ? "desc" : "none" });
-      } else n = redraw(n, "all", "sort");
+        n = request(redraw2(n, "foot", "sort"), fx, "sort", { key, dir: dir === "ascending" ? "asc" : dir === "descending" ? "desc" : "none" });
+      } else n = redraw2(n, "all", "sort");
       return n;
     }
     function applySearch(s, text, fx) {
@@ -13799,13 +13214,13 @@ window.Cherrie = Cherrie;
       if (q === s.q) return s;
       let n = derive({ ...s, q, page: 1 });
       if (s.server) return request(n, fx, "search", { q });
-      n = redraw(n, "all", "search");
+      n = redraw2(n, "all", "search");
       say(fx, q ? `검색 결과 ${fmt(n.total)}건` : "검색을 지웠습니다");
       return n;
     }
     function setExpanded(s, keys, fx) {
       void fx;
-      return keys === s.expanded ? s : redraw({ ...s, expanded: keys }, "all", "expand");
+      return keys === s.expanded ? s : redraw2({ ...s, expanded: keys }, "all", "expand");
     }
     function openRow(s, it, fx) {
       emit(
@@ -13817,7 +13232,7 @@ window.Cherrie = Cherrie;
     }
     function step(s, e, fx) {
       if (!s.ready && typeof e.type === "string" && e.type.startsWith("$set-")) {
-        if (e.type === "$set-page") return { ...s, page: Math.max(1, num(e.page, 1)) };
+        if (e.type === "$set-page") return { ...s, page: Math.max(1, num2(e.page, 1)) };
         const t = { ...s, ready: true };
         const n = step(t, e, []);
         return n === t ? s : { ...n, ready: false, reqId: s.reqId };
@@ -13825,7 +13240,7 @@ window.Cherrie = Cherrie;
       switch (e.type) {
         case "connect":
           fx.push({ type: "observe", id: "lock", on: "resize", target: root, then: { type: "lock-resize" } });
-          return redraw(s, "all", "connect");
+          return redraw2(s, "all", "connect");
         case "$view": {
           emit(fx, "view", {
             keys: pageKeys(s).slice(),
@@ -13916,10 +13331,10 @@ window.Cherrie = Cherrie;
           if (!latest(s, opts.id)) return s;
           let n = { ...s, rows: rowsOf(e.rows), loading: false, ready: true };
           if (s.server) {
-            n.given = opts.total !== void 0 && opts.total !== null ? num(opts.total, n.rows.length) : n.rows.length;
-            if (opts.page !== void 0 && opts.page !== null) n.page = num(opts.page, s.page);
+            n.given = opts.total !== void 0 && opts.total !== null ? num2(opts.total, n.rows.length) : n.rows.length;
+            if (opts.page !== void 0 && opts.page !== null) n.page = num2(opts.page, s.page);
           }
-          n = redraw(derive(n), "all", "rows");
+          n = redraw2(derive(n), "all", "rows");
           if (s.server && opts.announce !== false) say(fx, n.q ? `검색 결과 ${fmt(n.total)}건` : `${fmt(n.total)}건`);
           return n;
         }
@@ -13930,26 +13345,26 @@ window.Cherrie = Cherrie;
           );
           let n = { ...s, rows: rowsOf(d.rows), hidden: keyList(d.hidden), ready: true };
           if (typeof d.loading === "boolean") n.loading = d.loading;
-          if (s.server && d.total !== void 0 && d.total !== null) n.given = num(d.total, n.given);
-          if (d.page !== void 0 && d.page !== null) n.page = num(d.page, n.page);
+          if (s.server && d.total !== void 0 && d.total !== null) n.given = num2(d.total, n.given);
+          if (d.page !== void 0 && d.page !== null) n.page = num2(d.page, n.page);
           if (Array.isArray(d.selected)) n.selected = keyList(d.selected.filter((k) => n.rows.some((r) => r.key === String(k))));
           if (Array.isArray(d.expanded)) n.expanded = keyList(d.expanded.filter((k) => n.rows.some((r) => r.key === String(k))));
           if (d.current !== void 0) n.current = d.current === null ? null : String(d.current);
-          return redraw(derive(n), "all", "sync");
+          return redraw2(derive(n), "all", "sync");
         }
         case "hidden": {
           const hidden = keyList(e.cols);
-          return redraw(derive({ ...s, hidden }), "all", "columns");
+          return redraw2(derive({ ...s, hidden }), "all", "columns");
         }
         case "loading": {
-          const n = redraw({ ...s, loading: !!e.on }, "all", "loading");
+          const n = redraw2({ ...s, loading: !!e.on }, "all", "loading");
           if (e.on) say(fx, "불러오는 중입니다");
           return n;
         }
         case "current":
           return { ...s, current: e.key === null || e.key === void 0 ? null : String(e.key) };
         case "refresh":
-          return redraw(s, "all", "refresh");
+          return redraw2(s, "all", "refresh");
         case "clear-selection":
           if (!s.selected.length) return s;
           {
@@ -13980,11 +13395,11 @@ window.Cherrie = Cherrie;
         }
         case "filter": {
           const col = String(e.col), val = String(e.value);
-          const list = (s.filters[col] || EMPTY).slice();
-          const on = !list.includes(val);
-          if (on) list.push(val);
-          else list.splice(list.indexOf(val), 1);
-          let n = derive({ ...s, filters: { ...s.filters, [col]: Object.freeze(list) }, page: 1 });
+          const list2 = (s.filters[col] || EMPTY).slice();
+          const on = !list2.includes(val);
+          if (on) list2.push(val);
+          else list2.splice(list2.indexOf(val), 1);
+          let n = derive({ ...s, filters: { ...s.filters, [col]: Object.freeze(list2) }, page: 1 });
           if (s.server) {
             const copy = {};
             Object.entries(n.filters).forEach(([k, v]) => {
@@ -13992,7 +13407,7 @@ window.Cherrie = Cherrie;
             });
             return request(n, fx, "filter", { filters: copy });
           }
-          n = redraw(n, "all", "filter");
+          n = redraw2(n, "all", "filter");
           say(fx, `필터 적용, ${fmt(n.total)}건`);
           return n;
         }
@@ -14017,20 +13432,20 @@ window.Cherrie = Cherrie;
         case "expand": {
           const key = String(e.row);
           if (!s.rows.some((r) => r.key === key)) return s;
-          const list = s.expanded.includes(key) ? s.expanded.filter((k) => k !== key) : s.expanded.concat([key]);
-          return setExpanded(s, intern(list), fx);
+          const list2 = s.expanded.includes(key) ? s.expanded.filter((k) => k !== key) : s.expanded.concat([key]);
+          return setExpanded(s, intern(list2), fx);
         }
         case "pg": {
           const k = String(e.pg);
-          return goPage(s, k === "prev" ? s.page - 1 : k === "next" ? s.page + 1 : num(k, s.page), fx);
+          return goPage(s, k === "prev" ? s.page - 1 : k === "next" ? s.page + 1 : num2(k, s.page), fx);
         }
         case "size": {
-          const size = Math.max(1, num(e.value, s.size));
+          const size = Math.max(1, num2(e.value, s.size));
           if (size === s.size) return s;
           let n = derive({ ...s, size, page: 1 });
           if (s.server) {
-            n = request(redraw(n, "foot", "size"), fx, "page", { page: 1, size: n.size });
-          } else n = redraw(n, "all", "size");
+            n = request(redraw2(n, "foot", "size"), fx, "page", { page: 1, size: n.size });
+          } else n = redraw2(n, "all", "size");
           say(fx, `쪽당 ${n.size}개`);
           return n;
         }
@@ -14045,12 +13460,12 @@ window.Cherrie = Cherrie;
           return { ...s, focusKey: it.row };
         }
         case "row-move": {
-          const list = focusable(s);
-          const i = list.findIndex((x) => x.key === e.item);
+          const list2 = focusable(s);
+          const i = list2.findIndex((x) => x.key === e.item);
           if (i < 0) return s;
-          const j = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : clamp(i + (e.key === "ArrowDown" ? 1 : -1), 0, list.length - 1);
+          const j = e.key === "Home" ? 0 : e.key === "End" ? list2.length - 1 : clamp(i + (e.key === "ArrowDown" ? 1 : -1), 0, list2.length - 1);
           if (j === i) return s;
-          const to = list[j];
+          const to = list2[j];
           const follow = s.current !== null && s.rowItems.some((x) => x.row === s.current);
           let n = { ...s, focusKey: to.row };
           fx.push({ type: "focus", target: { $part: "row", key: to.key } });
@@ -14090,7 +13505,7 @@ window.Cherrie = Cherrie;
         case "$set-page-size":
           return step(s, { type: "size", value: e.value }, fx);
         case "$set-page":
-          return goPage(s, Math.max(1, num(e.page, 1)), fx);
+          return goPage(s, Math.max(1, num2(e.page, 1)), fx);
         /* ── 연결 층이 다시 읽은 문서 ── */
         case "$items": {
           const got = (
@@ -14099,28 +13514,28 @@ window.Cherrie = Cherrie;
           );
           switch (e.part) {
             case "head": {
-              const list = headsOf(got);
-              if (!s.sortSeen && list.length) {
-                const f = list.find((h) => h.col && (h.dir === "ascending" || h.dir === "descending"));
-                return derive({ ...s, heads: list, sortSeen: true, sort: f ? { key: f.col, dir: (
+              const list2 = headsOf(got);
+              if (!s.sortSeen && list2.length) {
+                const f = list2.find((h) => h.col && (h.dir === "ascending" || h.dir === "descending"));
+                return derive({ ...s, heads: list2, sortSeen: true, sort: f ? { key: f.col, dir: (
                   /** @type {SortDir} */
                   f.dir
                 ) } : s.sort });
               }
-              return derive({ ...s, heads: list });
+              return derive({ ...s, heads: list2 });
             }
             case "sort":
               return { ...s, sorts: sortsOf(got) };
             case "filter": {
-              const list = filtersOf(got);
-              if (!s.filtersSeen && list.length) {
+              const list2 = filtersOf(got);
+              if (!s.filtersSeen && list2.length) {
                 const f = {};
-                list.forEach((x) => {
+                list2.forEach((x) => {
                   if (x.pressed) (f[x.col] = f[x.col] || []).push(x.value);
                 });
-                return derive({ ...s, filterItems: list, filtersSeen: true, filters: f });
+                return derive({ ...s, filterItems: list2, filtersSeen: true, filters: f });
               }
-              return { ...s, filterItems: list };
+              return { ...s, filterItems: list2 };
             }
             case "row": {
               if (s.lockWanted && got && got.length) {
@@ -14257,7 +13672,7 @@ window.Cherrie = Cherrie;
       return part === "count" ? [fmt(s.selected.length)] : void 0;
     }
     const machine = createMachine({
-      initial,
+      initial: initial2,
       transition: (
         /** @type {any} */
         ((s, e, fx) => {
@@ -14317,39 +13732,27 @@ window.Cherrie = Cherrie;
     });
     return machine;
   }
-  function headsOf(list) {
-    return Object.freeze((list || []).map((i) => ({ key: i.key, col: String(i.col ?? ""), type: String(i.type ?? ""), label: clean(i.label), dir: String(i.dir ?? "none"), sortable: i.sortable !== false })));
+  function headsOf(list2) {
+    return Object.freeze((list2 || []).map((i) => ({ key: i.key, col: String(i.col ?? ""), type: String(i.type ?? ""), label: clean(i.label), dir: String(i.dir ?? "none"), sortable: i.sortable !== false })));
   }
-  function sortsOf(list) {
-    return Object.freeze((list || []).map((i) => ({ key: i.key, col: String(i.col ?? "") })));
+  function sortsOf(list2) {
+    return Object.freeze((list2 || []).map((i) => ({ key: i.key, col: String(i.col ?? "") })));
   }
-  function filtersOf(list) {
-    return Object.freeze((list || []).map((i) => ({ key: i.key, col: String(i.col ?? ""), value: String(i.value ?? ""), pressed: !!i.pressed })));
+  function filtersOf(list2) {
+    return Object.freeze((list2 || []).map((i) => ({ key: i.key, col: String(i.col ?? ""), value: String(i.value ?? ""), pressed: !!i.pressed })));
   }
-  function rowItemsOf(list) {
-    return Object.freeze((list || []).map((i) => ({ key: i.key, row: String(i.row ?? ""), href: String(i.href ?? ""), open: !!i.open })));
+  function rowItemsOf(list2) {
+    return Object.freeze((list2 || []).map((i) => ({ key: i.key, row: String(i.row ?? ""), href: String(i.href ?? ""), open: !!i.open })));
   }
-  function rowPartsOf(list) {
-    return Object.freeze((list || []).map((i) => ({ key: i.key, row: String(i.row ?? "") })));
+  function rowPartsOf(list2) {
+    return Object.freeze((list2 || []).map((i) => ({ key: i.key, row: String(i.row ?? "") })));
   }
-  function pagesOf(list) {
-    return Object.freeze((list || []).map((i) => ({ key: i.key, pg: String(i.pg ?? "") })));
+  function pagesOf(list2) {
+    return Object.freeze((list2 || []).map((i) => ({ key: i.key, pg: String(i.pg ?? "") })));
   }
-  function actionsOf(list) {
-    return Object.freeze((list || []).map((i) => ({ key: i.key, action: String(i.action ?? "") })));
+  function actionsOf(list2) {
+    return Object.freeze((list2 || []).map((i) => ({ key: i.key, action: String(i.action ?? "") })));
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/datatable.js", datatable_exports, { "datatable": { "parts": { "root": { "class": "cherrie-datatable", "variants": { "variant": { "scroll": "cherrie-datatable--scroll" } } }, "header": { "class": "cherrie-datatable__head" }, "toolbar": { "class": "cherrie-datatable__toolbar" }, "search-box": { "class": "cherrie-input-wrap cherrie-datatable__search" }, "search": { "class": "cherrie-input cherrie-input--sm" }, "filters": { "class": "cherrie-datatable__filters" }, "filter": { "class": "cherrie-tag cherrie-tag--filter" }, "tools": { "class": "cherrie-datatable__tools" }, "bulk": { "class": "cherrie-datatable__bulk" }, "count-box": { "class": "cherrie-datatable__count" }, "bulk-actions": { "class": "cherrie-datatable__bulk-actions" }, "action": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" }, "clear": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-datatable__bulk-end" }, "wrap": { "class": "cherrie-table-wrap", "variants": { "scroll": { "true": "cherrie-table-wrap--scroll" }, "stack": { "true": "cherrie-table-wrap--stack" } } }, "table": { "class": "cherrie-table" }, "sort": { "class": "cherrie-table__sort" }, "expand": { "class": "cherrie-table__expand" }, "clear-search": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "foot": { "class": "cherrie-datatable__foot" }, "range": { "class": "cherrie-datatable__range" }, "foot-end": { "class": "cherrie-datatable__foot-end" }, "size-label": { "class": "cherrie-datatable__size" }, "size": { "class": "cherrie-select cherrie-select--sm" }, "live": { "class": "cherrie-sr-only" } } } });
-})();
-
-/* ── h-field-error.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/field-error.js
   var field_error_exports = {};
@@ -14361,15 +13764,6 @@ window.Cherrie = Cherrie;
     errorProps: () => errorProps,
     invalidAttrs: () => invalidAttrs
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-
-  // src/headless/core/field-error.js
   var ERROR_OWNER = Object.freeze({ "data-cherrie-error-owner": true });
   var ERROR_PART = Object.freeze({ generate: Object.freeze({ tag: "div", near: "root", where: "append" }) });
   function errorProps(id, message, made) {
@@ -14385,18 +13779,6 @@ window.Cherrie = Cherrie;
     return ids.length ? ids.join(" ") : null;
   }
   var invalidAttrs = (on) => ({ "aria-invalid": ariaBool(on), "data-invalid": flag(on) });
-
-  // <stdin>
-  Cherrie.__define("headless/core/field-error.js", field_error_exports);
-})();
-
-/* ── h-date-input.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/date-input.js
   var date_input_exports = {};
@@ -14417,57 +13799,10 @@ window.Cherrie = Cherrie;
     todayISO: () => todayISO,
     weekStartOf: () => weekStartOf
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var composing = /* @__PURE__ */ (() => from.composing)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/date.js
-  var from2 = Cherrie.__m["headless/core/date.js"];
-  var NO_TODAY = /* @__PURE__ */ (() => from2.NO_TODAY)();
-  var addDays = /* @__PURE__ */ (() => from2.addDays)();
-  var firstToday = /* @__PURE__ */ (() => from2.firstToday)();
-  var format = /* @__PURE__ */ (() => from2.format)();
-  var parseDateText = /* @__PURE__ */ (() => from2.parseDateText)();
-  var parseISO = /* @__PURE__ */ (() => from2.parseISO)();
-  var toISO = /* @__PURE__ */ (() => from2.toISO)();
-  var today = /* @__PURE__ */ (() => from2.today)();
-
-  // registry:headless/core/field-error.js
-  var from3 = Cherrie.__m["headless/core/field-error.js"];
-  var ERROR_OWNER = /* @__PURE__ */ (() => from3.ERROR_OWNER)();
-  var ERROR_PART = /* @__PURE__ */ (() => from3.ERROR_PART)();
-  var describedBy = /* @__PURE__ */ (() => from3.describedBy)();
-  var errorChildren = /* @__PURE__ */ (() => from3.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from3.errorProps)();
-  var invalidAttrs = /* @__PURE__ */ (() => from3.invalidAttrs)();
-
-  // registry:headless/core/calendar.js
-  var from4 = Cherrie.__m["headless/core/calendar.js"];
-  var DAY_FOCUS = /* @__PURE__ */ (() => from4.DAY_FOCUS)();
-  var calAttrs = /* @__PURE__ */ (() => from4.calAttrs)();
-  var calInit = /* @__PURE__ */ (() => from4.calInit)();
-  var calKeydown = /* @__PURE__ */ (() => from4.calKeydown)();
-  var calLive = /* @__PURE__ */ (() => from4.calLive)();
-  var calNodes = /* @__PURE__ */ (() => from4.calNodes)();
-  var calPatch = /* @__PURE__ */ (() => from4.calPatch)();
-  var calReset = /* @__PURE__ */ (() => from4.calReset)();
-  var calSetValue = /* @__PURE__ */ (() => from4.calSetValue)();
-  var calStep = /* @__PURE__ */ (() => from4.calStep)();
-  var calUid = /* @__PURE__ */ (() => from4.calUid)();
-
-  // src/headless/core/date-input.js
   var dateSeq = 0;
   var dateUid = (init, prefix, name) => init.idBase ? `${init.idBase}-${name}` : `${prefix}-${++dateSeq}`;
   var example = (kind) => kind === "long" ? "2026년 10월 17일" : "2026-10-17";
-  var showISO = (iso, kind) => iso ? format(
+  var showISO = (iso, kind) => iso ? format2(
     /** @type {Date} */
     parseISO(iso),
     kind
@@ -14528,7 +13863,7 @@ window.Cherrie = Cherrie;
     if (msg) return { next: { ...s, value: "", error: msg }, notify: s.value !== "" };
     return { next: { ...s, value: iso, text: showISO(iso, s.format), error: "" }, notify: iso !== s.value };
   }
-  var CONTROLS = {
+  var CONTROLS3 = {
     value: {
       type: "string",
       get: (s) => s.value,
@@ -14565,7 +13900,7 @@ window.Cherrie = Cherrie;
       described: { part: "input", attr: "aria-describedby" },
       label: { part: "label", text: true }
     },
-    controls: CONTROLS,
+    controls: CONTROLS3,
     create: (init) => createDateInput(init)
   };
   function createDateInput(init) {
@@ -14616,7 +13951,7 @@ window.Cherrie = Cherrie;
       const iso0 = "date" in r0 ? toISO(r0.date) : "";
       if (iso0 && !dateProblem(base, iso0)) value = iso0;
     }
-    const initial = { ...base, value, text: value || !typed ? showISO(value, base.format) : typed };
+    const initial2 = { ...base, value, text: value || !typed ? showISO(value, base.format) : typed };
     const inactive = (s) => s.disabled || s.readOnly;
     function emitChange(fx, v) {
       fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
@@ -14887,9 +14222,9 @@ window.Cherrie = Cherrie;
       return kids;
     }
     return createMachine({
-      controls: CONTROLS,
+      controls: CONTROLS3,
       mount: true,
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -14913,88 +14248,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/date-input.js", date_input_exports, { "date-input": { "parts": { "root": { "class": "cherrie-field cherrie-date-input" }, "label": { "class": "cherrie-field__label" }, "box": { "class": "cherrie-input-wrap cherrie-date-input__box" }, "input": { "class": "cherrie-input" }, "clear": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-input__clear" }, "toggle": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-input__open" }, "pop": { "class": "cherrie-popover cherrie-date-input__pop" }, "quick": { "class": "cherrie-date-input__quick" }, "quick-btn": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" }, "help": { "class": "cherrie-field__help" }, "error": { "class": "cherrie-field__error" }, "calendar": { "class": "cherrie-calendar" }, "head": { "class": "cherrie-calendar__head" }, "prev": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev" }, "title": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" }, "next": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next" }, "body": { "class": "cherrie-calendar__body" }, "panes": { "class": "cherrie-calendar__panes" }, "pane": { "class": "cherrie-calendar__pane" }, "grid": { "class": "cherrie-calendar__grid" }, "day": { "class": "cherrie-calendar__day" }, "picker": { "class": "cherrie-calendar__picker" }, "pick": { "class": "cherrie-calendar__pick" }, "ghost": { "class": "cherrie-calendar__ghost" } } } });
-})();
-
-/* ── h-date-range-input.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/date-range-input.js
   var date_range_input_exports = {};
   __export(date_range_input_exports, {
     createDateRangeInput: () => createDateRangeInput,
     dateRangeInput: () => dateRangeInput
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/date.js
-  var from2 = Cherrie.__m["headless/core/date.js"];
-  var NO_TODAY = /* @__PURE__ */ (() => from2.NO_TODAY)();
-  var addDays = /* @__PURE__ */ (() => from2.addDays)();
-  var addMonths = /* @__PURE__ */ (() => from2.addMonths)();
-  var clampISO = /* @__PURE__ */ (() => from2.clampISO)();
-  var endOfMonth = /* @__PURE__ */ (() => from2.endOfMonth)();
-  var endOfWeek = /* @__PURE__ */ (() => from2.endOfWeek)();
-  var parseDateText = /* @__PURE__ */ (() => from2.parseDateText)();
-  var parseISO = /* @__PURE__ */ (() => from2.parseISO)();
-  var startOfMonth = /* @__PURE__ */ (() => from2.startOfMonth)();
-  var startOfWeek = /* @__PURE__ */ (() => from2.startOfWeek)();
-  var toISO = /* @__PURE__ */ (() => from2.toISO)();
-
-  // registry:headless/core/field-error.js
-  var from3 = Cherrie.__m["headless/core/field-error.js"];
-  var ERROR_OWNER = /* @__PURE__ */ (() => from3.ERROR_OWNER)();
-  var ERROR_PART = /* @__PURE__ */ (() => from3.ERROR_PART)();
-  var describedBy = /* @__PURE__ */ (() => from3.describedBy)();
-  var errorChildren = /* @__PURE__ */ (() => from3.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from3.errorProps)();
-  var invalidAttrs = /* @__PURE__ */ (() => from3.invalidAttrs)();
-
-  // registry:headless/core/calendar.js
-  var from4 = Cherrie.__m["headless/core/calendar.js"];
-  var DAY_FOCUS = /* @__PURE__ */ (() => from4.DAY_FOCUS)();
-  var calAttrs = /* @__PURE__ */ (() => from4.calAttrs)();
-  var calInit = /* @__PURE__ */ (() => from4.calInit)();
-  var calKeydown = /* @__PURE__ */ (() => from4.calKeydown)();
-  var calLive = /* @__PURE__ */ (() => from4.calLive)();
-  var calNodes = /* @__PURE__ */ (() => from4.calNodes)();
-  var calPatch = /* @__PURE__ */ (() => from4.calPatch)();
-  var calReset = /* @__PURE__ */ (() => from4.calReset)();
-  var calSetRange = /* @__PURE__ */ (() => from4.calSetRange)();
-  var calStep = /* @__PURE__ */ (() => from4.calStep)();
-  var calUid = /* @__PURE__ */ (() => from4.calUid)();
-
-  // registry:headless/core/date-input.js
-  var from5 = Cherrie.__m["headless/core/date-input.js"];
-  var DATE_OPTIONS = /* @__PURE__ */ (() => from5.DATE_OPTIONS)();
-  var calOptions = /* @__PURE__ */ (() => from5.calOptions)();
-  var composing = /* @__PURE__ */ (() => from5.composing)();
-  var dateProblem = /* @__PURE__ */ (() => from5.dateProblem)();
-  var dateUid = /* @__PURE__ */ (() => from5.dateUid)();
-  var example = /* @__PURE__ */ (() => from5.example)();
-  var firstTodayISO = /* @__PURE__ */ (() => from5.firstTodayISO)();
-  var kindOf = /* @__PURE__ */ (() => from5.kindOf)();
-  var popMousedown = /* @__PURE__ */ (() => from5.popMousedown)();
-  var showISO = /* @__PURE__ */ (() => from5.showISO)();
-  var todayISO = /* @__PURE__ */ (() => from5.todayISO)();
-  var weekStartOf = /* @__PURE__ */ (() => from5.weekStartOf)();
-
-  // src/headless/core/date-range-input.js
   var PRESETS = {
     today: { label: "오늘", at: (t) => [t, t] },
     last7: { label: "지난 7일", at: (t) => [addDays(t, -6), t] },
@@ -15029,7 +14288,7 @@ window.Cherrie = Cherrie;
   };
   var DEFAULT_PRESETS = "today,last7,last30,thisMonth,lastMonth";
   var WIDE = "(min-width: 1024px)";
-  var REQUIRED_MSG = "기간을 입력해 주세요.";
+  var REQUIRED_MSG2 = "기간을 입력해 주세요.";
   var days = (a, b) => Math.round(
     /** @type {any} */
     (parseISO(b) - /** @type {any} */
@@ -15039,16 +14298,16 @@ window.Cherrie = Cherrie;
   var off = (s) => s.disabled || s.readOnly;
   function readTexts(s) {
     const rs = parseDateText(s.startText), re = parseDateText(s.endText);
-    const bad = (r, who) => {
+    const bad2 = (r, who) => {
       if ("error" in r) return who + (r.error === "invalid" ? "이 없는 날짜입니다. 월과 일을 확인해 주세요." : ` 형식이 맞지 않습니다. ${example(s.format)} 꼴로 입력해 주세요.`);
       if ("date" in r) return dateProblem(s, toISO(r.date));
       return "";
     };
-    const msg = bad(rs, "시작일") || bad(re, "종료일");
+    const msg = bad2(rs, "시작일") || bad2(re, "종료일");
     if (msg) return { error: msg };
     return { start: "date" in rs ? toISO(rs.date) : "", end: "date" in re ? toISO(re.date) : "" };
   }
-  var CONTROLS = {
+  var CONTROLS4 = {
     value: {
       type: "string",
       get: (s) => rangeValue(s),
@@ -15099,7 +14358,7 @@ window.Cherrie = Cherrie;
       labelId: { part: "label", attr: "id" },
       helpId: { part: "help", attr: "id" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS4,
     create: (init) => createDateRangeInput(init)
   };
   function createDateRangeInput(init) {
@@ -15154,7 +14413,7 @@ window.Cherrie = Cherrie;
       refocus: false
     };
     base.cal = calInit({ ...calOptions(base), mode: "range" }, calUid(init));
-    const initial = { ...base, startText: showISO(si, base.format), endText: showISO(ei, base.format) };
+    const initial2 = { ...base, startText: showISO(si, base.format), endText: showISO(ei, base.format) };
     function emitChange(fx, s) {
       fx.push({ type: "emit", target: ref("hiddenStart"), name: "change", native: true });
       const detail = { start: s.start, end: s.end };
@@ -15200,7 +14459,7 @@ window.Cherrie = Cherrie;
         true,
         fx
       );
-      if (!r.start && !r.end && next.touched && next.required) next = withError(next, { ...next, error: REQUIRED_MSG }, fx);
+      if (!r.start && !r.end && next.touched && next.required) next = withError(next, { ...next, error: REQUIRED_MSG2 }, fx);
       return next;
     }
     function presetRange(s, key) {
@@ -15215,17 +14474,17 @@ window.Cherrie = Cherrie;
       return [a, b];
     }
     function markPresets(s) {
-      const marks = (
+      const marks2 = (
         /** @type {RangeState["marks"]} */
         {}
       );
       s.presets.forEach((k) => {
         const r = presetRange(s, k);
-        marks[k] = { off: !r, on: !!r && r[0] === s.start && r[1] === s.end };
+        marks2[k] = { off: !r, on: !!r && r[0] === s.start && r[1] === s.end };
       });
-      return { ...s, marks };
+      return { ...s, marks: marks2 };
     }
-    function describe(st) {
+    function describe2(st) {
       if (!st.start) return "시작일을 고르세요.";
       if (!st.end) return `${showISO(st.start, st.fmt)}부터. 종료일을 고르세요.`;
       return `${showISO(st.start, st.fmt)} ~ ${showISO(st.end, st.fmt)} · ${days(st.start, st.end)}일`;
@@ -15237,7 +14496,7 @@ window.Cherrie = Cherrie;
       fx.push({ type: "position", target: ref(P), anchor: ref("box") });
       fx.push({ type: "observe", id: "wide", on: "media", target: ref(P), query: WIDE, then: { type: "media" } });
       fx.push({ type: "focus", target: ref(P, DAY_FOCUS) });
-      return markPresets({ ...s, open: true, cal, layout: s.wide ? "wide" : "narrow", msg: describe({ start: "", end: "", fmt: s.format }), refocus: true });
+      return markPresets({ ...s, open: true, cal, layout: s.wide ? "wide" : "narrow", msg: describe2({ start: "", end: "", fmt: s.format }), refocus: true });
     }
     function close(s, fx, focus) {
       if (!s.open) return s;
@@ -15249,9 +14508,9 @@ window.Cherrie = Cherrie;
     function transition(s, e, fx) {
       switch (e.type) {
         case "$mount": {
-          const today = todayISO(o);
-          const cal = calLive(s.cal, today);
-          return cal === s.cal && today === s.today ? s : { ...s, today, cal };
+          const today2 = todayISO(o);
+          const cal = calLive(s.cal, today2);
+          return cal === s.cal && today2 === s.today ? s : { ...s, today: today2, cal };
         }
         case "input": {
           let next = e.which === "end" ? { ...s, endText: String(e.value ?? "") } : { ...s, startText: String(e.value ?? "") };
@@ -15304,7 +14563,7 @@ window.Cherrie = Cherrie;
             return inner.some((f) => f.type === "focus" || f.type === "focus-initial") ? { ...next, refocus: true } : next;
           }
           const c = r.cal;
-          next = { ...next, msg: describe({ start: c.start, end: c.end, fmt: s.format }) };
+          next = { ...next, msg: describe2({ start: c.start, end: c.end, fmt: s.format }) };
           if (c.start && c.end) {
             fx.push(...inner.filter((f) => f.type !== "focus"));
             return close(markPresets(setRange(next, c.start, c.end, true, fx)), fx, true);
@@ -15320,7 +14579,7 @@ window.Cherrie = Cherrie;
         case "focusout": {
           if (e.inside || s.refocus) return s;
           if (s.open) return close(s, fx, false);
-          if (s.touched && !s.start && !s.end && !s.startText.trim() && !s.endText.trim() && s.required) return withError(s, { ...s, error: REQUIRED_MSG }, fx);
+          if (s.touched && !s.start && !s.end && !s.startText.trim() && !s.endText.trim() && s.required) return withError(s, { ...s, error: REQUIRED_MSG2 }, fx);
           return s;
         }
         case "set-range": {
@@ -15529,9 +14788,9 @@ window.Cherrie = Cherrie;
       return kids;
     }
     return createMachine({
-      controls: CONTROLS,
+      controls: CONTROLS4,
       mount: true,
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -15555,51 +14814,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/date-range-input.js", date_range_input_exports, { "date-range-input": { "parts": { "root": { "class": "cherrie-field cherrie-date-range-input" }, "label": { "class": "cherrie-field__label" }, "help": { "class": "cherrie-field__help" }, "box": { "class": "cherrie-date-range-input__box" }, "start": { "class": "cherrie-date-range-input__field" }, "sep": { "class": "cherrie-date-range-input__sep" }, "end": { "class": "cherrie-date-range-input__field" }, "clear": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-range-input__clear" }, "toggle": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-range-input__open" }, "pop": { "class": "cherrie-popover cherrie-date-range-input__pop" }, "presets": { "class": "cherrie-date-range-input__presets" }, "preset": { "class": "cherrie-toggle-button cherrie-toggle-button--sm" }, "main": { "class": "cherrie-date-range-input__main" }, "status": { "class": "cherrie-date-range-input__status" }, "live": { "class": "cherrie-sr-only" }, "error": { "class": "cherrie-field__error" }, "calendar": { "class": "cherrie-calendar" }, "head": { "class": "cherrie-calendar__head" }, "prev": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev" }, "title": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" }, "next": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next" }, "body": { "class": "cherrie-calendar__body" }, "panes": { "class": "cherrie-calendar__panes" }, "pane": { "class": "cherrie-calendar__pane" }, "grid": { "class": "cherrie-calendar__grid" }, "day": { "class": "cherrie-calendar__day" }, "picker": { "class": "cherrie-calendar__picker" }, "pick": { "class": "cherrie-calendar__pick" }, "ghost": { "class": "cherrie-calendar__ghost" } } } });
-})();
-
-/* ── h-datetime-input.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/datetime-input.js
   var datetime_input_exports = {};
   __export(datetime_input_exports, {
     createDatetimeInput: () => createDatetimeInput,
     datetimeInput: () => datetimeInput
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/date.js
-  var from2 = Cherrie.__m["headless/core/date.js"];
-  var format = /* @__PURE__ */ (() => from2.format)();
-  var formatTime = /* @__PURE__ */ (() => from2.formatTime)();
-  var parseHHMM = /* @__PURE__ */ (() => from2.parseHHMM)();
-  var parseISO = /* @__PURE__ */ (() => from2.parseISO)();
-  var splitDateTime = /* @__PURE__ */ (() => from2.splitDateTime)();
-  var timeZoneLabel = /* @__PURE__ */ (() => from2.timeZoneLabel)();
-
-  // registry:headless/core/field-error.js
-  var from3 = Cherrie.__m["headless/core/field-error.js"];
-  var ERROR_OWNER = /* @__PURE__ */ (() => from3.ERROR_OWNER)();
-  var ERROR_PART = /* @__PURE__ */ (() => from3.ERROR_PART)();
-  var errorChildren = /* @__PURE__ */ (() => from3.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from3.errorProps)();
-
-  // src/headless/core/datetime-input.js
   var HOSTS = { date: "dateHost", time: "timeHost" };
   var TZ_ICON = iconSlot("globe-hemisphere-east");
   var datetimeInput = {
@@ -15680,11 +14900,11 @@ window.Cherrie = Cherrie;
       live: false
     };
     base.timeText = !!base.time;
-    const initial = { ...base, value: base.date && base.time && !problem(base, `${base.date}T${base.time}`) ? `${base.date}T${base.time}` : "" };
-    const off = (s) => s.disabled || s.readOnly;
-    function show(s, iso) {
+    const initial2 = { ...base, value: base.date && base.time && !problem2(base, `${base.date}T${base.time}`) ? `${base.date}T${base.time}` : "" };
+    const off2 = (s) => s.disabled || s.readOnly;
+    function show2(s, iso) {
       const p = splitDateTime(iso);
-      const day = format(
+      const day = format2(
         /** @type {Date} */
         parseISO((p ? p.date : iso).slice(0, 10)),
         s.format
@@ -15695,11 +14915,11 @@ window.Cherrie = Cherrie;
         s.hour12
       )}` : day;
     }
-    function problem(s, v) {
+    function problem2(s, v) {
       const lo = s.min.length > 10 ? s.min : "", hi = s.max.length > 10 ? s.max : "";
       const day = v.slice(0, 10);
-      if (lo && v < lo) return { msg: `${show(s, lo)} 이후로 고를 수 있습니다.`, which: day === lo.slice(0, 10) ? "time" : "date" };
-      if (hi && v > hi) return { msg: `${show(s, hi)} 이전으로 고를 수 있습니다.`, which: day === hi.slice(0, 10) ? "time" : "date" };
+      if (lo && v < lo) return { msg: `${show2(s, lo)} 이후로 고를 수 있습니다.`, which: day === lo.slice(0, 10) ? "time" : "date" };
+      if (hi && v > hi) return { msg: `${show2(s, hi)} 이전으로 고를 수 있습니다.`, which: day === hi.slice(0, 10) ? "time" : "date" };
       return null;
     }
     function emitChange(fx, value) {
@@ -15716,11 +14936,11 @@ window.Cherrie = Cherrie;
     }
     function combine(s, fx) {
       let v = s.date && s.time ? `${s.date}T${s.time}` : "";
-      const bad = v ? problem(s, v) : null;
+      const bad2 = v ? problem2(s, v) : null;
       let next = s;
-      if (bad) {
+      if (bad2) {
         v = "";
-        next = withError(s, { ...s, error: bad.msg, which: bad.which }, fx);
+        next = withError(s, { ...s, error: bad2.msg, which: bad2.which }, fx);
       } else if (s.error) next = withError(s, { ...s, error: "", which: "" }, fx);
       if (v !== s.value) {
         next = { ...next, value: v };
@@ -15828,7 +15048,7 @@ window.Cherrie = Cherrie;
             type: "button",
             "aria-label": "시각 지우기",
             "data-cherrie-part": "timeClear",
-            hidden: flag(!s.timeText || off(s))
+            hidden: flag(!s.timeText || off2(s))
           }, { click: () => send({ type: "time-clear" }) });
         case "tz":
           return bundle({ id: s.tzId, "data-cherrie-part": "tz" });
@@ -15849,7 +15069,7 @@ window.Cherrie = Cherrie;
     return createMachine({
       controls: datetimeInput.controls,
       mount: true,
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -15872,18 +15092,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/datetime-input.js", datetime_input_exports, { "datetime-input": { "parts": { "root": { "class": "cherrie-field cherrie-datetime-input" }, "label": { "class": "cherrie-field__label" }, "row": { "class": "cherrie-datetime-input__row" }, "dateHost": { "class": "cherrie-field cherrie-date-input" }, "dateField": { "class": "cherrie-input" }, "timeHost": { "class": "cherrie-field cherrie-time-input" }, "timeField": { "class": "cherrie-input" }, "timeClear": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-datetime-input__clear" }, "help": { "class": "cherrie-field__help" }, "tz": { "class": "cherrie-field__help cherrie-datetime-input__tz" }, "tz-icon": { "class": "cherrie-icon--sm" }, "error": { "class": "cherrie-field__error" } } } });
-})();
-
-/* ── h-field-validate.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/field-validate.js
   var field_validate_exports = {};
   __export(field_validate_exports, {
@@ -15895,21 +15103,6 @@ window.Cherrie = Cherrie;
     overlay: () => overlay,
     showsHere: () => showsHere
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/field-error.js
-  var from2 = Cherrie.__m["headless/core/field-error.js"];
-  var describedBy = /* @__PURE__ */ (() => from2.describedBy)();
-  var errorChildren = /* @__PURE__ */ (() => from2.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from2.errorProps)();
-  var invalidAttrs = /* @__PURE__ */ (() => from2.invalidAttrs)();
-
-  // src/headless/core/field-validate.js
   var DEFAULT_MISSING = "필수 항목입니다. 값을 입력해 주세요.";
   var DEFAULT_INVALID = "형식이 올바르지 않습니다. 다시 확인해 주세요.";
   function checkable(c) {
@@ -15977,13 +15170,13 @@ window.Cherrie = Cherrie;
     },
     create: (init) => createFieldValidate(init)
   };
-  function overlay(list, part) {
+  function overlay(list2, part) {
     const byKey = new Map(part.map((c) => [c.key, c]));
-    const known = new Set(list.map((c) => c.key));
-    return [...list.map((c) => byKey.get(c.key) || c), ...part.filter((c) => !known.has(c.key))];
+    const known = new Set(list2.map((c) => c.key));
+    return [...list2.map((c) => byKey.get(c.key) || c), ...part.filter((c) => !known.has(c.key))];
   }
   function createFieldValidate(init) {
-    const initial = { controls: (
+    const initial2 = { controls: (
       /** @type {Control[]} */
       init.items.control || []
     ), marks: {} };
@@ -15996,8 +15189,8 @@ window.Cherrie = Cherrie;
       const c = controls.find((x) => x.key === key);
       return `${c && c.id || `cherrie-field-${key}`}-err`;
     };
-    function remark(controls, marks, flags) {
-      const next = { ...marks };
+    function remark(controls, marks2, flags) {
+      const next = { ...marks2 };
       Object.entries(flags).forEach(([key, on]) => {
         const c = controls.find((x) => x.key === key);
         if (!c) return;
@@ -16051,9 +15244,9 @@ window.Cherrie = Cherrie;
           ) : s.controls;
           const c = controls.find((x) => x.key === e.key);
           if (!c) return { ...s, controls };
-          const group = c.type === "radio" && c.name ? controls.filter((x) => x.type === "radio" && x.name === c.name) : [c];
+          const group2 = c.type === "radio" && c.name ? controls.filter((x) => x.type === "radio" && x.name === c.name) : [c];
           const flags = {};
-          group.forEach((x) => {
+          group2.forEach((x) => {
             if (s.marks[x.key] && s.marks[x.key].on && !bad(x)) flags[x.key] = false;
           });
           return Object.keys(flags).length ? { controls, marks: remark(controls, s.marks, flags) } : { ...s, controls };
@@ -16062,12 +15255,12 @@ window.Cherrie = Cherrie;
           return s;
       }
     }
-    const shown = (s, c) => !!(s.marks[c.key] && s.marks[c.key].on && showsHere(c));
+    const shown2 = (s, c) => !!(s.marks[c.key] && s.marks[c.key].on && showsHere(c));
     function boxOn(s, key) {
-      return s.controls.some((c) => boxKey(s.controls, c) === key && shown(s, c));
+      return s.controls.some((c) => boxKey(s.controls, c) === key && shown2(s, c));
     }
     function boxText(s, key) {
-      const c = s.controls.find((x) => boxKey(s.controls, x) === key && shown(s, x));
+      const c = s.controls.find((x) => boxKey(s.controls, x) === key && shown2(s, x));
       const m = s.marks[c ? c.key : key];
       return m ? m.text : "";
     }
@@ -16118,7 +15311,7 @@ window.Cherrie = Cherrie;
           if (key === void 0) return null;
           const c = s.controls.find((x) => x.key === key);
           if (!c || boxKey(s.controls, c) !== key) return null;
-          const made = s.controls.some((x) => boxKey(s.controls, x) === key && s.marks[x.key] && (s.marks[x.key].seen || shown(s, x)));
+          const made = s.controls.some((x) => boxKey(s.controls, x) === key && s.marks[x.key] && (s.marks[x.key].seen || shown2(s, x)));
           return errorProps(boxId(s.controls, key), boxOn(s, key) ? boxText(s, key) || " " : "", made);
         }
         default:
@@ -16126,7 +15319,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children: (s, part, send, key) => part === "error" && key !== void 0 ? errorChildren(boxText(s, key)) : void 0,
@@ -16141,18 +15334,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/field-validate.js", field_validate_exports, { "field-validate": { "parts": { "error": { "class": "cherrie-field__error" } } } });
-})();
-
-/* ── h-filter-bar.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/filter-bar.js
   var filter_bar_exports = {};
   __export(filter_bar_exports, {
@@ -16160,22 +15341,6 @@ window.Cherrie = Cherrie;
     createFilterBar: () => createFilterBar,
     filterBar: () => filterBar
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/bottom-sheet.js
-  var from2 = Cherrie.__m["headless/core/bottom-sheet.js"];
-  var bottomSheet = /* @__PURE__ */ (() => from2.bottomSheet)();
-
-  // src/headless/core/filter-bar.js
   var PRESSED = '[aria-pressed="true"]:not([data-default])';
   var DEFAULT_OFF = '[aria-pressed][data-default]:not([aria-pressed="true"])';
   var MULTI = ':has(> [aria-multiselectable="true"])';
@@ -16236,14 +15401,14 @@ window.Cherrie = Cherrie;
     nested: [bottomSheet],
     create: (init) => createFilterBar(init)
   };
-  var num = (v) => typeof v === "number" && Number.isFinite(v) ? v : 0;
-  function readGroups(list) {
-    return (list || []).map((it) => ({
+  var num3 = (v) => typeof v === "number" && Number.isFinite(v) ? v : 0;
+  function readGroups(list2) {
+    return (list2 || []).map((it) => ({
       key: String(it.key),
       narrow: typeof it.narrow === "string" ? it.narrow : "",
-      pressed: num(it.pressed),
-      changed: num(it.changed),
-      picked: num(it.picked)
+      pressed: num3(it.pressed),
+      changed: num3(it.changed),
+      picked: num3(it.picked)
     }));
   }
   var sameGroups = (a, b) => a.length === b.length && a.every((g, i) => {
@@ -16251,26 +15416,26 @@ window.Cherrie = Cherrie;
     return g.key === h.key && g.narrow === h.narrow && g.pressed === h.pressed && g.changed === h.changed && g.picked === h.picked;
   });
   var isAuthor = (o) => !!o.sheetFound && !o.sheetMade;
-  var hasBody = (o) => num(o.sheetBody) > 0;
+  var hasBody = (o) => num3(o.sheetBody) > 0;
   function createFilterBar(init) {
     const o = init.options;
     const given = typeof o.sheet === "string" ? o.sheet : "";
     const made = idFor(init, "sheet");
     const sid = given || made;
     const tid = `${sid}-title`, bid = `${sid}-body`;
-    const initial = { groups: readGroups(init.items.group), parked: false, given, author: isAuthor(o), body: hasBody(o) };
+    const initial2 = { groups: readGroups(init.items.group), parked: false, given, author: isAuthor(o), body: hasBody(o) };
     const folded = (s) => s.groups.filter((g) => g.narrow === "sheet");
     const count = (s) => folded(s).reduce((n, g) => n + g.pressed + g.changed + g.picked, 0);
     const bodyRef = (s) => s.author ? ref("sheet", BODY) : ref("sheet", bid);
     const usable = (s) => !s.author || s.body;
     function park(s, fx) {
-      const list = folded(s);
-      if (s.parked || !list.length) return s;
+      const list2 = folded(s);
+      if (s.parked || !list2.length) return s;
       if (!usable(s)) {
         fx.push({ type: "warn", message: `FilterBar: data-sheet="${sid}" 시트에 묶음을 받을 몸(data-cherrie-part="body")이 없어 시트를 열지 않는다` });
         return s;
       }
-      list.forEach((g) => fx.push({ type: "move", target: ref("group", g.key), into: bodyRef(s) }));
+      list2.forEach((g) => fx.push({ type: "move", target: ref("group", g.key), into: bodyRef(s) }));
       return { ...s, parked: true };
     }
     function unpark(s, fx) {
@@ -16447,7 +15612,7 @@ window.Cherrie = Cherrie;
       }];
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -16465,18 +15630,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/filter-bar.js", filter_bar_exports, { "filter-bar": { "parts": { "root": { "class": "cherrie-filter-bar" }, "search": { "class": "cherrie-input-wrap cherrie-filter-bar__search" }, "group": { "class": "cherrie-filter-bar__group" }, "label": { "class": "cherrie-filter-bar__label" }, "sep": { "class": "cherrie-filter-bar__sep" }, "actions": { "class": "cherrie-filter-bar__actions" }, "actionLabel": { "class": "cherrie-filter-bar__action-label" }, "toggle": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-filter-bar__sheet-toggle" }, "toggle-label": { "class": "cherrie-filter-bar__sheet-label" }, "sheet": { "class": "cherrie-bottom-sheet cherrie-bottom-sheet--adaptive cherrie-filter-bar__sheet" }, "panel": { "class": "cherrie-bottom-sheet__panel" }, "grabber": { "class": "cherrie-bottom-sheet__grabber" }, "head": { "class": "cherrie-bottom-sheet__head" }, "sheet-title": { "class": "cherrie-bottom-sheet__title" }, "close": { "class": "cherrie-bottom-sheet__close" }, "body": { "class": "cherrie-bottom-sheet__body" }, "sheet-foot": { "class": "cherrie-bottom-sheet__foot" }, "sheet-actions": { "class": "cherrie-filter-bar__sheet-actions" }, "sheet-reset": { "class": "cherrie-btn cherrie-btn--secondary" }, "sheet-done": { "class": "cherrie-btn cherrie-btn--primary" } } } });
-})();
-
-/* ── h-form-layout.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/form-layout.js
   var form_layout_exports = {};
   __export(form_layout_exports, {
@@ -16484,15 +15637,6 @@ window.Cherrie = Cherrie;
     formLayout: () => formLayout,
     inDocumentOrder: () => inDocumentOrder
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/form-layout.js
   function inDocumentOrder(errors, ids) {
     const at = (id) => {
       const i = ids.indexOf(id);
@@ -16512,7 +15656,7 @@ window.Cherrie = Cherrie;
     create: (init) => createFormLayout(init)
   };
   function createFormLayout(init) {
-    const initial = { controls: (
+    const initial2 = { controls: (
       /** @type {any} */
       init.items.control || []
     ), errors: null, shown: false };
@@ -16583,7 +15727,7 @@ window.Cherrie = Cherrie;
       }));
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -16601,31 +15745,11 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/form-layout.js", form_layout_exports, { "form-layout": { "parts": { "root": { "class": "cherrie-form-layout", "variants": { "orientation": { "horizontal": "cherrie-form-layout--horizontal" } } }, "summary": { "class": "cherrie-alert cherrie-alert--danger cherrie-form-layout__summary" }, "body": { "class": "cherrie-alert__body" }, "title": { "class": "cherrie-alert__title" }, "list": { "class": "cherrie-form-layout__errors" }, "group": { "class": "cherrie-form-layout__group" }, "legend": { "class": "cherrie-form-layout__legend" }, "desc": { "class": "cherrie-form-layout__desc" }, "row": { "class": "cherrie-form-layout__row" }, "actions": { "class": "cherrie-form-layout__actions" } } } });
-})();
-
-/* ── h-frame.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/frame.js
   var frame_exports = {};
   __export(frame_exports, {
     frame: () => frame
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/frame.js
   var FOLD = { md: 768, lg: 1024 };
   var frame = {
     name: "frame",
@@ -16668,7 +15792,7 @@ window.Cherrie = Cherrie;
         authoredInert: drawerOpen && old ? old.authoredInert : !!it.inert
       };
     };
-    const initial = {
+    const initial2 = {
       regions: (init.items.region || []).map((it) => toRegion(it, null)),
       openers: (init.items.opener || []).map((it) => ({ key: it.key, target: String(it.target || "") })),
       views: (init.items.view || []).map((it) => ({ key: it.key, view: String(it.view || "") })),
@@ -16684,7 +15808,7 @@ window.Cherrie = Cherrie;
     const measureRegions = (fx) => fx.push({ type: "measure", target: ref("region"), css: ["display"], then: { type: "regions-measured" } });
     const openerOf = (s, r) => s.openers.find((o) => o.target && o.target === r.id);
     return createMachine({
-      initial,
+      initial: initial2,
       transition(s, e, fx) {
         switch (e.type) {
           case "watch":
@@ -16712,8 +15836,8 @@ window.Cherrie = Cherrie;
             );
             const regions = s.regions.map((r, i) => {
               const b = boxes[i];
-              const visible = !!b && b.css.display !== "none" && b.rect.width > 0;
-              return visible === r.visible ? r : { ...r, visible };
+              const visible2 = !!b && b.css.display !== "none" && b.rect.width > 0;
+              return visible2 === r.visible ? r : { ...r, visible: visible2 };
             });
             return regions.every((r, i) => r === s.regions[i]) ? s : { ...s, regions };
           }
@@ -16749,25 +15873,25 @@ window.Cherrie = Cherrie;
           }
           case "skip-click": {
             const k = s.skips.find((x) => x.key === e.key);
-            const id = k && k.href.charAt(0) === "#" ? safeDecode(k.href.slice(1)) : "";
+            const id = k && k.href.charAt(0) === "#" ? safeDecode2(k.href.slice(1)) : "";
             const target = s.regions.find((r) => r.id && r.id === id);
             if (!target || target.visible) return s;
-            const shown = s.regions.find((r) => r.fold === "swap" && r.visible);
-            if (shown) fx.push(focusRegion(shown.key));
+            const shown2 = s.regions.find((r) => r.fold === "swap" && r.visible);
+            if (shown2) fx.push(focusRegion(shown2.key));
             return s;
           }
           case "$items": {
-            const list = (
+            const list2 = (
               /** @type {ItemData[]} */
               e.items
             );
             if (e.part === "region") {
               measureRegions(fx);
-              return { ...s, regions: list.map((it) => toRegion(it, s.regions, !!s.drawer)) };
+              return { ...s, regions: list2.map((it) => toRegion(it, s.regions, !!s.drawer)) };
             }
-            if (e.part === "opener") return { ...s, openers: list.map((it) => ({ key: it.key, target: String(it.target || "") })) };
-            if (e.part === "view") return { ...s, views: list.map((it) => ({ key: it.key, view: String(it.view || "") })) };
-            if (e.part === "skip") return { ...s, skips: list.map((it) => ({ key: it.key, href: String(it.href || "") })) };
+            if (e.part === "opener") return { ...s, openers: list2.map((it) => ({ key: it.key, target: String(it.target || "") })) };
+            if (e.part === "view") return { ...s, views: list2.map((it) => ({ key: it.key, view: String(it.view || "") })) };
+            if (e.part === "skip") return { ...s, skips: list2.map((it) => ({ key: it.key, href: String(it.href || "") })) };
             return s;
           }
           case "$options": {
@@ -16799,7 +15923,7 @@ window.Cherrie = Cherrie;
             return bundle({}, { click: () => send({ type: "view-click", key }) });
           case "skip": {
             const k = s.skips.find((x) => x.key === key);
-            const id = k && k.href.charAt(0) === "#" ? safeDecode(k.href.slice(1)) : "";
+            const id = k && k.href.charAt(0) === "#" ? safeDecode2(k.href.slice(1)) : "";
             const target = s.regions.find((r) => r.id && r.id === id);
             const hidden = !!target && !target.visible && s.regions.some((r) => r.fold === "swap" && r.visible);
             return bundle({}, {
@@ -16836,7 +15960,7 @@ window.Cherrie = Cherrie;
       fallback: ref("region", key)
     };
   }
-  function safeDecode(v) {
+  function safeDecode2(v) {
     try {
       return decodeURIComponent(v);
     } catch (e) {
@@ -16844,39 +15968,12 @@ window.Cherrie = Cherrie;
     }
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/frame.js", frame_exports);
-})();
-
-/* ── h-hover-card.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/hover-card.js
   var hover_card_exports = {};
   __export(hover_card_exports, {
     createHoverCard: () => createHoverCard,
     hoverCard: () => hoverCard
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/float.js
-  var from2 = Cherrie.__m["headless/core/float.js"];
-  var createAnchor = /* @__PURE__ */ (() => from2.createAnchor)();
-  var placeEffect = /* @__PURE__ */ (() => from2.placeEffect)();
-
-  // src/headless/core/hover-card.js
   var hoverCard = {
     name: "hover-card",
     parts: {
@@ -16900,14 +15997,14 @@ window.Cherrie = Cherrie;
   function createHoverCard(init) {
     const anchor = createAnchor(init);
     const card = ref("card");
-    const num = (v, d) => typeof v === "number" && Number.isFinite(v) ? v : d;
-    const initial = {
+    const num6 = (v, d) => typeof v === "number" && Number.isFinite(v) ? v : d;
+    const initial2 = {
       open: false,
       touched: false,
       dismissed: false,
       focusInside: false,
-      openDelay: num(init.options.openDelay, 500),
-      closeDelay: num(init.options.closeDelay, 200),
+      openDelay: num6(init.options.openDelay, 500),
+      closeDelay: num6(init.options.closeDelay, 200),
       popover: (
         /** @type {string} */
         init.options.popover || "manual"
@@ -16917,7 +16014,7 @@ window.Cherrie = Cherrie;
         init.options.role || null
       )
     };
-    function show(s, fx) {
+    function show2(s, fx) {
       fx.push({ type: "cancel-timer", id: "close" });
       if (s.open || s.dismissed) return s;
       fx.push({ type: "show-popover", target: card });
@@ -16944,7 +16041,7 @@ window.Cherrie = Cherrie;
     function transition(s, e, fx) {
       switch (e.type) {
         case "show":
-          return show(s, fx);
+          return show2(s, fx);
         case "hide":
           return hide(s, fx);
         case "enter":
@@ -16960,7 +16057,7 @@ window.Cherrie = Cherrie;
         case "focus-in": {
           fx.push({ type: "cancel-timer", id: "close" });
           const next = s.focusInside ? s : { ...s, focusInside: true };
-          return e.trigger && e.visible ? show(next, fx) : next;
+          return e.trigger && e.visible ? show2(next, fx) : next;
         }
         case "focus-out":
           if (e.inside) return s;
@@ -16977,8 +16074,8 @@ window.Cherrie = Cherrie;
           );
           return {
             ...s,
-            openDelay: num(o.openDelay, 500),
-            closeDelay: num(o.closeDelay, 200),
+            openDelay: num6(o.openDelay, 500),
+            closeDelay: num6(o.closeDelay, 200),
             popover: o.popover || "manual",
             role: o.role || null
           };
@@ -17015,7 +16112,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       controls: hoverCard.controls,
@@ -17030,36 +16127,13 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/hover-card.js", hover_card_exports, { "hover-card": { "parts": { "root": { "class": "cherrie-hover-card-anchor" }, "card": { "class": "cherrie-hover-card" }, "head": { "class": "cherrie-hover-card__head" }, "who": { "class": "cherrie-hover-card__who" }, "name": { "class": "cherrie-hover-card__name" }, "meta": { "class": "cherrie-hover-card__meta" }, "body": { "class": "cherrie-hover-card__body" }, "footer": { "class": "cherrie-hover-card__foot" } } } });
-})();
-
-/* ── h-inline-confirm.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/inline-confirm.js
   var inline_confirm_exports = {};
   __export(inline_confirm_exports, {
     createInlineConfirm: () => createInlineConfirm,
     inlineConfirm: () => inlineConfirm
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/inline-confirm.js
-  var FAIL_TEXT = "하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
+  var FAIL_TEXT2 = "하지 못했습니다. 잠시 뒤 다시 시도해 주세요.";
   var inlineConfirm = {
     name: "inline-confirm",
     parts: {
@@ -17087,7 +16161,7 @@ window.Cherrie = Cherrie;
       /** @type {Record<string, string | null | undefined>} */
       init.options
     );
-    const initial = {
+    const initial2 = {
       status: "idle",
       message: "",
       req: 0,
@@ -17123,7 +16197,7 @@ window.Cherrie = Cherrie;
               detail: {
                 done: () => m.send({ type: "done", req }),
                 /** @param {string} [msg] */
-                fail: (msg) => m.send({ type: "fail", req, message: msg || FAIL_TEXT })
+                fail: (msg) => m.send({ type: "fail", req, message: msg || FAIL_TEXT2 })
               },
               // 아무도 막지 않았다: data-async 가 없으면 바로 끝낸다
               then: { type: "unhandled", req }
@@ -17180,7 +16254,7 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     const m = createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -17196,43 +16270,17 @@ window.Cherrie = Cherrie;
     return m;
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/inline-confirm.js", inline_confirm_exports, { "inline-confirm": { "parts": { "root": { "class": "cherrie-inline-confirm" }, "box": { "class": "cherrie-inline-confirm__box" }, "text": { "class": "cherrie-inline-confirm__text" }, "actions": { "class": "cherrie-inline-confirm__actions" }, "error": { "class": "cherrie-inline-confirm__error" } } } });
-})();
-
-/* ── h-list.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/list.js
   var list_exports = {};
   __export(list_exports, {
     createList: () => createList,
     list: () => list
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/listbox.js
-  var from2 = Cherrie.__m["headless/core/listbox.js"];
-  var navigate = /* @__PURE__ */ (() => from2.navigate)();
-
-  // src/headless/core/list.js
   var valueOf = (s) => {
     const it = s.items.find((x) => x.selected && !x.hidden && !x.disabled);
     return it ? it.value : null;
   };
-  var CONTROLS = {
+  var CONTROLS5 = {
     value: {
       type: "string",
       nullable: true,
@@ -17258,10 +16306,10 @@ window.Cherrie = Cherrie;
         }
       }
     },
-    controls: CONTROLS,
+    controls: CONTROLS5,
     create: (init) => createList(init)
   };
-  var toItem = (raw) => ({ key: raw.key, disabled: !!raw.disabled, hidden: !!raw.hidden, selected: !!raw.selected, value: raw.value ?? null });
+  var toItem2 = (raw) => ({ key: raw.key, disabled: !!raw.disabled, hidden: !!raw.hidden, selected: !!raw.selected, value: raw.value ?? null });
   function createList(init) {
     const usable = (s) => s.items.filter((it) => !it.hidden && !it.disabled);
     function entry(s) {
@@ -17271,7 +16319,7 @@ window.Cherrie = Cherrie;
       const sel = list2.find((it) => it.selected);
       return (sel || list2[0] || { key: null }).key;
     }
-    const initial = { items: (init.items.option || []).map(toItem), tabKey: null, focusedKey: null };
+    const initial2 = { items: (init.items.option || []).map(toItem2), tabKey: null, focusedKey: null };
     function focusTo(s, key, fx) {
       fx.push({ type: "focus", target: ref("option", key) });
       return s.tabKey === key ? s : { ...s, tabKey: key };
@@ -17342,7 +16390,7 @@ window.Cherrie = Cherrie;
         case "$items":
           return e.part === "option" ? { ...s, items: (
             /** @type {any[]} */
-            e.items.map(toItem)
+            e.items.map(toItem2)
           ) } : s;
         default:
           return s;
@@ -17382,9 +16430,9 @@ window.Cherrie = Cherrie;
       } : {});
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
-      controls: CONTROLS,
+      controls: CONTROLS5,
       props,
       /** @param {Send} send */
       api: (send) => (
@@ -17397,36 +16445,16 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/list.js", list_exports, { "list": { "parts": { "root": { "class": "cherrie-list", "variants": { "variant": { "card": "cherrie-list--card", "plain": null }, "divided": { "true": "cherrie-list--divided" } } }, "option": { "class": "cherrie-list__row" }, "leading": { "class": "cherrie-list__leading" }, "body": { "class": "cherrie-list__body" }, "title": { "class": "cherrie-list__title" }, "description": { "class": "cherrie-list__description" }, "meta": { "class": "cherrie-list__meta" } } } });
-})();
-
-/* ── h-mermaid.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/mermaid.js
   var mermaid_exports = {};
   __export(mermaid_exports, {
     mermaid: () => mermaid
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-
-  // src/headless/core/mermaid.js
   var MIN = 0.25;
   var MAX = 3;
   var STEP = 0.25;
-  var RESTORE_MS = 1500;
-  var MSG = { ok: "원문을 복사했습니다.", fail: "복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요." };
+  var RESTORE_MS3 = 1500;
+  var MSG2 = { ok: "원문을 복사했습니다.", fail: "복사하지 못했습니다. 선택된 원문을 직접 복사해 주세요." };
   var mermaid = {
     name: "mermaid",
     parts: {
@@ -17458,10 +16486,10 @@ window.Cherrie = Cherrie;
       const n = Number(v);
       return Number.isFinite(n) && n > 0 ? n : 1;
     };
-    const tabs = (list) => (list || []).map((i) => ({ key: i.key, view: viewOf(i.view) }));
-    const initial = { view: viewOf(o.view), zoom: zoomOf(o.zoom), copied: false, status: "", tabs: tabs(init.items.tab) };
+    const tabs2 = (list2) => (list2 || []).map((i) => ({ key: i.key, view: viewOf(i.view) }));
+    const initial2 = { view: viewOf(o.view), zoom: zoomOf(o.zoom), copied: false, status: "", tabs: tabs2(init.items.tab) };
     const root = { $part: "root" };
-    function show(s, view, fx, focus) {
+    function show2(s, view, fx, focus) {
       if (focus) {
         const t = s.tabs.find(
           /** @param {MermaidTab} x */
@@ -17484,7 +16512,7 @@ window.Cherrie = Cherrie;
       );
       return { ...s, zoom };
     }
-    const restore = (fx) => fx.push({ type: "timer", id: "copied", ms: RESTORE_MS, then: { type: "restore" } });
+    const restore2 = (fx) => fx.push({ type: "timer", id: "copied", ms: RESTORE_MS3, then: { type: "restore" } });
     function transition(s, e, fx) {
       switch (e.type) {
         case "tab": {
@@ -17492,10 +16520,10 @@ window.Cherrie = Cherrie;
             /** @param {MermaidTab} x */
             (x) => x.key === e.key
           );
-          return t ? show(s, t.view, fx, false) : s;
+          return t ? show2(s, t.view, fx, false) : s;
         }
         case "tab-key":
-          return show(s, e.key === "ArrowLeft" || e.key === "Home" ? "diagram" : "source", fx, true);
+          return show2(s, e.key === "ArrowLeft" || e.key === "Home" ? "diagram" : "source", fx, true);
         case "zoom":
           return zoomBy(s, e.by, fx);
         case "fit":
@@ -17508,18 +16536,18 @@ window.Cherrie = Cherrie;
           fx.push({ type: "clipboard", from: { $part: "source" }, timeout: 1e3, then: { type: "copied" }, otherwise: { type: "copy-failed" } });
           return s;
         case "copied":
-          restore(fx);
-          return { ...s, copied: true, status: MSG.ok };
+          restore2(fx);
+          return { ...s, copied: true, status: MSG2.ok };
         case "copy-failed": {
-          const next = show(s, "source", fx, false);
+          const next = show2(s, "source", fx, false);
           fx.push({ type: "select-text", target: { $part: "source" } });
-          restore(fx);
-          return { ...next, copied: false, status: MSG.fail };
+          restore2(fx);
+          return { ...next, copied: false, status: MSG2.fail };
         }
         case "restore":
           return { ...s, copied: false, status: "" };
         case "$items":
-          return e.part === "tab" ? { ...s, tabs: tabs(e.items) } : s;
+          return e.part === "tab" ? { ...s, tabs: tabs2(e.items) } : s;
         case "$options": {
           const opt = (
             /** @type {any} */
@@ -17581,38 +16609,16 @@ window.Cherrie = Cherrie;
       if (part === "status") return s.status ? [s.status] : [];
       return void 0;
     }
-    return createMachine({ initial, transition, props, children });
+    return createMachine({ initial: initial2, transition, props, children });
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/mermaid.js", mermaid_exports, { "mermaid": { "parts": { "root": { "class": "cherrie-mermaid" }, "head": { "class": "cherrie-mermaid__head" }, "title": { "class": "cherrie-mermaid__title" }, "tablist": { "class": "cherrie-tabs__list" }, "tab": { "class": "cherrie-tabs__tab" }, "tools": { "class": "cherrie-mermaid__tools" }, "zoom-out": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "zoom-label": { "class": "cherrie-mermaid__zoom" }, "zoom-in": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "fit": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "copy": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "body": { "class": "cherrie-mermaid__body" }, "viewport": { "class": "cherrie-mermaid__viewport" }, "stage": { "class": "cherrie-mermaid__stage" }, "source": { "class": "cherrie-mermaid__source" }, "caption": { "class": "cherrie-mermaid__caption" }, "status": { "class": "cherrie-mermaid__status" } } } });
-})();
-
-/* ── h-metadata-list.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/metadata-list.js
   var metadata_list_exports = {};
   __export(metadata_list_exports, {
     metadataList: () => metadataList
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-
-  // src/headless/core/metadata-list.js
-  var RESTORE_MS = 1500;
-  var MSG = {
+  var RESTORE_MS4 = 1500;
+  var MSG3 = {
     ok: "복사했습니다.",
     fail: "복사하지 못했습니다. 값을 선택해 직접 복사해 주세요.",
     none: "이 환경에서는 복사할 수 없습니다. 값을 선택해 직접 복사해 주세요."
@@ -17635,7 +16641,7 @@ window.Cherrie = Cherrie;
     create: (init) => createMetadataList(init)
   };
   function createMetadataList(init) {
-    const initial = {
+    const initial2 = {
       items: (init.items.copy || []).map((i) => ({ key: i.key, value: i.value == null ? null : String(i.value), label: i.label ? String(i.label) : null })),
       copied: (
         /** @type {Record<string, boolean>} */
@@ -17652,25 +16658,25 @@ window.Cherrie = Cherrie;
             (x) => x.key === e.key
           );
           if (!it) return s;
-          if (it.value === null) return restore({ ...s, status: MSG.none, seq: s.seq + 1 }, it.key, fx);
+          if (it.value === null) return restore2({ ...s, status: MSG3.none, seq: s.seq + 1 }, it.key, fx);
           fx.push({ type: "clipboard", text: it.value, then: { type: "copied", key: it.key }, otherwise: { type: "copy-failed", key: it.key } });
           return s;
         }
         case "copied":
-          fx.push({ type: "timer", id: `restore-${e.key}`, ms: RESTORE_MS, then: { type: "restore", key: e.key } });
+          fx.push({ type: "timer", id: `restore-${e.key}`, ms: RESTORE_MS4, then: { type: "restore", key: e.key } });
           return { ...s, copied: { ...s.copied, [
             /** @type {string} */
             e.key
-          ]: true }, status: MSG.ok, seq: s.seq + 1 };
+          ]: true }, status: MSG3.ok, seq: s.seq + 1 };
         case "copy-failed":
-          return restore(
-            { ...s, status: MSG.fail, seq: s.seq + 1 },
+          return restore2(
+            { ...s, status: MSG3.fail, seq: s.seq + 1 },
             /** @type {string} */
             e.key,
             fx
           );
         case "restore":
-          return restore(
+          return restore2(
             s,
             /** @type {string} */
             e.key,
@@ -17689,7 +16695,7 @@ window.Cherrie = Cherrie;
           return s;
       }
     }
-    function restore(s, key, fx) {
+    function restore2(s, key, fx) {
       fx.push({ type: "cancel-timer", id: `restore-${key}` });
       if (!s.copied[key]) return s;
       const copied = { ...s.copied };
@@ -17717,7 +16723,7 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -17732,34 +16738,11 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/metadata-list.js", metadata_list_exports, { "metadata-list": { "parts": { "root": { "class": "cherrie-metadata", "variants": { "orientation": { "horizontal": "cherrie-metadata--horizontal" }, "columns": { "2": "cherrie-metadata--columns" } } }, "item": { "class": "cherrie-metadata__item" }, "value": { "class": "cherrie-metadata__value" }, "empty": { "class": "cherrie-metadata__empty" }, "copy": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-metadata__copy" }, "live": { "class": "cherrie-sr-only" } } } });
-})();
-
-/* ── h-mobile-nav.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/mobile-nav.js
   var mobile_nav_exports = {};
   __export(mobile_nav_exports, {
     mobileMenu: () => mobileMenu
   });
-
-  // registry:headless/core/dialog.js
-  var from = Cherrie.__m["headless/core/dialog.js"];
-  var createDialog = /* @__PURE__ */ (() => from.createDialog)();
-  var dialog = /* @__PURE__ */ (() => from.dialog)();
-
-  // registry:headless/core/machine.js
-  var from2 = Cherrie.__m["headless/core/machine.js"];
-  var ref = /* @__PURE__ */ (() => from2.ref)();
-
-  // src/headless/core/mobile-nav.js
   var mobileMenu = {
     ...dialog,
     name: "mobile-menu",
@@ -17771,62 +16754,20 @@ window.Cherrie = Cherrie;
     create: (init) => createDialog(init, { first: ref("link"), closeOn: ["link"], expanded: true })
   };
 
-  // <stdin>
-  Cherrie.__define("headless/core/mobile-nav.js", mobile_nav_exports, { "mobile-menu": { "parts": { "root": { "class": "cherrie-mobile-menu" }, "panel": { "class": "cherrie-mobile-menu__panel" }, "head": { "class": "cherrie-mobile-menu__head" }, "title": { "class": "cherrie-mobile-menu__title" }, "close": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon" }, "body": { "class": "cherrie-mobile-menu__body" }, "groupTitle": { "class": "cherrie-mobile-menu__group-title" }, "list": { "class": "cherrie-mobile-menu__list" }, "link": { "class": "cherrie-mobile-menu__link" }, "footer": { "class": "cherrie-mobile-menu__foot" } } } });
-})();
-
-/* ── h-multi-select.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/multi-select.js
   var multi_select_exports = {};
   __export(multi_select_exports, {
     createMultiSelect: () => createMultiSelect,
     multiSelect: () => multiSelect
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var composing = /* @__PURE__ */ (() => from.composing)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/text.js
-  var from2 = Cherrie.__m["headless/core/text.js"];
-  var filterOptions = /* @__PURE__ */ (() => from2.filterOptions)();
-
-  // registry:headless/core/listbox.js
-  var from3 = Cherrie.__m["headless/core/listbox.js"];
-  var listboxNodes = /* @__PURE__ */ (() => from3.listboxNodes)();
-  var navigate = /* @__PURE__ */ (() => from3.navigate)();
-  var toOption = /* @__PURE__ */ (() => from3.toOption)();
-
-  // registry:headless/core/values.js
-  var from4 = Cherrie.__m["headless/core/values.js"];
-  var askedOr = /* @__PURE__ */ (() => from4.askedOr)();
-  var normalizeList = /* @__PURE__ */ (() => from4.normalizeList)();
-  var sameValue = /* @__PURE__ */ (() => from4.sameValue)();
-
-  // src/headless/core/multi-select.js
-  var INNER = ["input", "clear", "toggle", "tag-remove", "listbox"];
-  var INPUT_SIDE = [{ near: "input", where: "after" }];
+  var INNER2 = ["input", "clear", "toggle", "tag-remove", "listbox"];
+  var INPUT_SIDE2 = [{ near: "input", where: "after" }];
   var valuesOf = (picked) => picked.map((o) => String(o.value));
   var controlledValue = (s) => askedOr(valuesOf(s.picked), s.asked || null, (asked) => {
     const seen = /* @__PURE__ */ new Set();
     return asked.filter((v) => !seen.has(v) && !!seen.add(v) && s.options.some((o) => String(o.value) === v));
   });
-  var CONTROLS = {
+  var CONTROLS6 = {
     value: {
       type: "string[]",
       get: controlledValue,
@@ -17859,8 +16800,8 @@ window.Cherrie = Cherrie;
       },
       // 태그 줄: 입력 칸 앞에 둔다. 입력 칸과 한 줄에 흐르도록 상자를 만들지 않는다(display: contents)
       tagList: { generate: { tag: "span", near: "input", where: "before" } },
-      clear: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } },
-      toggle: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } },
+      clear: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE2 } },
+      toggle: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE2 } },
       values: { generate: { tag: "span", near: "root", where: "append" } },
       listbox: { generate: { tag: "div", near: "root", where: "append" } },
       live: { generate: { tag: "div", near: "root", where: "append" } }
@@ -17875,18 +16816,18 @@ window.Cherrie = Cherrie;
       max: { attr: "data-max", number: true, default: 0 },
       emptyText: { attr: "data-empty", default: "결과가 없습니다" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS6,
     // 다른 부품이 효과 request 로 보내면 받는 사건. FilterBar 초기화가 지우기 단추를 누르는 대신 보낸다(꺼진·읽기 전용 상자도 지우고, 초점이 움직이지 않는다)
     requests: ["clear"],
     create: (init) => createMultiSelect(init)
   };
-  var markOf = (list) => list.filter((o) => o.selected).map((o) => o.value).join("\0");
+  var markOf = (list2) => list2.filter((o) => o.selected).map((o) => o.value).join("\0");
   function createMultiSelect(init) {
     const o = init.options;
     const anchor = `--${idFor(init, "anchor")}`;
     const listId = init.ids.input ? `${init.ids.input}-list` : `${idFor(init, "ms")}-list`;
     const options = (init.items.sourceOption || []).map(toOption);
-    const initial = {
+    const initial2 = {
       disabled: !!o.disabled,
       readOnly: !!o.readOnly,
       invalid: !!o.invalid,
@@ -18114,15 +17055,15 @@ window.Cherrie = Cherrie;
         }
         case "$items": {
           if (e.part !== "sourceOption") return s;
-          const list = (
+          const list2 = (
             /** @type {unknown[]} */
             e.items.map(toOption)
           );
-          const mark = markOf(list);
-          let next = { ...s, options: list, marked: mark };
-          if (mark !== s.marked) next = { ...next, picked: list.filter((x) => x.selected) };
-          if (s.early && list.length) {
-            const first = s.early.map((v) => list.find((x) => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
+          const mark = markOf(list2);
+          let next = { ...s, options: list2, marked: mark };
+          if (mark !== s.marked) next = { ...next, picked: list2.filter((x) => x.selected) };
+          if (s.early && list2.length) {
+            const first = s.early.map((v) => list2.find((x) => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
             next = { ...next, early: null, picked: next.picked.length ? next.picked : (
               /** @type {Option[]} */
               first
@@ -18146,7 +17087,7 @@ window.Cherrie = Cherrie;
         case "root":
           return bundle({}, {
             mousedown: (ev, info) => {
-              if (info.targetParts.some((p) => INNER.includes(p))) return;
+              if (info.targetParts.some((p) => INNER2.includes(p))) return;
               if (inactive(s)) return;
               ev.preventDefault();
               send({ type: "root-down" });
@@ -18272,8 +17213,8 @@ window.Cherrie = Cherrie;
       });
     }
     return createMachine({
-      controls: CONTROLS,
-      initial,
+      controls: CONTROLS6,
+      initial: initial2,
       transition,
       props,
       children,
@@ -18281,7 +17222,7 @@ window.Cherrie = Cherrie;
       api: (send, get) => (
         /** @satisfies {MultiSelectApi} */
         {
-          setOptions: (list) => send({ type: "set-options", list }),
+          setOptions: (list2) => send({ type: "set-options", list: list2 }),
           setValue: (values) => send({ type: "set-value", value: values }),
           getValue: () => get().picked.map((x) => x.value),
           open: () => send({ type: "open" }),
@@ -18292,45 +17233,13 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/multi-select.js", multi_select_exports, { "multi-select": { "parts": { "root": { "class": "cherrie-multi-select" }, "control": { "class": "cherrie-multi-select__control" }, "tags": { "class": "cherrie-multi-select__tags" }, "input": { "class": "cherrie-multi-select__input" }, "source": { "class": "cherrie-multi-select__source" }, "tag": { "class": "cherrie-tag cherrie-multi-select__tag" }, "tag-text": { "class": "cherrie-tag__text" }, "tag-remove": { "class": "cherrie-tag__remove" }, "more": { "class": "cherrie-tag cherrie-multi-select__more" }, "clear": { "class": "cherrie-multi-select__clear" }, "toggle": { "class": "cherrie-multi-select__toggle" }, "listbox": { "class": "cherrie-listbox" }, "option": { "class": "cherrie-listbox__option" }, "group": { "class": "cherrie-listbox__groupbox" }, "group-label": { "class": "cherrie-listbox__group" }, "status": { "class": "cherrie-listbox__status" }, "option-icon": { "class": "cherrie-listbox__icon" }, "option-label": { "class": "cherrie-listbox__label" }, "hit": { "class": "cherrie-listbox__hit" }, "option-meta": { "class": "cherrie-listbox__meta" }, "option-check": { "class": "cherrie-listbox__check" } } } });
-})();
-
-/* ── h-number-input.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/number-input.js
   var number_input_exports = {};
   __export(number_input_exports, {
     createNumberInput: () => createNumberInput,
     numberInput: () => numberInput
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var composing = /* @__PURE__ */ (() => from.composing)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/field-error.js
-  var from2 = Cherrie.__m["headless/core/field-error.js"];
-  var ERROR_OWNER = /* @__PURE__ */ (() => from2.ERROR_OWNER)();
-  var describedBy = /* @__PURE__ */ (() => from2.describedBy)();
-  var errorChildren = /* @__PURE__ */ (() => from2.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from2.errorProps)();
-  var invalidAttrs = /* @__PURE__ */ (() => from2.invalidAttrs)();
-
-  // src/headless/core/number-input.js
-  var num = (v, d) => {
+  var num4 = (v, d) => {
     if (v == null || v === "") return d;
     const n = Number(v);
     return Number.isFinite(n) ? n : d;
@@ -18355,14 +17264,14 @@ window.Cherrie = Cherrie;
     const n = Number(s);
     return Number.isFinite(n) ? n : null;
   }
-  var CONTROLS = {
+  var CONTROLS7 = {
     value: {
       type: "number",
       // 빈칸은 null 이다
       nullable: true,
       get: (s) => s.typed ? s.base : s.value,
       set: (v) => ({ type: "set-value", value: v }),
-      normalize: (v) => v == null || v === "" ? null : num(v, null)
+      normalize: (v) => v == null || v === "" ? null : num4(v, null)
     }
   };
   var numberInput = {
@@ -18395,42 +17304,42 @@ window.Cherrie = Cherrie;
       readOnly: { part: "input", prop: "readOnly" },
       described: { part: "input", attr: "aria-describedby" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS7,
     create: (init) => createNumberInput(init)
   };
   function createNumberInput(init) {
     const o = init.options;
-    const min = num(o.min, null);
-    const max = num(o.max, null);
-    const step = num(o.step, 1);
-    const pageStep = num(o.pageStep, step * 10);
+    const min = num4(o.min, null);
+    const max = num4(o.max, null);
+    const step = num4(o.step, 1);
+    const pageStep = num4(o.pageStep, step * 10);
     const unit = String(o.unit || "");
     const plain = o.format === "plain";
-    const precision = Math.max(decimals(step), min == null ? 0 : decimals(min), num(o.decimals, 0));
+    const precision = Math.max(decimals(step), min == null ? 0 : decimals(min), num4(o.decimals, 0));
     const name = String(o.name || o.inputName || "");
     const errId = idFor(init, "num-err");
     const round = (n) => Number(n.toFixed(precision));
-    const clamp = (n) => min != null && n < min ? min : max != null && n > max ? max : n;
-    const fmt = (n) => plain ? String(n) : group(n);
+    const clamp3 = (n) => min != null && n < min ? min : max != null && n > max ? max : n;
+    const fmt3 = (n) => plain ? String(n) : group(n);
     const outOfRange = (n) => n != null && (min != null && n < min || max != null && n > max);
-    const shown = (value, focused) => value == null ? "" : focused ? String(value) : fmt(value);
+    const shown2 = (value, focused) => value == null ? "" : focused ? String(value) : fmt3(value);
     const rangeText = () => {
       if (o.rangeError) return String(o.rangeError);
-      if (min != null && max != null) return `${fmt(min) + unit} 이상 ${fmt(max)}${unit} 이하로 입력해 주세요.`;
-      if (min != null) return `${fmt(min) + unit} 이상으로 입력해 주세요.`;
-      return `${fmt(
+      if (min != null && max != null) return `${fmt3(min) + unit} 이상 ${fmt3(max)}${unit} 이하로 입력해 주세요.`;
+      if (min != null) return `${fmt3(min) + unit} 이상으로 입력해 주세요.`;
+      return `${fmt3(
         /** @type {number} */
         max
       ) + unit} 이하로 입력해 주세요.`;
     };
     const p0 = parse(String(o.inputValue ?? ""));
     const v0 = p0 == null ? null : round(p0);
-    const initial = {
+    const initial2 = {
       disabled: !!o.disabled,
       readOnly: !!o.readOnly,
       described: String(o.described || ""),
       value: v0,
-      text: shown(v0, false),
+      text: shown2(v0, false),
       focused: false,
       typed: false,
       base: v0,
@@ -18450,19 +17359,19 @@ window.Cherrie = Cherrie;
       return { ...s, error: on, errorMade: s.errorMade || on };
     }
     function setTo(s, value, fx) {
-      const next = withError({ ...s, value, text: shown(value, s.focused), typed: false, base: value }, false, fx);
+      const next = withError({ ...s, value, text: shown2(value, s.focused), typed: false, base: value }, false, fx);
       emit(fx, value);
       return next;
     }
     function stepBy(s, dir, mult, fx) {
       if (inactive(s)) return s;
-      const next = s.value == null ? clamp(0) : clamp(round(s.value + dir * step * (mult || 1)));
+      const next = s.value == null ? clamp3(0) : clamp3(round(s.value + dir * step * (mult || 1)));
       return setTo(s, next, fx);
     }
     function commit(s, announce, fx) {
       const n = parse(s.text);
       const value = n == null ? null : round(n);
-      const next = withError({ ...s, value, text: shown(value, s.focused), typed: false, base: value }, outOfRange(value), fx);
+      const next = withError({ ...s, value, text: shown2(value, s.focused), typed: false, base: value }, outOfRange(value), fx);
       if (announce) emit(fx, value);
       return next;
     }
@@ -18500,7 +17409,7 @@ window.Cherrie = Cherrie;
           return s;
         }
         case "focus":
-          return inactive(s) ? { ...s, focused: true } : { ...s, focused: true, text: shown(s.value, true) };
+          return inactive(s) ? { ...s, focused: true } : { ...s, focused: true, text: shown2(s.value, true) };
         case "blur":
           return commit({ ...s, focused: false }, true, fx);
         case "hold-start":
@@ -18534,7 +17443,7 @@ window.Cherrie = Cherrie;
         case "set-value": {
           const value = e.value == null || e.value === "" ? null : round(Number(e.value));
           const v = Number.isFinite(value) ? value : null;
-          return withError({ ...s, value: v, text: shown(v, s.focused), typed: false, base: v }, outOfRange(v), fx);
+          return withError({ ...s, value: v, text: shown2(v, s.focused), typed: false, base: v }, outOfRange(v), fx);
         }
         case "sync-validity":
           fx.push({ type: "validity", target: ref("input"), message: s.error ? rangeText() : "" });
@@ -18554,8 +17463,8 @@ window.Cherrie = Cherrie;
     }
     const btn = (s, dir) => {
       const label = dir < 0 ? o.minusLabel || "값 줄이기" : o.plusLabel || "값 늘리기";
-      const off = inactive(s) || (dir < 0 ? atMin(s) : atMax(s));
-      return { type: "button", tabindex: "-1", "aria-label": String(label), disabled: flag(off), "data-cherrie-part": dir < 0 ? "minus" : "plus" };
+      const off2 = inactive(s) || (dir < 0 ? atMin(s) : atMax(s));
+      return { type: "button", tabindex: "-1", "aria-label": String(label), disabled: flag(off2), "data-cherrie-part": dir < 0 ? "minus" : "plus" };
     };
     function props(s, part, key, send) {
       switch (part) {
@@ -18570,7 +17479,7 @@ window.Cherrie = Cherrie;
             "aria-valuemin": min == null ? null : String(min),
             "aria-valuemax": max == null ? null : String(max),
             "aria-valuenow": s.value == null ? null : String(s.value),
-            "aria-valuetext": s.value == null ? null : fmt(s.value) + unit,
+            "aria-valuetext": s.value == null ? null : fmt3(s.value) + unit,
             // 폼 이름은 숨은 값 칸이 가진다
             name: null,
             value: s.text,
@@ -18630,12 +17539,12 @@ window.Cherrie = Cherrie;
     }
     const controls = {
       value: {
-        ...CONTROLS.value,
+        ...CONTROLS7.value,
         // 승인된 값(base)으로 값·칸 글자·오류를 되돌린다. 알림(change)·validity 효과는 버린다
         keep: (next, prev, fx) => {
           const v = prev.typed ? prev.base : prev.value;
           return [
-            { ...next, value: v, base: v, typed: false, text: shown(v, next.focused), error: prev.error, errorMade: prev.errorMade },
+            { ...next, value: v, base: v, typed: false, text: shown2(v, next.focused), error: prev.error, errorMade: prev.errorMade },
             fx.filter((f) => !(f.type === "emit" || f.type === "validity"))
           ];
         }
@@ -18643,13 +17552,13 @@ window.Cherrie = Cherrie;
     };
     return createMachine({
       controls,
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
       // 처음부터 범위 밖이면 그 문장을 입력 칸의 setCustomValidity 에도 건다(옛 스크립트와 같다)
       onConnect: (send) => {
-        if (initial.error) send({ type: "sync-validity" });
+        if (initial2.error) send({ type: "sync-validity" });
         return () => send({ type: "hold-stop" });
       },
       /** @param {(e: MachineEvent) => void} send @param {() => NumberState} get */
@@ -18665,46 +17574,17 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/number-input.js", number_input_exports, { "number-input": { "parts": { "field": { "class": "cherrie-field" }, "root": { "class": "cherrie-number-input", "variants": { "size": { "sm": "cherrie-number-input--sm", "lg": "cherrie-number-input--lg" }, "block": { "true": "cherrie-number-input--block" } } }, "minus": { "class": "cherrie-number-input__btn cherrie-number-input__minus" }, "input": { "class": "cherrie-number-input__input" }, "unit": { "class": "cherrie-number-input__unit" }, "plus": { "class": "cherrie-number-input__btn cherrie-number-input__plus" }, "error": { "class": "cherrie-field__error" } } } });
-})();
-
-/* ── h-otp-input.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/otp-input.js
   var otp_input_exports = {};
   __export(otp_input_exports, {
     createOtp: () => createOtp,
     otpInput: () => otpInput
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/field-error.js
-  var from2 = Cherrie.__m["headless/core/field-error.js"];
-  var ERROR_OWNER = /* @__PURE__ */ (() => from2.ERROR_OWNER)();
-  var errorChildren = /* @__PURE__ */ (() => from2.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from2.errorProps)();
-  var invalidAttrs = /* @__PURE__ */ (() => from2.invalidAttrs)();
-
-  // src/headless/core/otp-input.js
   var DEFAULT_ERROR = "인증번호가 맞지 않습니다. 다시 확인해 주세요.";
   var digitsOf = (s) => String(s == null ? "" : s).replace(/\D/g, "");
   var pad2 = (n) => (n < 10 ? "0" : "") + n;
   var clockText = (sec) => `${pad2(Math.floor(sec / 60))}:${pad2(sec % 60)}`;
-  var CONTROLS = {
+  var CONTROLS8 = {
     value: {
       type: "string",
       get: (s) => s.digits.join(""),
@@ -18737,7 +17617,7 @@ window.Cherrie = Cherrie;
       timer: { attr: "data-timer", number: true, default: 0 },
       hasTimer: { any: [{ part: "timer", attr: "data-otp-timer", present: true }, { part: "resend", attr: "data-otp-resend", present: true }] }
     },
-    controls: CONTROLS,
+    controls: CONTROLS8,
     create: (init) => createOtp(init)
   };
   function createOtp(init) {
@@ -18747,7 +17627,7 @@ window.Cherrie = Cherrie;
     const errId = `${base}-err`;
     const cellId = (i) => `${base}-c${i}`;
     const first = digitsOf(o.value).slice(0, length);
-    const initial = {
+    const initial2 = {
       length,
       name: (
         /** @type {string} */
@@ -18998,8 +17878,8 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     return createMachine({
-      controls: CONTROLS,
-      initial,
+      controls: CONTROLS8,
+      initial: initial2,
       transition,
       props,
       children,
@@ -19023,18 +17903,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/otp-input.js", otp_input_exports, { "otp-input": { "parts": { "field": { "class": "cherrie-field" }, "root": { "class": "cherrie-otp-input" }, "cells": { "class": "cherrie-otp-input__cells" }, "cell": { "class": "cherrie-otp-input__cell" }, "error": { "class": "cherrie-field__error" }, "resendRow": { "class": "cherrie-otp-input__resend" }, "timer": { "class": "cherrie-type-numeric" }, "resend": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" } } } });
-})();
-
-/* ── h-overflow-list.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/overflow-list.js
   var overflow_list_exports = {};
   __export(overflow_list_exports, {
@@ -19042,23 +17910,7 @@ window.Cherrie = Cherrie;
     fitCount: () => fitCount,
     overflowList: () => overflowList
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/float.js
-  var from2 = Cherrie.__m["headless/core/float.js"];
-  var createAnchor = /* @__PURE__ */ (() => from2.createAnchor)();
-  var placeEffect = /* @__PURE__ */ (() => from2.placeEffect)();
-
-  // src/headless/core/overflow-list.js
-  var CONTROLS = {
+  var CONTROLS9 = {
     /** 줄에 둔 항목 수. 사용자 조작으로 바뀌지 않고 폭을 잴 때마다 바뀐다. React 작성자는 onCountChange 로 받아 항목을 자리에 그린다 */
     count: {
       type: "number",
@@ -19091,7 +17943,7 @@ window.Cherrie = Cherrie;
     options: {
       max: { attr: "data-max" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS9,
     create: (init) => createOverflowList(init)
   };
   var toMax = (v) => {
@@ -19119,9 +17971,9 @@ window.Cherrie = Cherrie;
   }
   function createOverflowList(init) {
     const anchor = createAnchor(init);
-    const panelId = init.ids.panel || idFor(init, "overflow-panel");
+    const panelId2 = init.ids.panel || idFor(init, "overflow-panel");
     const keysOf = (items) => (items || []).map((it) => it.key);
-    const initial = {
+    const initial2 = {
       keys: keysOf(init.items.item),
       widths: [],
       gap: 0,
@@ -19137,12 +17989,12 @@ window.Cherrie = Cherrie;
       fx.push({ type: "measure", target: ref("gauge"), then: { type: "ol-more" } });
       fx.push({ type: "measure", target: ref("item"), then: { type: "ol-items" } });
     }
-    function watch(fx) {
+    function watch2(fx) {
       fx.push({ type: "observe", id: "ol-size", on: "resize", target: ref("track"), then: { type: "ol-resize" } });
       fx.push({ type: "observe", id: "ol-items", on: "resize", target: ref("item"), then: { type: "ol-resize" } });
       fx.push({ type: "observe", id: "ol-more", on: "resize", target: ref("gauge"), then: { type: "ol-resize" } });
     }
-    function settle(s, fx) {
+    function settle3(s, fx) {
       if (!s.measured) return s;
       const count = fitCount(s);
       if (count === s.count) return s;
@@ -19157,7 +18009,7 @@ window.Cherrie = Cherrie;
     function transition(s, e, fx) {
       switch (e.type) {
         case "ol-start":
-          watch(fx);
+          watch2(fx);
           remeasure(fx);
           return s;
         case "ol-resize":
@@ -19191,7 +18043,7 @@ window.Cherrie = Cherrie;
             const b = boxes[i];
             return b && b.rect.width > 0 ? b.rect.width : s.widths[i] || 0;
           });
-          return settle({ ...s, widths, measured: true }, fx);
+          return settle3({ ...s, widths, measured: true }, fx);
         }
         case "set-count":
           return { ...s, count: (
@@ -19227,7 +18079,7 @@ window.Cherrie = Cherrie;
             e.items
           );
           if (keys.join() === s.keys.join()) return s;
-          watch(fx);
+          watch2(fx);
           remeasure(fx);
           return { ...s, keys };
         }
@@ -19236,7 +18088,7 @@ window.Cherrie = Cherrie;
             /** @type {Record<string, unknown>} */
             e.options.max
           );
-          return max === s.max ? s : settle({ ...s, max }, fx);
+          return max === s.max ? s : settle3({ ...s, max }, fx);
         }
         default:
           return s;
@@ -19244,7 +18096,7 @@ window.Cherrie = Cherrie;
     }
     const rest = (s) => Math.max(0, s.keys.length - s.count);
     function props(s, part, key, send) {
-      const remaining = rest(s);
+      const remaining2 = rest(s);
       switch (part) {
         case "root":
           return bundle({}, {
@@ -19252,16 +18104,16 @@ window.Cherrie = Cherrie;
           });
         case "more":
           return bundle({
-            hidden: remaining === 0,
-            popovertarget: panelId,
-            "aria-controls": panelId,
+            hidden: remaining2 === 0,
+            popovertarget: panelId2,
+            "aria-controls": panelId2,
             "aria-expanded": ariaBool(s.open),
             "aria-haspopup": "dialog",
-            "aria-label": `항목 ${remaining}개 더 보기`,
+            "aria-label": `항목 ${remaining2}개 더 보기`,
             "data-expanded": flag(s.open)
           }, {}, anchor.anchorStyle);
         case "panel":
-          return bundle({ id: panelId, role: "dialog", "aria-label": "나머지 항목", tabindex: "-1" }, {
+          return bundle({ id: panelId2, role: "dialog", "aria-label": "나머지 항목", tabindex: "-1" }, {
             toggle: (ev) => send({ type: "toggle", newState: ev.newState })
           }, anchor.floatStyle);
         case "measure":
@@ -19278,11 +18130,11 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
-      controls: CONTROLS,
+      controls: CONTROLS9,
       facts: ["toggle"],
       /** @param {Send} send @param {() => OverflowState} get */
       api: (send, get) => (
@@ -19302,35 +18154,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/overflow-list.js", overflow_list_exports, { "overflow-list": { "parts": { "root": { "class": "cherrie-overflow" }, "track": { "class": "cherrie-overflow__track" }, "item": { "class": "cherrie-overflow__item" }, "more": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" }, "panel": { "class": "cherrie-popover cherrie-overflow__panel" }, "list": { "class": "cherrie-overflow__panel-list" }, "measure": { "class": "cherrie-overflow__measure" }, "gauge": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" } } } });
-})();
-
-/* ── h-pagination.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/pagination.js
   var pagination_exports = {};
   __export(pagination_exports, {
     pageItems: () => pageItems,
     pagination: () => pagination
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/pagination.js
   var pagination = {
     name: "pagination",
     parts: {
@@ -19347,12 +18176,12 @@ window.Cherrie = Cherrie;
     },
     create: (init) => createPagination(init)
   };
-  var clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  var clamp2 = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
   var int = (v, d) => {
     const n = parseInt(String(v), 10);
     return Number.isNaN(n) ? d : n;
   };
-  var fmt = (n) => n.toLocaleString("en-US");
+  var fmt2 = (n) => n.toLocaleString("en-US");
   function pageItems(total, page) {
     if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
     const keep = new Set([1, total, page - 1, page, page + 1].filter((p) => p >= 1 && p <= total));
@@ -19371,14 +18200,14 @@ window.Cherrie = Cherrie;
     const count = o.count == null ? null : Math.max(0, int(o.count, 0));
     const size = Math.max(1, int(o.size, prev ? prev.size : 20));
     const total = count != null ? Math.max(1, Math.ceil(count / size)) : Math.max(1, int(o.total, 1));
-    const page = clamp(int(o.page, prev ? prev.page : 1), 1, total);
+    const page = clamp2(int(o.page, prev ? prev.page : 1), 1, total);
     return { total, page, count, size };
   }
   function createPagination(init) {
     const base = idFor(init, "pagination");
-    const idOf = (k) => `${base}-${k}`;
+    const idOf2 = (k) => `${base}-${k}`;
     const first = fromOptions(init.options, null);
-    const initial = { ...first, focusKey: (
+    const initial2 = { ...first, focusKey: (
       /** @type {string | null} */
       null
     ), optPage: (
@@ -19389,11 +18218,11 @@ window.Cherrie = Cherrie;
       const count = "count" in patch && patch.count !== void 0 ? patch.count : s.count;
       const size = patch.size != null ? Math.max(1, patch.size) : s.size;
       const total = count != null ? Math.max(1, Math.ceil(count / size)) : Math.max(1, patch.total != null ? patch.total : s.total);
-      const page = clamp(patch.page != null ? patch.page : s.page, 1, total);
+      const page = clamp2(patch.page != null ? patch.page : s.page, 1, total);
       if (page === s.page && total === s.total && count === s.count && size === s.size && !always) return s;
       const next = { ...s, total, page, count, size, focusKey: focusKey || String(page) };
       const target = focusTarget(next, next.focusKey);
-      if (target) fx.push({ type: "focus", target: ref("root", idOf(target)), onlyIfFocusIn: [ref("root")], orBody: pressed });
+      if (target) fx.push({ type: "focus", target: ref("root", idOf2(target)), onlyIfFocusIn: [ref("root")], orBody: pressed });
       if (page !== s.page && !silent) {
         fx.push(
           /** @satisfies {import("./contract").Emit<PaginationEvents, "change">} */
@@ -19404,15 +18233,15 @@ window.Cherrie = Cherrie;
     }
     function focusTarget(s, key) {
       const compact = s.count != null;
-      const off = (k) => k === "prev" && s.page <= 1 || k === "next" && s.page >= s.total;
+      const off2 = (k) => k === "prev" && s.page <= 1 || k === "next" && s.page >= s.total;
       const buttons = compact ? ["prev", "next"] : ["prev", ...pageItems(s.total, s.page).filter((p) => p !== null).map((p) => `p${p}`), "next"];
       const want = key === "prev" || key === "next" ? key : `p${key}`;
-      if (buttons.includes(want) && !off(want)) return want;
+      if (buttons.includes(want) && !off2(want)) return want;
       if (!compact) return `p${s.page}`;
-      return buttons.find((k) => !off(k)) || null;
+      return buttons.find((k) => !off2(k)) || null;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition(s, e, fx) {
         switch (e.type) {
           case "go": {
@@ -19428,15 +18257,15 @@ window.Cherrie = Cherrie;
               /** @type {Record<string, unknown>} */
               e.patch || {}
             );
-            const clean = {};
+            const clean3 = {};
             ["total", "page", "size"].forEach((k) => {
               if (p[k] != null) {
                 const n = parseInt(String(p[k]), 10);
-                if (!Number.isNaN(n)) clean[k] = n;
+                if (!Number.isNaN(n)) clean3[k] = n;
               }
             });
-            if ("count" in p) clean.count = p.count == null ? null : Math.max(0, parseInt(String(p.count), 10) || 0);
-            return apply(s, clean, fx, { silent: !!e.silent });
+            if ("count" in p) clean3.count = p.count == null ? null : Math.max(0, parseInt(String(p.count), 10) || 0);
+            return apply(s, clean3, fx, { silent: !!e.silent });
           }
           case "$options": {
             const o = (
@@ -19473,7 +18302,7 @@ window.Cherrie = Cherrie;
           {
             tag: "button",
             key: k,
-            attrs: { type: "button", id: idOf(k), ...mark, disabled: k === "prev" ? s.page <= 1 : s.page >= s.total },
+            attrs: { type: "button", id: idOf2(k), ...mark, disabled: k === "prev" ? s.page <= 1 : s.page >= s.total },
             on: { click: () => send({ type: "go", key: k }) },
             children: first2 ? [iconSlot(icon), label] : [label, iconSlot(icon)]
           }
@@ -19488,17 +18317,17 @@ window.Cherrie = Cherrie;
           tag: "span",
           key: "position",
           attrs: { "data-cherrie-part": "position" },
-          children: [sr("of", `${s.total}쪽 중 `), String(s.page), { tag: "span", key: "slash", attrs: { "aria-hidden": "true" }, children: [` / ${fmt(s.total)}`] }, sr("unit", "쪽")]
+          children: [sr("of", `${s.total}쪽 중 `), String(s.page), { tag: "span", key: "slash", attrs: { "aria-hidden": "true" }, children: [` / ${fmt2(s.total)}`] }, sr("unit", "쪽")]
         };
         if (compact) {
-          const from2 = (s.page - 1) * s.size + 1;
+          const from = (s.page - 1) * s.size + 1;
           const to = Math.min(
             s.page * s.size,
             /** @type {number} */
             s.count
           );
           return [
-            { tag: "span", key: "range", attrs: { "data-cherrie-part": "range" }, children: [`${fmt(from2)}–${fmt(to)} / ${fmt(
+            { tag: "span", key: "range", attrs: { "data-cherrie-part": "range" }, children: [`${fmt2(from)}–${fmt2(to)} / ${fmt2(
               /** @type {number} */
               s.count
             )}건`] },
@@ -19515,7 +18344,7 @@ window.Cherrie = Cherrie;
               key: `p${p}`,
               attrs: {
                 type: "button",
-                id: idOf(`p${p}`),
+                id: idOf2(`p${p}`),
                 "data-cherrie-part": "page",
                 "aria-label": `${p}쪽`,
                 "aria-current": p === s.page ? "page" : null,
@@ -19544,40 +18373,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/pagination.js", pagination_exports, { "pagination": { "parts": { "root": { "class": "cherrie-pagination" }, "prev": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "next": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "list": { "class": "cherrie-pagination__list" }, "page": { "class": "cherrie-pagination__page" }, "gap": { "class": "cherrie-pagination__gap" }, "position": { "class": "cherrie-pagination__summary cherrie-pagination__position" }, "range": { "class": "cherrie-pagination__summary cherrie-pagination__range" }, "nav": { "class": "cherrie-pagination__nav" }, "sr-only": { "class": "cherrie-sr-only" } } } });
-})();
-
-/* ── h-popover.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/popover.js
   var popover_exports = {};
   __export(popover_exports, {
     createPopover: () => createPopover,
     popover: () => popover
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/float.js
-  var from2 = Cherrie.__m["headless/core/float.js"];
-  var createAnchor = /* @__PURE__ */ (() => from2.createAnchor)();
-  var placeEffect = /* @__PURE__ */ (() => from2.placeEffect)();
-
-  // src/headless/core/popover.js
   var popover = {
     name: "popover",
     parts: {
@@ -19607,7 +18408,7 @@ window.Cherrie = Cherrie;
     const anchor = createAnchor(init);
     const contentId = init.ids.content || idFor(init, "popover");
     const content = ref("content");
-    const initial = {
+    const initial2 = {
       open: false,
       byKeyboard: false,
       popover: (
@@ -19682,7 +18483,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       controls: popover.controls,
@@ -19699,32 +18500,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/popover.js", popover_exports, { "popover": { "parts": { "anchor": { "class": "cherrie-popover-anchor" }, "content": { "class": "cherrie-popover", "variants": { "side": { "top": "cherrie-popover--top" }, "align": { "end": "cherrie-popover--end" } } }, "title": { "class": "cherrie-popover__title" }, "body": { "class": "cherrie-popover__body" }, "footer": { "class": "cherrie-popover__foot" } } } });
-})();
-
-/* ── h-row-list.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/row-list.js
   var row_list_exports = {};
   __export(row_list_exports, {
     createRowList: () => createRowList,
     rowList: () => rowList
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/row-list.js
   var ACTIONS = "a[href], button, input, select, textarea, summary";
   var rowList = {
     name: "row-list",
@@ -19736,11 +18517,11 @@ window.Cherrie = Cherrie;
     create: (init) => createRowList(init)
   };
   function createRowList(init) {
-    const toRows = (list) => list.map((r) => ({ key: r.key, id: (
+    const toRows = (list2) => list2.map((r) => ({ key: r.key, id: (
       /** @type {string | null} */
       r.dataKey ?? null
     ) }));
-    const initial = { rows: toRows(init.items.row || []) };
+    const initial2 = { rows: toRows(init.items.row || []) };
     const keyOf = (s, k) => {
       const r = s.rows.find((x) => x.key === k);
       return r ? r.id : null;
@@ -19784,34 +18565,14 @@ window.Cherrie = Cherrie;
         }
       });
     }
-    return createMachine({ initial, transition, props });
+    return createMachine({ initial: initial2, transition, props });
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/row-list.js", row_list_exports, { "row-list": { "parts": { "root": { "class": "cherrie-row-list" }, "head": { "class": "cherrie-row-list__head" }, "rows": { "class": "cherrie-row-list__rows" }, "row": { "class": "cherrie-row-list__row" }, "mark": { "class": "cherrie-row-list__mark" }, "title": { "class": "cherrie-row-list__title" }, "cell": { "class": "cherrie-row-list__cell", "variants": { "align": { "end": "cherrie-row-list__cell--end" } } } } } });
-})();
-
-/* ── h-scroll-area.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/scroll-area.js
   var scroll_area_exports = {};
   __export(scroll_area_exports, {
     scrollArea: () => scrollArea
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/scroll-area.js
   function edges(st, horizontal) {
     const position = horizontal ? Math.abs(st.scrollLeft) : st.scrollTop;
     const size = horizontal ? st.clientWidth : st.clientHeight;
@@ -19887,33 +18648,12 @@ window.Cherrie = Cherrie;
     })
   };
 
-  // <stdin>
-  Cherrie.__define("headless/core/scroll-area.js", scroll_area_exports, { "scroll-area": { "parts": { "root": { "class": "cherrie-scroll-area", "variants": { "orientation": { "horizontal": "cherrie-scroll-area--horizontal" } } } } } });
-})();
-
-/* ── h-segmented.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/segmented.js
   var segmented_exports = {};
   __export(segmented_exports, {
     createSegmented: () => createSegmented,
     segmented: () => segmented
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/segmented.js
   var READY_MS = 50;
   var segmented = {
     name: "segmented",
@@ -19944,7 +18684,7 @@ window.Cherrie = Cherrie;
   };
   var toRadio = (raw) => ({ key: raw.key, checked: !!raw.checked, value: String(raw.value ?? "") });
   function createSegmented(init) {
-    const initial = {
+    const initial2 = {
       radios: (init.items.input || []).map(toRadio),
       labels: (init.items.item || []).map((x) => x.key),
       ready: false,
@@ -19956,14 +18696,14 @@ window.Cherrie = Cherrie;
       if (!label) return;
       fx.push({ type: "measure-into", target: ref("item", label), into: ref("root"), vars: { left: "--_x", width: "--_w" }, reveal });
     }
-    function watch(fx) {
+    function watch2(fx) {
       fx.push({ type: "observe-resize", id: "segmented", targets: [ref("root"), ref("item")], then: { type: "resize" } });
     }
     function transition(s, e, fx) {
       switch (e.type) {
         case "mount":
           measure(s, fx, true);
-          watch(fx);
+          watch2(fx);
           fx.push({ type: "watch-overflow", id: "segmented-overflow", target: ref("root") });
           fx.push({ type: "timer", id: "ready", ms: READY_MS, then: { type: "ready" } });
           return { ...s, mounted: true };
@@ -20007,7 +18747,7 @@ window.Cherrie = Cherrie;
               e.items.map((x) => x.key)
             ) };
             if (s.mounted) {
-              watch(fx);
+              watch2(fx);
               measure(next, fx, false);
             }
             return next;
@@ -20038,7 +18778,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       controls: segmented.controls,
@@ -20061,46 +18801,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/segmented.js", segmented_exports, { "segmented": { "parts": { "root": { "class": "cherrie-segmented", "variants": { "size": { "sm": "cherrie-segmented--sm" }, "block": { "true": "cherrie-segmented--block" }, "onSunken": { "true": "cherrie-segmented--on-sunken" } } }, "thumb": { "class": "cherrie-segmented__thumb" }, "item": { "class": "cherrie-segmented__item", "variants": { "iconOnly": { "true": "cherrie-segmented__item--icon" } } }, "input": { "class": "cherrie-segmented__input" } } } });
-})();
-
-/* ── h-select.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/select.js
   var select_exports = {};
   __export(select_exports, {
     createSelect: () => createSelect,
     select: () => select
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/listbox.js
-  var from2 = Cherrie.__m["headless/core/listbox.js"];
-  var listboxNodes = /* @__PURE__ */ (() => from2.listboxNodes)();
-  var navigate = /* @__PURE__ */ (() => from2.navigate)();
-  var typeahead = /* @__PURE__ */ (() => from2.typeahead)();
-
-  // registry:headless/core/bottom-sheet.js
-  var from3 = Cherrie.__m["headless/core/bottom-sheet.js"];
-  var bottomSheet = /* @__PURE__ */ (() => from3.bottomSheet)();
-
-  // src/headless/core/select.js
   var TYPE_MS = 600;
   var PHONE = "(max-width: 639.98px) and (pointer: coarse)";
   var SHEET_LIKE = '[data-cherrie~="bottom-sheet"], [data-cherrie~="drawer"], [data-cherrie~="mobile-menu"], [data-cherrie~="dialog"][data-sheet-form]';
@@ -20153,7 +18859,7 @@ window.Cherrie = Cherrie;
     create: (init) => createSelect(init)
   };
   var optionText = (t) => String(t ?? "").replace(/\s+/g, " ").trim();
-  function toItem(raw, i) {
+  function toItem3(raw, i) {
     return {
       key: raw.key,
       value: String(raw.value ?? optionText(raw.text)),
@@ -20166,7 +18872,7 @@ window.Cherrie = Cherrie;
     };
   }
   function toItems(raws, sourceValue) {
-    const items = raws.map(toItem);
+    const items = raws.map(toItem3);
     if (!raws.length || raws.some((r) => r.selected !== void 0)) return items;
     const want = sourceValue == null ? null : String(sourceValue);
     const pick = (want === null ? void 0 : items.find((x) => x.value === want)) || items.find((x) => !x.disabled) || items[0];
@@ -20180,7 +18886,7 @@ window.Cherrie = Cherrie;
     const sid = `${base}-sheet`, slid = `${sid}-list`, stid = `${sid}-title`, scid = `${sid}-close`;
     const items0 = toItems(init.items.sourceOption || [], o.sourceValue);
     const toLabel = (l, i) => ({ key: l.key, id: l.id || `${base}-label${i ? `-${i}` : ""}`, text: String(l.text ?? "") });
-    const fromOptions = (n) => ({
+    const fromOptions2 = (n) => ({
       disabled: !!n.disabled,
       invalid: n.invalid ?? null,
       describedby: n.describedby ?? null,
@@ -20190,7 +18896,7 @@ window.Cherrie = Cherrie;
       inSheet: !!n.inSheet,
       snap: n.snap === "full" ? "full" : "half"
     });
-    const initial = {
+    const initial2 = {
       items: items0,
       selKey: (items0.find((x) => x.selected) || { key: null }).key,
       labels: (init.items.label || []).map(toLabel),
@@ -20202,19 +18908,19 @@ window.Cherrie = Cherrie;
       phone: false,
       pointer: "",
       touch: false,
-      ...fromOptions(o)
+      ...fromOptions2(o)
     };
     const shown_ = (s) => s.open || s.sheet;
-    const shown = (s) => s.items.filter((x) => !x.hidden);
-    const rows = (s) => shown(s).filter((x) => !x.disabled);
+    const shown2 = (s) => s.items.filter((x) => !x.hidden);
+    const rows = (s) => shown2(s).filter((x) => !x.disabled);
     const selected = (s) => s.items.find((x) => x.key === s.selKey) || null;
     const selRow = (s) => rows(s).findIndex((x) => x.key === s.selKey);
     function setActive(s, i, fx, scroll) {
-      const list = rows(s);
-      const next = i < 0 || !list[i] ? -1 : i;
+      const list2 = rows(s);
+      const next = i < 0 || !list2[i] ? -1 : i;
       if (next >= 0 && scroll !== false) {
-        const host = s.sheet ? slid : lid;
-        fx.push({ type: "scroll-into-view", target: ref("option", `${host}-o${list[next].index}`), container: s.sheet ? ref("sheet", slid) : ref("listbox"), margin: 4 });
+        const host2 = s.sheet ? slid : lid;
+        fx.push({ type: "scroll-into-view", target: ref("option", `${host2}-o${list2[next].index}`), container: s.sheet ? ref("sheet", slid) : ref("listbox"), margin: 4 });
       }
       return next === s.active ? s : { ...s, active: next };
     }
@@ -20268,10 +18974,10 @@ window.Cherrie = Cherrie;
             e.key
           );
           if (!shown_(s)) {
-            const from4 = s.pointer ? { ...s, pointer: "" } : s;
-            if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].includes(k)) return open(from4, k === "Home" ? "first" : k === "End" ? "last" : null, fx);
-            if (k.length === 1 && k !== " " && !e.alt) return find(open(from4, null, fx), k, fx);
-            return from4;
+            const from = s.pointer ? { ...s, pointer: "" } : s;
+            if (["ArrowDown", "ArrowUp", "Enter", " ", "Home", "End"].includes(k)) return open(from, k === "Home" ? "first" : k === "End" ? "last" : null, fx);
+            if (k.length === 1 && k !== " " && !e.alt) return find(open(from, null, fx), k, fx);
+            return from;
           }
           if (s.sheet && s.touch) s = { ...s, touch: false };
           if (k === "ArrowUp" && e.alt) return choose(s, s.active, fx);
@@ -20361,7 +19067,7 @@ window.Cherrie = Cherrie;
           return { ...next, active: Math.min(next.active, rows(next).length - 1) };
         }
         case "$options": {
-          const next = { ...s, ...fromOptions(e.options) };
+          const next = { ...s, ...fromOptions2(e.options) };
           return next.disabled && shown_(next) ? close(next, fx, false) : next;
         }
         default:
@@ -20399,8 +19105,8 @@ window.Cherrie = Cherrie;
           return bundle({ id: l ? l.id : void 0 });
         }
         case "trigger": {
-          const list = rows(s);
-          const row = s.open && s.active >= 0 ? list[s.active] : null;
+          const list2 = rows(s);
+          const row = s.open && s.active >= 0 ? list2[s.active] : null;
           return bundle({
             type: "button",
             id: tid,
@@ -20474,20 +19180,20 @@ window.Cherrie = Cherrie;
       if (!s.open) return [];
       return optionNodes(s, lid, send);
     }
-    function optionNodes(s, host, send) {
-      const list = rows(s);
+    function optionNodes(s, host2, send) {
+      const list2 = rows(s);
       return listboxNodes({
-        listId: host,
+        listId: host2,
         // 원본의 차례 그대로: optgroup 사이에 낀 option 은 그 자리에 선다
         runs: true,
-        items: shown(s),
-        optionId: (opt) => `${host}-o${/** @type {any} */
+        items: shown2(s),
+        optionId: (opt) => `${host2}-o${/** @type {any} */
         opt.index}`,
         optionKey: (opt) => (
           /** @type {any} */
           opt.key
         ),
-        row: (opt) => list.indexOf(
+        row: (opt) => list2.indexOf(
           /** @type {any} */
           opt
         ),
@@ -20547,7 +19253,7 @@ window.Cherrie = Cherrie;
       }];
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -20570,39 +19276,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/select.js", select_exports, { "select": { "parts": { "root": { "class": "cherrie-select-wrap" }, "source": { "class": "cherrie-select", "variants": { "size": { "sm": "cherrie-select--sm", "lg": "cherrie-select--lg" } } }, "trigger": { "class": "cherrie-select cherrie-select__trigger" }, "value": { "class": "cherrie-select__value" }, "listbox": { "class": "cherrie-menu cherrie-select__list" }, "option": { "class": "cherrie-menu__item cherrie-select__option" }, "option-check": { "class": "cherrie-menu__check" }, "option-label": { "class": "cherrie-menu__text" }, "group": { "class": "cherrie-select__group" }, "group-label": { "class": "cherrie-menu__label" }, "sheet": { "class": "cherrie-bottom-sheet cherrie-select__sheet" }, "panel": { "class": "cherrie-bottom-sheet__panel" }, "grabber": { "class": "cherrie-bottom-sheet__grabber" }, "head": { "class": "cherrie-bottom-sheet__head" }, "sheet-title": { "class": "cherrie-bottom-sheet__title" }, "close": { "class": "cherrie-bottom-sheet__close" }, "body": { "class": "cherrie-bottom-sheet__body" }, "sheet-list": { "class": "cherrie-select__sheet-list" } } } });
-})();
-
-/* ── h-sidebar.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/sidebar.js
   var sidebar_exports = {};
   __export(sidebar_exports, {
     mobileNav: () => mobileNav,
     sidebar: () => sidebar
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/channel.js
-  var from2 = Cherrie.__m["headless/core/channel.js"];
-  var createChannel = /* @__PURE__ */ (() => from2.createChannel)();
-
-  // src/headless/core/sidebar.js
   var SHELL = '[data-cherrie~="app-shell"]';
   function makeNavSpec(name, tag, inShell) {
     const spec = {
@@ -20632,21 +19311,21 @@ window.Cherrie = Cherrie;
   var sidebar = makeNavSpec("sidebar", "nav", true);
   var mobileNav = makeNavSpec("mobile-nav", "nav");
   function createNav(init) {
-    const toItem = (it) => ({ key: it.key, current: (
+    const toItem5 = (it) => ({ key: it.key, current: (
       /** @type {string} */
       it.current || null
     ) });
     const toToggle = (it) => ({ key: it.key, controls: String(it.controls || ""), expanded: !!it.expanded });
     const subBase = idFor(init, "sub");
-    const authored = (v) => v && !v.startsWith(`${subBase}-`) ? v : "";
-    const subId = (sub) => authored(sub.id) || `${subBase}-${String(sub.key).replace(/[^A-Za-z0-9_-]/g, "")}`;
+    const authored2 = (v) => v && !v.startsWith(`${subBase}-`) ? v : "";
+    const subId = (sub) => authored2(sub.id) || `${subBase}-${String(sub.key).replace(/[^A-Za-z0-9_-]/g, "")}`;
     const subOf = (s, t) => {
-      const controls = authored(t.controls);
+      const controls = authored2(t.controls);
       if (controls) return s.subs.find((x) => subId(x) === controls) || null;
       return s.subs[s.toggles.indexOf(t)] || null;
     };
-    const initial = {
-      items: (init.items.item || []).map(toItem),
+    const initial2 = {
+      items: (init.items.item || []).map(toItem5),
       toggles: (init.items.toggle || []).map(toToggle),
       subs: (init.items.sub || []).map((it) => ({ key: it.key, id: (
         /** @type {string} */
@@ -20658,7 +19337,7 @@ window.Cherrie = Cherrie;
     const syncName = typeof init.options.sync === "string" && init.options.sync ? init.options.sync : "";
     const channel = syncName && init.shared ? init.shared(`cherrie:nav-sync:${syncName}`, createChannel) : null;
     const me = {};
-    function select(s, key, fx) {
+    function select2(s, key, fx) {
       if (!s.items.some((it) => it.key === key)) return s;
       fx.push(
         /** @satisfies {import("./contract").Emit<SidebarEvents, "select">} */
@@ -20680,11 +19359,11 @@ window.Cherrie = Cherrie;
       return hit ? { ...s, toggles } : s;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition(s, e, fx) {
         switch (e.type) {
           case "item-click":
-            return s.select ? select(
+            return s.select ? select2(
               s,
               /** @type {string} */
               e.key,
@@ -20692,7 +19371,7 @@ window.Cherrie = Cherrie;
             ) : s;
           case "select": {
             const it = typeof e.index === "number" ? s.items[e.index] : null;
-            return it ? select(s, it.key, fx) : s;
+            return it ? select2(s, it.key, fx) : s;
           }
           case "synced": {
             const it = s.items[
@@ -20709,13 +19388,13 @@ window.Cherrie = Cherrie;
               return t.controls === e.id || !!sub && subId(sub) === e.id;
             }, typeof e.open === "boolean" ? e.open : void 0);
           case "$items": {
-            const list = (
+            const list2 = (
               /** @type {ItemData[]} */
               e.items
             );
-            if (e.part === "item") return { ...s, items: list.map(toItem) };
-            if (e.part === "toggle") return { ...s, toggles: list.map(toToggle) };
-            if (e.part === "sub") return { ...s, subs: list.map((it) => ({ key: it.key, id: String(it.id || "") })) };
+            if (e.part === "item") return { ...s, items: list2.map(toItem5) };
+            if (e.part === "toggle") return { ...s, toggles: list2.map(toToggle) };
+            if (e.part === "sub") return { ...s, subs: list2.map((it) => ({ key: it.key, id: String(it.id || "") })) };
             return s;
           }
           case "$options":
@@ -20743,7 +19422,7 @@ window.Cherrie = Cherrie;
             if (!t) return bundle();
             const mine = subOf(s, t);
             return bundle({
-              "aria-controls": !authored(t.controls) && mine ? subId(mine) : void 0,
+              "aria-controls": !authored2(t.controls) && mine ? subId(mine) : void 0,
               "aria-expanded": ariaBool(t.expanded),
               "data-expanded": flag(t.expanded)
             }, {
@@ -20753,7 +19432,7 @@ window.Cherrie = Cherrie;
           case "sub": {
             const sub = s.subs.find((x) => x.key === key);
             const t = sub && s.toggles.find((x) => subOf(s, x) === sub);
-            return sub && t ? bundle({ id: authored(sub.id) ? void 0 : subId(sub), hidden: !t.expanded }) : bundle();
+            return sub && t ? bundle({ id: authored2(sub.id) ? void 0 : subId(sub), hidden: !t.expanded }) : bundle();
           }
           default:
             return bundle();
@@ -20766,8 +19445,8 @@ window.Cherrie = Cherrie;
       onConnect(send) {
         if (!channel) return () => {
         };
-        return channel.subscribe((index, from3) => {
-          if (from3 !== me) send({ type: "synced", index });
+        return channel.subscribe((index, from) => {
+          if (from !== me) send({ type: "synced", index });
         });
       },
       /** @param {(e: import("./contract").MachineEvent) => void} send */
@@ -20783,18 +19462,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/sidebar.js", sidebar_exports, { "mobile-nav": { "parts": { "root": { "class": "cherrie-mobile-nav" }, "item": { "class": "cherrie-mobile-nav__item" }, "icon": { "class": "cherrie-mobile-nav__icon" }, "label": { "class": "cherrie-mobile-nav__label" } } }, "sidebar": { "parts": { "root": { "class": "cherrie-sidebar" }, "brand": { "class": "cherrie-sidebar__brand" }, "group": { "class": "cherrie-sidebar__group" }, "groupTitle": { "class": "cherrie-sidebar__group-title" }, "list": { "class": "cherrie-sidebar__list" }, "item": { "class": "cherrie-sidebar__item" }, "toggle": { "class": "cherrie-sidebar__item" }, "sub": { "class": "cherrie-sidebar__sub" }, "sublink": { "class": "cherrie-sidebar__sublink" }, "label": { "class": "cherrie-sidebar__label" }, "count": { "class": "cherrie-sidebar__count" }, "chevron": { "class": "cherrie-sidebar__chevron" } } } });
-})();
-
-/* ── h-slider.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/slider.js
   var slider_exports = {};
   __export(slider_exports, {
@@ -20802,14 +19469,7 @@ window.Cherrie = Cherrie;
     slider: () => slider,
     snapRange: () => snapRange
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-
-  // src/headless/core/slider.js
-  var num = (v, d) => {
+  var num5 = (v, d) => {
     if (v == null || v === "") return d;
     const n = Number(v);
     return Number.isFinite(n) ? n : d;
@@ -20837,13 +19497,13 @@ window.Cherrie = Cherrie;
     const n = Number(v);
     return Number.isFinite(n) && n > 0 ? n : 1;
   }
-  var CONTROLS = {
+  var CONTROLS10 = {
     value: {
       // range 는 늘 값이 있다(null 이 없다). nullable 을 달지 않아 알리는 값의 타입이 number 다
       type: "number",
       get: (s) => s.value,
       set: (v) => ({ type: "set-value", value: v }),
-      normalize: (v) => num(v, 0)
+      normalize: (v) => num5(v, 0)
     }
   };
   var slider = {
@@ -20862,25 +19522,25 @@ window.Cherrie = Cherrie;
       step: { part: "input", attr: "step" },
       disabled: { part: "input", prop: "disabled" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS10,
     create: (init) => createSlider(init)
   };
   function createSlider(init) {
     const o = init.options;
     const unit = String(o.unit || "");
     const comma = o.format === "comma";
-    const fmt = (v) => (comma ? Number(v).toLocaleString("ko-KR") : String(v)) + unit;
-    const r0 = { min: num(o.min, 0), max: num(o.max, 100), step: stepOf(o.step) };
-    const initial = { ...r0, value: snapRange(num(o.value, (r0.min + r0.max) / 2), r0), disabled: !!o.disabled };
+    const fmt3 = (v) => (comma ? Number(v).toLocaleString("ko-KR") : String(v)) + unit;
+    const r0 = { min: num5(o.min, 0), max: num5(o.max, 100), step: stepOf(o.step) };
+    const initial2 = { ...r0, value: snapRange(num5(o.value, (r0.min + r0.max) / 2), r0), disabled: !!o.disabled };
     const ratio = (s) => s.max > s.min ? Math.min(1, Math.max(0, (s.value - s.min) / (s.max - s.min))) : 0;
     function transition(s, e) {
       switch (e.type) {
         case "input": {
-          const value = num(e.value, s.value);
+          const value = num5(e.value, s.value);
           return value === s.value ? s : { ...s, value };
         }
         case "set-value": {
-          const value = snapRange(num(e.value, s.value), s);
+          const value = snapRange(num5(e.value, s.value), s);
           return value === s.value ? s : { ...s, value };
         }
         case "$options": {
@@ -20888,8 +19548,8 @@ window.Cherrie = Cherrie;
             /** @type {any} */
             e.options
           );
-          const r = { min: num(n.min, 0), max: num(n.max, 100), step: stepOf(n.step) };
-          return { ...s, ...r, disabled: !!n.disabled, value: snapRange(num(n.value, s.value), r) };
+          const r = { min: num5(n.min, 0), max: num5(n.max, 100), step: stepOf(n.step) };
+          return { ...s, ...r, disabled: !!n.disabled, value: snapRange(num5(n.value, s.value), r) };
         }
         default:
           return s;
@@ -20898,7 +19558,7 @@ window.Cherrie = Cherrie;
     function props(s, part, key, send) {
       switch (part) {
         case "input":
-          return bundle({ value: String(s.value), min: String(s.min), max: String(s.max), "aria-valuetext": fmt(s.value) }, {
+          return bundle({ value: String(s.value), min: String(s.min), max: String(s.max), "aria-valuetext": fmt3(s.value) }, {
             input: (ev, info) => send({ type: "input", value: info.value })
           }, { "--_p": String(ratio(s)) });
         case "output":
@@ -20908,11 +19568,11 @@ window.Cherrie = Cherrie;
       }
     }
     function children(s, part) {
-      return part === "output" ? [fmt(s.value)] : void 0;
+      return part === "output" ? [fmt3(s.value)] : void 0;
     }
     return createMachine({
-      controls: CONTROLS,
-      initial,
+      controls: CONTROLS10,
+      initial: initial2,
       transition,
       props,
       children,
@@ -20928,36 +19588,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/slider.js", slider_exports, { "slider": { "parts": { "root": { "class": "cherrie-slider" }, "head": { "class": "cherrie-slider__head" }, "label": { "class": "cherrie-slider__label" }, "output": { "class": "cherrie-slider__value" }, "input": { "class": "cherrie-slider__input" }, "scale": { "class": "cherrie-slider__scale" } } } });
-})();
-
-/* ── h-stat.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/stat.js
   var stat_exports = {};
   __export(stat_exports, {
     stat: () => stat,
     statText: () => statText
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-
-  // registry:headless/core/format.js
-  var from2 = Cherrie.__m["headless/core/format.js"];
-  var createFormat = /* @__PURE__ */ (() => from2.createFormat)();
-
-  // src/headless/core/stat.js
   var stat = {
     name: "stat",
     parts: {
@@ -20972,7 +19608,7 @@ window.Cherrie = Cherrie;
     },
     create: (init) => createStat(init)
   };
-  function parse(text) {
+  function parse2(text) {
     const n = Number(String(text).replace(/,/g, ""));
     return text !== "" && Number.isFinite(n) ? n : null;
   }
@@ -20987,12 +19623,12 @@ window.Cherrie = Cherrie;
   }
   function shownText(s) {
     if (s.value !== void 0) return statText(s.value, s.options);
-    const n = s.options.format === "compact" ? parse(s.raw) : null;
+    const n = s.options.format === "compact" ? parse2(s.raw) : null;
     return n === null ? s.raw : statText(n, s.options);
   }
   function createStat(init) {
     const o = init.options;
-    const initial = { options: o, raw: String(o.text ?? "").trim(), value: void 0, pop: false, rev: 0 };
+    const initial2 = { options: o, raw: String(o.text ?? "").trim(), value: void 0, pop: false, rev: 0 };
     function transition(s, e) {
       switch (e.type) {
         case "set":
@@ -21004,8 +19640,8 @@ window.Cherrie = Cherrie;
           );
           const next = { ...s, options: { ...s.options, ...rest } };
           const t = String(text ?? "").trim();
-          const shown = shownText(s);
-          if (t === "" || t === s.raw || t === shown || t === shown + shown) return next;
+          const shown2 = shownText(s);
+          if (t === "" || t === s.raw || t === shown2 || t === shown2 + shown2) return next;
           const known = s.raw !== "" || s.value !== void 0;
           return { ...next, raw: t, value: void 0, pop: known, rev: known ? s.rev + 1 : s.rev };
         }
@@ -21029,7 +19665,7 @@ window.Cherrie = Cherrie;
       return out;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props: () => bundle(),
       children: (s, part) => part === "root" ? digits(s) : void 0,
@@ -21041,32 +19677,11 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/stat.js", stat_exports, { "stat": { "parts": { "group": { "class": "cherrie-stat-group", "variants": { "variant": { "joined": "cherrie-stat-group--joined" } } }, "item": { "class": "cherrie-stat", "variants": { "interactive": { "true": "cherrie-stat--interactive" } } }, "label": { "class": "cherrie-stat__label" }, "value": { "class": "cherrie-stat__value" }, "root": { "class": "cherrie-stat__number" }, "unit": { "class": "cherrie-stat__unit" }, "delta": { "class": "cherrie-stat__delta", "variants": { "tone": { "success": "cherrie-stat__delta--success", "danger": "cherrie-stat__delta--danger" } } }, "vs": { "class": "cherrie-stat__vs" }, "spark": { "class": "cherrie-stat__spark" }, "sr": { "class": "cherrie-sr-only" }, "digit": { "class": "cherrie-stat__digit" } } } });
-})();
-
-/* ── h-stepper.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/stepper.js
   var stepper_exports = {};
   __export(stepper_exports, {
     stepper: () => stepper
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/stepper.js
   var LABEL = { done: "완료", current: "진행 중", upcoming: "예정" };
   var stepper = {
     name: "stepper",
@@ -21104,25 +19719,25 @@ window.Cherrie = Cherrie;
         o.labelUpcoming || LABEL.upcoming
       )
     });
-    const clamp = (n, len) => Math.max(0, len ? Math.min(len, Math.round(Number(n) || 0)) : Math.round(Number(n) || 0));
-    const initial = {
+    const clamp3 = (n, len) => Math.max(0, len ? Math.min(len, Math.round(Number(n) || 0)) : Math.round(Number(n) || 0));
+    const initial2 = {
       steps: steps0.map((s) => s.key),
       statuses: (init.items.status || []).map((s) => s.key),
-      index: clamp(marked >= 0 ? marked : (
+      index: clamp3(marked >= 0 ? marked : (
         /** @type {number} */
         init.options.step
       ), steps0.length),
-      want: marked >= 0 ? marked : clamp(init.options.step, 0),
+      want: marked >= 0 ? marked : clamp3(init.options.step, 0),
       labels: labels(init.options)
     };
     const kindAt = (s, i) => i < s.index ? "done" : i === s.index ? "current" : "upcoming";
     return createMachine({
-      initial,
+      initial: initial2,
       transition(s, e, fx) {
         switch (e.type) {
           case "set": {
-            const index = clamp(e.index, s.steps.length);
-            const want = clamp(e.index, 0);
+            const index = clamp3(e.index, s.steps.length);
+            const want = clamp3(e.index, 0);
             if (!e.silent) fx.push(
               /** @satisfies {import("./contract").Emit<StepperEvents, "change">} */
               { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { index } }
@@ -21131,14 +19746,14 @@ window.Cherrie = Cherrie;
           }
           case "$items":
             if (e.part === "step") {
-              const list = (
+              const list2 = (
                 /** @type {ItemData[]} */
                 e.items
               );
-              const steps = list.map((x) => x.key);
-              const marked2 = list.map((x, i) => x.current ? i : -1).filter((i) => i >= 0);
+              const steps = list2.map((x) => x.key);
+              const marked2 = list2.map((x, i) => x.current ? i : -1).filter((i) => i >= 0);
               const moved = marked2.find((i) => i !== s.index);
-              const index = moved !== void 0 ? moved : clamp(s.want, steps.length);
+              const index = moved !== void 0 ? moved : clamp3(s.want, steps.length);
               return { ...s, steps, index, want: moved !== void 0 ? moved : s.want };
             }
             if (e.part === "status") return { ...s, statuses: (
@@ -21194,36 +19809,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/stepper.js", stepper_exports, { "stepper": { "parts": { "root": { "class": "cherrie-stepper", "variants": { "orientation": { "vertical": "cherrie-stepper--vertical" } } }, "step": { "class": "cherrie-stepper__step" }, "marker": { "class": "cherrie-stepper__marker" }, "num": { "class": "cherrie-stepper__num" }, "body": { "class": "cherrie-stepper__body" }, "title": { "class": "cherrie-stepper__title" }, "status": { "class": "cherrie-sr-only cherrie-stepper__status" }, "desc": { "class": "cherrie-stepper__desc" } } } });
-})();
-
-/* ── h-table-of-contents.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/table-of-contents.js
   var table_of_contents_exports = {};
   __export(table_of_contents_exports, {
     breakCamel: () => breakCamel,
     tableOfContents: () => tableOfContents
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/table-of-contents.js
   var DEFAULT_LABEL = "이 쪽 목차";
   var CAMEL = /([a-z0-9])(?=[A-Z])/g;
   var tableOfContents = {
@@ -21262,27 +19853,27 @@ window.Cherrie = Cherrie;
     if (parts.length < 2) return null;
     return parts.flatMap((p, i) => i === 0 ? [p] : [{ tag: "wbr", key: `w${i}` }, p]);
   }
-  function cleanItems(list) {
-    if (!Array.isArray(list)) return [];
-    return list.map((it) => (
+  function cleanItems(list2) {
+    if (!Array.isArray(list2)) return [];
+    return list2.map((it) => (
       /** @type {Record<string, unknown>} */
       it && typeof it === "object" ? it : {}
     )).map((it) => ({ id: String(it.id || ""), label: String(it.label || "").trim(), level: Number(it.level) || 2 })).filter((it) => it.id && it.label);
   }
   function createToc(init) {
     const listId = init.ids && init.ids.list || idFor(init, "list");
-    const num = (v) => typeof v === "number" && !isNaN(v) ? v : null;
+    const num6 = (v) => typeof v === "number" && !isNaN(v) ? v : null;
     const toLink = (it) => ({ key: String(it.key), id: idOf(it.href), text: String(it.text || ""), plain: !it.elements });
     const toTarget = (it) => ({ key: String(it.key), id: String(it.id || "") });
-    const initial = {
+    const initial2 = {
       links: (init.items.link || []).map(toLink),
       targets: (init.items.target || []).map(toTarget),
       current: null,
       cssFolded: false,
       mediaFolded: false,
       open: false,
-      offset: num(init.options.offset),
-      fold: num(init.options.fold),
+      offset: num6(init.options.offset),
+      fold: num6(init.options.fold),
       target: String(init.options.target || ""),
       title: String(init.options.title || ""),
       label: String(init.label || ""),
@@ -21296,7 +19887,7 @@ window.Cherrie = Cherrie;
     const folded = (s) => s.cssFolded || s.mediaFolded;
     const measureTargets = () => ({ type: "measure", target: ref("target"), css: ["scroll-margin-top"], then: { type: "targets" } });
     const watchScroll = (s) => s.target ? { type: "observe", id: "scroll", on: "scroll", target: ref("scroller"), orWindow: ref("root"), then: { type: "scroll" } } : { type: "observe", id: "scroll", on: "scroll", target: ref("root"), scroller: "nearest", then: { type: "scroll" } };
-    function watch(s, fx) {
+    function watch2(s, fx) {
       fx.push(watchScroll(s));
       fx.push({ type: "observe", id: "size", on: "resize", target: ref("root"), viewport: true, then: { type: "resized" } });
       if (s.fold && s.fold > 0) fx.push({ type: "observe", id: "media", on: "media", target: ref("root"), query: `(max-width: ${s.fold - 0.02}px)`, then: { type: "media" } });
@@ -21390,12 +19981,12 @@ window.Cherrie = Cherrie;
       }));
     }
     return createMachine({
-      initial,
+      initial: initial2,
       /** @param {TocState} s @param {MachineEvent} e @param {Effect[]} fx @returns {TocState} */
       transition(s, e, fx) {
         switch (e.type) {
           case "watch":
-            return watch(s, fx);
+            return watch2(s, fx);
           case "scroll":
             fx.push(measureTargets());
             return { ...s, scroll: (
@@ -21453,17 +20044,17 @@ window.Cherrie = Cherrie;
             return { ...s, label, autoLabel: s.autoLabel && (!label || label === DEFAULT_LABEL) };
           }
           case "$items": {
-            const list = (
+            const list2 = (
               /** @type {Array<Record<string, unknown>>} */
               e.items
             );
             if (e.part === "link") {
               fx.push(measureTargets());
-              return { ...s, links: list.map(toLink) };
+              return { ...s, links: list2.map(toLink) };
             }
             if (e.part === "target") {
               fx.push(measureTargets());
-              return { ...s, targets: list.map(toTarget) };
+              return { ...s, targets: list2.map(toTarget) };
             }
             return s;
           }
@@ -21472,8 +20063,8 @@ window.Cherrie = Cherrie;
               /** @type {Record<string, unknown>} */
               e.options
             );
-            const next = { ...s, offset: num(o.offset), fold: num(o.fold), target: String(o.target || ""), title: String(o.title || "") };
-            return next.fold !== s.fold || next.target !== s.target ? watch(next, fx) : next;
+            const next = { ...s, offset: num6(o.offset), fold: num6(o.fold), target: String(o.target || ""), title: String(o.title || "") };
+            return next.fold !== s.fold || next.target !== s.target ? watch2(next, fx) : next;
           }
           default:
             return s;
@@ -21561,35 +20152,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/table-of-contents.js", table_of_contents_exports, { "toc": { "parts": { "root": { "class": "cherrie-toc", "variants": { "variant": { "sticky": "cherrie-toc--sticky", "fold": "cherrie-toc--fold" } } }, "title": { "class": "cherrie-toc__title" }, "toggle": { "class": "cherrie-toc__toggle" }, "toggleLabel": { "class": "cherrie-toc__toggle-label" }, "toggleCurrent": { "class": "cherrie-toc__toggle-current" }, "list": { "class": "cherrie-toc__list" }, "link": { "class": "cherrie-toc__link" }, "sublist": { "class": "cherrie-toc__list" } } } });
-})();
-
-/* ── h-tabs.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/tabs.js
   var tabs_exports = {};
   __export(tabs_exports, {
     createTabs: () => createTabs,
     tabs: () => tabs
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/tabs.js
   var tabs = {
     name: "tabs",
     parts: {
@@ -21655,7 +20223,7 @@ window.Cherrie = Cherrie;
   function createTabs(init) {
     const list0 = (init.items.tab || []).map(toTab);
     const first = list0.find((t) => t.selected) || list0.find((t) => !t.disabled) || null;
-    const initial = {
+    const initial2 = {
       tabs: list0,
       panels: (init.items.panel || []).map(toPanel),
       selected: first ? first.key : null,
@@ -21682,7 +20250,7 @@ window.Cherrie = Cherrie;
     const measureBar = (s, fx, animate) => {
       if (s.selected) fx.push({ type: "measure", target: ref("tab", s.selected), css: ["padding-left", "padding-right"], then: { type: "measured", animate } });
     };
-    function select(s, key, fx, focus, silent) {
+    function select2(s, key, fx, focus, silent) {
       const t = s.tabs.find((x) => x.key === key);
       if (!t || t.disabled) return s;
       const next = { ...s, selected: key, tabs: s.tabs.map((x) => x.selected === (x.key === key) ? x : { ...x, selected: x.key === key }) };
@@ -21724,18 +20292,18 @@ window.Cherrie = Cherrie;
             e.boxes[0]
           );
           if (!box) return s;
-          const pad = (n) => Math.max(0, (parseFloat(box.css[n]) || 0) - 4);
-          const start = s.segmented ? 0 : pad("padding-left");
-          const end = s.segmented ? 0 : pad("padding-right");
-          const bar = { x: box.offsetLeft + start, w: box.offsetWidth - start - end };
-          const same = s.bar && s.bar.x === bar.x && s.bar.w === bar.w;
+          const pad3 = (n) => Math.max(0, (parseFloat(box.css[n]) || 0) - 4);
+          const start2 = s.segmented ? 0 : pad3("padding-left");
+          const end = s.segmented ? 0 : pad3("padding-right");
+          const bar = { x: box.offsetLeft + start2, w: box.offsetWidth - start2 - end };
+          const same2 = s.bar && s.bar.x === bar.x && s.bar.w === bar.w;
           if (!e.animate) fx.push({ type: "timer", id: "ready", ms: 16, then: { type: "ready" } });
-          return { ...s, bar: same ? s.bar : bar, ready: e.animate ? true : s.ready };
+          return { ...s, bar: same2 ? s.bar : bar, ready: e.animate ? true : s.ready };
         }
         case "ready":
           return s.ready ? s : { ...s, ready: true };
         case "click":
-          return select(
+          return select2(
             s,
             /** @type {string} */
             e.key,
@@ -21743,27 +20311,27 @@ window.Cherrie = Cherrie;
             false
           );
         case "key": {
-          const list = enabled(s);
-          if (!list.length) return s;
-          const i = list.findIndex((t) => t.key === e.key);
+          const list2 = enabled(s);
+          if (!list2.length) return s;
+          const i = list2.findIndex((t) => t.key === e.key);
           let next = null;
-          if (e.which === "ArrowRight") next = list[(i + 1) % list.length];
-          else if (e.which === "ArrowLeft") next = list[(i - 1 + list.length) % list.length];
-          else if (e.which === "Home") next = list[0];
-          else if (e.which === "End") next = list[list.length - 1];
-          return next ? select(s, next.key, fx, true) : s;
+          if (e.which === "ArrowRight") next = list2[(i + 1) % list2.length];
+          else if (e.which === "ArrowLeft") next = list2[(i - 1 + list2.length) % list2.length];
+          else if (e.which === "Home") next = list2[0];
+          else if (e.which === "End") next = list2[list2.length - 1];
+          return next ? select2(s, next.key, fx, true) : s;
         }
         case "select-id": {
           if (!s.tabs.length) return { ...s, wanted: String(e.id || "") || null, selected: null };
           const t = tabNamed(s, String(e.id || ""));
-          return t ? select({ ...s, wanted: null }, t.key, fx, false, !!e.silent) : s;
+          return t ? select2({ ...s, wanted: null }, t.key, fx, false, !!e.silent) : s;
         }
         case "select-index": {
           const t = s.tabs[
             /** @type {number} */
             e.index
           ];
-          return t ? select(s, t.key, fx, false) : s;
+          return t ? select2(s, t.key, fx, false) : s;
         }
         case "$items": {
           if (e.part === "panel") return { ...s, panels: (
@@ -21851,7 +20419,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       controls: tabs.controls,
@@ -21871,56 +20439,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/tabs.js", tabs_exports, { "tabs": { "parts": { "root": { "variants": { "variant": { "segmented": "cherrie-tabs--segmented" } } }, "list": { "class": "cherrie-tabs__list" }, "tab": { "class": "cherrie-tabs__tab" }, "panel": { "class": "cherrie-tabs__panel" }, "indicator": { "class": "cherrie-tabs__indicator" } } } });
-})();
-
-/* ── h-tag-input.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/tag-input.js
   var tag_input_exports = {};
   __export(tag_input_exports, {
     createTagInput: () => createTagInput,
     tagInput: () => tagInput
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var composing = /* @__PURE__ */ (() => from.composing)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/field-error.js
-  var from2 = Cherrie.__m["headless/core/field-error.js"];
-  var ERROR_OWNER = /* @__PURE__ */ (() => from2.ERROR_OWNER)();
-  var describedBy = /* @__PURE__ */ (() => from2.describedBy)();
-  var errorChildren = /* @__PURE__ */ (() => from2.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from2.errorProps)();
-  var invalidAttrs = /* @__PURE__ */ (() => from2.invalidAttrs)();
-
-  // registry:headless/core/text.js
-  var from3 = Cherrie.__m["headless/core/text.js"];
-  var filterOptions = /* @__PURE__ */ (() => from3.filterOptions)();
-  var josa = /* @__PURE__ */ (() => from3.josa)();
-
-  // registry:headless/core/listbox.js
-  var from4 = Cherrie.__m["headless/core/listbox.js"];
-  var listboxNodes = /* @__PURE__ */ (() => from4.listboxNodes)();
-  var navigate = /* @__PURE__ */ (() => from4.navigate)();
-
-  // src/headless/core/tag-input.js
   function toSuggestion(raw) {
     if (typeof raw === "string") return { value: raw, label: raw, icon: "", meta: "", group: "", disabled: false };
     return {
@@ -21932,11 +20456,11 @@ window.Cherrie = Cherrie;
       disabled: !!raw.disabled
     };
   }
-  function suggestView(list, q, have) {
+  function suggestView(list2, q, have) {
     const taken = new Set(have.map((t) => t.toLowerCase()));
     const items = (
       /** @type {Suggestion[]} */
-      filterOptions(list, q).filter((o) => !taken.has(o.label.toLowerCase()))
+      filterOptions(list2, q).filter((o) => !taken.has(o.label.toLowerCase()))
     );
     return { items, rows: items.filter((o) => !o.disabled) };
   }
@@ -21944,7 +20468,7 @@ window.Cherrie = Cherrie;
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var SPLIT = /[,\n;]+/;
   var EMPTY_TEXT = "추천할 항목이 없습니다";
-  var clean = (t) => String(t == null ? "" : t).replace(/\s+/g, " ").trim();
+  var clean2 = (t) => String(t == null ? "" : t).replace(/\s+/g, " ").trim();
   var sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
   function withTags(s, tags) {
     const vals = tags.filter((t) => !t.error).map((t) => t.text);
@@ -21953,11 +20477,11 @@ window.Cherrie = Cherrie;
   }
   function normalizeValue(v) {
     const arr = v == null ? [] : Array.isArray(v) ? v : [v];
-    if (arr.every((x) => typeof x === "string" && x === clean(x) && x)) return (
+    if (arr.every((x) => typeof x === "string" && x === clean2(x) && x)) return (
       /** @type {string[]} */
       arr
     );
-    return arr.map(clean).filter(Boolean);
+    return arr.map(clean2).filter(Boolean);
   }
   function applyValues(tags, values, check) {
     const old = new Map(tags.map((t) => [t.text.toLowerCase(), t]));
@@ -21972,7 +20496,7 @@ window.Cherrie = Cherrie;
     });
     return out;
   }
-  var CONTROLS = {
+  var CONTROLS11 = {
     value: {
       type: "string[]",
       get: (s) => s.texts,
@@ -22022,7 +20546,7 @@ window.Cherrie = Cherrie;
       placeholder: { part: "input", attr: "placeholder" },
       describedBy: { part: "input", attr: "aria-describedby" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS11,
     create: (init) => createTagInput(init)
   };
   function createTagInput(init) {
@@ -22057,7 +20581,7 @@ window.Cherrie = Cherrie;
       o.placeholder || ""
     );
     const suggestions = (init.items.sourceOption || []).map(toSuggestion);
-    let initial = {
+    let initial2 = {
       tags: [],
       values: [],
       texts: [],
@@ -22102,7 +20626,7 @@ window.Cherrie = Cherrie;
       let skipped = "";
       let tags = s.tags;
       parts.forEach((raw) => {
-        const text = clean(raw);
+        const text = clean2(raw);
         if (!text) return;
         if (tags.some((t) => t.text.toLowerCase() === text.toLowerCase())) {
           skipped = `“${text}”${josa(text, "은/는")} 이미 추가했습니다.`;
@@ -22173,7 +20697,7 @@ window.Cherrie = Cherrie;
       return closeList(next, fx);
     }
     function commit(s, fx) {
-      if (!clean(s.text)) return s.text ? { ...s, text: "" } : s;
+      if (!clean2(s.text)) return s.text ? { ...s, text: "" } : s;
       return { ...addMany(s, [s.text], false, fx), text: "" };
     }
     function transition(s, e, fx) {
@@ -22226,7 +20750,7 @@ window.Cherrie = Cherrie;
             if (k === "Tab" && s.open) return closeList(s, fx);
           }
           if (k === "Enter" || k === ",") {
-            if (k === "Enter" && !clean(s.text)) return s;
+            if (k === "Enter" && !clean2(s.text)) return s;
             const next = commit(s, fx);
             return next.open ? rerender(next, fx) : next;
           }
@@ -22264,7 +20788,7 @@ window.Cherrie = Cherrie;
         case "focusout": {
           if (e.inside) return s;
           const next = closeList(s, fx);
-          return clean(next.text) && !inactive(next) ? commit(next, fx) : next;
+          return clean2(next.text) && !inactive(next) ? commit(next, fx) : next;
         }
         case "option-click":
           return choose(
@@ -22306,11 +20830,11 @@ window.Cherrie = Cherrie;
           return changed(withTags(next, next.tags.map((t) => ({ text: t.text, error: check(next, t.text) }))), fx);
         }
         case "set-suggestions": {
-          const list = (
+          const list2 = (
             /** @type {any[]} */
             (e.list || []).map(toSuggestion)
           );
-          const next = { ...s, suggestions: list };
+          const next = { ...s, suggestions: list2 };
           return next.open ? rerender(next, fx) : next;
         }
         case "$items": {
@@ -22334,8 +20858,8 @@ window.Cherrie = Cherrie;
       }
     }
     function props(s, part, key, send) {
-      const bad = s.tags.filter((t) => t.error);
-      const message = s.transient || (bad.length ? bad.length > 1 ? `${bad[0].error} 외 ${bad.length - 1}개도 지우거나 고쳐 주세요.` : bad[0].error : "");
+      const bad2 = s.tags.filter((t) => t.error);
+      const message = s.transient || (bad2.length ? bad2.length > 1 ? `${bad2[0].error} 외 ${bad2.length - 1}개도 지우거나 고쳐 주세요.` : bad2[0].error : "");
       switch (part) {
         case "root":
           return bundle({ ...ERROR_OWNER }, {
@@ -22350,24 +20874,24 @@ window.Cherrie = Cherrie;
             }
           });
         case "input": {
-          const list = s.hasList;
-          const row = list && s.open && s.active >= 0 ? view(s).rows[s.active] : null;
+          const list2 = s.hasList;
+          const row = list2 && s.open && s.active >= 0 ? view(s).rows[s.active] : null;
           return bundle({
             value: s.text,
             // 폼 이름은 숨은 값 칸들이 가진다
             name: name ? null : void 0,
             placeholder: s.tags.length ? "" : basePlaceholder || null,
             "aria-describedby": describedBy(s.describedBy, errId, true),
-            ...invalidAttrs(bad.length > 0),
+            ...invalidAttrs(bad2.length > 0),
             "data-disabled": flag(s.disabled),
-            role: list ? "combobox" : void 0,
-            autocomplete: list ? "off" : void 0,
-            "aria-controls": list ? listId : void 0,
-            "aria-expanded": list ? ariaBool(s.open) : void 0,
-            "data-expanded": list ? flag(s.open) : void 0,
-            "aria-autocomplete": list ? "list" : void 0,
-            "aria-haspopup": list ? "listbox" : void 0,
-            "aria-activedescendant": list ? row ? optionId(s, row) : null : void 0
+            role: list2 ? "combobox" : void 0,
+            autocomplete: list2 ? "off" : void 0,
+            "aria-controls": list2 ? listId : void 0,
+            "aria-expanded": list2 ? ariaBool(s.open) : void 0,
+            "data-expanded": list2 ? flag(s.open) : void 0,
+            "aria-autocomplete": list2 ? "list" : void 0,
+            "aria-haspopup": list2 ? "listbox" : void 0,
+            "aria-activedescendant": list2 ? row ? optionId(s, row) : null : void 0
           }, {
             input: (ev, info) => send({ type: "input", value: info.value }),
             compositionstart: () => send({ type: "composition", on: true }),
@@ -22376,11 +20900,11 @@ window.Cherrie = Cherrie;
               if (inactive(s)) return;
               const k = ev.key || "";
               if (!composing(ev)) {
-                const rows = list ? view(s).rows : [];
-                const listKey = list && (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" && s.open && s.active >= 0 || k === "Escape" && s.open || (k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0);
-                const own = k === "Enter" && clean(s.text) || k === "," || k === "Backspace" && s.text === "" && s.tags.length > 0;
+                const rows = list2 ? view(s).rows : [];
+                const listKey = list2 && (k === "ArrowDown" || k === "ArrowUp" || k === "Enter" && s.open && s.active >= 0 || k === "Escape" && s.open || (k === "Home" || k === "End") && s.open && s.active >= 0 && rows.length > 0);
+                const own = k === "Enter" && clean2(s.text) || k === "," || k === "Backspace" && s.text === "" && s.tags.length > 0;
                 if (listKey || own) ev.preventDefault();
-                if (k === "Escape" && list && s.open) ev.stopPropagation();
+                if (k === "Escape" && list2 && s.open) ev.stopPropagation();
               }
               send({ type: "key", key: k, composing: composing(ev) });
             },
@@ -22442,8 +20966,8 @@ window.Cherrie = Cherrie;
         return name ? s.values.map((v) => ({ tag: "input", key: `v:${v}`, attrs: { type: "hidden", name, value: v } })) : [];
       }
       if (part === "error") {
-        const bad = s.tags.filter((t) => t.error);
-        return errorChildren(s.transient || (bad.length ? bad.length > 1 ? `${bad[0].error} 외 ${bad.length - 1}개도 지우거나 고쳐 주세요.` : bad[0].error : ""));
+        const bad2 = s.tags.filter((t) => t.error);
+        return errorChildren(s.transient || (bad2.length ? bad2.length > 1 ? `${bad2[0].error} 외 ${bad2.length - 1}개도 지우거나 고쳐 주세요.` : bad2[0].error : ""));
       }
       if (part === "listbox") {
         if (!s.hasList || !s.open) return [];
@@ -22464,10 +20988,10 @@ window.Cherrie = Cherrie;
       }
       return void 0;
     }
-    if (o.initial) initial = { ...addMany(initial, String(o.initial).split(","), false, []), transient: "" };
+    if (o.initial) initial2 = { ...addMany(initial2, String(o.initial).split(","), false, []), transient: "" };
     return createMachine({
-      controls: CONTROLS,
-      initial,
+      controls: CONTROLS11,
+      initial: initial2,
       transition,
       props,
       children,
@@ -22486,23 +21010,11 @@ window.Cherrie = Cherrie;
           },
           clear: () => send({ type: "clear" }),
           setValidator: (fn) => send({ type: "set-validator", fn }),
-          setSuggestions: (list) => send({ type: "set-suggestions", list })
+          setSuggestions: (list2) => send({ type: "set-suggestions", list: list2 })
         }
       )
     });
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/tag-input.js", tag_input_exports, { "tag-input": { "parts": { "field": { "class": "cherrie-field" }, "root": { "class": "cherrie-tag-input" }, "control": { "class": "cherrie-tag-input__control" }, "tag": { "class": "cherrie-tag" }, "tag-text": { "class": "cherrie-tag__text" }, "tag-remove": { "class": "cherrie-tag__remove" }, "input": { "class": "cherrie-tag-input__input" }, "source": { "class": "cherrie-tag-input__source" }, "error": { "class": "cherrie-field__error" }, "listbox": { "class": "cherrie-listbox" }, "option": { "class": "cherrie-listbox__option" }, "group": { "class": "cherrie-listbox__groupbox" }, "group-label": { "class": "cherrie-listbox__group" }, "status": { "class": "cherrie-listbox__status" }, "option-icon": { "class": "cherrie-listbox__icon" }, "option-label": { "class": "cherrie-listbox__label" }, "hit": { "class": "cherrie-listbox__hit" }, "option-meta": { "class": "cherrie-listbox__meta" }, "option-check": { "class": "cherrie-listbox__check" } } } });
-})();
-
-/* ── h-time-input.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/time-input.js
   var time_input_exports = {};
@@ -22510,39 +21022,9 @@ window.Cherrie = Cherrie;
     createTimeInput: () => createTimeInput,
     timeInput: () => timeInput
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var composing = /* @__PURE__ */ (() => from.composing)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/date.js
-  var from2 = Cherrie.__m["headless/core/date.js"];
-  var formatTime = /* @__PURE__ */ (() => from2.formatTime)();
-  var parseHHMM = /* @__PURE__ */ (() => from2.parseHHMM)();
-  var parseTimeText = /* @__PURE__ */ (() => from2.parseTimeText)();
-  var toDateValue = /* @__PURE__ */ (() => from2.toDateValue)();
-  var toHHMM = /* @__PURE__ */ (() => from2.toHHMM)();
-
-  // registry:headless/core/field-error.js
-  var from3 = Cherrie.__m["headless/core/field-error.js"];
-  var ERROR_OWNER = /* @__PURE__ */ (() => from3.ERROR_OWNER)();
-  var ERROR_PART = /* @__PURE__ */ (() => from3.ERROR_PART)();
-  var describedBy = /* @__PURE__ */ (() => from3.describedBy)();
-  var errorChildren = /* @__PURE__ */ (() => from3.errorChildren)();
-  var errorProps = /* @__PURE__ */ (() => from3.errorProps)();
-  var invalidAttrs = /* @__PURE__ */ (() => from3.invalidAttrs)();
-
-  // src/headless/core/time-input.js
-  var REQUIRED_MSG = "시각을 입력해 주세요.";
+  var REQUIRED_MSG3 = "시각을 입력해 주세요.";
   var on12 = (v) => v !== void 0 && v !== null && v !== false && v !== "false";
-  var stepOf = (v) => {
+  var stepOf2 = (v) => {
     const n = parseInt(String(v ?? ""), 10);
     return n > 0 && n <= 120 ? n : 30;
   };
@@ -22565,26 +21047,26 @@ window.Cherrie = Cherrie;
     return "";
   }
   function slots(s) {
-    const from4 = s.min && parseHHMM(s.min) ? toMin(s.min) : 0;
+    const from = s.min && parseHHMM(s.min) ? toMin(s.min) : 0;
     const to = s.max && parseHHMM(s.max) ? toMin(s.max) : 24 * 60 - 1;
     const out = [];
-    for (let m = Math.ceil(from4 / s.step) * s.step; m <= to; m += s.step) {
+    for (let m = Math.ceil(from / s.step) * s.step; m <= to; m += s.step) {
       const t = { h: Math.floor(m / 60), m: m % 60 };
       out.push({ m, hhmm: toHHMM(t.h, t.m), label: formatTime(t, s.hour12) });
     }
     return out;
   }
   function nearest(s, hhmm) {
-    const list = slots(s);
-    if (!hhmm || !list.length) return -1;
-    const i = list.findIndex((o) => o.hhmm >= hhmm);
-    return i < 0 ? list.length - 1 : i;
+    const list2 = slots(s);
+    if (!hhmm || !list2.length) return -1;
+    const i = list2.findIndex((o) => o.hhmm >= hhmm);
+    return i < 0 ? list2.length - 1 : i;
   }
-  function settle(s) {
+  function settle2(s) {
     const r = parseTimeText(s.text);
     if ("empty" in r) {
       const next = { ...s, value: "", text: "", error: "" };
-      const req = s.touched && s.required ? REQUIRED_MSG : "";
+      const req = s.touched && s.required ? REQUIRED_MSG3 : "";
       return { next: { ...next, error: req }, notify: s.value !== "" };
     }
     if ("error" in r) {
@@ -22596,7 +21078,7 @@ window.Cherrie = Cherrie;
     if (msg) return { next: { ...s, value: "", error: msg }, notify: s.value !== "" };
     return { next: { ...s, value: hhmm, text: show(s, hhmm), error: "" }, notify: hhmm !== s.value };
   }
-  var CONTROLS = {
+  var CONTROLS12 = {
     value: {
       type: "string",
       get: (s) => s.value,
@@ -22636,7 +21118,7 @@ window.Cherrie = Cherrie;
       label: { part: "label", text: true },
       now: { ancestor: "html", attr: "data-cherrie-now" }
     },
-    controls: CONTROLS,
+    controls: CONTROLS12,
     create: (init) => createTimeInput(init)
   };
   function createTimeInput(init) {
@@ -22650,7 +21132,7 @@ window.Cherrie = Cherrie;
       readOnly: !!o.readOnly,
       required: !!o.required,
       hour12: on12(o.hour12),
-      step: stepOf(o.step),
+      step: stepOf2(o.step),
       min: String(o.min || ""),
       max: String(o.max || ""),
       name: String(o.name || o.inputName || ""),
@@ -22669,7 +21151,7 @@ window.Cherrie = Cherrie;
     const r0 = parseTimeText(String(o.value || typed));
     let value = "";
     if ("h" in r0 && !problem(base, toHHMM(r0.h, r0.m))) value = toHHMM(r0.h, r0.m);
-    const initial = { ...base, value, text: value || !typed ? show(base, value) : typed };
+    const initial2 = { ...base, value, text: value || !typed ? show(base, value) : typed };
     const inactive = (s) => s.disabled || s.readOnly;
     function emitChange(fx, value2) {
       fx.push({ type: "emit", target: ref("hidden"), name: "change", native: true });
@@ -22685,7 +21167,7 @@ window.Cherrie = Cherrie;
       return next.error ? { ...next, errorMade: true } : next;
     }
     function commit(s, fx) {
-      const { next, notify } = settle(s);
+      const { next, notify } = settle2(s);
       const done = withError(s, next, fx);
       if (notify) emitChange(fx, done.value);
       return done;
@@ -22696,9 +21178,9 @@ window.Cherrie = Cherrie;
       return next;
     }
     function setActive(s, i, scroll, fx) {
-      const list = slots(s);
-      const next = i < 0 || !list[i] ? -1 : i;
-      if (next >= 0 && scroll) fx.push({ type: "scroll-into-view", target: ref("pop", optionId(list[next])), container: ref("pop", listId) });
+      const list2 = slots(s);
+      const next = i < 0 || !list2[i] ? -1 : i;
+      if (next >= 0 && scroll) fx.push({ type: "scroll-into-view", target: ref("pop", optionId(list2[next])), container: ref("pop", listId) });
       return next === s.active ? s : { ...s, active: next };
     }
     function nowHHMM(s) {
@@ -22710,8 +21192,8 @@ window.Cherrie = Cherrie;
       const i = nearest(s, s.value || nowHHMM(s));
       fx.push({ type: "show-popover", target: ref("pop") });
       fx.push({ type: "position", target: ref("pop"), anchor: ref("box") });
-      const list = slots(s);
-      if (i >= 0) fx.push({ type: "scroll-into-view", target: ref("pop", optionId(list[i])), container: ref("pop", listId), block: "center" });
+      const list2 = slots(s);
+      if (i >= 0) fx.push({ type: "scroll-into-view", target: ref("pop", optionId(list2[i])), container: ref("pop", listId), block: "center" });
       return { ...s, open: true, active: i };
     }
     function close(s, fx, focus) {
@@ -22769,7 +21251,7 @@ window.Cherrie = Cherrie;
         case "focusout": {
           if (e.inside) return s;
           if (s.open) return close(s, fx, false);
-          if (s.touched && s.value === "" && s.text.trim() === "" && s.required) return withError(s, { ...s, error: REQUIRED_MSG }, fx);
+          if (s.touched && s.value === "" && s.text.trim() === "" && s.required) return withError(s, { ...s, error: REQUIRED_MSG3 }, fx);
           return s;
         }
         case "set-value": {
@@ -22785,7 +21267,7 @@ window.Cherrie = Cherrie;
           let next = { ...s };
           if ("min" in p) next.min = p.min ? String(p.min) : "";
           if ("max" in p) next.max = p.max ? String(p.max) : "";
-          if ("step" in p) next.step = stepOf(p.step);
+          if ("step" in p) next.step = stepOf2(p.step);
           if ("hour12" in p) next.hour12 = !!p.hour12;
           return { ...next, text: show(next, next.value) };
         }
@@ -22816,8 +21298,8 @@ window.Cherrie = Cherrie;
         case "box":
           return bundle({ "data-cherrie-part": "box" }, {}, { "anchor-name": anchor });
         case "input": {
-          const list = s.open ? slots(s) : [];
-          const act = s.active >= 0 ? list[s.active] : null;
+          const list2 = s.open ? slots(s) : [];
+          const act = s.active >= 0 ? list2[s.active] : null;
           return bundle({
             type: "text",
             autocomplete: "off",
@@ -22845,7 +21327,7 @@ window.Cherrie = Cherrie;
               else if (k === "Enter") {
                 if (s.open && s.active >= 0) ev.preventDefault();
                 else {
-                  const { next } = settle(s);
+                  const { next } = settle2(s);
                   if (next.text !== s.text || next.error) ev.preventDefault();
                 }
               } else if ((k === "PageDown" || k === "PageUp") && s.open) ev.preventDefault();
@@ -22884,14 +21366,14 @@ window.Cherrie = Cherrie;
       if (part === "error") return errorChildren(s.error);
       if (part !== "pop") return void 0;
       const name = `${s.label ? `${s.label.replace(/\(선택\)/, "").trim()} ` : ""}시각 목록`;
-      const list = s.open ? slots(s) : [];
+      const list2 = s.open ? slots(s) : [];
       return [{
         tag: "ul",
         key: "list",
         attrs: { id: listId, role: "listbox", "aria-label": name, "data-cherrie-part": "list" },
         // 목록을 눌러도 입력 칸의 초점을 지킨다
         on: { mousedown: (ev) => ev.preventDefault() },
-        children: list.map((slot, i) => ({
+        children: list2.map((slot, i) => ({
           tag: "li",
           key: slot.hhmm,
           attrs: {
@@ -22909,8 +21391,8 @@ window.Cherrie = Cherrie;
       }];
     }
     return createMachine({
-      controls: CONTROLS,
-      initial,
+      controls: CONTROLS12,
+      initial: initial2,
       transition,
       props,
       children,
@@ -22932,39 +21414,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/time-input.js", time_input_exports, { "time-input": { "parts": { "root": { "class": "cherrie-field cherrie-time-input" }, "label": { "class": "cherrie-field__label" }, "box": { "class": "cherrie-input-wrap cherrie-time-input__box" }, "input": { "class": "cherrie-input" }, "toggle": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-time-input__open" }, "pop": { "class": "cherrie-popover cherrie-time-input__pop" }, "list": { "class": "cherrie-time-input__list" }, "option": { "class": "cherrie-time-input__option" }, "error": { "class": "cherrie-field__error" } } } });
-})();
-
-/* ── h-timer.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/timer.js
   var timer_exports = {};
   __export(timer_exports, {
     clockSource: () => clockSource,
     timer: () => timer
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var VISUALLY_HIDDEN = /* @__PURE__ */ (() => from.VISUALLY_HIDDEN)();
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/format.js
-  var from2 = Cherrie.__m["headless/core/format.js"];
-  var clock = /* @__PURE__ */ (() => from2.clock)();
-
-  // src/headless/core/timer.js
   var TICK = 250;
   var timer = {
     name: "timer",
@@ -23009,7 +21464,7 @@ window.Cherrie = Cherrie;
       /** @type {any} */
       i[field] || ""
     ) }));
-    const initial = {
+    const initial2 = {
       ...settings(o),
       state: "idle",
       base: 0,
@@ -23025,7 +21480,7 @@ window.Cherrie = Cherrie;
     const useHours = (s) => s.total >= 36e5;
     function auto(s, fx, at) {
       if (!s.connected || !s.autostart || s.autoDone || s.state !== "idle") return s;
-      const next = start(s, fx, at);
+      const next = start2(s, fx, at);
       return next.state === "running" ? { ...next, autoDone: true } : next;
     }
     const emit = (s, name, fx) => fx.push(
@@ -23037,7 +21492,7 @@ window.Cherrie = Cherrie;
         detail: { state: s.state, elapsed: elapsed(s), remaining: remaining(s) }
       }
     );
-    function start(s, fx, at) {
+    function start2(s, fx, at) {
       if (s.state === "running") return s;
       let cur = s;
       if (cur.state === "ended") cur = reset(cur, fx);
@@ -23083,15 +21538,15 @@ window.Cherrie = Cherrie;
       const at = typeof e.at === "number" ? e.at : clockSource.now();
       switch (e.type) {
         case "start":
-          return start(s, fx, at);
+          return start2(s, fx, at);
         case "pause":
           return pause(s, fx, at);
         case "reset":
           return reset(s, fx);
         case "toggle":
-          return s.state === "running" ? pause(s, fx, at) : start(s, fx, at);
+          return s.state === "running" ? pause(s, fx, at) : start2(s, fx, at);
         case "restart":
-          return start(reset(s, fx), fx, at);
+          return start2(reset(s, fx), fx, at);
         case "action": {
           if (e.action === "toggle") return transition(s, { type: "toggle", at }, fx);
           if (e.action === "reset") return reset(s, fx);
@@ -23121,11 +21576,11 @@ window.Cherrie = Cherrie;
         case "$items": {
           const field = e.part === "display" ? "format" : e.part === "action" ? "action" : e.part === "when" ? "when" : null;
           if (!field) return s;
-          const list = (
+          const list2 = (
             /** @type {any[]} */
             e.items.map((i) => ({ key: i.key, [field]: i[field] || "" }))
           );
-          return e.part === "display" ? { ...s, displays: list } : e.part === "action" ? { ...s, actions: list } : { ...s, whens: list };
+          return e.part === "display" ? { ...s, displays: list2 } : e.part === "action" ? { ...s, actions: list2 } : { ...s, whens: list2 };
         }
         default:
           return s;
@@ -23173,7 +21628,7 @@ window.Cherrie = Cherrie;
       return void 0;
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -23199,40 +21654,11 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/timer.js", timer_exports, { "timer": { "parts": { "root": { "class": "cherrie-timer", "variants": { "size": { "sm": "cherrie-timer--sm" }, "variant": { "resend": "cherrie-timer-resend" } } }, "display": { "class": "cherrie-timer__display" }, "actions": { "class": "cherrie-timer__actions" }, "when": { "variants": { "variant": { "count": "cherrie-timer-resend__count" } } }, "live": { "class": "cherrie-sr-only" } } } });
-})();
-
-/* ── h-timestamp.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/timestamp.js
   var timestamp_exports = {};
   __export(timestamp_exports, {
     timestamp: () => timestamp
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-
-  // registry:headless/core/format.js
-  var from2 = Cherrie.__m["headless/core/format.js"];
-  var createFormat = /* @__PURE__ */ (() => from2.createFormat)();
-  var toDate = /* @__PURE__ */ (() => from2.toDate)();
-
-  // registry:headless/core/config.js
-  var from3 = Cherrie.__m["headless/core/config.js"];
-  var configuredNow = /* @__PURE__ */ (() => from3.configuredNow)();
-
-  // src/headless/core/timestamp.js
   var INTERVAL = 6e4;
   var timestamp = {
     name: "timestamp",
@@ -23258,7 +21684,7 @@ window.Cherrie = Cherrie;
       return style === "relative" ? f.relative(o.datetime, nowOf(o)) : f.date(o.datetime, style);
     }
     const o0 = init.options;
-    const initial = { options: o0, text: "", swap: false, rev: 0, connected: false };
+    const initial2 = { options: o0, text: "", swap: false, rev: 0, connected: false };
     const relative = (s) => (s.options.format || "relative") === "relative";
     function recount(s, fx, animate) {
       const text = textOf(s.options);
@@ -23302,7 +21728,7 @@ window.Cherrie = Cherrie;
       }
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props: (s, part) => part === "root" ? bundle({ "data-swap": flag(s.swap) }) : bundle(),
       children: (s, part) => part === "root" ? [s.text] : void 0,
@@ -23319,37 +21745,14 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/timestamp.js", timestamp_exports, { "timestamp": { "parts": { "root": { "class": "cherrie-timestamp", "variants": { "size": { "body": "cherrie-timestamp--body" } } } } } });
-})();
-
-/* ── h-toast.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/toast.js
   var toast_exports = {};
   __export(toast_exports, {
     createToast: () => createToast,
-    toast: () => toast
+    toast: () => toast2
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/toast.js
-  var ICONS = { success: "check-circle", danger: "warning-circle", warning: "warning", info: "info" };
-  var toast = {
+  var ICONS2 = { success: "check-circle", danger: "warning-circle", warning: "warning", info: "info" };
+  var toast2 = {
     name: "toast",
     parts: {
       /** 알림 영역 */
@@ -23366,10 +21769,10 @@ window.Cherrie = Cherrie;
   function createToast(init) {
     const base = idFor(init, "toast");
     const readTriggers = (items) => Object.fromEntries((items || []).map((it) => [it.key, String(it.opts || "")]));
-    const initial = { seq: 0, items: [], triggers: readTriggers(init.items.trigger) };
+    const initial2 = { seq: 0, items: [], triggers: readTriggers(init.items.trigger) };
     const listOf = (t) => t.tone === "danger" ? "alert" : "status";
     const timerId = (id) => `toast-${id}`;
-    function start(t, now, fx) {
+    function start2(t, now, fx) {
       if (!t.duration || t.closing) return t;
       fx.push({ type: "timer", id: timerId(t.id), ms: t.left, then: { type: "dismiss", id: t.id } });
       return { ...t, started: now };
@@ -23377,7 +21780,7 @@ window.Cherrie = Cherrie;
     const update = (s, id, fn) => ({ ...s, items: s.items.map((t) => t.id === id ? fn(t) : t) });
     function add(s, t, now, fx) {
       fx.push({ type: "show-popover", target: ref("root"), raise: true });
-      return { ...s, items: s.items.concat([start(t, now, fx)]) };
+      return { ...s, items: s.items.concat([start2(t, now, fx)]) };
     }
     function transition(s, e, fx) {
       switch (e.type) {
@@ -23386,23 +21789,23 @@ window.Cherrie = Cherrie;
             /** @type {ToastOptions | undefined} */
             e.opts || {}
           );
-          const tone = o.tone && ICONS[o.tone] ? o.tone : "info";
-          const duration = o.duration != null ? Number(o.duration) || 0 : tone === "danger" ? 0 : 5e3;
-          const seq = s.seq + 1;
+          const tone = o.tone && ICONS2[o.tone] ? o.tone : "info";
+          const duration2 = o.duration != null ? Number(o.duration) || 0 : tone === "danger" ? 0 : 5e3;
+          const seq2 = s.seq + 1;
           const t = {
-            id: `${base}-${seq}`,
+            id: `${base}-${seq2}`,
             tone,
             title: o.title ? String(o.title) : "",
             text: o.text ? String(o.text) : "",
             action: o.action && o.action.label ? { label: String(o.action.label), onClick: o.action.onClick } : null,
-            duration,
-            left: duration,
+            duration: duration2,
+            left: duration2,
             started: 0,
             closing: false
           };
           fx.push({ type: "into-modal", target: ref("root"), handoff: { type: "add", item: t, now: e.now }, then: { type: "handed", id: t.id } });
           return add(
-            { ...s, seq },
+            { ...s, seq: seq2 },
             t,
             /** @type {number} */
             e.now,
@@ -23454,7 +21857,7 @@ window.Cherrie = Cherrie;
         case "resume": {
           const t = s.items.find((x) => x.id === e.id);
           if (!t) return s;
-          return update(s, t.id, (x) => start(
+          return update(s, t.id, (x) => start2(
             x,
             /** @type {number} */
             e.now,
@@ -23534,7 +21937,7 @@ window.Cherrie = Cherrie;
           focusout: (ev, info) => send({ type: "focus-out", id: t.id, inside: info.relatedInside, now: Date.now() })
         },
         children: [
-          iconSlot(ICONS[t.tone]),
+          iconSlot(ICONS2[t.tone]),
           { tag: "div", key: "body", attrs: { "data-cherrie-part": "body" }, children: body },
           {
             tag: "button",
@@ -23547,7 +21950,7 @@ window.Cherrie = Cherrie;
       };
     }
     const m = createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children: (s, part, send) => part === "status" || part === "alert" ? s.items.filter((t) => listOf(t) === part).map((t) => view(t, send)) : void 0,
@@ -23570,34 +21973,12 @@ window.Cherrie = Cherrie;
     return m;
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/toast.js", toast_exports, { "toast": { "parts": { "root": { "class": "cherrie-toast-region" }, "status": { "class": "cherrie-toast-region__list" }, "alert": { "class": "cherrie-toast-region__list" }, "toast": { "class": "cherrie-toast", "variants": { "tone": { "success": "cherrie-toast--success", "danger": "cherrie-toast--danger", "warning": "cherrie-toast--warning", "info": "cherrie-toast--info" } } }, "body": { "class": "cherrie-toast__body" }, "title": { "class": "cherrie-toast__title" }, "text": { "class": "cherrie-toast__text" }, "action": { "class": "cherrie-toast__action" }, "close": { "class": "cherrie-toast__close" } } } });
-})();
-
-/* ── h-toggle-button.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/toggle-button.js
   var toggle_button_exports = {};
   __export(toggle_button_exports, {
     createToggleButton: () => createToggleButton,
     toggleButton: () => toggleButton
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/toggle-button.js
   var toggleButton = {
     name: "toggle-button",
     parts: {
@@ -23622,7 +22003,7 @@ window.Cherrie = Cherrie;
   };
   function createToggleButton(init) {
     const o = init.options;
-    const initial = { pressed: !!o.pressed, radio: !!o.radio, disabled: !!o.disabled, managed: !!o.managed };
+    const initial2 = { pressed: !!o.pressed, radio: !!o.radio, disabled: !!o.disabled, managed: !!o.managed };
     function transition(s, e, fx) {
       switch (e.type) {
         case "click": {
@@ -23662,7 +22043,7 @@ window.Cherrie = Cherrie;
       });
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       controls: toggleButton.controls,
@@ -23678,38 +22059,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/toggle-button.js", toggle_button_exports, { "toggle-button": { "parts": { "root": { "class": "cherrie-toggle-button", "variants": { "variant": { "outline": "cherrie-toggle-button--outline" }, "size": { "sm": "cherrie-toggle-button--sm" }, "iconOnly": { "true": "cherrie-toggle-button--icon" } } } } } });
-})();
-
-/* ── h-toggle-group.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/toggle-group.js
   var toggle_group_exports = {};
   __export(toggle_group_exports, {
     createToggleGroup: () => createToggleGroup,
     toggleGroup: () => toggleGroup
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/listbox.js
-  var from2 = Cherrie.__m["headless/core/listbox.js"];
-  var navigate = /* @__PURE__ */ (() => from2.navigate)();
-
-  // src/headless/core/toggle-group.js
   var toggleGroup = {
     name: "toggle-group",
     parts: {
@@ -23735,7 +22090,7 @@ window.Cherrie = Cherrie;
   var toCell = (raw) => ({ key: raw.key, on: !!raw.on, disabled: !!raw.disabled, value: String(raw.value ?? "") });
   function createToggleGroup(init) {
     const o = init.options;
-    const initial = {
+    const initial2 = {
       single: o.mode === "single",
       inToolbar: !!o.inToolbar,
       vertical: o.orientation === "vertical",
@@ -23743,19 +22098,19 @@ window.Cherrie = Cherrie;
       current: null
     };
     const enabled = (s) => s.items.filter((c) => !c.disabled);
-    const valueOf = (s) => {
+    const valueOf2 = (s) => {
       const v = s.items.filter((c) => c.on).map((c) => c.value);
       return s.single ? v[0] || null : v;
     };
     function rover(s) {
-      const list = enabled(s);
-      const cur = list.find((c) => c.key === s.current);
-      return cur || (s.single ? list.find((c) => c.on) : null) || list[0] || null;
+      const list2 = enabled(s);
+      const cur = list2.find((c) => c.key === s.current);
+      return cur || (s.single ? list2.find((c) => c.on) : null) || list2[0] || null;
     }
     function emit(fx, s) {
       fx.push(
         /** @satisfies {import("./contract").Emit<ToggleGroupEvents, "change">} */
-        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: valueOf(s) } }
+        { type: "emit", target: ref("root"), name: `cherrie-${init.name}:change`, detail: { value: valueOf2(s) } }
       );
     }
     function pick(s, key, fx) {
@@ -23784,17 +22139,17 @@ window.Cherrie = Cherrie;
         }
         case "item-key": {
           if (s.inToolbar) return s;
-          const list = enabled(s);
-          const i = list.findIndex((c) => c.key === e.key);
+          const list2 = enabled(s);
+          const i = list2.findIndex((c) => c.key === e.key);
           const n = navigate(
             /** @type {string} */
             e.key2,
             i,
-            list.length,
+            list2.length,
             s.vertical ? { vertical: true } : { horizontal: true }
           );
           if (n === null) return s;
-          const target = list[n];
+          const target = list2[n];
           fx.push({ type: "focus", target: ref("item", target.key) });
           const moved = { ...s, current: target.key };
           return s.single ? pick(moved, target.key, fx) : moved;
@@ -23847,39 +22202,27 @@ window.Cherrie = Cherrie;
             /** @type {string} */
             ev.key
           );
-          const list = enabled(s);
-          if (navigate(k, list.findIndex((x) => x.key === c.key), list.length, s.vertical ? { vertical: true } : { horizontal: true }) === null) return;
+          const list2 = enabled(s);
+          if (navigate(k, list2.findIndex((x) => x.key === c.key), list2.length, s.vertical ? { vertical: true } : { horizontal: true }) === null) return;
           ev.preventDefault();
           send({ type: "item-key", key: c.key, key2: k });
         }
       });
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       /** @param {Send} send @param {() => GroupState} get */
       api: (send, get) => (
         /** @satisfies {ToggleGroupApi} */
         {
-          value: () => valueOf(get()),
+          value: () => valueOf2(get()),
           set: (v) => send({ type: "set", value: v })
         }
       )
     });
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/toggle-group.js", toggle_group_exports, { "toggle-group": { "parts": { "root": { "class": "cherrie-toggle-group", "variants": { "variant": { "outline": "cherrie-toggle-group--outline" } } }, "item": { "class": "cherrie-toggle-button", "variants": { "variant": { "outline": "cherrie-toggle-button--outline" }, "size": { "sm": "cherrie-toggle-button--sm" }, "iconOnly": { "true": "cherrie-toggle-button--icon" } } } } } });
-})();
-
-/* ── h-toolbar.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/toolbar.js
   var toolbar_exports = {};
@@ -23887,26 +22230,6 @@ window.Cherrie = Cherrie;
     createToolbar: () => createToolbar,
     toolbar: () => toolbar
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/listbox.js
-  var from2 = Cherrie.__m["headless/core/listbox.js"];
-  var navigate = /* @__PURE__ */ (() => from2.navigate)();
-
-  // registry:headless/core/menu.js
-  var from3 = Cherrie.__m["headless/core/menu.js"];
-  var menu = /* @__PURE__ */ (() => from3.menu)();
-
-  // src/headless/core/toolbar.js
   var ITEM = 'button, [role="radio"], [role="checkbox"], a[href], input';
   var GROUP_ATTR = "data-group";
   var MORE = "$more";
@@ -23943,7 +22266,7 @@ window.Cherrie = Cherrie;
     nested: [menu],
     create: (init) => createToolbar(init)
   };
-  var toCell = (raw) => ({
+  var toCell2 = (raw) => ({
     key: raw.key,
     usable: !raw.disabled && !raw.hidden,
     disabled: !!raw.disabled,
@@ -23958,9 +22281,9 @@ window.Cherrie = Cherrie;
   });
   function createToolbar(init) {
     const menuId = idFor(init, "toolbar-menu");
-    const initial = {
+    const initial2 = {
       vertical: init.options.orientation === "vertical",
-      items: (init.items.item || []).map(toCell),
+      items: (init.items.item || []).map(toCell2),
       groups: (init.items.group || []).map((g) => g.key),
       seps: (init.items.sep || []).map((g) => g.key),
       current: null,
@@ -23973,7 +22296,7 @@ window.Cherrie = Cherrie;
     };
     const moreCell = (
       /** @param {BarState} s */
-      (s) => s.more && s.folded > 0 ? toCell({ key: MORE, label: "더보기", more: true }) : null
+      (s) => s.more && s.folded > 0 ? toCell2({ key: MORE, label: "더보기", more: true }) : null
     );
     const usable = (
       /** @param {BarState} s @returns {Cell[]} */
@@ -24027,17 +22350,17 @@ window.Cherrie = Cherrie;
           return { ...s, folded, listed: folded || s.listed };
         }
         case "key": {
-          const list = usable(s);
+          const list2 = usable(s);
           const n = navigate(
             /** @type {string} */
             e.key2,
-            list.findIndex((c) => c.key === e.key),
-            list.length,
+            list2.findIndex((c) => c.key === e.key),
+            list2.length,
             opts(s)
           );
           if (n === null) return s;
-          focusCell(fx, list[n].key);
-          return { ...s, current: list[n].key };
+          focusCell(fx, list2[n].key);
+          return { ...s, current: list2[n].key };
         }
         case "focus":
           return s.current === e.key ? s : { ...s, current: (
@@ -24054,7 +22377,7 @@ window.Cherrie = Cherrie;
         case "$items": {
           if (e.part === "item") return { ...s, items: (
             /** @type {any[]} */
-            e.items.map(toCell)
+            e.items.map(toCell2)
           ) };
           if (e.part === "group") return { ...s, groups: (
             /** @type {any[]} */
@@ -24114,8 +22437,8 @@ window.Cherrie = Cherrie;
             /** @type {string} */
             ev.key
           );
-          const list = usable(s);
-          if (navigate(k, list.findIndex((x) => x.key === c.key), list.length, opts(s)) === null) return;
+          const list2 = usable(s);
+          if (navigate(k, list2.findIndex((x) => x.key === c.key), list2.length, opts(s)) === null) return;
           ev.preventDefault();
           send({ type: "key", key: c.key, key2: k });
         },
@@ -24167,7 +22490,7 @@ window.Cherrie = Cherrie;
       ];
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children,
@@ -24184,34 +22507,12 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/toolbar.js", toolbar_exports, { "toolbar": { "parts": { "root": { "class": "cherrie-toolbar" }, "strip": { "class": "cherrie-toolbar__items" }, "group": { "class": "cherrie-toolbar__group" }, "sep": { "class": "cherrie-toolbar__sep" }, "more": { "class": "cherrie-menu-anchor cherrie-toolbar__more" }, "more-trigger": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm" }, "more-menu": { "class": "cherrie-menu cherrie-menu--end" }, "more-item": { "class": "cherrie-menu__item" }, "more-text": { "class": "cherrie-menu__text" }, "more-check": { "class": "cherrie-menu__check" }, "more-sep": { "class": "cherrie-menu__sep" } } } });
-})();
-
-/* ── h-tooltip.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/tooltip.js
   var tooltip_exports = {};
   __export(tooltip_exports, {
     createTooltip: () => createTooltip,
     tooltip: () => tooltip
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/tooltip.js
   var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
   var SIDES = ["top", "bottom"];
   var ALIGNS = ["center", "start", "end"];
@@ -24234,14 +22535,14 @@ window.Cherrie = Cherrie;
   function createTooltip(init) {
     const tipId = init.ids.tip || idFor(init, "tip");
     const keyId = idFor(init, "tip-esc");
-    const pick = (v, list) => list.includes(
+    const pick = (v, list2) => list2.includes(
       /** @type {string} */
       v
     ) ? (
       /** @type {string} */
       v
-    ) : list[0];
-    const initial = {
+    ) : list2[0];
+    const initial2 = {
       hover: false,
       focus: false,
       dismissed: false,
@@ -24307,35 +22608,14 @@ window.Cherrie = Cherrie;
           return bundle();
       }
     }
-    return createMachine({ initial, transition, props });
+    return createMachine({ initial: initial2, transition, props });
   }
-
-  // <stdin>
-  Cherrie.__define("headless/core/tooltip.js", tooltip_exports, { "tooltip": { "parts": { "root": { "class": "cherrie-tooltip-anchor" }, "tip": { "class": "cherrie-tooltip" } } } });
-})();
-
-/* ── h-top-nav.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
 
   // src/headless/core/top-nav.js
   var top_nav_exports = {};
   __export(top_nav_exports, {
     topNav: () => topNav
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/top-nav.js
   var topNav = {
     name: "top-nav",
     parts: {
@@ -24395,47 +22675,13 @@ window.Cherrie = Cherrie;
     return s;
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/top-nav.js", top_nav_exports, { "top-nav": { "parts": { "root": { "class": "cherrie-top-nav" }, "inner": { "class": "cherrie-top-nav__inner" }, "brand": { "class": "cherrie-top-nav__brand" }, "links": { "class": "cherrie-top-nav__links" }, "link": { "class": "cherrie-top-nav__link" }, "actions": { "class": "cherrie-top-nav__actions" } } } });
-})();
-
-/* ── h-tree-list.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/tree-list.js
   var tree_list_exports = {};
   __export(tree_list_exports, {
     createTreeList: () => createTreeList,
     treeList: () => treeList
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var ariaBool = /* @__PURE__ */ (() => from.ariaBool)();
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // registry:headless/core/listbox.js
-  var from2 = Cherrie.__m["headless/core/listbox.js"];
-  var isTypeKey = /* @__PURE__ */ (() => from2.isTypeKey)();
-  var navigate = /* @__PURE__ */ (() => from2.navigate)();
-  var typeahead = /* @__PURE__ */ (() => from2.typeahead)();
-
-  // registry:headless/core/values.js
-  var from3 = Cherrie.__m["headless/core/values.js"];
-  var askedOr = /* @__PURE__ */ (() => from3.askedOr)();
-  var normalizeList = /* @__PURE__ */ (() => from3.normalizeList)();
-  var sameValue = /* @__PURE__ */ (() => from3.sameValue)();
-
-  // src/headless/core/tree-list.js
-  var TYPE_MS = 700;
+  var TYPE_MS2 = 700;
   var selectedValue = (s) => {
     const it = s.checking ? null : s.items.find((x) => x.selected);
     return it ? it.value : null;
@@ -24450,7 +22696,7 @@ window.Cherrie = Cherrie;
   ));
   var controlledExpanded = (s) => askedOr(expandedValues(s), s.askedExpanded || null, (asked) => branchesIn(s, new Set(asked)));
   var dropEmit = (fx, name) => fx.filter((f) => !(f.type === "emit" && f.name.endsWith(`:${name}`)));
-  var CONTROLS = {
+  var CONTROLS13 = {
     value: {
       type: "string",
       nullable: true,
@@ -24497,10 +22743,10 @@ window.Cherrie = Cherrie;
     options: {
       checkable: { attr: "data-checkable", present: true }
     },
-    controls: CONTROLS,
+    controls: CONTROLS13,
     create: (init) => createTreeList(init)
   };
-  function toItem(raw) {
+  function toItem4(raw) {
     const c = raw.checked;
     return {
       key: raw.key,
@@ -24535,7 +22781,7 @@ window.Cherrie = Cherrie;
     });
     return out;
   }
-  function reconcile(items) {
+  function reconcile2(items) {
     const next = items.slice();
     for (let i = next.length - 1; i >= 0; i--) {
       const kids = descendants(next, i).filter((j) => next[j].depth === next[i].depth + 1);
@@ -24549,10 +22795,10 @@ window.Cherrie = Cherrie;
   function createTreeList(init) {
     const checking = !!init.options.checkable;
     const build = (raw) => {
-      const items = raw.map(toItem);
-      return checking ? reconcile(items) : items;
+      const items = raw.map(toItem4);
+      return checking ? reconcile2(items) : items;
     };
-    const initial = { checking, items: build(init.items.item || []), groups: (init.items.group || []).map((g) => g.key), tabKey: null, focusedKey: null, typed: "" };
+    const initial2 = { checking, items: build(init.items.item || []), groups: (init.items.group || []).map((g) => g.key), tabKey: null, focusedKey: null, typed: "" };
     function entry(s) {
       const vis = visible(s.items);
       if (vis.some((it) => it.key === s.tabKey)) return s.tabKey;
@@ -24607,7 +22853,7 @@ window.Cherrie = Cherrie;
       if (s.checking) {
         const state = s.items[i].checked !== "true" ? "true" : "false";
         const set = /* @__PURE__ */ new Set([i, ...descendants(s.items, i)]);
-        items = reconcile(s.items.map((x, j) => set.has(j) ? { ...x, checked: state } : x));
+        items = reconcile2(s.items.map((x, j) => set.has(j) ? { ...x, checked: state } : x));
       } else {
         items = s.items.map((x) => ({ ...x, selected: x.key === key }));
       }
@@ -24660,7 +22906,7 @@ window.Cherrie = Cherrie;
               vis.map((x) => x.label.toLocaleLowerCase()),
               i,
               fx,
-              { ms: TYPE_MS, from: "next", korean: false }
+              { ms: TYPE_MS2, from: "next", korean: false }
             );
             const next = { ...s, typed: r.buffer };
             return r.index >= 0 ? focusTo(next, vis[r.index].key, fx) : next;
@@ -24762,9 +23008,9 @@ window.Cherrie = Cherrie;
       });
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
-      controls: CONTROLS,
+      controls: CONTROLS13,
       props,
       /** @param {Send} send */
       api: (send) => (
@@ -24779,18 +23025,6 @@ window.Cherrie = Cherrie;
     });
   }
 
-  // <stdin>
-  Cherrie.__define("headless/core/tree-list.js", tree_list_exports, { "tree-list": { "parts": { "root": { "class": "cherrie-tree", "variants": { "wrap": { "true": "cherrie-tree--wrap" } } }, "row": { "class": "cherrie-tree__row" }, "caret": { "class": "cherrie-tree__caret" }, "label": { "class": "cherrie-tree__label" } } } });
-})();
-
-/* ── h-upload.js ── */
-(() => {
-  var __defProp = Object.defineProperty;
-  var __export = (target, all) => {
-    for (var name in all)
-      __defProp(target, name, { get: all[name], enumerable: true });
-  };
-
   // src/headless/core/upload.js
   var upload_exports = {};
   __export(upload_exports, {
@@ -24798,21 +23032,10 @@ window.Cherrie = Cherrie;
     sizeText: () => sizeText,
     upload: () => upload
   });
-
-  // registry:headless/core/machine.js
-  var from = Cherrie.__m["headless/core/machine.js"];
-  var bundle = /* @__PURE__ */ (() => from.bundle)();
-  var createMachine = /* @__PURE__ */ (() => from.createMachine)();
-  var flag = /* @__PURE__ */ (() => from.flag)();
-  var iconSlot = /* @__PURE__ */ (() => from.iconSlot)();
-  var idFor = /* @__PURE__ */ (() => from.idFor)();
-  var ref = /* @__PURE__ */ (() => from.ref)();
-
-  // src/headless/core/upload.js
-  function sizeText(bytes) {
-    if (bytes < 1024) return `${bytes}B`;
-    if (bytes < 1048576) return `${Math.round(bytes / 1024)}KB`;
-    return `${Math.round(bytes / 104857.6) / 10}MB`;
+  function sizeText(bytes2) {
+    if (bytes2 < 1024) return `${bytes2}B`;
+    if (bytes2 < 1048576) return `${Math.round(bytes2 / 1024)}KB`;
+    return `${Math.round(bytes2 / 104857.6) / 10}MB`;
   }
   var MISSING = "파일을 하나 이상 올려 주세요.";
   var upload = {
@@ -24857,7 +23080,7 @@ window.Cherrie = Cherrie;
       closing: false,
       file: null
     }));
-    const initial = {
+    const initial2 = {
       required: !!o.required,
       disabled: !!o.disabled,
       maxSize: Number(o.maxSize) || 0,
@@ -24887,13 +23110,13 @@ window.Cherrie = Cherrie;
       return { ...s, msg: m };
     }
     function addFiles(s, files, fx) {
-      let seq = s.seq;
+      let seq2 = s.seq;
       const rows = s.rows.slice();
       const accepted = [];
       const made = [];
       const rejected = [];
       files.forEach((file) => {
-        const id = `${base}-r${++seq}`;
+        const id = `${base}-r${++seq2}`;
         const tooBig = s.maxSize && file.size > s.maxSize;
         rows.push({
           id,
@@ -24911,7 +23134,7 @@ window.Cherrie = Cherrie;
           made.push(ref("list", id));
         }
       });
-      const next = validity({ ...s, rows, seq }, fx);
+      const next = validity({ ...s, rows, seq: seq2 }, fx);
       fx.push(
         /** @satisfies {import("./contract").Emit<UploadEvents, "files">} */
         { type: "emit", target: ref("root"), name: `cherrie-${init.name}:files`, detail: { files: accepted, rows: made, rejected } }
@@ -25064,7 +23287,7 @@ window.Cherrie = Cherrie;
       };
     }
     return createMachine({
-      initial,
+      initial: initial2,
       transition,
       props,
       children: (s, part, send) => part === "list" ? s.rows.map((r) => rowNode(r, send)) : void 0,
@@ -25087,8 +23310,93 @@ window.Cherrie = Cherrie;
   }
 
   // <stdin>
-  Cherrie.__define("headless/core/upload.js", upload_exports, { "upload": { "parts": { "root": { "class": "cherrie-upload" }, "drop": { "class": "cherrie-upload__drop" }, "input": { "class": "cherrie-upload__input" }, "icon": { "class": "cherrie-upload__icon" }, "title": { "class": "cherrie-upload__title" }, "hint": { "class": "cherrie-upload__hint" }, "list": { "class": "cherrie-upload__list" }, "row": { "class": "cherrie-upload__item" }, "item": { "class": "cherrie-upload__item" }, "info": { "class": "cherrie-upload__info" }, "name": { "class": "cherrie-upload__name" }, "size": { "class": "cherrie-upload__size" }, "remove": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "progress": { "class": "cherrie-progress cherrie-progress--sm" }, "progress-bar": { "class": "cherrie-progress__bar" }, "item-error": { "class": "cherrie-upload__error" } } } });
+  define("classic/runtime.js", runtime_exports);
+  define("design/decorate.js", decorate_exports);
+  define("design/describe.js", describe_exports);
+  define("design/icons.js", icons_exports);
+  define("design/partmap.js", partmap_exports);
+  define("design/pressed-icons.js", pressed_icons_exports);
+  define("headless/core/config.js", config_exports);
+  define("headless/core/format.js", format_exports);
+  define("headless/core/machine.js", machine_exports);
+  define("headless/core/text.js", text_exports);
+  define("headless/core/values.js", values_exports);
+  define("headless/dom/attr-merge.js", attr_merge_exports);
+  define("headless/dom/baseline.js", baseline_exports);
+  define("headless/dom/effects.js", effects_exports);
+  define("headless/dom/facts.js", facts_exports);
+  define("headless/dom/live.js", live_exports);
+  define("headless/dom/move.js", move_exports);
+  define("headless/dom/own-write.js", own_write_exports);
+  define("headless/dom/request.js", request_exports);
+  define("headless/dom/settle.js", settle_exports);
+  define("headless/vanilla/apply.js", apply_exports);
+  define("headless/vanilla/find.js", find_exports);
+  define("headless/vanilla/index.js", vanilla_exports);
+  define("headless/core/accordion.js", accordion_exports, { "accordion": { "parts": { "root": { "class": "cherrie-accordion" }, "item": { "class": "cherrie-accordion__item" }, "trigger": { "class": "cherrie-accordion__trigger" }, "title": { "class": "cherrie-accordion__title" }, "inner": { "class": "cherrie-accordion__inner" }, "content": { "class": "cherrie-accordion__content" } } } });
+  define("headless/core/stack.js", stack_exports);
+  define("headless/core/app-shell.js", app_shell_exports);
+  define("headless/core/banner.js", banner_exports, { "banner": { "parts": { "stack": { "class": "cherrie-banner-stack" }, "root": { "class": "cherrie-banner", "variants": { "tone": { "success": "cherrie-banner--success", "warning": "cherrie-banner--warning", "danger": "cherrie-banner--danger", "brand": "cherrie-banner--brand" } } }, "icon": { "class": "cherrie-icon cherrie-banner__icon" }, "text": { "class": "cherrie-banner__text" }, "title": { "class": "cherrie-banner__title" }, "link": { "class": "cherrie-banner__link" }, "actions": { "class": "cherrie-banner__actions" }, "closer": { "class": "cherrie-banner__close" } } } });
+  define("headless/core/dialog.js", dialog_exports, { "dialog": { "parts": { "root": { "class": "cherrie-overlay" }, "panel": { "class": "cherrie-dialog", "variants": { "size": { "lg": "cherrie-dialog--lg", "full": "cherrie-dialog--full" } } }, "head": { "class": "cherrie-dialog__head" }, "title": { "class": "cherrie-dialog__title" }, "tools": { "class": "cherrie-dialog__tools" }, "close": { "class": "cherrie-dialog__close" }, "body": { "class": "cherrie-dialog__body" }, "footer": { "class": "cherrie-dialog__foot" } } }, "drawer": { "parts": { "root": { "class": "cherrie-overlay cherrie-overlay--drawer" }, "panel": { "class": "cherrie-drawer", "variants": { "side": { "left": "cherrie-drawer--left", "bottom": "cherrie-drawer--bottom" } } }, "head": { "class": "cherrie-drawer__head" }, "title": { "class": "cherrie-drawer__title" }, "close": { "class": "cherrie-drawer__close" }, "body": { "class": "cherrie-drawer__body" }, "footer": { "class": "cherrie-drawer__foot" }, "back": { "class": "cherrie-drawer__back" } } } });
+  define("headless/core/bottom-sheet.js", bottom_sheet_exports, { "bottom-sheet": { "parts": { "root": { "class": "cherrie-bottom-sheet", "variants": { "variant": { "adaptive": "cherrie-bottom-sheet--adaptive" } } }, "panel": { "class": "cherrie-bottom-sheet__panel" }, "grabber": { "class": "cherrie-bottom-sheet__grabber" }, "head": { "class": "cherrie-bottom-sheet__head" }, "title": { "class": "cherrie-bottom-sheet__title" }, "close": { "class": "cherrie-bottom-sheet__close" }, "body": { "class": "cherrie-bottom-sheet__body" }, "footer": { "class": "cherrie-bottom-sheet__foot" } } } });
+  define("headless/core/date.js", date_exports);
+  define("headless/core/calendar.js", calendar_exports, { "calendar": { "parts": { "root": { "class": "cherrie-calendar" }, "head": { "class": "cherrie-calendar__head" }, "prev": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev" }, "title": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" }, "next": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next" }, "body": { "class": "cherrie-calendar__body" }, "panes": { "class": "cherrie-calendar__panes" }, "pane": { "class": "cherrie-calendar__pane" }, "grid": { "class": "cherrie-calendar__grid" }, "day": { "class": "cherrie-calendar__day" }, "picker": { "class": "cherrie-calendar__picker" }, "pick": { "class": "cherrie-calendar__pick" }, "ghost": { "class": "cherrie-calendar__ghost" } } } });
+  define("headless/core/channel.js", channel_exports);
+  define("headless/core/chart.js", chart_exports, { "chart": { "parts": { "root": { "class": "cherrie-chart", "variants": { "variant": { "spark": "cherrie-chart--spark" } } }, "head": { "class": "cherrie-chart__head" }, "titles": { "class": "cherrie-chart__titles" }, "title": { "class": "cherrie-chart__title" }, "subtitle": { "class": "cherrie-chart__subtitle" }, "legend": { "class": "cherrie-chart__legend" }, "legend-item": { "class": "cherrie-chart__legend-item" }, "key": { "class": "cherrie-chart__key", "variants": { "variant": { "line": "cherrie-chart__key--line", "rect": "cherrie-chart__key--rect" } } }, "legend-label": { "class": "cherrie-chart__legend-label" }, "plot": { "class": "cherrie-chart__plot" }, "tip": { "class": "cherrie-chart__tip" }, "table": { "class": "cherrie-chart__table" } } } });
+  define("headless/core/chat-panel.js", chat_panel_exports, { "chat-panel": { "parts": { "root": { "class": "cherrie-chat-panel" }, "launcher": { "class": "cherrie-chat-launcher" }, "head": { "class": "cherrie-chat-panel__head" }, "title": { "class": "cherrie-chat-panel__title" }, "sub": { "class": "cherrie-chat-panel__sub" }, "close": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "suggest": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "foot": { "class": "cherrie-chat-panel__foot" } } } });
+  define("headless/core/chat.js", chat_exports, { "chat": { "parts": { "root": { "class": "cherrie-chat" }, "day": { "class": "cherrie-chat__day" }, "note": { "class": "cherrie-chat__note" }, "intro": { "class": "cherrie-chat__intro" }, "suggestions": { "class": "cherrie-chat__suggest" }, "message": { "class": "cherrie-chat__msg", "variants": { "variant": { "mine": "cherrie-chat__msg--mine" } } }, "avatar": { "class": "cherrie-chat__avatar" }, "head": { "class": "cherrie-chat__head" }, "author": { "class": "cherrie-chat__author" }, "time": { "class": "cherrie-chat__time" }, "text": { "class": "cherrie-chat__text" }, "typing": { "class": "cherrie-chat__typing" }, "caret": { "class": "cherrie-chat__caret" }, "cites": { "class": "cherrie-chat__cites" }, "cite": { "class": "cherrie-chat__cite" }, "foot": { "class": "cherrie-chat__foot" }, "actions": { "class": "cherrie-chat__actions" }, "copy": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon" }, "status": { "class": "cherrie-chat__status", "variants": { "tone": { "failed": "cherrie-chat__status--failed" } } }, "retry": { "class": "cherrie-chat__retry" }, "live": { "class": "cherrie-sr-only" }, "jump": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-chat__jump" } } } });
+  define("headless/core/overflow.js", overflow_exports);
+  define("headless/core/code-block.js", code_block_exports, { "code-block": { "parts": { "root": { "class": "cherrie-code-block", "variants": { "numbered": { "true": "cherrie-code-block--numbered" }, "wrapLines": { "true": "cherrie-code-block--wrap" } } }, "head": { "class": "cherrie-code-block__head" }, "file": { "class": "cherrie-code-block__file" }, "lang": { "class": "cherrie-code-block__lang" }, "copy": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-code-block__copy" }, "copyIcon": { "class": "cherrie-code-block__copy-icon" }, "copy-label": { "class": "cherrie-code-block__copy-label" }, "body": { "class": "cherrie-code-block__body" }, "line": { "class": "cherrie-code-block__line" }, "sign": { "class": "cherrie-code-block__sign" }, "status": { "class": "cherrie-code-block__status" }, "more": { "class": "cherrie-code-block__more" }, "expand": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" } } } });
+  define("headless/core/float.js", float_exports);
+  define("headless/core/listbox.js", listbox_exports);
+  define("headless/core/combobox.js", combobox_exports, { "combobox": { "parts": { "root": { "class": "cherrie-combobox" }, "control": { "class": "cherrie-combobox__control" }, "input": { "class": "cherrie-combobox__input" }, "source": { "class": "cherrie-combobox__source" }, "clear": { "class": "cherrie-combobox__clear" }, "toggle": { "class": "cherrie-combobox__toggle" }, "listbox": { "class": "cherrie-listbox" }, "option": { "class": "cherrie-listbox__option" }, "create-option": { "class": "cherrie-listbox__option" }, "group": { "class": "cherrie-listbox__groupbox" }, "group-label": { "class": "cherrie-listbox__group" }, "separator": { "class": "cherrie-listbox__sep" }, "status": { "class": "cherrie-listbox__status" }, "spinner": { "class": "cherrie-spinner" }, "option-icon": { "class": "cherrie-listbox__icon" }, "create-icon": { "class": "cherrie-listbox__icon cherrie-listbox__icon--create" }, "option-label": { "class": "cherrie-listbox__label" }, "hit": { "class": "cherrie-listbox__hit" }, "option-meta": { "class": "cherrie-listbox__meta" }, "option-check": { "class": "cherrie-listbox__check" } } } });
+  define("headless/core/command-palette.js", command_palette_exports, { "command-palette": { "parts": { "root": { "class": "cherrie-command-palette" }, "panel": { "class": "cherrie-command-palette__panel" }, "search": { "class": "cherrie-command-palette__search" }, "crumb": { "class": "cherrie-command-palette__crumb" }, "input": { "class": "cherrie-command-palette__input" }, "list": { "class": "cherrie-command-palette__list" }, "group": { "class": "cherrie-command-palette__group" }, "group-label": { "class": "cherrie-command-palette__group-label" }, "item": { "class": "cherrie-command-palette__item" }, "item-icon": { "class": "cherrie-command-palette__icon" }, "item-text": { "class": "cherrie-command-palette__text" }, "item-name": { "class": "cherrie-command-palette__name" }, "hit": { "class": "cherrie-command-palette__mark" }, "item-hint": { "class": "cherrie-command-palette__hint" }, "item-keys": { "class": "cherrie-command-palette__keys" }, "kbd": { "class": "cherrie-kbd" }, "item-next": { "class": "cherrie-command-palette__next" }, "empty": { "class": "cherrie-command-palette__empty cherrie-empty" }, "emptyTitle": { "class": "cherrie-empty__title" }, "emptyText": { "class": "cherrie-empty__text" }, "emptyActions": { "class": "cherrie-empty__actions" }, "foot": { "class": "cherrie-command-palette__foot" }, "status": { "class": "cherrie-command-palette__status" } } } });
+  define("headless/core/composer.js", composer_exports, { "composer": { "parts": { "root": { "class": "cherrie-composer" }, "input": { "class": "cherrie-composer__input" }, "bar": { "class": "cherrie-composer__bar" }, "tools": { "class": "cherrie-composer__tools" }, "hint": { "class": "cherrie-composer__hint", "variants": { "variant": { "keys": "cherrie-composer__hint--keys" } } }, "send": { "class": "cherrie-btn cherrie-btn--primary cherrie-btn--sm cherrie-btn--icon cherrie-composer__send" }, "stop": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-composer__stop" } } } });
+  define("headless/core/menu.js", menu_exports, { "menu": { "parts": { "anchor": { "class": "cherrie-menu-anchor" }, "content": { "class": "cherrie-menu", "variants": { "align": { "end": "cherrie-menu--end" } } }, "label": { "class": "cherrie-menu__label" }, "item": { "class": "cherrie-menu__item", "variants": { "tone": { "danger": "cherrie-menu__item--danger" } } }, "check": { "class": "cherrie-menu__check" }, "text": { "class": "cherrie-menu__text" }, "sep": { "class": "cherrie-menu__sep" } } } });
+  define("headless/core/context-menu.js", context_menu_exports, { "context-menu": { "parts": { "content": { "class": "cherrie-menu cherrie-context-menu" }, "label": { "class": "cherrie-menu__label" }, "item": { "class": "cherrie-menu__item", "variants": { "tone": { "danger": "cherrie-menu__item--danger" } } }, "text": { "class": "cherrie-menu__text" }, "sub": { "class": "cherrie-context-menu__sub" }, "submenu": { "class": "cherrie-menu cherrie-context-menu__submenu" }, "sep": { "class": "cherrie-menu__sep" } } } });
+  define("headless/core/copy-button.js", copy_button_exports, { "copy": { "parts": { "text": { "class": "cherrie-copy-text" }, "root": { "class": "cherrie-copy" }, "icon": { "class": "cherrie-copy__icon" }, "bubble": { "class": "cherrie-copy__bubble" }, "live": { "class": "cherrie-sr-only" } } } });
+  define("headless/core/datatable.js", datatable_exports, { "datatable": { "parts": { "root": { "class": "cherrie-datatable", "variants": { "variant": { "scroll": "cherrie-datatable--scroll" } } }, "header": { "class": "cherrie-datatable__head" }, "toolbar": { "class": "cherrie-datatable__toolbar" }, "search-box": { "class": "cherrie-input-wrap cherrie-datatable__search" }, "search": { "class": "cherrie-input cherrie-input--sm" }, "filters": { "class": "cherrie-datatable__filters" }, "filter": { "class": "cherrie-tag cherrie-tag--filter" }, "tools": { "class": "cherrie-datatable__tools" }, "bulk": { "class": "cherrie-datatable__bulk" }, "count-box": { "class": "cherrie-datatable__count" }, "bulk-actions": { "class": "cherrie-datatable__bulk-actions" }, "action": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" }, "clear": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-datatable__bulk-end" }, "wrap": { "class": "cherrie-table-wrap", "variants": { "scroll": { "true": "cherrie-table-wrap--scroll" }, "stack": { "true": "cherrie-table-wrap--stack" } } }, "table": { "class": "cherrie-table" }, "sort": { "class": "cherrie-table__sort" }, "expand": { "class": "cherrie-table__expand" }, "clear-search": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "foot": { "class": "cherrie-datatable__foot" }, "range": { "class": "cherrie-datatable__range" }, "foot-end": { "class": "cherrie-datatable__foot-end" }, "size-label": { "class": "cherrie-datatable__size" }, "size": { "class": "cherrie-select cherrie-select--sm" }, "live": { "class": "cherrie-sr-only" } } } });
+  define("headless/core/field-error.js", field_error_exports);
+  define("headless/core/date-input.js", date_input_exports, { "date-input": { "parts": { "root": { "class": "cherrie-field cherrie-date-input" }, "label": { "class": "cherrie-field__label" }, "box": { "class": "cherrie-input-wrap cherrie-date-input__box" }, "input": { "class": "cherrie-input" }, "clear": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-input__clear" }, "toggle": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-input__open" }, "pop": { "class": "cherrie-popover cherrie-date-input__pop" }, "quick": { "class": "cherrie-date-input__quick" }, "quick-btn": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" }, "help": { "class": "cherrie-field__help" }, "error": { "class": "cherrie-field__error" }, "calendar": { "class": "cherrie-calendar" }, "head": { "class": "cherrie-calendar__head" }, "prev": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev" }, "title": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" }, "next": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next" }, "body": { "class": "cherrie-calendar__body" }, "panes": { "class": "cherrie-calendar__panes" }, "pane": { "class": "cherrie-calendar__pane" }, "grid": { "class": "cherrie-calendar__grid" }, "day": { "class": "cherrie-calendar__day" }, "picker": { "class": "cherrie-calendar__picker" }, "pick": { "class": "cherrie-calendar__pick" }, "ghost": { "class": "cherrie-calendar__ghost" } } } });
+  define("headless/core/date-range-input.js", date_range_input_exports, { "date-range-input": { "parts": { "root": { "class": "cherrie-field cherrie-date-range-input" }, "label": { "class": "cherrie-field__label" }, "help": { "class": "cherrie-field__help" }, "box": { "class": "cherrie-date-range-input__box" }, "start": { "class": "cherrie-date-range-input__field" }, "sep": { "class": "cherrie-date-range-input__sep" }, "end": { "class": "cherrie-date-range-input__field" }, "clear": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-range-input__clear" }, "toggle": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-date-range-input__open" }, "pop": { "class": "cherrie-popover cherrie-date-range-input__pop" }, "presets": { "class": "cherrie-date-range-input__presets" }, "preset": { "class": "cherrie-toggle-button cherrie-toggle-button--sm" }, "main": { "class": "cherrie-date-range-input__main" }, "status": { "class": "cherrie-date-range-input__status" }, "live": { "class": "cherrie-sr-only" }, "error": { "class": "cherrie-field__error" }, "calendar": { "class": "cherrie-calendar" }, "head": { "class": "cherrie-calendar__head" }, "prev": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--prev" }, "title": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm cherrie-calendar__title" }, "next": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-calendar__nav cherrie-calendar__nav--next" }, "body": { "class": "cherrie-calendar__body" }, "panes": { "class": "cherrie-calendar__panes" }, "pane": { "class": "cherrie-calendar__pane" }, "grid": { "class": "cherrie-calendar__grid" }, "day": { "class": "cherrie-calendar__day" }, "picker": { "class": "cherrie-calendar__picker" }, "pick": { "class": "cherrie-calendar__pick" }, "ghost": { "class": "cherrie-calendar__ghost" } } } });
+  define("headless/core/datetime-input.js", datetime_input_exports, { "datetime-input": { "parts": { "root": { "class": "cherrie-field cherrie-datetime-input" }, "label": { "class": "cherrie-field__label" }, "row": { "class": "cherrie-datetime-input__row" }, "dateHost": { "class": "cherrie-field cherrie-date-input" }, "dateField": { "class": "cherrie-input" }, "timeHost": { "class": "cherrie-field cherrie-time-input" }, "timeField": { "class": "cherrie-input" }, "timeClear": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-datetime-input__clear" }, "help": { "class": "cherrie-field__help" }, "tz": { "class": "cherrie-field__help cherrie-datetime-input__tz" }, "tz-icon": { "class": "cherrie-icon--sm" }, "error": { "class": "cherrie-field__error" } } } });
+  define("headless/core/field-validate.js", field_validate_exports, { "field-validate": { "parts": { "error": { "class": "cherrie-field__error" } } } });
+  define("headless/core/filter-bar.js", filter_bar_exports, { "filter-bar": { "parts": { "root": { "class": "cherrie-filter-bar" }, "search": { "class": "cherrie-input-wrap cherrie-filter-bar__search" }, "group": { "class": "cherrie-filter-bar__group" }, "label": { "class": "cherrie-filter-bar__label" }, "sep": { "class": "cherrie-filter-bar__sep" }, "actions": { "class": "cherrie-filter-bar__actions" }, "actionLabel": { "class": "cherrie-filter-bar__action-label" }, "toggle": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-filter-bar__sheet-toggle" }, "toggle-label": { "class": "cherrie-filter-bar__sheet-label" }, "sheet": { "class": "cherrie-bottom-sheet cherrie-bottom-sheet--adaptive cherrie-filter-bar__sheet" }, "panel": { "class": "cherrie-bottom-sheet__panel" }, "grabber": { "class": "cherrie-bottom-sheet__grabber" }, "head": { "class": "cherrie-bottom-sheet__head" }, "sheet-title": { "class": "cherrie-bottom-sheet__title" }, "close": { "class": "cherrie-bottom-sheet__close" }, "body": { "class": "cherrie-bottom-sheet__body" }, "sheet-foot": { "class": "cherrie-bottom-sheet__foot" }, "sheet-actions": { "class": "cherrie-filter-bar__sheet-actions" }, "sheet-reset": { "class": "cherrie-btn cherrie-btn--secondary" }, "sheet-done": { "class": "cherrie-btn cherrie-btn--primary" } } } });
+  define("headless/core/form-layout.js", form_layout_exports, { "form-layout": { "parts": { "root": { "class": "cherrie-form-layout", "variants": { "orientation": { "horizontal": "cherrie-form-layout--horizontal" } } }, "summary": { "class": "cherrie-alert cherrie-alert--danger cherrie-form-layout__summary" }, "body": { "class": "cherrie-alert__body" }, "title": { "class": "cherrie-alert__title" }, "list": { "class": "cherrie-form-layout__errors" }, "group": { "class": "cherrie-form-layout__group" }, "legend": { "class": "cherrie-form-layout__legend" }, "desc": { "class": "cherrie-form-layout__desc" }, "row": { "class": "cherrie-form-layout__row" }, "actions": { "class": "cherrie-form-layout__actions" } } } });
+  define("headless/core/frame.js", frame_exports);
+  define("headless/core/hover-card.js", hover_card_exports, { "hover-card": { "parts": { "root": { "class": "cherrie-hover-card-anchor" }, "card": { "class": "cherrie-hover-card" }, "head": { "class": "cherrie-hover-card__head" }, "who": { "class": "cherrie-hover-card__who" }, "name": { "class": "cherrie-hover-card__name" }, "meta": { "class": "cherrie-hover-card__meta" }, "body": { "class": "cherrie-hover-card__body" }, "footer": { "class": "cherrie-hover-card__foot" } } } });
+  define("headless/core/inline-confirm.js", inline_confirm_exports, { "inline-confirm": { "parts": { "root": { "class": "cherrie-inline-confirm" }, "box": { "class": "cherrie-inline-confirm__box" }, "text": { "class": "cherrie-inline-confirm__text" }, "actions": { "class": "cherrie-inline-confirm__actions" }, "error": { "class": "cherrie-inline-confirm__error" } } } });
+  define("headless/core/list.js", list_exports, { "list": { "parts": { "root": { "class": "cherrie-list", "variants": { "variant": { "card": "cherrie-list--card", "plain": null }, "divided": { "true": "cherrie-list--divided" } } }, "option": { "class": "cherrie-list__row" }, "leading": { "class": "cherrie-list__leading" }, "body": { "class": "cherrie-list__body" }, "title": { "class": "cherrie-list__title" }, "description": { "class": "cherrie-list__description" }, "meta": { "class": "cherrie-list__meta" } } } });
+  define("headless/core/mermaid.js", mermaid_exports, { "mermaid": { "parts": { "root": { "class": "cherrie-mermaid" }, "head": { "class": "cherrie-mermaid__head" }, "title": { "class": "cherrie-mermaid__title" }, "tablist": { "class": "cherrie-tabs__list" }, "tab": { "class": "cherrie-tabs__tab" }, "tools": { "class": "cherrie-mermaid__tools" }, "zoom-out": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "zoom-label": { "class": "cherrie-mermaid__zoom" }, "zoom-in": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "fit": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "copy": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "body": { "class": "cherrie-mermaid__body" }, "viewport": { "class": "cherrie-mermaid__viewport" }, "stage": { "class": "cherrie-mermaid__stage" }, "source": { "class": "cherrie-mermaid__source" }, "caption": { "class": "cherrie-mermaid__caption" }, "status": { "class": "cherrie-mermaid__status" } } } });
+  define("headless/core/metadata-list.js", metadata_list_exports, { "metadata-list": { "parts": { "root": { "class": "cherrie-metadata", "variants": { "orientation": { "horizontal": "cherrie-metadata--horizontal" }, "columns": { "2": "cherrie-metadata--columns" } } }, "item": { "class": "cherrie-metadata__item" }, "value": { "class": "cherrie-metadata__value" }, "empty": { "class": "cherrie-metadata__empty" }, "copy": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-metadata__copy" }, "live": { "class": "cherrie-sr-only" } } } });
+  define("headless/core/mobile-nav.js", mobile_nav_exports, { "mobile-menu": { "parts": { "root": { "class": "cherrie-mobile-menu" }, "panel": { "class": "cherrie-mobile-menu__panel" }, "head": { "class": "cherrie-mobile-menu__head" }, "title": { "class": "cherrie-mobile-menu__title" }, "close": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon" }, "body": { "class": "cherrie-mobile-menu__body" }, "groupTitle": { "class": "cherrie-mobile-menu__group-title" }, "list": { "class": "cherrie-mobile-menu__list" }, "link": { "class": "cherrie-mobile-menu__link" }, "footer": { "class": "cherrie-mobile-menu__foot" } } } });
+  define("headless/core/multi-select.js", multi_select_exports, { "multi-select": { "parts": { "root": { "class": "cherrie-multi-select" }, "control": { "class": "cherrie-multi-select__control" }, "tags": { "class": "cherrie-multi-select__tags" }, "input": { "class": "cherrie-multi-select__input" }, "source": { "class": "cherrie-multi-select__source" }, "tag": { "class": "cherrie-tag cherrie-multi-select__tag" }, "tag-text": { "class": "cherrie-tag__text" }, "tag-remove": { "class": "cherrie-tag__remove" }, "more": { "class": "cherrie-tag cherrie-multi-select__more" }, "clear": { "class": "cherrie-multi-select__clear" }, "toggle": { "class": "cherrie-multi-select__toggle" }, "listbox": { "class": "cherrie-listbox" }, "option": { "class": "cherrie-listbox__option" }, "group": { "class": "cherrie-listbox__groupbox" }, "group-label": { "class": "cherrie-listbox__group" }, "status": { "class": "cherrie-listbox__status" }, "option-icon": { "class": "cherrie-listbox__icon" }, "option-label": { "class": "cherrie-listbox__label" }, "hit": { "class": "cherrie-listbox__hit" }, "option-meta": { "class": "cherrie-listbox__meta" }, "option-check": { "class": "cherrie-listbox__check" } } } });
+  define("headless/core/number-input.js", number_input_exports, { "number-input": { "parts": { "field": { "class": "cherrie-field" }, "root": { "class": "cherrie-number-input", "variants": { "size": { "sm": "cherrie-number-input--sm", "lg": "cherrie-number-input--lg" }, "block": { "true": "cherrie-number-input--block" } } }, "minus": { "class": "cherrie-number-input__btn cherrie-number-input__minus" }, "input": { "class": "cherrie-number-input__input" }, "unit": { "class": "cherrie-number-input__unit" }, "plus": { "class": "cherrie-number-input__btn cherrie-number-input__plus" }, "error": { "class": "cherrie-field__error" } } } });
+  define("headless/core/otp-input.js", otp_input_exports, { "otp-input": { "parts": { "field": { "class": "cherrie-field" }, "root": { "class": "cherrie-otp-input" }, "cells": { "class": "cherrie-otp-input__cells" }, "cell": { "class": "cherrie-otp-input__cell" }, "error": { "class": "cherrie-field__error" }, "resendRow": { "class": "cherrie-otp-input__resend" }, "timer": { "class": "cherrie-type-numeric" }, "resend": { "class": "cherrie-btn cherrie-btn--text cherrie-btn--sm" } } } });
+  define("headless/core/overflow-list.js", overflow_list_exports, { "overflow-list": { "parts": { "root": { "class": "cherrie-overflow" }, "track": { "class": "cherrie-overflow__track" }, "item": { "class": "cherrie-overflow__item" }, "more": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" }, "panel": { "class": "cherrie-popover cherrie-overflow__panel" }, "list": { "class": "cherrie-overflow__panel-list" }, "measure": { "class": "cherrie-overflow__measure" }, "gauge": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm cherrie-overflow__more" } } } });
+  define("headless/core/pagination.js", pagination_exports, { "pagination": { "parts": { "root": { "class": "cherrie-pagination" }, "prev": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "next": { "class": "cherrie-btn cherrie-btn--secondary cherrie-btn--sm" }, "list": { "class": "cherrie-pagination__list" }, "page": { "class": "cherrie-pagination__page" }, "gap": { "class": "cherrie-pagination__gap" }, "position": { "class": "cherrie-pagination__summary cherrie-pagination__position" }, "range": { "class": "cherrie-pagination__summary cherrie-pagination__range" }, "nav": { "class": "cherrie-pagination__nav" }, "sr-only": { "class": "cherrie-sr-only" } } } });
+  define("headless/core/popover.js", popover_exports, { "popover": { "parts": { "anchor": { "class": "cherrie-popover-anchor" }, "content": { "class": "cherrie-popover", "variants": { "side": { "top": "cherrie-popover--top" }, "align": { "end": "cherrie-popover--end" } } }, "title": { "class": "cherrie-popover__title" }, "body": { "class": "cherrie-popover__body" }, "footer": { "class": "cherrie-popover__foot" } } } });
+  define("headless/core/row-list.js", row_list_exports, { "row-list": { "parts": { "root": { "class": "cherrie-row-list" }, "head": { "class": "cherrie-row-list__head" }, "rows": { "class": "cherrie-row-list__rows" }, "row": { "class": "cherrie-row-list__row" }, "mark": { "class": "cherrie-row-list__mark" }, "title": { "class": "cherrie-row-list__title" }, "cell": { "class": "cherrie-row-list__cell", "variants": { "align": { "end": "cherrie-row-list__cell--end" } } } } } });
+  define("headless/core/scroll-area.js", scroll_area_exports, { "scroll-area": { "parts": { "root": { "class": "cherrie-scroll-area", "variants": { "orientation": { "horizontal": "cherrie-scroll-area--horizontal" } } } } } });
+  define("headless/core/segmented.js", segmented_exports, { "segmented": { "parts": { "root": { "class": "cherrie-segmented", "variants": { "size": { "sm": "cherrie-segmented--sm" }, "block": { "true": "cherrie-segmented--block" }, "onSunken": { "true": "cherrie-segmented--on-sunken" } } }, "thumb": { "class": "cherrie-segmented__thumb" }, "item": { "class": "cherrie-segmented__item", "variants": { "iconOnly": { "true": "cherrie-segmented__item--icon" } } }, "input": { "class": "cherrie-segmented__input" } } } });
+  define("headless/core/select.js", select_exports, { "select": { "parts": { "root": { "class": "cherrie-select-wrap" }, "source": { "class": "cherrie-select", "variants": { "size": { "sm": "cherrie-select--sm", "lg": "cherrie-select--lg" } } }, "trigger": { "class": "cherrie-select cherrie-select__trigger" }, "value": { "class": "cherrie-select__value" }, "listbox": { "class": "cherrie-menu cherrie-select__list" }, "option": { "class": "cherrie-menu__item cherrie-select__option" }, "option-check": { "class": "cherrie-menu__check" }, "option-label": { "class": "cherrie-menu__text" }, "group": { "class": "cherrie-select__group" }, "group-label": { "class": "cherrie-menu__label" }, "sheet": { "class": "cherrie-bottom-sheet cherrie-select__sheet" }, "panel": { "class": "cherrie-bottom-sheet__panel" }, "grabber": { "class": "cherrie-bottom-sheet__grabber" }, "head": { "class": "cherrie-bottom-sheet__head" }, "sheet-title": { "class": "cherrie-bottom-sheet__title" }, "close": { "class": "cherrie-bottom-sheet__close" }, "body": { "class": "cherrie-bottom-sheet__body" }, "sheet-list": { "class": "cherrie-select__sheet-list" } } } });
+  define("headless/core/sidebar.js", sidebar_exports, { "mobile-nav": { "parts": { "root": { "class": "cherrie-mobile-nav" }, "item": { "class": "cherrie-mobile-nav__item" }, "icon": { "class": "cherrie-mobile-nav__icon" }, "label": { "class": "cherrie-mobile-nav__label" } } }, "sidebar": { "parts": { "root": { "class": "cherrie-sidebar" }, "brand": { "class": "cherrie-sidebar__brand" }, "group": { "class": "cherrie-sidebar__group" }, "groupTitle": { "class": "cherrie-sidebar__group-title" }, "list": { "class": "cherrie-sidebar__list" }, "item": { "class": "cherrie-sidebar__item" }, "toggle": { "class": "cherrie-sidebar__item" }, "sub": { "class": "cherrie-sidebar__sub" }, "sublink": { "class": "cherrie-sidebar__sublink" }, "label": { "class": "cherrie-sidebar__label" }, "count": { "class": "cherrie-sidebar__count" }, "chevron": { "class": "cherrie-sidebar__chevron" } } } });
+  define("headless/core/slider.js", slider_exports, { "slider": { "parts": { "root": { "class": "cherrie-slider" }, "head": { "class": "cherrie-slider__head" }, "label": { "class": "cherrie-slider__label" }, "output": { "class": "cherrie-slider__value" }, "input": { "class": "cherrie-slider__input" }, "scale": { "class": "cherrie-slider__scale" } } } });
+  define("headless/core/stat.js", stat_exports, { "stat": { "parts": { "group": { "class": "cherrie-stat-group", "variants": { "variant": { "joined": "cherrie-stat-group--joined" } } }, "item": { "class": "cherrie-stat", "variants": { "interactive": { "true": "cherrie-stat--interactive" } } }, "label": { "class": "cherrie-stat__label" }, "value": { "class": "cherrie-stat__value" }, "root": { "class": "cherrie-stat__number" }, "unit": { "class": "cherrie-stat__unit" }, "delta": { "class": "cherrie-stat__delta", "variants": { "tone": { "success": "cherrie-stat__delta--success", "danger": "cherrie-stat__delta--danger" } } }, "vs": { "class": "cherrie-stat__vs" }, "spark": { "class": "cherrie-stat__spark" }, "sr": { "class": "cherrie-sr-only" }, "digit": { "class": "cherrie-stat__digit" } } } });
+  define("headless/core/stepper.js", stepper_exports, { "stepper": { "parts": { "root": { "class": "cherrie-stepper", "variants": { "orientation": { "vertical": "cherrie-stepper--vertical" } } }, "step": { "class": "cherrie-stepper__step" }, "marker": { "class": "cherrie-stepper__marker" }, "num": { "class": "cherrie-stepper__num" }, "body": { "class": "cherrie-stepper__body" }, "title": { "class": "cherrie-stepper__title" }, "status": { "class": "cherrie-sr-only cherrie-stepper__status" }, "desc": { "class": "cherrie-stepper__desc" } } } });
+  define("headless/core/table-of-contents.js", table_of_contents_exports, { "toc": { "parts": { "root": { "class": "cherrie-toc", "variants": { "variant": { "sticky": "cherrie-toc--sticky", "fold": "cherrie-toc--fold" } } }, "title": { "class": "cherrie-toc__title" }, "toggle": { "class": "cherrie-toc__toggle" }, "toggleLabel": { "class": "cherrie-toc__toggle-label" }, "toggleCurrent": { "class": "cherrie-toc__toggle-current" }, "list": { "class": "cherrie-toc__list" }, "link": { "class": "cherrie-toc__link" }, "sublist": { "class": "cherrie-toc__list" } } } });
+  define("headless/core/tabs.js", tabs_exports, { "tabs": { "parts": { "root": { "variants": { "variant": { "segmented": "cherrie-tabs--segmented" } } }, "list": { "class": "cherrie-tabs__list" }, "tab": { "class": "cherrie-tabs__tab" }, "panel": { "class": "cherrie-tabs__panel" }, "indicator": { "class": "cherrie-tabs__indicator" } } } });
+  define("headless/core/tag-input.js", tag_input_exports, { "tag-input": { "parts": { "field": { "class": "cherrie-field" }, "root": { "class": "cherrie-tag-input" }, "control": { "class": "cherrie-tag-input__control" }, "tag": { "class": "cherrie-tag" }, "tag-text": { "class": "cherrie-tag__text" }, "tag-remove": { "class": "cherrie-tag__remove" }, "input": { "class": "cherrie-tag-input__input" }, "source": { "class": "cherrie-tag-input__source" }, "error": { "class": "cherrie-field__error" }, "listbox": { "class": "cherrie-listbox" }, "option": { "class": "cherrie-listbox__option" }, "group": { "class": "cherrie-listbox__groupbox" }, "group-label": { "class": "cherrie-listbox__group" }, "status": { "class": "cherrie-listbox__status" }, "option-icon": { "class": "cherrie-listbox__icon" }, "option-label": { "class": "cherrie-listbox__label" }, "hit": { "class": "cherrie-listbox__hit" }, "option-meta": { "class": "cherrie-listbox__meta" }, "option-check": { "class": "cherrie-listbox__check" } } } });
+  define("headless/core/time-input.js", time_input_exports, { "time-input": { "parts": { "root": { "class": "cherrie-field cherrie-time-input" }, "label": { "class": "cherrie-field__label" }, "box": { "class": "cherrie-input-wrap cherrie-time-input__box" }, "input": { "class": "cherrie-input" }, "toggle": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm cherrie-time-input__open" }, "pop": { "class": "cherrie-popover cherrie-time-input__pop" }, "list": { "class": "cherrie-time-input__list" }, "option": { "class": "cherrie-time-input__option" }, "error": { "class": "cherrie-field__error" } } } });
+  define("headless/core/timer.js", timer_exports, { "timer": { "parts": { "root": { "class": "cherrie-timer", "variants": { "size": { "sm": "cherrie-timer--sm" }, "variant": { "resend": "cherrie-timer-resend" } } }, "display": { "class": "cherrie-timer__display" }, "actions": { "class": "cherrie-timer__actions" }, "when": { "variants": { "variant": { "count": "cherrie-timer-resend__count" } } }, "live": { "class": "cherrie-sr-only" } } } });
+  define("headless/core/timestamp.js", timestamp_exports, { "timestamp": { "parts": { "root": { "class": "cherrie-timestamp", "variants": { "size": { "body": "cherrie-timestamp--body" } } } } } });
+  define("headless/core/toast.js", toast_exports, { "toast": { "parts": { "root": { "class": "cherrie-toast-region" }, "status": { "class": "cherrie-toast-region__list" }, "alert": { "class": "cherrie-toast-region__list" }, "toast": { "class": "cherrie-toast", "variants": { "tone": { "success": "cherrie-toast--success", "danger": "cherrie-toast--danger", "warning": "cherrie-toast--warning", "info": "cherrie-toast--info" } } }, "body": { "class": "cherrie-toast__body" }, "title": { "class": "cherrie-toast__title" }, "text": { "class": "cherrie-toast__text" }, "action": { "class": "cherrie-toast__action" }, "close": { "class": "cherrie-toast__close" } } } });
+  define("headless/core/toggle-button.js", toggle_button_exports, { "toggle-button": { "parts": { "root": { "class": "cherrie-toggle-button", "variants": { "variant": { "outline": "cherrie-toggle-button--outline" }, "size": { "sm": "cherrie-toggle-button--sm" }, "iconOnly": { "true": "cherrie-toggle-button--icon" } } } } } });
+  define("headless/core/toggle-group.js", toggle_group_exports, { "toggle-group": { "parts": { "root": { "class": "cherrie-toggle-group", "variants": { "variant": { "outline": "cherrie-toggle-group--outline" } } }, "item": { "class": "cherrie-toggle-button", "variants": { "variant": { "outline": "cherrie-toggle-button--outline" }, "size": { "sm": "cherrie-toggle-button--sm" }, "iconOnly": { "true": "cherrie-toggle-button--icon" } } } } } });
+  define("headless/core/toolbar.js", toolbar_exports, { "toolbar": { "parts": { "root": { "class": "cherrie-toolbar" }, "strip": { "class": "cherrie-toolbar__items" }, "group": { "class": "cherrie-toolbar__group" }, "sep": { "class": "cherrie-toolbar__sep" }, "more": { "class": "cherrie-menu-anchor cherrie-toolbar__more" }, "more-trigger": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--icon cherrie-btn--sm" }, "more-menu": { "class": "cherrie-menu cherrie-menu--end" }, "more-item": { "class": "cherrie-menu__item" }, "more-text": { "class": "cherrie-menu__text" }, "more-check": { "class": "cherrie-menu__check" }, "more-sep": { "class": "cherrie-menu__sep" } } } });
+  define("headless/core/tooltip.js", tooltip_exports, { "tooltip": { "parts": { "root": { "class": "cherrie-tooltip-anchor" }, "tip": { "class": "cherrie-tooltip" } } } });
+  define("headless/core/top-nav.js", top_nav_exports, { "top-nav": { "parts": { "root": { "class": "cherrie-top-nav" }, "inner": { "class": "cherrie-top-nav__inner" }, "brand": { "class": "cherrie-top-nav__brand" }, "links": { "class": "cherrie-top-nav__links" }, "link": { "class": "cherrie-top-nav__link" }, "actions": { "class": "cherrie-top-nav__actions" } } } });
+  define("headless/core/tree-list.js", tree_list_exports, { "tree-list": { "parts": { "root": { "class": "cherrie-tree", "variants": { "wrap": { "true": "cherrie-tree--wrap" } } }, "row": { "class": "cherrie-tree__row" }, "caret": { "class": "cherrie-tree__caret" }, "label": { "class": "cherrie-tree__label" } } } });
+  define("headless/core/upload.js", upload_exports, { "upload": { "parts": { "root": { "class": "cherrie-upload" }, "drop": { "class": "cherrie-upload__drop" }, "input": { "class": "cherrie-upload__input" }, "icon": { "class": "cherrie-upload__icon" }, "title": { "class": "cherrie-upload__title" }, "hint": { "class": "cherrie-upload__hint" }, "list": { "class": "cherrie-upload__list" }, "row": { "class": "cherrie-upload__item" }, "item": { "class": "cherrie-upload__item" }, "info": { "class": "cherrie-upload__info" }, "name": { "class": "cherrie-upload__name" }, "size": { "class": "cherrie-upload__size" }, "remove": { "class": "cherrie-btn cherrie-btn--ghost cherrie-btn--sm cherrie-btn--icon" }, "progress": { "class": "cherrie-progress cherrie-progress--sm" }, "progress-bar": { "class": "cherrie-progress__bar" }, "item-error": { "class": "cherrie-upload__error" } } } });
+  begin();
 })();
-
-/* ── h-start.js ── */
-Cherrie.__begin();

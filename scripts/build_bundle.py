@@ -1,5 +1,5 @@
-"""src/css/*.css → components/bundle.css, src/js/*.js 와 헤드리스 조각 → components/bundle.js.
-CSS 와 src/js 는 파일 이름 순서로 잇는다. 00- 은 맨 앞, zz- 는 맨 뒤다. 헤드리스 조각(js_sources.py)은 그 뒤에 의존 차례로 잇는다."""
+"""src/css/*.css → components/bundle.css, src/js/*.js 와 헤드리스 통째 조각 → components/bundle.js.
+CSS 와 src/js 는 파일 이름 순서로 잇는다. 00- 은 맨 앞, zz- 는 맨 뒤다. 헤드리스 코어는 그 뒤에 통째 조각 하나(h-headless.js, js_sources.py)로 싣는다."""
 import json
 import re
 import sys
@@ -8,7 +8,7 @@ from build_catalog import build as build_catalog, ordered_names
 from build_icons import generate as build_icons
 from build_type_specimen import build as build_type_specimen
 from check_vars import check as check_vars
-from js_sources import js_names, js_text
+from js_sources import bundle_names, js_text
 from tokens_lib import ROOT
 
 SRC = ROOT / "src"
@@ -44,7 +44,7 @@ def build_js():
     comps = ordered_names()  # 목록 카드 → 묶음 순 → 이름 순(페이지 표시 순서)
     header = {"format": 4, "namespace": NAMESPACE, "components": [{"name": c} for c in comps]}
     parts = []
-    for name in js_names():  # src/js 다음에 헤드리스 조각(js_sources.py)
+    for name in bundle_names():  # src/js 다음에 헤드리스 통째 조각(js_sources.py)
         parts.append(f"/* ── {name} ── */\n" + js_text(name).strip())
     text = "/* @ds-bundle: " + json.dumps(header, ensure_ascii=False) + " */\n" \
         "/* Cherrie — 컴포넌트 행동. src/js 와 헤드리스 코어(src/headless·src/design·src/classic)에서 만든다 — 이 파일을 고치지 않는다. */\n" \
