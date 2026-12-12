@@ -100,6 +100,7 @@ export const combobox = {
       tag: "option",
       within: "source",
       many: true,
+      ahead: true,
       read: {
         value: { prop: "value" },
         label: { text: true },

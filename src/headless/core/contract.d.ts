@@ -655,6 +655,11 @@ export interface PartSpec {
   /** many 부위의 항목마다 읽을 필드 */
   read?: Record<string, ReadSpec>;
   /**
+   * many 부위의 항목이 값만 싣는 자료(원본 select 의 option)라, 연결 층이 붙기 전에 공급자의 자식에서 미리 훑어 읽어도 된다.
+   * 서버 그리기는 앞에서부터 한 번만 그리므로, 항목보다 먼저 그려지는 부위(Combobox 의 입력 칸)가 고른 값의 글자를 알려면 이것이 필요하다
+   */
+  ahead?: boolean;
+  /**
    * many 부위를 이벤트 처리 직전에 다시 읽어 EventInfo.items 로 넘긴다(폼 검사가 제출 순간의 validity 를 볼 때).
    * 브라우저 상태(validity)는 속성 변화로 알 수 없어 지켜볼 수 없다. 계약 변경(0.2 7단계 input)
    * true 면 모든 사건에서 항목 전부를 읽는다. 객체면 full 에 든 사건만 전부 읽고, 그 밖의 사건은 대상이 든 항목과

@@ -11,7 +11,7 @@ const controlledValue = (s) => askedOr(valuesOf(s.picked), s.asked || null, (ask
   return asked.filter((v) => !seen.has(v) && !!seen.add(v) && s.options.some((o) => String(o.value) === v));
 });
 const CONTROLS = { value: { type: "string[]", get: controlledValue, set: (v) => ({ type: "set-value", value: v, quiet: true, asked: true }), normalize: normalizeList, keep: (next, prev, fx) => [{ ...next, picked: prev.picked }, fx.filter((f) => !(f.type === "emit" && /:change$/.test(f.name)))] } };
-export const multiSelect = { name: "multi-select", parts: { root: { find: [{ self: true }], tag: "div" }, input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" }, source: { find: [{ native: "select" }], tag: "select" }, sourceOption: { find: [{ native: "option" }], tag: "option", within: "source", many: true, read: { value: { prop: "value" }, label: { text: true }, icon: { attr: "data-icon" }, meta: { attr: "data-meta" }, group: { ancestor: "optgroup", attr: "label" }, disabled: { prop: "disabled" }, selected: { attr: "selected", present: true } } }, tagList: { generate: { tag: "span", near: "input", where: "before" } }, clear: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } }, toggle: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } }, values: { generate: { tag: "span", near: "root", where: "append" } }, listbox: { generate: { tag: "div", near: "root", where: "append" } }, live: { generate: { tag: "div", near: "root", where: "append" } } }, options: { disabled: { part: "input", prop: "disabled" }, readOnly: { part: "input", prop: "readOnly" }, invalid: { part: "input", attr: "aria-invalid", equals: "true" }, name: { any: [{ attr: "data-name" }, { part: "input", attr: "name" }] }, placeholder: { part: "input", attr: "placeholder" }, maxVisible: { attr: "data-max-visible", number: true, default: 3 }, max: { attr: "data-max", number: true, default: 0 }, emptyText: { attr: "data-empty", default: "결과가 없습니다" } }, controls: CONTROLS, requests: ["clear"], create: (init) => createMultiSelect(init) };
+export const multiSelect = { name: "multi-select", parts: { root: { find: [{ self: true }], tag: "div" }, input: { find: [{ role: ["combobox"] }, { native: "input:not([type=hidden])" }], tag: "input" }, source: { find: [{ native: "select" }], tag: "select" }, sourceOption: { find: [{ native: "option" }], tag: "option", within: "source", many: true, ahead: true, read: { value: { prop: "value" }, label: { text: true }, icon: { attr: "data-icon" }, meta: { attr: "data-meta" }, group: { ancestor: "optgroup", attr: "label" }, disabled: { prop: "disabled" }, selected: { attr: "selected", present: true } } }, tagList: { generate: { tag: "span", near: "input", where: "before" } }, clear: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } }, toggle: { generate: { tag: "button", near: "input", up: 2, where: "append", fallback: INPUT_SIDE } }, values: { generate: { tag: "span", near: "root", where: "append" } }, listbox: { generate: { tag: "div", near: "root", where: "append" } }, live: { generate: { tag: "div", near: "root", where: "append" } } }, options: { disabled: { part: "input", prop: "disabled" }, readOnly: { part: "input", prop: "readOnly" }, invalid: { part: "input", attr: "aria-invalid", equals: "true" }, name: { any: [{ attr: "data-name" }, { part: "input", attr: "name" }] }, placeholder: { part: "input", attr: "placeholder" }, maxVisible: { attr: "data-max-visible", number: true, default: 3 }, max: { attr: "data-max", number: true, default: 0 }, emptyText: { attr: "data-empty", default: "결과가 없습니다" } }, controls: CONTROLS, requests: ["clear"], create: (init) => createMultiSelect(init) };
 const markOf = (list) => list.filter((o) => o.selected).map((o) => o.value).join("\0");
 export function createMultiSelect(init) {
   const o = init.options;
@@ -176,7 +176,8 @@ export function createMultiSelect(init) {
       case "set-value": {
         const next = setValue(s, e.value, fx, !!e.quiet);
         const asked = e.asked ? normalizeList(e.value) : null;
-        return sameValue(next.asked || null, asked) ? next : { ...next, asked };
+        const early = asked && asked.length && !s.options.length ? asked : null;
+        return sameValue(next.asked || null, asked) && sameValue(next.early || null, early) ? next : { ...next, asked, early };
       }
       case "set-options": {
         const next = { ...s, options: (e.list || []).map(toOption) };
@@ -188,6 +189,10 @@ export function createMultiSelect(init) {
         const mark = markOf(list);
         let next = { ...s, options: list, marked: mark };
         if (mark !== s.marked) next = { ...next, picked: list.filter((x) => x.selected) };
+        if (s.early && list.length) {
+          const first = s.early.map((v) => list.find((x) => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
+          next = { ...next, early: null, picked: next.picked.length ? next.picked : first };
+        }
         return next.open ? rerender(next, fx) : next;
       }
       case "$options": {

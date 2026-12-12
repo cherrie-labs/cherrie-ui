@@ -11102,6 +11102,7 @@ window.Cherrie = Cherrie;
         tag: "option",
         within: "source",
         many: true,
+        ahead: true,
         read: {
           value: { prop: "value" },
           label: { text: true },
@@ -16786,6 +16787,7 @@ window.Cherrie = Cherrie;
         tag: "option",
         within: "source",
         many: true,
+        ahead: true,
         read: {
           value: { prop: "value" },
           label: { text: true },
@@ -17041,7 +17043,8 @@ window.Cherrie = Cherrie;
         case "set-value": {
           const next = setValue(s, e.value, fx, !!e.quiet);
           const asked = e.asked ? normalizeList(e.value) : null;
-          return sameValue(next.asked || null, asked) ? next : { ...next, asked };
+          const early = asked && asked.length && !s.options.length ? asked : null;
+          return sameValue(next.asked || null, asked) && sameValue(next.early || null, early) ? next : { ...next, asked, early };
         }
         case "set-options": {
           const next = { ...s, options: (
@@ -17059,6 +17062,13 @@ window.Cherrie = Cherrie;
           const mark = markOf(list2);
           let next = { ...s, options: list2, marked: mark };
           if (mark !== s.marked) next = { ...next, picked: list2.filter((x) => x.selected) };
+          if (s.early && list2.length) {
+            const first = s.early.map((v) => list2.find((x) => String(x.value) === v)).filter((x, i, a) => !!x && a.indexOf(x) === i);
+            next = { ...next, early: null, picked: next.picked.length ? next.picked : (
+              /** @type {Option[]} */
+              first
+            ) };
+          }
           return next.open ? rerender(next, fx) : next;
         }
         case "$options": {

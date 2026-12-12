@@ -215,9 +215,22 @@ try {
           const status = [...html.matchAll(/cherrie-stepper__status">([^<]*)</g)].map(m => m[1]);
           assert.deepEqual(status.slice(0, 4), [' (완료)', ' (진행 중)', ' (예정)', ' (예정)'], '화면 낭독기 상태 글자');
         }
+        if (name === 'MultiSelect') {
+          // 서버가 그린 칸에 고른 항목의 태그가 있고 자리 글자는 비었다(수화 전에 빈 칸으로 보이지 않는다)
+          const fieldOf = id => html.slice(html.indexOf(`id="${id}-root"`), html.indexOf('<select', html.indexOf(`id="${id}-root"`)));
+          const tagsOf = id => [...fieldOf(id).matchAll(/class="cherrie-tag__text">([^<]*)</g)].map(m => m[1]);
+          assert.deepEqual(tagsOf('ms-skill'), ['TypeScript', 'Python', 'Go', 'SQL', 'Docker'], 'defaultValue 다섯 개의 태그(고른 차례)');
+          assert.match(tagOf(new RegExp('<input[^>]*id="ms-skill"[^>]*>')), / placeholder=""/, '고른 것이 있으면 자리 글자를 비운다');
+          assert.deepEqual(tagsOf('ms-ro'), ['프론트엔드', '데이터', '운영', '보안']);
+          assert.deepEqual(tagsOf('ms-team'), [], '값이 없으면 태그도 없다');
+          assert.match(tagOf(new RegExp('<input[^>]*id="ms-team"[^>]*>')), / placeholder="팀을 고릅니다"/);
+        }
         if (name === 'Combobox') {
-          // 반대 검토 10: 값만 알고 옵션 이름표를 아직 모르면 입력 칸에 코드값(kr)을 보이지 않는다
-          assert.match(tagOf(/<input[^>]*id="cb-sel"[^>]*>/), /value=""/, `defaultValue="kr" 입력 칸: ${tagOf(/<input[^>]*id="cb-sel"[^>]*>/)}`);
+          // 서버가 그린 입력 칸에 고른 값의 이름표가 있다. 입력 칸이 옵션 원천보다 먼저 그려지므로 공급자가 자식에서 옵션을 미리 훑는다(명세의 ahead).
+          // 반대 검토 10: 코드값(kr)을 그대로 보이지 않는다
+          assert.match(tagOf(/<input[^>]*id="cb-sel"[^>]*>/), / value="대한민국"/, `defaultValue="kr" 입력 칸: ${tagOf(/<input[^>]*id="cb-sel"[^>]*>/)}`);
+          assert.match(tagOf(/<input[^>]*id="cb-ro"[^>]*>/), / value="일본"/, '읽기 전용 칸의 defaultValue');
+          assert.match(tagOf(/<input[^>]*id="cb-country"[^>]*>/), / value=""/, '값이 없으면 빈 칸');
           assert.match(html, /role="combobox"/);
           assert.match(html, /class="cherrie-listbox"[^>]*role="listbox"|role="listbox"[^>]*class="cherrie-listbox"/);
           assert.match(html, /aria-label="목록 열기"/);
