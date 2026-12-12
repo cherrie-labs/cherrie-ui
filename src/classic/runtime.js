@@ -1,7 +1,9 @@
 /* 스크립트 태그 묶음의 헤드리스 실행부 — 코어 명세·바닐라 연결 층·디자인 꾸미기를 전역 Cherrie 하나로 잇는다.
    묶음은 조각으로 나뉜다(scripts/build_classic.mjs). 이 파일과 이 파일이 가져오는 모듈이 실행 조각(h-runtime)이고,
    나머지 코어 모듈은 파일마다 조각 하나다. 조각은 define 으로 자기 모듈과 부위 대응표 몫을 등록하고, 마지막 조각(h-start)이 begin 을 부른다.
-   쓰는 부품의 조각만 실어도 같은 차례로 돈다(dist/parts/). */
+   쓰는 부품의 조각만 실어도 같은 차례로 돈다(dist/parts/).
+   전체 묶음(components/bundle.js·dist/cherrie.js)은 조각 대신 같은 모듈을 IIFE 하나로 묶은 통째 조각(h-headless.js)을 싣는다.
+   거기서는 통째 조각이 같은 차례로 define 을 부르고, 그 끝의 begin() 이 시작을 맡는다. */
 
 import { start } from "../headless/vanilla/index.js";
 import { config } from "../headless/core/config.js";
