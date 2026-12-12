@@ -3,7 +3,7 @@
 저장소 루트에서 실행한다. Node.js 20 이상이 필요하다. 브라우저는 Playwright 전용 창 없는 브라우저(`chromium-headless-shell`, 약 100MB)를 한 번 내려받아 쓴다(`browser.mjs`). 설치된 Google Chrome은 창 없는 모드여도 macOS에서 켜질 때마다 Dock 아이콘·창이 잠깐 나타나고 띄우는 데 더 오래 걸려서 바꿨다. 전용 브라우저가 없으면 경고를 내고 설치된 Chrome으로 대신 띄운다. `ARMATURA_BROWSER=chrome`을 주면 처음부터 설치된 Chrome으로 띄운다(대체 경로 시험용). `report.json`의 `shots.browser`에 어느 쪽으로 띄웠는지 남는다.
 
 ```sh
-npm ci --prefix tools/capture   # playwright-core 와 esbuild(개발 의존. scripts/build_dist.py 가 minify.mjs 로 압축판·부품별 파일을 만든다)
+npm ci --prefix tools/capture   # playwright-core 와 esbuild·terser(개발 의존. scripts/build_dist.py 가 minify.mjs 로 압축판·부품별 파일을 만든다. JS 는 esbuild 로 줄인 뒤 terser 로 지역 이름을 한 번 더 줄인다)
 node tools/capture/node_modules/playwright-core/cli.js install chromium-headless-shell
 node tools/capture/capture.mjs
 node tools/capture/capture.mjs --only Dialog,DataTable,Cover --out out/capture/sample

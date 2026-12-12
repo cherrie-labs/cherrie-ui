@@ -129,6 +129,7 @@
 옛 값은 이 변경 직전의 `dist/armatura.*`다. 행동이 있는 부품의 묶음에는 실행 조각 65.8KB(압축판)가 늘 든다. 부품 묶음의 크기는 `dist/README.md`의 「크기」에 있다.
 
 - **전체 묶음은 통째 조각 하나.** `cherrie.js`·`cherrie.min.js`는 조각 67개를 잇지 않고, 같은 코어를 `scripts/build_classic.mjs`가 IIFE 하나(`h-headless.js`)로 묶어 싣는다. 모듈을 등록하는 차례와 시작 시점은 조각을 이은 것과 같고, `Cherrie` 전역의 이름도 그대로다. 조각마다 붙던 등록부 읽기(584곳)와 IIFE 껍데기가 빠져 `cherrie.min.js`가 670.4KB → 648.5KB(gzip 207.8KB → 200.5KB, brotli 168.6KB → 163.9KB)로 줄었다. 부품별 파일(`parts/js/`)과 묶음 주소는 그대로 조각을 쓴다.
+- **JS 압축에 terser를 더했다.** `cherrie.min.js`와 `parts/js/`·`parts/icons/`의 압축 파일은 esbuild로 줄인 뒤 terser로 지역 이름만 한 번 더 줄인다. 코드 꼴과 맨 위 이름(`Cherrie` 등)은 그대로다. 통째 조각과 합쳐 `cherrie.min.js`가 gzip 207.8KB → 188.6KB, brotli 168.6KB → 151.5KB로 줄었다.
 
 ### npm 패키지
 

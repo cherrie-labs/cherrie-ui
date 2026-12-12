@@ -56,7 +56,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      # esbuild(압축판 만들기)와 playwright-core 가 tools/capture 의 의존이다. test_build_dist.py 와 test-built-fresh 가 esbuild 를 쓴다
+      # esbuild·terser(압축판 만들기)와 playwright-core 가 tools/capture 의 의존이다. test_build_dist.py 와 test-built-fresh 가 esbuild 를 쓴다
       - name: tools/capture 의존 설치
         run: npm ci --prefix tools/capture
       # TypeScript 5.0·5.4·5.9·최신, attw, publint, vue-tsc, React 18·19 타입. 타입 게이트(docs/maintaining.md 「타입 게이트」)가 쓴다
